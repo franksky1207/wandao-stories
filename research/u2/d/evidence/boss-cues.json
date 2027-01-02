@@ -1,0 +1,1865 @@
+{
+  "scope": "same formal 5 roster and verified quick legal profile, Node 0.1s readbacks not browser play; mapper observed via actual bridge, no playback/delivery guarantee. Existing headless browser ran to 6.54s before crash.",
+  "stage": 5,
+  "seed": 2026122728,
+  "t": 34,
+  "partial": true,
+  "firstBoss": 30,
+  "eventsNum": 2358,
+  "cues": 2068,
+  "cueKinds": {
+    "P-S14-a|3": 14,
+    "P-S13-a|3": 4,
+    "P-S07-a|3": 7,
+    "AV-WATER-CAST|3": 6,
+    "P-S08-b|3": 6,
+    "S11-a|3": 5,
+    "P-S11-a|3": 6,
+    "P-S01-b|2": 8,
+    "P-S02-b|2": 9,
+    "P-G02|2": 144,
+    "AV-COPPER-FALL|2": 4,
+    "P-S05-a|2": 4,
+    "P-S07-a|2": 7,
+    "AV-WATER-SURGE|2": 6,
+    "P-S09-a|2": 22,
+    "S08-a|2": 6,
+    "AV-ICE-FALL|2": 43,
+    "S11-a|2": 5,
+    "S06-a|2": 6,
+    "AV-WOOD-CLICK|3": 49,
+    "G01|1": 51,
+    "S16-b|2": 51,
+    "P-S04-a|1": 68,
+    "AV-WOOD-CLICK|2": 49,
+    "P-S12-b|1": 49,
+    "S18-a|2": 1121,
+    "AV-EARTH-RUMBLE|3": 5,
+    "AV-EARTH-RUMBLE|2": 5,
+    "P-S04-b|2": 8,
+    "AV-ICE-IMPACT|2": 53,
+    "AV-ROCK-DROP|2": 5,
+    "P-S01-a|2": 11,
+    "P-S02-a|2": 24,
+    "AV-SURGERY-DRAW|3": 5,
+    "AV-ETHEREAL-HIT|2": 16,
+    "P-S16-a|2": 6,
+    "AV-ICE-FALL|1": 1,
+    "AV-ICE-IMPACT|1": 1,
+    "AV-EARTH-PULSE|2": 16,
+    "AV-HINGE-TURN|3": 5,
+    "P-S18-a|2": 22,
+    "AV-CRYSTAL-HIT|1": 1,
+    "AV-DIGITAL-CAST|3": 7,
+    "S06-b|2": 7,
+    "P-S06-b|2": 31,
+    "P-S04-a|2": 38,
+    "AV-BEAST-EXIT|2": 4,
+    "AV-ETHEREAL-HIT|1": 1,
+    "P-S08-a|2": 9,
+    "AV-CRYSTAL-HIT|2": 14,
+    "S18-a|1": 5,
+    "AV-CLOTH-WHIP|3": 15,
+    "P-S08-a|1": 1,
+    "G03|0": 1,
+    "G06|1": 1
+  },
+  "perSecond": {
+    "0": 227,
+    "1": 130,
+    "2": 15,
+    "3": 14,
+    "4": 12,
+    "5": 90,
+    "6": 26,
+    "7": 33,
+    "8": 23,
+    "9": 18,
+    "10": 173,
+    "11": 45,
+    "12": 44,
+    "13": 21,
+    "14": 14,
+    "15": 163,
+    "16": 48,
+    "17": 53,
+    "18": 31,
+    "19": 14,
+    "20": 92,
+    "21": 3,
+    "22": 19,
+    "23": 34,
+    "24": 27,
+    "25": 171,
+    "26": 54,
+    "27": 42,
+    "28": 33,
+    "29": 18,
+    "30": 206,
+    "31": 73,
+    "32": 41,
+    "33": 51,
+    "34": 10
+  },
+  "peakPerSecond": 227,
+  "important": [
+    {
+      "t": 30,
+      "cue": "G03",
+      "type": "bossEnter",
+      "target": "s5-144"
+    }
+  ],
+  "readbackDigest": "3e89be10d67ecd2d18422bc5af8eadec46d02bc614deb9673029dc4b34e9cc1c",
+  "bridge": {
+    "active": true,
+    "paused": false,
+    "finished": false,
+    "category": "boss",
+    "time": 34,
+    "speed": 1,
+    "stats": {
+      "consumed": 2358,
+      "visualEvents": 2357,
+      "audioEvents": 2358,
+      "audioMovementSamples": 0,
+      "ignored": 0,
+      "geometryUnavailable": 1,
+      "errors": 0,
+      "terminalCount": 0
+    }
+  },
+  "shots": [
+    {
+      "name": "boss-entry",
+      "snapshot": {
+        "time": 30,
+        "stage": 5,
+        "limit": 203,
+        "kind": "boss",
+        "done": false,
+        "outcome": null,
+        "reason": null,
+        "actors": [
+          {
+            "id": "player",
+            "kind": "player",
+            "team": "player",
+            "sizeClass": "player",
+            "x": 0.5,
+            "y": 0.85,
+            "r": 0.032,
+            "hp": 909.7062855499981,
+            "maxHp": 1150,
+            "alive": true,
+            "ownerId": null,
+            "planned": false,
+            "state": {
+              "slows": [],
+              "due": {
+                "01A": 33.6,
+                "01B": 35.2,
+                "04A": 31.2,
+                "06A": 34,
+                "07A": 34.2,
+                "07B": 32,
+                "08A": 34.8,
+                "17B": 35,
+                "05A": 34.25,
+                "03A": 35.637499999999996,
+                "18A": 33.6375,
+                "09B": 34.075,
+                "02A": 32.9875,
+                "25A": 33.737500000000004
+              }
+            },
+            "basicDue": 0
+          },
+          {
+            "id": "s5-122",
+            "enemyId": "battle-enemy-10",
+            "kind": "enemy",
+            "team": "enemy",
+            "sizeClass": "medium",
+            "x": 0.3110644340988865,
+            "y": 0.621288525488127,
+            "r": 0.03,
+            "hp": 6.928000000000004,
+            "maxHp": 70,
+            "alive": true,
+            "ownerId": null,
+            "planned": true,
+            "state": {
+              "slows": [],
+              "due": {
+                "32B": 36
+              }
+            },
+            "basicDue": 0
+          },
+          {
+            "id": "s5-129",
+            "enemyId": "battle-enemy-10",
+            "kind": "enemy",
+            "team": "enemy",
+            "sizeClass": "medium",
+            "x": 0.46329415552438835,
+            "y": 0.5389662652329708,
+            "r": 0.03,
+            "hp": 70,
+            "maxHp": 70,
+            "alive": true,
+            "ownerId": null,
+            "planned": true,
+            "state": {
+              "slows": [],
+              "due": {
+                "32B": 37.25
+              }
+            },
+            "basicDue": 0
+          },
+          {
+            "id": "s5-130",
+            "enemyId": "battle-enemy-05",
+            "kind": "enemy",
+            "team": "enemy",
+            "sizeClass": "small",
+            "x": 0.6052872076701377,
+            "y": 0.5526098169317099,
+            "r": 0.021,
+            "hp": 56,
+            "maxHp": 56,
+            "alive": true,
+            "ownerId": null,
+            "planned": true,
+            "state": {
+              "slows": [],
+              "due": {
+                "37A": 36.125
+              }
+            },
+            "basicDue": 0
+          },
+          {
+            "id": "s5-131",
+            "enemyId": "battle-enemy-14",
+            "kind": "enemy",
+            "team": "enemy",
+            "sizeClass": "small",
+            "x": 0.770137950393143,
+            "y": 0.5229909021556719,
+            "r": 0.021,
+            "hp": 56,
+            "maxHp": 56,
+            "alive": true,
+            "ownerId": null,
+            "planned": true,
+            "state": {
+              "slows": [],
+              "due": {
+                "27A": 36.4
+              }
+            },
+            "basicDue": 0
+          },
+          {
+            "id": "s5-132",
+            "enemyId": "battle-enemy-10",
+            "kind": "enemy",
+            "team": "enemy",
+            "sizeClass": "medium",
+            "x": 0.29306146563027974,
+            "y": 0.41542907782359006,
+            "r": 0.03,
+            "hp": 70,
+            "maxHp": 70,
+            "alive": true,
+            "ownerId": null,
+            "planned": true,
+            "state": {
+              "slows": [],
+              "due": {
+                "32B": 37.25
+              }
+            },
+            "basicDue": 0
+          },
+          {
+            "id": "s5-133",
+            "enemyId": "battle-enemy-05",
+            "kind": "enemy",
+            "team": "enemy",
+            "sizeClass": "small",
+            "x": 0.12,
+            "y": 0.39,
+            "r": 0.021,
+            "hp": 56,
+            "maxHp": 56,
+            "alive": true,
+            "ownerId": null,
+            "planned": true,
+            "state": {
+              "slows": [],
+              "due": {
+                "37A": 37.375
+              }
+            },
+            "basicDue": 0
+          },
+          {
+            "id": "s5-134",
+            "enemyId": "battle-enemy-10",
+            "kind": "enemy",
+            "team": "enemy",
+            "sizeClass": "medium",
+            "x": 0.22857142857142856,
+            "y": 0.39,
+            "r": 0.03,
+            "hp": 70,
+            "maxHp": 70,
+            "alive": true,
+            "ownerId": null,
+            "planned": true,
+            "state": {
+              "slows": [],
+              "due": {
+                "32B": 38.5
+              }
+            },
+            "basicDue": 0
+          },
+          {
+            "id": "s5-135",
+            "enemyId": "battle-enemy-14",
+            "kind": "enemy",
+            "team": "enemy",
+            "sizeClass": "small",
+            "x": 0.33714285714285713,
+            "y": 0.39,
+            "r": 0.021,
+            "hp": 56,
+            "maxHp": 56,
+            "alive": true,
+            "ownerId": null,
+            "planned": true,
+            "state": {
+              "slows": [],
+              "due": {
+                "27A": 36.875
+              }
+            },
+            "basicDue": 0
+          },
+          {
+            "id": "s5-136",
+            "enemyId": "battle-enemy-05",
+            "kind": "enemy",
+            "team": "enemy",
+            "sizeClass": "small",
+            "x": 0.44571428571428573,
+            "y": 0.39,
+            "r": 0.021,
+            "hp": 56,
+            "maxHp": 56,
+            "alive": true,
+            "ownerId": null,
+            "planned": true,
+            "state": {
+              "slows": [],
+              "due": {
+                "37A": 37.375
+              }
+            },
+            "basicDue": 0
+          },
+          {
+            "id": "s5-137",
+            "enemyId": "battle-enemy-10",
+            "kind": "enemy",
+            "team": "enemy",
+            "sizeClass": "medium",
+            "x": 0.5542857142857143,
+            "y": 0.39,
+            "r": 0.03,
+            "hp": 70,
+            "maxHp": 70,
+            "alive": true,
+            "ownerId": null,
+            "planned": true,
+            "state": {
+              "slows": [],
+              "due": {
+                "32B": 38.5
+              }
+            },
+            "basicDue": 0
+          },
+          {
+            "id": "s5-138",
+            "enemyId": "battle-enemy-14",
+            "kind": "enemy",
+            "team": "enemy",
+            "sizeClass": "small",
+            "x": 0.6628571428571428,
+            "y": 0.39,
+            "r": 0.021,
+            "hp": 56,
+            "maxHp": 56,
+            "alive": true,
+            "ownerId": null,
+            "planned": true,
+            "state": {
+              "slows": [],
+              "due": {
+                "27A": 36.875
+              }
+            },
+            "basicDue": 0
+          },
+          {
+            "id": "s5-139",
+            "enemyId": "battle-enemy-05",
+            "kind": "enemy",
+            "team": "enemy",
+            "sizeClass": "small",
+            "x": 0.7714285714285715,
+            "y": 0.39,
+            "r": 0.021,
+            "hp": 56,
+            "maxHp": 56,
+            "alive": true,
+            "ownerId": null,
+            "planned": true,
+            "state": {
+              "slows": [],
+              "due": {
+                "37A": 37.375
+              }
+            },
+            "basicDue": 0
+          },
+          {
+            "id": "s5-140",
+            "enemyId": "battle-enemy-10",
+            "kind": "enemy",
+            "team": "enemy",
+            "sizeClass": "medium",
+            "x": 0.88,
+            "y": 0.39,
+            "r": 0.03,
+            "hp": 70,
+            "maxHp": 70,
+            "alive": true,
+            "ownerId": null,
+            "planned": true,
+            "state": {
+              "slows": [],
+              "due": {
+                "32B": 38.5
+              }
+            },
+            "basicDue": 0
+          },
+          {
+            "id": "s5-141",
+            "enemyId": "battle-enemy-14",
+            "kind": "enemy",
+            "team": "enemy",
+            "sizeClass": "small",
+            "x": 0.12,
+            "y": 0.28,
+            "r": 0.021,
+            "hp": 56,
+            "maxHp": 56,
+            "alive": true,
+            "ownerId": null,
+            "planned": true,
+            "state": {
+              "slows": [],
+              "due": {}
+            },
+            "basicDue": 0
+          },
+          {
+            "id": "s5-142",
+            "enemyId": "battle-enemy-05",
+            "kind": "enemy",
+            "team": "enemy",
+            "sizeClass": "small",
+            "x": 0.22857142857142856,
+            "y": 0.28,
+            "r": 0.021,
+            "hp": 56,
+            "maxHp": 56,
+            "alive": true,
+            "ownerId": null,
+            "planned": true,
+            "state": {
+              "slows": [],
+              "due": {}
+            },
+            "basicDue": 0
+          },
+          {
+            "id": "s5-143",
+            "enemyId": "battle-enemy-10",
+            "kind": "enemy",
+            "team": "enemy",
+            "sizeClass": "medium",
+            "x": 0.33714285714285713,
+            "y": 0.28,
+            "r": 0.03,
+            "hp": 70,
+            "maxHp": 70,
+            "alive": true,
+            "ownerId": null,
+            "planned": true,
+            "state": {
+              "slows": [],
+              "due": {
+                "32B": 38.5
+              }
+            },
+            "basicDue": 0
+          },
+          {
+            "id": "s5-144",
+            "enemyId": "battle-boss-39",
+            "kind": "boss",
+            "team": "enemy",
+            "sizeClass": "boss",
+            "x": 0.5,
+            "y": 0.07,
+            "r": 0.06,
+            "hp": 1202,
+            "maxHp": 1202,
+            "alive": true,
+            "ownerId": null,
+            "planned": true,
+            "state": {
+              "slows": [],
+              "due": {}
+            },
+            "basicDue": 0
+          }
+        ],
+        "playerHp": 909.7062855499981,
+        "playerMaxHp": 1150,
+        "cooldowns": [
+          {
+            "skillId": "01A",
+            "tier": 1,
+            "dueSeconds": 33.6
+          },
+          {
+            "skillId": "01B",
+            "tier": 1,
+            "dueSeconds": 35.2
+          },
+          {
+            "skillId": "02A",
+            "tier": 1,
+            "dueSeconds": 32.9875
+          },
+          {
+            "skillId": "03A",
+            "tier": 1,
+            "dueSeconds": 35.637499999999996
+          },
+          {
+            "skillId": "04A",
+            "tier": 1,
+            "dueSeconds": 31.2
+          },
+          {
+            "skillId": "05A",
+            "tier": 1,
+            "dueSeconds": 34.25
+          },
+          {
+            "skillId": "06A",
+            "tier": 1,
+            "dueSeconds": 34
+          },
+          {
+            "skillId": "07A",
+            "tier": 1,
+            "dueSeconds": 34.2
+          },
+          {
+            "skillId": "07B",
+            "tier": 1,
+            "dueSeconds": 32
+          },
+          {
+            "skillId": "08A",
+            "tier": 1,
+            "dueSeconds": 34.8
+          },
+          {
+            "skillId": "09B",
+            "tier": 1,
+            "dueSeconds": 34.075
+          },
+          {
+            "skillId": "17B",
+            "tier": 1,
+            "dueSeconds": 35
+          },
+          {
+            "skillId": "18A",
+            "tier": 1,
+            "dueSeconds": 33.6375
+          },
+          {
+            "skillId": "25A",
+            "tier": 1,
+            "dueSeconds": 33.737500000000004
+          }
+        ],
+        "counts": {
+          "planned": 240,
+          "spawned": 144,
+          "killed": 127,
+          "spawnedWaves": 22
+        }
+      },
+      "events": [
+        {
+          "t": 30,
+          "type": "spawn",
+          "actorId": "s5-133",
+          "ownerId": "s5-133",
+          "kind": "enemy",
+          "point": {
+            "x": 0.12,
+            "y": 0.39
+          },
+          "team": "enemy",
+          "actor": {
+            "id": "s5-133",
+            "enemyId": "battle-enemy-05",
+            "kind": "enemy",
+            "team": "enemy",
+            "sizeClass": "small",
+            "x": 0.12,
+            "y": 0.39,
+            "r": 0.021,
+            "hp": 56,
+            "maxHp": 56,
+            "alive": true,
+            "ownerId": null,
+            "planned": true,
+            "state": {
+              "slows": [],
+              "due": {}
+            },
+            "basicDue": 0
+          }
+        },
+        {
+          "t": 30,
+          "type": "spawn",
+          "actorId": "s5-134",
+          "ownerId": "s5-134",
+          "kind": "enemy",
+          "point": {
+            "x": 0.22857142857142856,
+            "y": 0.39
+          },
+          "team": "enemy",
+          "actor": {
+            "id": "s5-134",
+            "enemyId": "battle-enemy-10",
+            "kind": "enemy",
+            "team": "enemy",
+            "sizeClass": "medium",
+            "x": 0.22857142857142856,
+            "y": 0.39,
+            "r": 0.03,
+            "hp": 70,
+            "maxHp": 70,
+            "alive": true,
+            "ownerId": null,
+            "planned": true,
+            "state": {
+              "slows": [],
+              "due": {}
+            },
+            "basicDue": 0
+          }
+        },
+        {
+          "t": 30,
+          "type": "spawn",
+          "actorId": "s5-135",
+          "ownerId": "s5-135",
+          "kind": "enemy",
+          "point": {
+            "x": 0.33714285714285713,
+            "y": 0.39
+          },
+          "team": "enemy",
+          "actor": {
+            "id": "s5-135",
+            "enemyId": "battle-enemy-14",
+            "kind": "enemy",
+            "team": "enemy",
+            "sizeClass": "small",
+            "x": 0.33714285714285713,
+            "y": 0.39,
+            "r": 0.021,
+            "hp": 56,
+            "maxHp": 56,
+            "alive": true,
+            "ownerId": null,
+            "planned": true,
+            "state": {
+              "slows": [],
+              "due": {}
+            },
+            "basicDue": 0
+          }
+        },
+        {
+          "t": 30,
+          "type": "spawn",
+          "actorId": "s5-136",
+          "ownerId": "s5-136",
+          "kind": "enemy",
+          "point": {
+            "x": 0.44571428571428573,
+            "y": 0.39
+          },
+          "team": "enemy",
+          "actor": {
+            "id": "s5-136",
+            "enemyId": "battle-enemy-05",
+            "kind": "enemy",
+            "team": "enemy",
+            "sizeClass": "small",
+            "x": 0.44571428571428573,
+            "y": 0.39,
+            "r": 0.021,
+            "hp": 56,
+            "maxHp": 56,
+            "alive": true,
+            "ownerId": null,
+            "planned": true,
+            "state": {
+              "slows": [],
+              "due": {}
+            },
+            "basicDue": 0
+          }
+        },
+        {
+          "t": 30,
+          "type": "spawn",
+          "actorId": "s5-137",
+          "ownerId": "s5-137",
+          "kind": "enemy",
+          "point": {
+            "x": 0.5542857142857143,
+            "y": 0.39
+          },
+          "team": "enemy",
+          "actor": {
+            "id": "s5-137",
+            "enemyId": "battle-enemy-10",
+            "kind": "enemy",
+            "team": "enemy",
+            "sizeClass": "medium",
+            "x": 0.5542857142857143,
+            "y": 0.39,
+            "r": 0.03,
+            "hp": 70,
+            "maxHp": 70,
+            "alive": true,
+            "ownerId": null,
+            "planned": true,
+            "state": {
+              "slows": [],
+              "due": {}
+            },
+            "basicDue": 0
+          }
+        },
+        {
+          "t": 30,
+          "type": "spawn",
+          "actorId": "s5-138",
+          "ownerId": "s5-138",
+          "kind": "enemy",
+          "point": {
+            "x": 0.6628571428571428,
+            "y": 0.39
+          },
+          "team": "enemy",
+          "actor": {
+            "id": "s5-138",
+            "enemyId": "battle-enemy-14",
+            "kind": "enemy",
+            "team": "enemy",
+            "sizeClass": "small",
+            "x": 0.6628571428571428,
+            "y": 0.39,
+            "r": 0.021,
+            "hp": 56,
+            "maxHp": 56,
+            "alive": true,
+            "ownerId": null,
+            "planned": true,
+            "state": {
+              "slows": [],
+              "due": {}
+            },
+            "basicDue": 0
+          }
+        },
+        {
+          "t": 30,
+          "type": "spawn",
+          "actorId": "s5-139",
+          "ownerId": "s5-139",
+          "kind": "enemy",
+          "point": {
+            "x": 0.7714285714285715,
+            "y": 0.39
+          },
+          "team": "enemy",
+          "actor": {
+            "id": "s5-139",
+            "enemyId": "battle-enemy-05",
+            "kind": "enemy",
+            "team": "enemy",
+            "sizeClass": "small",
+            "x": 0.7714285714285715,
+            "y": 0.39,
+            "r": 0.021,
+            "hp": 56,
+            "maxHp": 56,
+            "alive": true,
+            "ownerId": null,
+            "planned": true,
+            "state": {
+              "slows": [],
+              "due": {}
+            },
+            "basicDue": 0
+          }
+        },
+        {
+          "t": 30,
+          "type": "spawn",
+          "actorId": "s5-140",
+          "ownerId": "s5-140",
+          "kind": "enemy",
+          "point": {
+            "x": 0.88,
+            "y": 0.39
+          },
+          "team": "enemy",
+          "actor": {
+            "id": "s5-140",
+            "enemyId": "battle-enemy-10",
+            "kind": "enemy",
+            "team": "enemy",
+            "sizeClass": "medium",
+            "x": 0.88,
+            "y": 0.39,
+            "r": 0.03,
+            "hp": 70,
+            "maxHp": 70,
+            "alive": true,
+            "ownerId": null,
+            "planned": true,
+            "state": {
+              "slows": [],
+              "due": {}
+            },
+            "basicDue": 0
+          }
+        },
+        {
+          "t": 30,
+          "type": "spawn",
+          "actorId": "s5-141",
+          "ownerId": "s5-141",
+          "kind": "enemy",
+          "point": {
+            "x": 0.12,
+            "y": 0.28
+          },
+          "team": "enemy",
+          "actor": {
+            "id": "s5-141",
+            "enemyId": "battle-enemy-14",
+            "kind": "enemy",
+            "team": "enemy",
+            "sizeClass": "small",
+            "x": 0.12,
+            "y": 0.28,
+            "r": 0.021,
+            "hp": 56,
+            "maxHp": 56,
+            "alive": true,
+            "ownerId": null,
+            "planned": true,
+            "state": {
+              "slows": [],
+              "due": {}
+            },
+            "basicDue": 0
+          }
+        },
+        {
+          "t": 30,
+          "type": "spawn",
+          "actorId": "s5-142",
+          "ownerId": "s5-142",
+          "kind": "enemy",
+          "point": {
+            "x": 0.22857142857142856,
+            "y": 0.28
+          },
+          "team": "enemy",
+          "actor": {
+            "id": "s5-142",
+            "enemyId": "battle-enemy-05",
+            "kind": "enemy",
+            "team": "enemy",
+            "sizeClass": "small",
+            "x": 0.22857142857142856,
+            "y": 0.28,
+            "r": 0.021,
+            "hp": 56,
+            "maxHp": 56,
+            "alive": true,
+            "ownerId": null,
+            "planned": true,
+            "state": {
+              "slows": [],
+              "due": {}
+            },
+            "basicDue": 0
+          }
+        },
+        {
+          "t": 30,
+          "type": "spawn",
+          "actorId": "s5-143",
+          "ownerId": "s5-143",
+          "kind": "enemy",
+          "point": {
+            "x": 0.33714285714285713,
+            "y": 0.28
+          },
+          "team": "enemy",
+          "actor": {
+            "id": "s5-143",
+            "enemyId": "battle-enemy-10",
+            "kind": "enemy",
+            "team": "enemy",
+            "sizeClass": "medium",
+            "x": 0.33714285714285713,
+            "y": 0.28,
+            "r": 0.03,
+            "hp": 70,
+            "maxHp": 70,
+            "alive": true,
+            "ownerId": null,
+            "planned": true,
+            "state": {
+              "slows": [],
+              "due": {}
+            },
+            "basicDue": 0
+          }
+        },
+        {
+          "t": 30,
+          "type": "spawn",
+          "actorId": "s5-144",
+          "ownerId": "s5-144",
+          "kind": "boss",
+          "point": {
+            "x": 0.5,
+            "y": 0.07
+          },
+          "team": "enemy",
+          "actor": {
+            "id": "s5-144",
+            "enemyId": "battle-boss-39",
+            "kind": "boss",
+            "team": "enemy",
+            "sizeClass": "boss",
+            "x": 0.5,
+            "y": 0.07,
+            "r": 0.06,
+            "hp": 1202,
+            "maxHp": 1202,
+            "alive": true,
+            "ownerId": null,
+            "planned": true,
+            "state": {
+              "slows": [],
+              "due": {}
+            },
+            "basicDue": 0
+          }
+        },
+        {
+          "t": 30,
+          "type": "root",
+          "actorId": "player",
+          "ownerId": "player",
+          "rootId": "player|17B|7",
+          "skillId": "17B",
+          "family": "P",
+          "team": "player",
+          "tier": 1,
+          "targetId": "s5-122",
+          "point": {
+            "x": 0.3110644340988865,
+            "y": 0.621288525488127
+          },
+          "sourcePoint": {
+            "x": 0.5,
+            "y": 0.85
+          }
+        },
+        {
+          "t": 30,
+          "type": "root",
+          "actorId": "s5-133",
+          "ownerId": "s5-133",
+          "rootId": "s5-133|37A|1",
+          "skillId": "37A",
+          "family": "P",
+          "team": "enemy",
+          "tier": 1,
+          "targetId": "player",
+          "point": {
+            "x": 0.5,
+            "y": 0.85
+          },
+          "sourcePoint": {
+            "x": 0.12,
+            "y": 0.39
+          }
+        },
+        {
+          "t": 30,
+          "type": "root",
+          "actorId": "s5-134",
+          "ownerId": "s5-134",
+          "rootId": "s5-134|32B|1",
+          "skillId": "32B",
+          "family": "P",
+          "team": "enemy",
+          "tier": 1,
+          "targetId": "player",
+          "point": {
+            "x": 0.5,
+            "y": 0.85
+          },
+          "sourcePoint": {
+            "x": 0.22857142857142856,
+            "y": 0.39
+          }
+        },
+        {
+          "t": 30,
+          "type": "root",
+          "actorId": "s5-135",
+          "ownerId": "s5-135",
+          "rootId": "s5-135|27A|1",
+          "skillId": "27A",
+          "family": "P",
+          "team": "enemy",
+          "tier": 1,
+          "targetId": "player",
+          "point": {
+            "x": 0.5,
+            "y": 0.85
+          },
+          "sourcePoint": {
+            "x": 0.33714285714285713,
+            "y": 0.39
+          }
+        },
+        {
+          "t": 30,
+          "type": "root",
+          "actorId": "s5-136",
+          "ownerId": "s5-136",
+          "rootId": "s5-136|37A|1",
+          "skillId": "37A",
+          "family": "P",
+          "team": "enemy",
+          "tier": 1,
+          "targetId": "player",
+          "point": {
+            "x": 0.5,
+            "y": 0.85
+          },
+          "sourcePoint": {
+            "x": 0.44571428571428573,
+            "y": 0.39
+          }
+        },
+        {
+          "t": 30,
+          "type": "root",
+          "actorId": "s5-137",
+          "ownerId": "s5-137",
+          "rootId": "s5-137|32B|1",
+          "skillId": "32B",
+          "family": "P",
+          "team": "enemy",
+          "tier": 1,
+          "targetId": "player",
+          "point": {
+            "x": 0.5,
+            "y": 0.85
+          },
+          "sourcePoint": {
+            "x": 0.5542857142857143,
+            "y": 0.39
+          }
+        },
+        {
+          "t": 30,
+          "type": "root",
+          "actorId": "s5-138",
+          "ownerId": "s5-138",
+          "rootId": "s5-138|27A|1",
+          "skillId": "27A",
+          "family": "P",
+          "team": "enemy",
+          "tier": 1,
+          "targetId": "player",
+          "point": {
+            "x": 0.5,
+            "y": 0.85
+          },
+          "sourcePoint": {
+            "x": 0.6628571428571428,
+            "y": 0.39
+          }
+        },
+        {
+          "t": 30,
+          "type": "root",
+          "actorId": "s5-139",
+          "ownerId": "s5-139",
+          "rootId": "s5-139|37A|1",
+          "skillId": "37A",
+          "family": "P",
+          "team": "enemy",
+          "tier": 1,
+          "targetId": "player",
+          "point": {
+            "x": 0.5,
+            "y": 0.85
+          },
+          "sourcePoint": {
+            "x": 0.7714285714285715,
+            "y": 0.39
+          }
+        }
+      ]
+    },
+    {
+      "name": "boss-live",
+      "snapshot": {
+        "time": 32,
+        "stage": 5,
+        "limit": 203,
+        "kind": "boss",
+        "done": false,
+        "outcome": null,
+        "reason": null,
+        "actors": [
+          {
+            "id": "player",
+            "kind": "player",
+            "team": "player",
+            "sizeClass": "player",
+            "x": 0.5,
+            "y": 0.85,
+            "r": 0.032,
+            "hp": 884.5175392499981,
+            "maxHp": 1150,
+            "alive": true,
+            "ownerId": null,
+            "planned": false,
+            "state": {
+              "slows": [],
+              "due": {
+                "01A": 33.6,
+                "01B": 35.2,
+                "04A": 36.4,
+                "06A": 34,
+                "07A": 34.2,
+                "07B": 40,
+                "08A": 34.8,
+                "17B": 35,
+                "05A": 34.25,
+                "03A": 35.637499999999996,
+                "18A": 33.6375,
+                "09B": 34.075,
+                "02A": 32.9875,
+                "25A": 33.737500000000004
+              }
+            },
+            "basicDue": 0
+          },
+          {
+            "id": "s5-129",
+            "enemyId": "battle-enemy-10",
+            "kind": "enemy",
+            "team": "enemy",
+            "sizeClass": "medium",
+            "x": 0.48711863546972656,
+            "y": 0.7727903663567038,
+            "r": 0.03,
+            "hp": 70,
+            "maxHp": 70,
+            "alive": true,
+            "ownerId": null,
+            "planned": true,
+            "state": {
+              "slows": [],
+              "due": {
+                "32B": 37.25
+              }
+            },
+            "basicDue": 0
+          },
+          {
+            "id": "s5-130",
+            "enemyId": "battle-enemy-05",
+            "kind": "enemy",
+            "team": "enemy",
+            "sizeClass": "small",
+            "x": 0.528768541317129,
+            "y": 0.8022230920698027,
+            "r": 0.021,
+            "hp": 56,
+            "maxHp": 56,
+            "alive": true,
+            "ownerId": null,
+            "planned": true,
+            "state": {
+              "slows": [],
+              "due": {
+                "37A": 36.125
+              }
+            },
+            "basicDue": 34.4125
+          },
+          {
+            "id": "s5-131",
+            "enemyId": "battle-enemy-14",
+            "kind": "enemy",
+            "team": "enemy",
+            "sizeClass": "small",
+            "x": 0.5943586710221632,
+            "y": 0.7357763456047538,
+            "r": 0.021,
+            "hp": 56,
+            "maxHp": 56,
+            "alive": true,
+            "ownerId": null,
+            "planned": true,
+            "state": {
+              "slows": [],
+              "due": {
+                "27A": 36.4
+              }
+            },
+            "basicDue": 0
+          },
+          {
+            "id": "s5-133",
+            "enemyId": "battle-enemy-05",
+            "kind": "enemy",
+            "team": "enemy",
+            "sizeClass": "small",
+            "x": 0.2957792793709782,
+            "y": 0.6027854434490769,
+            "r": 0.021,
+            "hp": 21.439999999999998,
+            "maxHp": 56,
+            "alive": true,
+            "ownerId": null,
+            "planned": true,
+            "state": {
+              "slows": [],
+              "due": {
+                "37A": 37.375
+              }
+            },
+            "basicDue": 0
+          },
+          {
+            "id": "s5-134",
+            "enemyId": "battle-enemy-10",
+            "kind": "enemy",
+            "team": "enemy",
+            "sizeClass": "medium",
+            "x": 0.3476732598745984,
+            "y": 0.5942299842034516,
+            "r": 0.03,
+            "hp": 5.847999999999999,
+            "maxHp": 70,
+            "alive": true,
+            "ownerId": null,
+            "planned": true,
+            "state": {
+              "freezeUntil": 32.65,
+              "slows": [],
+              "due": {
+                "32B": 38.5
+              }
+            },
+            "basicDue": 0
+          },
+          {
+            "id": "s5-137",
+            "enemyId": "battle-enemy-10",
+            "kind": "enemy",
+            "team": "enemy",
+            "sizeClass": "medium",
+            "x": 0.5257552232139941,
+            "y": 0.6281523091550153,
+            "r": 0.03,
+            "hp": 5.847999999999999,
+            "maxHp": 70,
+            "alive": true,
+            "ownerId": null,
+            "planned": true,
+            "state": {
+              "freezeUntil": 32.65,
+              "slows": [],
+              "due": {
+                "32B": 38.5
+              }
+            },
+            "basicDue": 0
+          },
+          {
+            "id": "s5-138",
+            "enemyId": "battle-enemy-14",
+            "kind": "enemy",
+            "team": "enemy",
+            "sizeClass": "small",
+            "x": 0.571565051526204,
+            "y": 0.6505679204562015,
+            "r": 0.021,
+            "hp": 56,
+            "maxHp": 56,
+            "alive": true,
+            "ownerId": null,
+            "planned": true,
+            "state": {
+              "slows": [],
+              "due": {
+                "27A": 36.875
+              }
+            },
+            "basicDue": 0
+          },
+          {
+            "id": "s5-139",
+            "enemyId": "battle-enemy-05",
+            "kind": "enemy",
+            "team": "enemy",
+            "sizeClass": "small",
+            "x": 0.6311685338024972,
+            "y": 0.6277038532399716,
+            "r": 0.021,
+            "hp": 56,
+            "maxHp": 56,
+            "alive": true,
+            "ownerId": null,
+            "planned": true,
+            "state": {
+              "slows": [],
+              "due": {
+                "37A": 37.375
+              }
+            },
+            "basicDue": 0
+          },
+          {
+            "id": "s5-140",
+            "enemyId": "battle-enemy-10",
+            "kind": "enemy",
+            "team": "enemy",
+            "sizeClass": "medium",
+            "x": 0.7271484527208908,
+            "y": 0.5750308203905021,
+            "r": 0.03,
+            "hp": 70,
+            "maxHp": 70,
+            "alive": true,
+            "ownerId": null,
+            "planned": true,
+            "state": {
+              "slows": [],
+              "due": {
+                "32B": 38.5
+              }
+            },
+            "basicDue": 0
+          },
+          {
+            "id": "s5-141",
+            "enemyId": "battle-enemy-14",
+            "kind": "enemy",
+            "team": "enemy",
+            "sizeClass": "small",
+            "x": 0.27309725415816244,
+            "y": 0.5096458812372432,
+            "r": 0.021,
+            "hp": 56,
+            "maxHp": 56,
+            "alive": true,
+            "ownerId": null,
+            "planned": true,
+            "state": {
+              "slows": [],
+              "due": {
+                "27A": 38.3
+              }
+            },
+            "basicDue": 0
+          },
+          {
+            "id": "s5-142",
+            "enemyId": "battle-enemy-05",
+            "kind": "enemy",
+            "team": "enemy",
+            "sizeClass": "small",
+            "x": 0.34723309675971614,
+            "y": 0.5291895031954074,
+            "r": 0.021,
+            "hp": 56,
+            "maxHp": 56,
+            "alive": true,
+            "ownerId": null,
+            "planned": true,
+            "state": {
+              "slows": [],
+              "due": {
+                "37A": 37.3875
+              }
+            },
+            "basicDue": 0
+          },
+          {
+            "id": "s5-143",
+            "enemyId": "battle-enemy-10",
+            "kind": "enemy",
+            "team": "enemy",
+            "sizeClass": "medium",
+            "x": 0.4030759278382291,
+            "y": 0.5107657474337967,
+            "r": 0.03,
+            "hp": 70,
+            "maxHp": 70,
+            "alive": true,
+            "ownerId": null,
+            "planned": true,
+            "state": {
+              "slows": [],
+              "due": {
+                "32B": 38.5
+              }
+            },
+            "basicDue": 0
+          },
+          {
+            "id": "s5-144",
+            "enemyId": "battle-boss-39",
+            "kind": "boss",
+            "team": "enemy",
+            "sizeClass": "boss",
+            "x": 0.5,
+            "y": 0.23799999999999977,
+            "r": 0.06,
+            "hp": 1202,
+            "maxHp": 1202,
+            "alive": true,
+            "ownerId": null,
+            "planned": true,
+            "state": {
+              "slows": [],
+              "due": {
+                "32B": 39.4625,
+                "37A": 39.1625
+              }
+            },
+            "basicDue": 0
+          }
+        ],
+        "playerHp": 884.5175392499981,
+        "playerMaxHp": 1150,
+        "cooldowns": [
+          {
+            "skillId": "01A",
+            "tier": 1,
+            "dueSeconds": 33.6
+          },
+          {
+            "skillId": "01B",
+            "tier": 1,
+            "dueSeconds": 35.2
+          },
+          {
+            "skillId": "02A",
+            "tier": 1,
+            "dueSeconds": 32.9875
+          },
+          {
+            "skillId": "03A",
+            "tier": 1,
+            "dueSeconds": 35.637499999999996
+          },
+          {
+            "skillId": "04A",
+            "tier": 1,
+            "dueSeconds": 36.4
+          },
+          {
+            "skillId": "05A",
+            "tier": 1,
+            "dueSeconds": 34.25
+          },
+          {
+            "skillId": "06A",
+            "tier": 1,
+            "dueSeconds": 34
+          },
+          {
+            "skillId": "07A",
+            "tier": 1,
+            "dueSeconds": 34.2
+          },
+          {
+            "skillId": "07B",
+            "tier": 1,
+            "dueSeconds": 40
+          },
+          {
+            "skillId": "08A",
+            "tier": 1,
+            "dueSeconds": 34.8
+          },
+          {
+            "skillId": "09B",
+            "tier": 1,
+            "dueSeconds": 34.075
+          },
+          {
+            "skillId": "17B",
+            "tier": 1,
+            "dueSeconds": 35
+          },
+          {
+            "skillId": "18A",
+            "tier": 1,
+            "dueSeconds": 33.6375
+          },
+          {
+            "skillId": "25A",
+            "tier": 1,
+            "dueSeconds": 33.737500000000004
+          }
+        ],
+        "counts": {
+          "planned": 240,
+          "spawned": 144,
+          "killed": 131,
+          "spawnedWaves": 22
+        }
+      },
+      "events": [
+        {
+          "t": 32,
+          "type": "segment",
+          "actorId": "player",
+          "ownerId": "player",
+          "sourceId": "player",
+          "rootId": "player|07B|5",
+          "skillId": "07B",
+          "tier": 1,
+          "kind": "freezeImpact",
+          "family": "P",
+          "segment": 0,
+          "point": {
+            "x": 0.44076097770834455,
+            "y": 0.6490058777177747
+          },
+          "sourcePoint": {
+            "x": 0.5,
+            "y": 0.85
+          },
+          "geometry": {
+            "normalized": true,
+            "type": "area",
+            "kind": "area",
+            "point": {
+              "x": 0.44076097770834455,
+              "y": 0.6490058777177747
+            },
+            "radius": 0.11900000000000001
+          },
+          "copy": 0,
+          "variant": 0,
+          "team": "player",
+          "segmentIndex": 0
+        },
+        {
+          "t": 32,
+          "type": "hit",
+          "actorId": "player",
+          "ownerId": "player",
+          "targetId": "s5-135",
+          "sourceId": "player",
+          "rootId": "player|07B|5",
+          "skillId": "07B",
+          "tier": 1,
+          "kind": "freezeImpact",
+          "family": "P",
+          "segment": 0,
+          "point": {
+            "x": 0.44076097770834455,
+            "y": 0.6490058777177747
+          },
+          "sourcePoint": {
+            "x": 0.5,
+            "y": 0.85
+          },
+          "geometry": {
+            "normalized": true,
+            "type": "area",
+            "kind": "area",
+            "point": {
+              "x": 0.44076097770834455,
+              "y": 0.6490058777177747
+            },
+            "radius": 0.11900000000000001
+          },
+          "actual": 56,
+          "raw": 64.152,
+          "hpBefore": 56,
+          "critical": false,
+          "killed": true,
+          "normalEnd": false,
+          "hitId": "player|07B|5:0:0:0:s5-135",
+          "eventId": "player|07B|5:0:0:0:s5-135|s5-135",
+          "copy": 0,
+          "variant": 0,
+          "team": "player",
+          "segmentIndex": 0,
+          "hpAfter": 0,
+          "maxHp": 56,
+          "amount": 56
+        },
+        {
+          "t": 32,
+          "type": "hit",
+          "actorId": "player",
+          "ownerId": "player",
+          "targetId": "s5-136",
+          "sourceId": "player",
+          "rootId": "player|07B|5",
+          "skillId": "07B",
+          "tier": 1,
+          "kind": "freezeImpact",
+          "family": "P",
+          "segment": 0,
+          "point": {
+            "x": 0.47969662389886086,
+            "y": 0.6647543841779738
+          },
+          "sourcePoint": {
+            "x": 0.5,
+            "y": 0.85
+          },
+          "geometry": {
+            "normalized": true,
+            "type": "area",
+            "kind": "area",
+            "point": {
+              "x": 0.44076097770834455,
+              "y": 0.6490058777177747
+            },
+            "radius": 0.11900000000000001
+          },
+          "actual": 56,
+          "raw": 64.152,
+          "hpBefore": 56,
+          "critical": false,
+          "killed": true,
+          "normalEnd": false,
+          "hitId": "player|07B|5:0:0:0:s5-136",
+          "eventId": "player|07B|5:0:0:0:s5-136|s5-136",
+          "copy": 0,
+          "variant": 0,
+          "team": "player",
+          "segmentIndex": 0,
+          "hpAfter": 0,
+          "maxHp": 56,
+          "amount": 56
+        },
+        {
+          "t": 32,
+          "type": "hit",
+          "actorId": "player",
+          "ownerId": "player",
+          "targetId": "s5-132",
+          "sourceId": "player",
+          "rootId": "player|07B|5",
+          "skillId": "07B",
+          "tier": 1,
+          "kind": "freezeImpact",
+          "family": "P",
+          "segment": 0,
+          "point": {
+            "x": 0.3918888491316822,
+            "y": 0.6346904685773072
+          },
+          "sourcePoint": {
+            "x": 0.5,
+            "y": 0.85
+          },
+          "geometry": {
+            "normalized": true,
+            "type": "area",
+            "kind": "area",
+            "point": {
+              "x": 0.44076097770834455,
+              "y": 0.6490058777177747
+            },
+            "radius": 0.11900000000000001
+          },
+          "actual": 35.44,
+          "raw": 64.152,
+          "hpBefore": 35.44,
+          "critical": false,
+          "killed": true,
+          "normalEnd": false,
+          "hitId": "player|07B|5:0:0:0:s5-132",
+          "eventId": "player|07B|5:0:0:0:s5-132|s5-132",
+          "copy": 0,
+          "variant": 0,
+          "team": "player",
+          "segmentIndex": 0,
+          "hpAfter": 0,
+          "maxHp": 70,
+          "amount": 35.44
+        },
+        {
+          "t": 32,
+          "type": "hit",
+          "actorId": "player",
+          "ownerId": "player",
+          "targetId": "s5-137",
+          "sourceId": "player",
+          "rootId": "player|07B|5",
+          "skillId": "07B",
+          "tier": 1,
+          "kind": "freezeImpact",
+          "family": "P",
+          "segment": 0,
+          "point": {
+            "x": 0.5257552232139941,
+            "y": 0.6281523091550153
+          },
+          "sourcePoint": {
+            "x": 0.5,
+            "y": 0.85
+          },
+          "geometry": {
+            "normalized": true,
+            "type": "area",
+            "kind": "area",
+            "point": {
+              "x": 0.44076097770834455,
+              "y": 0.6490058777177747
+            },
+            "radius": 0.11900000000000001
+          },
+          "actual": 64.152,
+          "raw": 64.152,
+          "hpBefore": 70,
+          "critical": false,
+          "killed": false,
+          "normalEnd": false,
+          "hitId": "player|07B|5:0:0:0:s5-137",
+          "eventId": "player|07B|5:0:0:0:s5-137|s5-137",
+          "copy": 0,
+          "variant": 0,
+          "team": "player",
+          "segmentIndex": 0,
+          "hpAfter": 5.847999999999999,
+          "maxHp": 70,
+          "amount": 64.152
+        },
+        {
+          "t": 32,
+          "type": "hit",
+          "actorId": "player",
+          "ownerId": "player",
+          "targetId": "s5-134",
+          "sourceId": "player",
+          "rootId": "player|07B|5",
+          "skillId": "07B",
+          "tier": 1,
+          "kind": "freezeImpact",
+          "family": "P",
+          "segment": 0,
+          "point": {
+            "x": 0.3476732598745984,
+            "y": 0.5942299842034516
+          },
+          "sourcePoint": {
+            "x": 0.5,
+            "y": 0.85
+          },
+          "geometry": {
+            "normalized": true,
+            "type": "area",
+            "kind": "area",
+            "point": {
+              "x": 0.44076097770834455,
+              "y": 0.6490058777177747
+            },
+            "radius": 0.11900000000000001
+          },
+          "actual": 64.152,
+          "raw": 64.152,
+          "hpBefore": 70,
+          "critical": false,
+          "killed": false,
+          "normalEnd": false,
+          "hitId": "player|07B|5:0:0:0:s5-134",
+          "eventId": "player|07B|5:0:0:0:s5-134|s5-134",
+          "copy": 0,
+          "variant": 0,
+          "team": "player",
+          "segmentIndex": 0,
+          "hpAfter": 5.847999999999999,
+          "maxHp": 70,
+          "amount": 64.152
+        }
+      ]
+    }
+  ]
+}

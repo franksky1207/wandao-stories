@@ -1,0 +1,462 @@
+{
+  "scope": "actual-authority snapshots with legal isolated builds; visible union expanded AABB proxy; not pixel-perfect/continuous proof, not formal gameplay.",
+  "builds": {
+    "normal": {
+      "skills": {
+        "10A": 4,
+        "14A": 3,
+        "14B": 4,
+        "18A": 4,
+        "18B": 3,
+        "20A": 4,
+        "35A": 4,
+        "09A": 3
+      },
+      "items": [],
+      "nonCombatRanks": {},
+      "equipment": [],
+      "spec": "直擊",
+      "progress": {
+        "storyByRoute": {
+          "10A": 40,
+          "14A": 30,
+          "14B": 40,
+          "18A": 40,
+          "18B": 30,
+          "20A": 40,
+          "35A": 40,
+          "09A": 30
+        },
+        "attainedStudy": {
+          "協調": 1080,
+          "生命": 1080,
+          "精神": 1080,
+          "時序": 360,
+          "構造": 1080,
+          "策略": 1080
+        }
+      }
+    },
+    "quantity": {
+      "skills": {
+        "10A": 4,
+        "14A": 3,
+        "14B": 4,
+        "18A": 4,
+        "18B": 3,
+        "20A": 4,
+        "35A": 4,
+        "09A": 3
+      },
+      "items": [],
+      "nonCombatRanks": {
+        "27N": 4
+      },
+      "equipment": [
+        {
+          "kind": "X",
+          "tier": 4,
+          "rolls": [
+            {
+              "id": "qty",
+              "main": true,
+              "q": 1.25
+            },
+            {
+              "id": "qty",
+              "main": false,
+              "q": 1.25
+            },
+            {
+              "id": "cd",
+              "main": false,
+              "q": 1.25
+            },
+            {
+              "id": "dur",
+              "main": false,
+              "q": 1.25
+            },
+            {
+              "id": "summonrate",
+              "main": false,
+              "q": 1.25
+            }
+          ]
+        }
+      ],
+      "spec": "直擊",
+      "progress": {
+        "storyByRoute": {
+          "10A": 40,
+          "14A": 30,
+          "14B": 40,
+          "18A": 40,
+          "18B": 30,
+          "20A": 40,
+          "35A": 40,
+          "09A": 30,
+          "27N": 40
+        },
+        "attainedStudy": {
+          "協調": 1080,
+          "生命": 1080,
+          "精神": 1080,
+          "時序": 360,
+          "構造": 1080,
+          "策略": 1080
+        }
+      }
+    }
+  },
+  "policies": [
+    {
+      "id": "anchor",
+      "max": 0,
+      "stable": false,
+      "candidates": 1
+    },
+    {
+      "id": "nearest",
+      "max": 0.17,
+      "stable": false,
+      "candidates": 145
+    },
+    {
+      "id": "sticky",
+      "max": 0.17,
+      "stable": true,
+      "candidates": 145
+    },
+    {
+      "id": "sticky-wide",
+      "max": 0.36,
+      "stable": true,
+      "candidates": 657
+    },
+    {
+      "id": "sticky-decoy-locked",
+      "max": 0.17,
+      "stable": true,
+      "decoyLocked": true,
+      "candidates": 145
+    }
+  ],
+  "runs": [
+    {
+      "id": "normal-stage25",
+      "stage": 25,
+      "seed": 20270102,
+      "time": 10,
+      "partial": true,
+      "peak": 5,
+      "peakTime": 0.6,
+      "actualTypes": [
+        "10A",
+        "14B",
+        "20A",
+        "18A",
+        "35A"
+      ],
+      "exactCoincidentFrames": 74,
+      "ownerCoincidentFrames": 0,
+      "authoritySummonEvents": {
+        "segment": 369,
+        "hit": 52
+      },
+      "readbackDigest": "f429549c5187c3f9e3836f192d489eae3445facdf8b1e17ee1fa528c2da6a404",
+      "policyStats": {
+        "anchor": {
+          "frames": 201,
+          "nonempty": 133,
+          "fullClear": 12,
+          "conflict": 392,
+          "out": 0,
+          "unplaced": 0,
+          "peakUnplaced": 0,
+          "jumps": 0,
+          "tested": 490,
+          "shifted": 0,
+          "enemyPair": 1157,
+          "maxOffset": 0,
+          "maxMove": 0.17999999999999994,
+          "elapsedMs": 62.67423199999962
+        },
+        "nearest": {
+          "frames": 201,
+          "nonempty": 133,
+          "fullClear": 98,
+          "conflict": 0,
+          "out": 0,
+          "unplaced": 35,
+          "peakUnplaced": 1,
+          "jumps": 47,
+          "tested": 67617,
+          "shifted": 317,
+          "enemyPair": 708,
+          "maxOffset": 0.16770509831248426,
+          "maxMove": 0.2692582403567252,
+          "elapsedMs": 643.1100640000031
+        },
+        "sticky": {
+          "frames": 201,
+          "nonempty": 133,
+          "fullClear": 58,
+          "conflict": 0,
+          "out": 0,
+          "unplaced": 75,
+          "peakUnplaced": 1,
+          "jumps": 2,
+          "tested": 13179,
+          "shifted": 385,
+          "enemyPair": 750,
+          "maxOffset": 0.1520690632574555,
+          "maxMove": 0.17999999999999994,
+          "elapsedMs": 137.93231300000525
+        },
+        "sticky-wide": {
+          "frames": 201,
+          "nonempty": 133,
+          "fullClear": 133,
+          "conflict": 0,
+          "out": 0,
+          "unplaced": 0,
+          "peakUnplaced": 0,
+          "jumps": 4,
+          "tested": 9692,
+          "shifted": 460,
+          "enemyPair": 755,
+          "maxOffset": 0.26925824035672524,
+          "maxMove": 0.3133776345550837,
+          "elapsedMs": 229.8077940000121
+        },
+        "sticky-decoy-locked": {
+          "frames": 201,
+          "nonempty": 133,
+          "fullClear": 80,
+          "conflict": 0,
+          "out": 0,
+          "unplaced": 54,
+          "peakUnplaced": 2,
+          "jumps": 3,
+          "tested": 9721,
+          "shifted": 298,
+          "enemyPair": 765,
+          "maxOffset": 0.1520690632574555,
+          "maxMove": 0.08801669210662448,
+          "elapsedMs": 113.400730999997
+        }
+      }
+    },
+    {
+      "id": "quantity-stage25",
+      "stage": 25,
+      "seed": 20270102,
+      "time": 10,
+      "partial": true,
+      "peak": 13,
+      "peakTime": 0.6,
+      "actualTypes": [
+        "10A",
+        "14B",
+        "20A",
+        "18A",
+        "35A"
+      ],
+      "exactCoincidentFrames": 163,
+      "ownerCoincidentFrames": 158,
+      "authoritySummonEvents": {
+        "segment": 2718,
+        "hit": 79
+      },
+      "readbackDigest": "e8d6a61e652c2b06ae1a550227645df8cbdf34c4c26ccb1ec3801e7076647214",
+      "policyStats": {
+        "anchor": {
+          "frames": 201,
+          "nonempty": 180,
+          "fullClear": 0,
+          "conflict": 4932,
+          "out": 0,
+          "unplaced": 0,
+          "peakUnplaced": 0,
+          "jumps": 0,
+          "tested": 1892,
+          "shifted": 0,
+          "enemyPair": 1887,
+          "maxOffset": 0,
+          "maxMove": 0.14222222226000006,
+          "elapsedMs": 80.041298000001
+        },
+        "nearest": {
+          "frames": 201,
+          "nonempty": 180,
+          "fullClear": 5,
+          "conflict": 0,
+          "out": 0,
+          "unplaced": 995,
+          "peakUnplaced": 9,
+          "jumps": 56,
+          "tested": 266165,
+          "shifted": 690,
+          "enemyPair": 849,
+          "maxOffset": 0.16770509831248426,
+          "maxMove": 0.2758629543711518,
+          "elapsedMs": 757.5381399999887
+        },
+        "sticky": {
+          "frames": 201,
+          "nonempty": 180,
+          "fullClear": 12,
+          "conflict": 0,
+          "out": 0,
+          "unplaced": 810,
+          "peakUnplaced": 7,
+          "jumps": 6,
+          "tested": 122166,
+          "shifted": 1005,
+          "enemyPair": 1138,
+          "maxOffset": 0.16770509831248426,
+          "maxMove": 0.19719769360197184,
+          "elapsedMs": 436.8510399999941
+        },
+        "sticky-wide": {
+          "frames": 201,
+          "nonempty": 180,
+          "fullClear": 70,
+          "conflict": 0,
+          "out": 0,
+          "unplaced": 206,
+          "peakUnplaced": 3,
+          "jumps": 18,
+          "tested": 166613,
+          "shifted": 1678,
+          "enemyPair": 1633,
+          "maxOffset": 0.3579455265819088,
+          "maxMove": 0.7367427061626504,
+          "elapsedMs": 663.8977970000024
+        },
+        "sticky-decoy-locked": {
+          "frames": 201,
+          "nonempty": 180,
+          "fullClear": 12,
+          "conflict": 0,
+          "out": 0,
+          "unplaced": 907,
+          "peakUnplaced": 8,
+          "jumps": 6,
+          "tested": 103302,
+          "shifted": 828,
+          "enemyPair": 1104,
+          "maxOffset": 0.16770509831248426,
+          "maxMove": 0.19719769360197184,
+          "elapsedMs": 278.22886200000994
+        }
+      }
+    },
+    {
+      "id": "quantity-stage1",
+      "stage": 1,
+      "seed": 270102,
+      "time": 10,
+      "partial": true,
+      "peak": 13,
+      "peakTime": 0.6,
+      "actualTypes": [
+        "10A",
+        "14B",
+        "20A",
+        "18A",
+        "35A"
+      ],
+      "exactCoincidentFrames": 163,
+      "ownerCoincidentFrames": 158,
+      "authoritySummonEvents": {
+        "segment": 2781,
+        "hit": 47
+      },
+      "readbackDigest": "fdacd8de4e1e75e8814446156f960ba294e5ee24df6842f70f619fcdc5c5b38b",
+      "policyStats": {
+        "anchor": {
+          "frames": 201,
+          "nonempty": 180,
+          "fullClear": 0,
+          "conflict": 4657,
+          "out": 0,
+          "unplaced": 0,
+          "peakUnplaced": 0,
+          "jumps": 0,
+          "tested": 1892,
+          "shifted": 0,
+          "enemyPair": 1177,
+          "maxOffset": 0,
+          "maxMove": 0.14222222226000006,
+          "elapsedMs": 12.509609999990062
+        },
+        "nearest": {
+          "frames": 201,
+          "nonempty": 180,
+          "fullClear": 12,
+          "conflict": 0,
+          "out": 0,
+          "unplaced": 937,
+          "peakUnplaced": 8,
+          "jumps": 76,
+          "tested": 263343,
+          "shifted": 758,
+          "enemyPair": 520,
+          "maxOffset": 0.16770509831248426,
+          "maxMove": 0.3201562118716424,
+          "elapsedMs": 159.45377099999132
+        },
+        "sticky": {
+          "frames": 201,
+          "nonempty": 180,
+          "fullClear": 12,
+          "conflict": 0,
+          "out": 0,
+          "unplaced": 766,
+          "peakUnplaced": 7,
+          "jumps": 6,
+          "tested": 115977,
+          "shifted": 1049,
+          "enemyPair": 674,
+          "maxOffset": 0.16770509831248426,
+          "maxMove": 0.2972689475856164,
+          "elapsedMs": 95.76520099999834
+        },
+        "sticky-wide": {
+          "frames": 201,
+          "nonempty": 180,
+          "fullClear": 67,
+          "conflict": 0,
+          "out": 0,
+          "unplaced": 231,
+          "peakUnplaced": 3,
+          "jumps": 21,
+          "tested": 186960,
+          "shifted": 1653,
+          "enemyPair": 886,
+          "maxOffset": 0.3579455265819088,
+          "maxMove": 0.5834958662156406,
+          "elapsedMs": 143.40785300001153
+        },
+        "sticky-decoy-locked": {
+          "frames": 201,
+          "nonempty": 180,
+          "fullClear": 12,
+          "conflict": 0,
+          "out": 0,
+          "unplaced": 858,
+          "peakUnplaced": 7,
+          "jumps": 5,
+          "tested": 96099,
+          "shifted": 844,
+          "enemyPair": 663,
+          "maxOffset": 0.16770509831248426,
+          "maxMove": 0.22360679774997902,
+          "elapsedMs": 79.88609900000301
+        }
+      }
+    }
+  ]
+}

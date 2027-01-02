@@ -1,0 +1,928 @@
+{
+  "scope": "正式測試中心真瀏覽器，合法隔離召喚技能IV、正式固定直擊配置，非正式存檔、不死觀察未啟用。",
+  "browser": "151.0.7922.34",
+  "errors": [],
+  "http": [],
+  "runs": [
+    {
+      "stage": 25,
+      "seed": "實際抽選",
+      "legal": true,
+      "player": {
+        "skills": {
+          "10A": 4,
+          "14A": 3,
+          "14B": 4,
+          "18A": 4,
+          "18B": 3,
+          "20A": 4,
+          "35A": 4,
+          "09A": 3
+        },
+        "items": [],
+        "nonCombatRanks": {},
+        "equipment": [],
+        "spec": "直擊",
+        "progress": {
+          "storyByRoute": {
+            "10A": 40,
+            "14A": 30,
+            "14B": 40,
+            "18A": 40,
+            "18B": 30,
+            "20A": 40,
+            "35A": 40,
+            "09A": 30
+          },
+          "attainedStudy": {
+            "協調": 1080,
+            "生命": 1080,
+            "精神": 1080,
+            "時序": 360,
+            "構造": 1080,
+            "策略": 1080
+          }
+        }
+      },
+      "samples": [
+        {
+          "t": 0,
+          "wall": 0.073,
+          "counts": {},
+          "actualActors": [],
+          "hp": 1150,
+          "enemyCount": 0,
+          "boss": false,
+          "audio": {
+            "track": "bgm-battle-boss-04",
+            "position": 0,
+            "metrics": {
+              "requested": 0,
+              "played": 0,
+              "merged": 0,
+              "dropped": 0,
+              "failed": 0,
+              "peakVoices": 0,
+              "ducks": 0,
+              "passiveHealsSilent": 0,
+              "zoneRefreshSilent": 0,
+              "scheduledVoiceSeconds": 0,
+              "scheduledGainSquaredSeconds": 0,
+              "cacheBytes": 0,
+              "errors": 0,
+              "musicCache": 0,
+              "sfxCache": 0,
+              "routeCache": {
+                "hits": 0,
+                "misses": 0,
+                "size": 0,
+                "limit": 8192
+              },
+              "ducking": false
+            }
+          },
+          "stats": {
+            "activeEffects": 0
+          }
+        },
+        {
+          "t": 0,
+          "wall": 1.596,
+          "counts": {
+            "10A": 1,
+            "14B": 1,
+            "20A": 1
+          },
+          "actualActors": [
+            {
+              "id": "player|summon|0",
+              "x": 0.4749736674408609,
+              "y": 0.8529534181280971,
+              "skillId": "10A",
+              "kind": "summon",
+              "tier": 4
+            },
+            {
+              "id": "player|summon|1",
+              "x": 0.44571428571428573,
+              "y": 0.39,
+              "skillId": "14B",
+              "kind": "summon",
+              "tier": 4
+            },
+            {
+              "id": "player|summon|2",
+              "x": 0.4749736674408609,
+              "y": 0.8529534181280971,
+              "skillId": "20A",
+              "kind": "summon",
+              "tier": 4
+            }
+          ],
+          "hp": 1143.1540211200002,
+          "enemyCount": 10,
+          "boss": false,
+          "audio": {
+            "track": "bgm-battle-boss-04",
+            "position": 0,
+            "metrics": {
+              "requested": 26,
+              "played": 0,
+              "merged": 7,
+              "dropped": 0,
+              "failed": 0,
+              "peakVoices": 0,
+              "ducks": 0,
+              "passiveHealsSilent": 0,
+              "zoneRefreshSilent": 0,
+              "scheduledVoiceSeconds": 0,
+              "scheduledGainSquaredSeconds": 0,
+              "cacheBytes": 515088,
+              "errors": 0,
+              "musicCache": 0,
+              "sfxCache": 2,
+              "routeCache": {
+                "hits": 15,
+                "misses": 28,
+                "size": 28,
+                "limit": 8192
+              },
+              "ducking": false
+            }
+          },
+          "stats": {
+            "activeEffects": 39
+          }
+        },
+        {
+          "t": 1.4375,
+          "wall": 2.184,
+          "counts": {
+            "10A": 1,
+            "14B": 1,
+            "20A": 1,
+            "18A": 1,
+            "35A": 1
+          },
+          "actualActors": [
+            {
+              "id": "player|summon|0",
+              "x": 0.5093322514499441,
+              "y": 0.7697699600075623,
+              "skillId": "10A",
+              "kind": "summon",
+              "tier": 4
+            },
+            {
+              "id": "player|summon|1",
+              "x": 0.39315342558856303,
+              "y": 0.3629527155830238,
+              "skillId": "14B",
+              "kind": "summon",
+              "tier": 4
+            },
+            {
+              "id": "player|summon|2",
+              "x": 0.4749736674408609,
+              "y": 0.8529534181280971,
+              "skillId": "20A",
+              "kind": "summon",
+              "tier": 4
+            },
+            {
+              "id": "player|summon|3",
+              "x": 0.6398291687823425,
+              "y": 0.4550439267726831,
+              "skillId": "18A",
+              "kind": "summon",
+              "tier": 4
+            },
+            {
+              "id": "player|summon|4",
+              "x": 0.6398291687823425,
+              "y": 0.4550439267726831,
+              "skillId": "35A",
+              "kind": "decoy",
+              "tier": 4
+            }
+          ],
+          "hp": 1149.1360243,
+          "enemyCount": 6,
+          "boss": false,
+          "audio": {
+            "track": "bgm-battle-boss-04",
+            "position": 0,
+            "metrics": {
+              "requested": 156,
+              "played": 18,
+              "merged": 106,
+              "dropped": 19,
+              "failed": 0,
+              "peakVoices": 14,
+              "ducks": 0,
+              "passiveHealsSilent": 0,
+              "zoneRefreshSilent": 0,
+              "scheduledVoiceSeconds": 7.200046418937505,
+              "scheduledGainSquaredSeconds": 0.0520393222330322,
+              "cacheBytes": 1389808,
+              "errors": 0,
+              "musicCache": 0,
+              "sfxCache": 17,
+              "routeCache": {
+                "hits": 317,
+                "misses": 68,
+                "size": 68,
+                "limit": 8192
+              },
+              "ducking": false
+            }
+          },
+          "stats": {
+            "activeEffects": 9
+          }
+        },
+        {
+          "t": 2.925,
+          "wall": 2.813,
+          "counts": {
+            "10A": 1,
+            "14B": 1,
+            "20A": 1,
+            "18A": 1,
+            "35A": 1
+          },
+          "actualActors": [
+            {
+              "id": "player|summon|0",
+              "x": 0.3933780177453639,
+              "y": 0.6320941971225011,
+              "skillId": "10A",
+              "kind": "summon",
+              "tier": 4
+            },
+            {
+              "id": "player|summon|1",
+              "x": 0.39317372079885926,
+              "y": 0.4335508870789992,
+              "skillId": "14B",
+              "kind": "summon",
+              "tier": 4
+            },
+            {
+              "id": "player|summon|2",
+              "x": 0.4749736674408609,
+              "y": 0.8529534181280971,
+              "skillId": "20A",
+              "kind": "summon",
+              "tier": 4
+            },
+            {
+              "id": "player|summon|3",
+              "x": 0.6398291687823425,
+              "y": 0.4550439267726831,
+              "skillId": "18A",
+              "kind": "summon",
+              "tier": 4
+            },
+            {
+              "id": "player|summon|4",
+              "x": 0.6398291687823425,
+              "y": 0.4550439267726831,
+              "skillId": "35A",
+              "kind": "decoy",
+              "tier": 4
+            }
+          ],
+          "hp": 1143.7967458999997,
+          "enemyCount": 6,
+          "boss": false,
+          "audio": {
+            "track": "bgm-battle-boss-04",
+            "position": 0,
+            "metrics": {
+              "requested": 336,
+              "played": 35,
+              "merged": 266,
+              "dropped": 35,
+              "failed": 0,
+              "peakVoices": 20,
+              "ducks": 0,
+              "passiveHealsSilent": 0,
+              "zoneRefreshSilent": 0,
+              "scheduledVoiceSeconds": 13.858341076678231,
+              "scheduledGainSquaredSeconds": 0.08466429779874651,
+              "cacheBytes": 2583944,
+              "errors": 0,
+              "musicCache": 0,
+              "sfxCache": 32,
+              "routeCache": {
+                "hits": 621,
+                "misses": 106,
+                "size": 106,
+                "limit": 8192
+              },
+              "ducking": false
+            }
+          },
+          "stats": {
+            "activeEffects": 26
+          }
+        },
+        {
+          "t": 6.4625,
+          "wall": 5.041,
+          "counts": {},
+          "actualActors": [],
+          "hp": 1127.11674574,
+          "enemyCount": 19,
+          "boss": false,
+          "audio": {
+            "track": "bgm-battle-boss-04",
+            "position": 2.028843537414966,
+            "metrics": {
+              "requested": 826,
+              "played": 92,
+              "merged": 679,
+              "dropped": 55,
+              "failed": 0,
+              "peakVoices": 22,
+              "ducks": 0,
+              "passiveHealsSilent": 0,
+              "zoneRefreshSilent": 0,
+              "scheduledVoiceSeconds": 31.325877301231106,
+              "scheduledGainSquaredSeconds": 0.14146655292169244,
+              "cacheBytes": 37787284,
+              "errors": 0,
+              "musicCache": 1,
+              "sfxCache": 38,
+              "routeCache": {
+                "hits": 1166,
+                "misses": 147,
+                "size": 147,
+                "limit": 8192
+              },
+              "ducking": false
+            }
+          },
+          "stats": {
+            "activeEffects": 18
+          }
+        },
+        {
+          "t": 7.575,
+          "wall": 6.153,
+          "counts": {},
+          "actualActors": [],
+          "hp": 1120.4892365399999,
+          "enemyCount": 22,
+          "boss": false,
+          "audio": {
+            "track": "bgm-battle-boss-04",
+            "position": 3.079546485260771,
+            "metrics": {
+              "requested": 904,
+              "played": 118,
+              "merged": 726,
+              "dropped": 60,
+              "failed": 0,
+              "peakVoices": 22,
+              "ducks": 0,
+              "passiveHealsSilent": 0,
+              "zoneRefreshSilent": 0,
+              "scheduledVoiceSeconds": 40.09721528684972,
+              "scheduledGainSquaredSeconds": 0.17322275517938332,
+              "cacheBytes": 37787284,
+              "errors": 0,
+              "musicCache": 1,
+              "sfxCache": 38,
+              "routeCache": {
+                "hits": 1370,
+                "misses": 160,
+                "size": 160,
+                "limit": 8192
+              },
+              "ducking": false
+            }
+          },
+          "stats": {
+            "activeEffects": 29
+          }
+        },
+        {
+          "t": 7.8875,
+          "wall": 6.831,
+          "counts": {},
+          "actualActors": [],
+          "hp": 1115.9909973399997,
+          "enemyCount": 19,
+          "boss": false,
+          "audio": {
+            "track": "bgm-battle-boss-04",
+            "position": 3.4510657596371868,
+            "metrics": {
+              "requested": 935,
+              "played": 126,
+              "merged": 747,
+              "dropped": 62,
+              "failed": 0,
+              "peakVoices": 22,
+              "ducks": 0,
+              "passiveHealsSilent": 0,
+              "zoneRefreshSilent": 0,
+              "scheduledVoiceSeconds": 43.909182327495394,
+              "scheduledGainSquaredSeconds": 0.19048104285377362,
+              "cacheBytes": 37787284,
+              "errors": 0,
+              "musicCache": 1,
+              "sfxCache": 38,
+              "routeCache": {
+                "hits": 1451,
+                "misses": 165,
+                "size": 165,
+                "limit": 8192
+              },
+              "ducking": false
+            }
+          },
+          "stats": {
+            "activeEffects": 38
+          }
+        },
+        {
+          "t": 8.575,
+          "wall": 7.439,
+          "counts": {
+            "20A": 1
+          },
+          "actualActors": [
+            {
+              "id": "player|summon|5",
+              "x": 0.48057176385899764,
+              "y": 0.8339505875356931,
+              "skillId": "20A",
+              "kind": "summon",
+              "tier": 4
+            }
+          ],
+          "hp": 1150,
+          "enemyCount": 16,
+          "boss": false,
+          "audio": {
+            "track": "bgm-battle-boss-04",
+            "position": 4.101224489795918,
+            "metrics": {
+              "requested": 1008,
+              "played": 144,
+              "merged": 796,
+              "dropped": 68,
+              "failed": 0,
+              "peakVoices": 22,
+              "ducks": 0,
+              "passiveHealsSilent": 0,
+              "zoneRefreshSilent": 0,
+              "scheduledVoiceSeconds": 51.64462192644041,
+              "scheduledGainSquaredSeconds": 0.22545174605474294,
+              "cacheBytes": 37787284,
+              "errors": 0,
+              "musicCache": 1,
+              "sfxCache": 38,
+              "routeCache": {
+                "hits": 1601,
+                "misses": 173,
+                "size": 173,
+                "limit": 8192
+              },
+              "ducking": false
+            }
+          },
+          "stats": {
+            "activeEffects": 19
+          }
+        },
+        {
+          "t": 11.6375,
+          "wall": 10.734,
+          "counts": {
+            "18A": 1,
+            "10A": 1,
+            "14B": 1,
+            "35A": 1
+          },
+          "actualActors": [
+            {
+              "id": "player|summon|6",
+              "x": 0.4940788965026754,
+              "y": 0.6768889076535497,
+              "skillId": "18A",
+              "kind": "summon",
+              "tier": 4
+            },
+            {
+              "id": "player|summon|7",
+              "x": 0.36247448850192243,
+              "y": 0.6927823753257142,
+              "skillId": "10A",
+              "kind": "summon",
+              "tier": 4
+            },
+            {
+              "id": "player|summon|8",
+              "x": 0.6380990010917436,
+              "y": 0.5238880759667479,
+              "skillId": "14B",
+              "kind": "summon",
+              "tier": 4
+            },
+            {
+              "id": "player|summon|9",
+              "x": 0.520923717158063,
+              "y": 0.8013050509776488,
+              "skillId": "35A",
+              "kind": "decoy",
+              "tier": 4
+            }
+          ],
+          "hp": 1117.7051056399996,
+          "enemyCount": 16,
+          "boss": false,
+          "audio": {
+            "track": "bgm-battle-boss-04",
+            "position": 6.350657596371882,
+            "metrics": {
+              "requested": 1432,
+              "played": 227,
+              "merged": 1091,
+              "dropped": 114,
+              "failed": 0,
+              "peakVoices": 22,
+              "ducks": 0,
+              "passiveHealsSilent": 0,
+              "zoneRefreshSilent": 0,
+              "scheduledVoiceSeconds": 81.20513428353576,
+              "scheduledGainSquaredSeconds": 0.3644995920673205,
+              "cacheBytes": 37787284,
+              "errors": 0,
+              "musicCache": 1,
+              "sfxCache": 38,
+              "routeCache": {
+                "hits": 2230,
+                "misses": 212,
+                "size": 212,
+                "limit": 8192
+              },
+              "ducking": false
+            }
+          },
+          "stats": {
+            "activeEffects": 22
+          }
+        },
+        {
+          "t": 14.7125,
+          "wall": 13.248,
+          "counts": {},
+          "actualActors": [],
+          "hp": 1095.6001546799996,
+          "enemyCount": 15,
+          "boss": false,
+          "audio": {
+            "track": "bgm-battle-boss-04",
+            "position": 8.46077097505669,
+            "metrics": {
+              "requested": 1639,
+              "played": 289,
+              "merged": 1219,
+              "dropped": 131,
+              "failed": 0,
+              "peakVoices": 22,
+              "ducks": 0,
+              "passiveHealsSilent": 0,
+              "zoneRefreshSilent": 0,
+              "scheduledVoiceSeconds": 102.52042990057399,
+              "scheduledGainSquaredSeconds": 0.4630464314865301,
+              "cacheBytes": 37829004,
+              "errors": 0,
+              "musicCache": 1,
+              "sfxCache": 39,
+              "routeCache": {
+                "hits": 2600,
+                "misses": 240,
+                "size": 240,
+                "limit": 8192
+              },
+              "ducking": false
+            }
+          },
+          "stats": {
+            "activeEffects": 7
+          }
+        },
+        {
+          "t": 19.3125,
+          "wall": 18.019,
+          "counts": {
+            "20A": 1,
+            "18A": 1,
+            "10A": 1,
+            "14B": 1
+          },
+          "actualActors": [
+            {
+              "id": "player|summon|10",
+              "x": 0.47624482674388935,
+              "y": 0.8584102166186232,
+              "skillId": "20A",
+              "kind": "summon",
+              "tier": 4
+            },
+            {
+              "id": "player|summon|11",
+              "x": 0.5265095199857521,
+              "y": 0.6253666990680963,
+              "skillId": "18A",
+              "kind": "summon",
+              "tier": 4
+            },
+            {
+              "id": "player|summon|12",
+              "x": 0.47319759207269546,
+              "y": 0.8031076957963008,
+              "skillId": "10A",
+              "kind": "summon",
+              "tier": 4
+            },
+            {
+              "id": "player|summon|13",
+              "x": 0.41653338615786245,
+              "y": 0.4419622493629416,
+              "skillId": "14B",
+              "kind": "summon",
+              "tier": 4
+            }
+          ],
+          "hp": 1118.8027626399994,
+          "enemyCount": 17,
+          "boss": false,
+          "audio": {
+            "track": "bgm-battle-boss-04",
+            "position": 11.978594104308389,
+            "metrics": {
+              "requested": 2047,
+              "played": 355,
+              "merged": 1511,
+              "dropped": 181,
+              "failed": 0,
+              "peakVoices": 22,
+              "ducks": 0,
+              "passiveHealsSilent": 0,
+              "zoneRefreshSilent": 0,
+              "scheduledVoiceSeconds": 129.42254245190043,
+              "scheduledGainSquaredSeconds": 0.6222611096611723,
+              "cacheBytes": 37829004,
+              "errors": 0,
+              "musicCache": 1,
+              "sfxCache": 39,
+              "routeCache": {
+                "hits": 3651,
+                "misses": 261,
+                "size": 261,
+                "limit": 8192
+              },
+              "ducking": false
+            }
+          },
+          "stats": {
+            "activeEffects": 31
+          }
+        },
+        {
+          "t": 23.6375,
+          "wall": 22.22,
+          "counts": {},
+          "actualActors": [],
+          "hp": 1102.45546064,
+          "enemyCount": 10,
+          "boss": false,
+          "audio": {
+            "track": "bgm-battle-boss-04",
+            "position": 15.699591836734694,
+            "metrics": {
+              "requested": 2423,
+              "played": 416,
+              "merged": 1768,
+              "dropped": 239,
+              "failed": 0,
+              "peakVoices": 22,
+              "ducks": 0,
+              "passiveHealsSilent": 0,
+              "zoneRefreshSilent": 0,
+              "scheduledVoiceSeconds": 154.25784103775797,
+              "scheduledGainSquaredSeconds": 0.7532606184873334,
+              "cacheBytes": 37829004,
+              "errors": 0,
+              "musicCache": 1,
+              "sfxCache": 39,
+              "routeCache": {
+                "hits": 4372,
+                "misses": 279,
+                "size": 279,
+                "limit": 8192
+              },
+              "ducking": false
+            }
+          },
+          "stats": {
+            "activeEffects": 3
+          }
+        }
+      ],
+      "shots": [
+        {
+          "file": "current-battle-390x844.webp",
+          "t": 5.4125
+        },
+        {
+          "file": "current-battle-320x720.webp",
+          "t": 6.925
+        },
+        {
+          "file": "current-battle-844x390.webp",
+          "t": 9.3375
+        },
+        {
+          "file": "current-battle-1024x360.webp",
+          "t": 12.6625
+        },
+        {
+          "file": "current-battle-1280x900.webp",
+          "t": 14.8875
+        },
+        {
+          "file": "current-battle-1440x900.webp",
+          "t": 19.825
+        }
+      ],
+      "layouts": [
+        {
+          "viewport": [
+            390,
+            844
+          ],
+          "canvas": {
+            "x": 9,
+            "y": 58,
+            "w": 372,
+            "h": 372
+          },
+          "overflow": false,
+          "body": 844
+        },
+        {
+          "viewport": [
+            320,
+            720
+          ],
+          "canvas": {
+            "x": 9,
+            "y": 58,
+            "w": 302,
+            "h": 302
+          },
+          "overflow": false,
+          "body": 720
+        },
+        {
+          "viewport": [
+            844,
+            390
+          ],
+          "canvas": {
+            "x": 96.140625,
+            "y": 58,
+            "w": 323,
+            "h": 323
+          },
+          "overflow": false,
+          "body": 390
+        },
+        {
+          "viewport": [
+            1024,
+            360
+          ],
+          "canvas": {
+            "x": 176.5,
+            "y": 58,
+            "w": 293,
+            "h": 293
+          },
+          "overflow": false,
+          "body": 360
+        },
+        {
+          "viewport": [
+            1280,
+            900
+          ],
+          "canvas": {
+            "x": 51.09375,
+            "y": 58,
+            "w": 833,
+            "h": 833
+          },
+          "overflow": false,
+          "body": 900
+        },
+        {
+          "viewport": [
+            1440,
+            900
+          ],
+          "canvas": {
+            "x": 127.5,
+            "y": 58,
+            "w": 833,
+            "h": 833
+          },
+          "overflow": false,
+          "body": 900
+        }
+      ],
+      "peak": {
+        "count": 5,
+        "t": 2.925
+      },
+      "last": {
+        "t": 23.7875,
+        "seed": 1058284612,
+        "observation": false,
+        "done": false,
+        "counts": {
+          "planned": 353,
+          "spawned": 130,
+          "killed": 114,
+          "spawnedWaves": 17
+        },
+        "hp": 1097.33369588,
+        "audio": {
+          "trackId": "bgm-battle-boss-04",
+          "playing": true,
+          "paused": false,
+          "muted": false,
+          "musicVolume": 0.7,
+          "sfxVolume": 0.35,
+          "position": 15.96952380952381,
+          "duration": 98.909002,
+          "unlocked": true,
+          "activeVoices": 7,
+          "musicSources": 1,
+          "speed": 1,
+          "loop": true,
+          "lastError": null,
+          "audioRuntime": {
+            "state": "running",
+            "contextCreates": 1,
+            "unlockAttempts": 0,
+            "activeOwners": 1,
+            "owners": [
+              "battle-workshop"
+            ],
+            "cacheBytes": 37829004,
+            "cacheEntries": 40,
+            "pendingDecodes": 0,
+            "lastError": null
+          },
+          "metrics": {
+            "requested": 2438,
+            "played": 424,
+            "merged": 1775,
+            "dropped": 239,
+            "failed": 0,
+            "peakVoices": 22,
+            "ducks": 0,
+            "passiveHealsSilent": 0,
+            "zoneRefreshSilent": 0,
+            "scheduledVoiceSeconds": 155.9438405234629,
+            "scheduledGainSquaredSeconds": 0.7587600608505491,
+            "cacheBytes": 37829004,
+            "errors": 0,
+            "musicCache": 1,
+            "sfxCache": 39,
+            "routeCache": {
+              "hits": 4420,
+              "misses": 279,
+              "size": 279,
+              "limit": 8192
+            },
+            "ducking": false
+          }
+        }
+      },
+      "exitRunning": false,
+      "storage": {
+        "dbs": [],
+        "local": []
+      }
+    }
+  ]
+}

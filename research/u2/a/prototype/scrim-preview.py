@@ -1,7 +1,7 @@
 from PIL import Image, ImageOps, ImageDraw, ImageFont
 from pathlib import Path
 import sys,json
-root=Path(sys.argv[1]); result=json.loads(Path(sys.argv[2]).read_text()); 
+root=Path(sys.argv[1]); result=json.loads(Path(sys.argv[2]).read_text());
 rows=[dict(zip(result['rowColumns'],x)) for x in result['rows']]
 for x in rows:x.update(result['assets'][x['id']])
 ids=['bg-19-02','bg-03-02','academy-map-24','academy-map-07']; modes=[0,.72,.85,.90]; w,h=390,844

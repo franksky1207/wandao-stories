@@ -22,7 +22,7 @@ fs.mkdirSync(dir,{recursive:true});
   try{
    await p.goto(base+'#role?scenario=workshop',{waitUntil:'domcontentloaded'});
    await p.locator('[data-exploration-scene-view="city-hall-workshop"]').waitFor({timeout:120000});
-   
+
    if(true){
     await p.locator('[data-test-tools]').click();
     await p.getByLabel('工坊試玩配置').selectOption('advanced');

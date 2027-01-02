@@ -1,4 +1,4 @@
-/* U2 A isolated runtime overlay, never part of src/ or web/. 
+/* U2 A isolated runtime overlay, never part of src/ or web/.
    The data-u2-art flag is set by research harness only. */
 .immersive-frame[data-u2-art]:not([data-u2-art=base]){
  --a-bg:#17202a;--a-head:#1e2934;--a-sub:#202b36;--a-ink:#f4eddf;--a-secondary:#c2cad0;--a-title:#f0d5a0;
@@ -33,13 +33,13 @@
 .immersive-frame[data-u2-art]:not([data-u2-art=base]) .imm-world-grid .imm-btn{background:transparent;border:0;border-bottom:1px solid var(--a-divider);border-radius:2px;color:var(--a-ink)}
 .immersive-frame[data-u2-art]:not([data-u2-art=base]) .imm-world-grid .imm-btn:not(:disabled):hover{background:var(--a-action);border-bottom:1px solid var(--a-edge)}
 .immersive-frame[data-u2-art]:not([data-u2-art=base]) .imm-world-selector button[aria-current=true]{background:var(--a-primary);color:var(--a-primary-ink);border:1px solid var(--a-edge)}
-/* Scene chrome only; no content or hit geometry changed. Solid/semitransparent dark 
+/* Scene chrome only; no content or hit geometry changed. Solid/semitransparent dark
    shell remains in map in either visual proposal. */
 .immersive-frame[data-u2-art]:not([data-u2-art=base])[data-screen=map] :is(.imm-identity,.imm-meters,.imm-track,.imm-shortcuts .imm-btn,.imm-controls .imm-btn){background:#17212ce8;border-color:#c2ab7db8;border-radius:4px;box-shadow:none}
 .immersive-frame[data-u2-art]:not([data-u2-art=base]) .imm-location{font-family:"Noto Serif TC","Noto Serif CJK TC","PMingLiU",serif;letter-spacing:.035em}
 .immersive-frame[data-u2-art]:not([data-u2-art=base]) .imm-meter span{color:#e2dfd8}
 .immersive-frame[data-u2-art]:not([data-u2-art=base]) .imm-meter strong{color:#f8e8bd}
-/* Experimental B: neutral parchment surfaces for information panels only. 
+/* Experimental B: neutral parchment surfaces for information panels only.
    Projection keeps dark scene chrome unchanged. */
 .immersive-frame[data-u2-art=folio] .imm-dialog{
  --a-bg:#f4eddd;--a-head:#eadfc6;--a-sub:#eee5d1;--a-ink:#2c302e;--a-secondary:#515852;--a-title:#603f23;
@@ -54,7 +54,7 @@
 .immersive-frame[data-u2-art=folio] .imm-dialog .explore-task-row[data-task-status=ongoing] .explore-task-status{color:#735313}
 .immersive-frame[data-u2-art=folio] .imm-dialog .explore-task-row[data-task-status=completed] .explore-task-status{color:#356032}
 .immersive-frame[data-u2-art=folio] .ability-view-extra>summary::after,.immersive-frame[data-u2-art=folio] .ability-view-disclosure>summary::after{color:var(--a-title)}
-/* Experimental adaptive projection, limited to actual task/role dialogs with 
+/* Experimental adaptive projection, limited to actual task/role dialogs with
    existing 4 primary shortcuts; no new control, no re-parenting. */
 @media(orientation:landscape) and (max-height:570px){
  .immersive-frame:is([data-u2-art=inkrail],[data-u2-art=folio]) .imm-dialog:has(>.imm-panel-switcher):is([data-panel=role],[data-panel=tasks],[data-panel=task]){

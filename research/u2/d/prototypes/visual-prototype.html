@@ -1,0 +1,43 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>萬道｜U2 D 隔離場景與召喚研究</title>
+<style>
+:root{color-scheme:dark;font:14px/1.4 system-ui,'Noto Sans CJK TC',sans-serif;background:#0d232a;color:#f4ead4}
+*{box-sizing:border-box}body{margin:0;height:100dvh;overflow:hidden}#scene{position:fixed;inset:0;background:#0d232a;z-index:-1}#pan{width:100%;height:100%;display:block;opacity:.68}#scene:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,#08171e80,#08202755 30%,#091820bc)}
+#top{display:flex;align-items:center;gap:5px;padding:6px 8px;flex-wrap:wrap;background:#06171ad9;border-bottom:1px solid #a88d6b74;position:relative;z-index:4;min-height:44px}
+#top strong{font-size:14px;color:#e9d6a8}.control{display:flex;gap:4px}select,button{background:#122f35;color:#f6e5ba;border:1px solid #af926d7a;border-radius:5px;padding:6px;font:inherit;min-height:32px}button[aria-pressed=true]{background:#d8bf84;color:#12252c;font-weight:bold}
+main{position:absolute;inset:var(--bar,60px) 0 0;display:grid;grid-template-columns:var(--field) minmax(0,1fr);align-items:center;gap:14px;padding:8px;justify-content:center;max-width:1408px;margin:auto}
+#field-wrap{position:relative;width:var(--field);height:var(--field);box-shadow:0 10px 30px #0009,0 0 0 1px #bfa46e70;border-radius:8px;background:#172e35;overflow:hidden}
+#field{display:block;width:100%;height:100%}
+#portal{position:absolute;inset:0;pointer-events:none;opacity:0}
+#portal.seal{background:radial-gradient(circle,transparent 36%,#e8dfab33 64%,#f9e9c3bb 70%,#253737e8 88%);animation:seal .64s both}
+#portal.fade{background:#0e2830;animation:fade .64s both}
+@keyframes seal{0%{opacity:.92;transform:scale(.99)}80%{opacity:.12}100%{opacity:0;transform:scale(1.18)}}@keyframes fade{0%{opacity:1}100%{opacity:0}}
+#rail{padding:10px;border:1px solid #d9c18a45;background:#0b2024de;border-radius:8px;max-height:100%;overflow:auto;min-width:0;align-self:stretch}
+h1{font-size:17px;letter-spacing:.06em;margin:0 0 5px;color:#f4deb0}#kicker{font-size:12px;color:#dbc69c}#objective{font-size:13px}#stats{display:flex;gap:8px;align-items:center;margin:6px 0;color:#e1d7c0;font-variant-numeric:tabular-nums}#stats span{background:#213f44;padding:5px 7px;white-space:nowrap;border-radius:4px}
+#roster{display:grid;grid-template-columns:repeat(auto-fit,minmax(65px,1fr));gap:5px;margin:7px 0}#roster figure{margin:0;padding:4px;background:#132d30;border:1px solid #896f4b88;border-radius:6px;min-width:0;text-align:center}
+#roster img{display:block;width:100%;height:58px;object-fit:contain;object-position:center}#roster figcaption{font-size:10px;color:#e8d7b4;white-space:nowrap}
+#note{font-size:12px;color:#e8d7b4;margin:5px 0;line-height:1.4}#pending{color:#ffe2a4;font-size:12px}
+@media(max-width:530px) and (orientation:portrait){main{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);justify-items:center;gap:6px;align-content:start;padding:7px}#rail{width:100%;align-self:stretch;padding:7px}#roster{grid-template-columns:repeat(4,minmax(0,1fr))}#roster img{height:47px}h1{font-size:15px}#top strong{display:none}#stats{margin:4px 0}}
+@media(max-height:450px) and (orientation:landscape){#top{padding:4px;min-height:34px}#rail{padding:6px}#roster{grid-template-columns:repeat(auto-fit,minmax(56px,1fr));gap:4px}#roster img{height:44px}#roster figure{padding:2px}h1{font-size:15px}#note{font-size:11px}}
+#compact{margin-left:auto}#compact-caption{display:none}
+body[data-compact=true] #top>.control,body[data-compact=true] #top>select,body[data-compact=true] #enter,body[data-compact=true] #top>strong{display:none}
+body[data-compact=true] #compact-caption{display:block;padding-left:4px;flex:1;letter-spacing:.04em}
+body[data-compact=true] #kicker,body[data-compact=true] h1,body[data-compact=true] #note{display:none}
+body[data-compact=true] #rail{border:0;padding:8px;background:transparent;box-shadow:none;align-self:stretch}
+body[data-compact=true] #objective{display:inline-block;padding:5px 9px;background:#071b20c7;border-radius:6px;color:#f8e8c7;font-weight:600}
+body[data-compact=true] #pending{display:inline-block;padding:5px 8px;margin-top:3px;background:#071b20c7;border-radius:5px}
+body[data-compact=true] #roster{margin-top:7px}
+body[data-compact=true] #roster figure{background:#112b31de}
+@media(max-width:530px) and (orientation:portrait){body[data-compact=true] #roster{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}body[data-compact=true] #roster img{height:44px}body[data-compact=true] #roster figure{padding:2px}body[data-compact=true] #roster figcaption{font-size:10px}}
+@media(prefers-reduced-motion:reduce){#portal.seal{animation-name:fade;transform:none}}
+</style>
+<div id="scene"><canvas id="pan"></canvas></div>
+<nav id="top"><strong>隔離畫面比較</strong>
+<div class="control"><select id="sample" aria-label="合法取樣"><option value="quantity-stage25">13召物壓力</option><option value="normal-stage25">5召物一般</option></select>
+<select id="arena" aria-label="戰場"><option value="floor">既有戰鬥地形</option><option value="original">任務原圖全幅</option><option value="pano">環景直接作戰場</option><option value="shell">環景外殼＋固定戰場</option></select></div>
+<select id="academy" aria-label="院景"><option value="01-01">數學 空王廣場</option><option value="13-01">靈魂</option><option value="20-01">機械</option><option value="40-01">創世</option></select>
+<div class="control"><button id="base" aria-pressed="true">原錨點</button><button id="local" aria-pressed="false">局部分離</button><button id="roster-mode" aria-pressed="false">協戰陣列</button></div>
+<button id="enter">淡入 / 結界</button><span id="compact-caption">萬道・隔離研究畫面</span><button id="compact">精簡呈現</button></nav>
+<main><div id="field-wrap"><canvas id="field" width="720" height="720"></canvas><div id="portal"></div></div><section id="rail"><div id="kicker">研究取樣｜不計通關、不寫入存檔</div><h1>萬道・戰鬥視覺研究</h1><div id="objective"></div><div id="stats"></div><div id="pending"></div><div id="roster"></div><p id="note"></p></section></main>
+<script type="module" src="/proto/visual-prototype.mjs"></script>
+</html>

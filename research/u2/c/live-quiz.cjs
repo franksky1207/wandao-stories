@@ -45,7 +45,7 @@ const save=()=>fs.writeFileSync(path.join(dir,'live-quiz.json'),JSON.stringify(r
       const prompt=await p.locator('.exploration-quiz-prompt').innerText();const q=bank.find(q=>q.prompt===prompt);assert(q);
       const vp=viewports[i%viewports.length];await p.setViewportSize({width:vp[0],height:vp[1]});
       const geometry=await p.evaluate(()=>{
-       const clip=document.querySelector('.exploration-activity-main');const rect=clip.getBoundingClientRect(); 
+       const clip=document.querySelector('.exploration-activity-main');const rect=clip.getBoundingClientRect();
        const get=(x)=>{const r=x.getBoundingClientRect();return [Math.round(r.x),Math.round(r.y),Math.round(r.width),Math.round(r.height),r.bottom<=rect.bottom+1&&r.top>=rect.top-1&&r.bottom<=innerHeight+1&&r.top>=0]};
        return {viewport:[innerWidth,innerHeight],clip:get(clip),scroll:[clip.scrollHeight,clip.clientHeight],question:get(document.querySelector('.exploration-quiz-prompt')),diagram:document.querySelector('.exploration-quiz-diagram svg')?get(document.querySelector('.exploration-quiz-diagram svg')):null,options:[...document.querySelectorAll('.exploration-quiz-options button')].map(get),timer:document.querySelector('.exploration-quiz-seconds').innerText};
       });

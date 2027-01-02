@@ -12,7 +12,7 @@ const vps=[[390,844],[320,720],[844,390],[1024,360],[1280,900],[1440,900]];
 (async()=>{await new Promise(r=>server.listen(0,'127.0.0.1',r));const base='http://127.0.0.1:'+server.address().port+'/web/development-center/index.html';const browser=await chromium.launch({executablePath:process.env.CHROMIUM_EXECUTABLE,args:['--no-sandbox','--disable-dev-shm-usage']});
 const studyCase=process.env.U2_STUDY_CASE||'initial';const onlyStudy=studyCase!=='initial';
 const report={browser:browser.version(),contest:[],study:{},errors:[],http:[],scope:'Actual local isolated authority, no forced result; samples not statistics.'};
-const save=()=>fs.writeFileSync(path.join(dir,studyCase==='retry'?'study-retry.json':studyCase==='threshold'?'study-threshold.json':'live-flow.json'),JSON.stringify(report,null,2)); 
+const save=()=>fs.writeFileSync(path.join(dir,studyCase==='retry'?'study-retry.json':studyCase==='threshold'?'study-threshold.json':'live-flow.json'),JSON.stringify(report,null,2));
 try {
 for(const mode of (onlyStudy?['study']:['contest','loss','study'])){
 const context=await browser.newContext({viewport:{width:390,height:844},deviceScaleFactor:1,hasTouch:true}),p=await context.newPage();

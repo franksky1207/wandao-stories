@@ -27,7 +27,7 @@ for(const [width,height,mobile] of [[390,844,true],[320,720,true],[844,390,true]
     const b=e=>e?e.getBoundingClientRect():null;
     const snap=(e)=>{if(!e)return null;let a=b(e),s=getComputedStyle(e);return {x:Math.round(a.x*10)/10,y:Math.round(a.y*10)/10,w:Math.round(a.width*10)/10,h:Math.round(a.height*10)/10,text:(e.innerText||e.textContent||'').slice(0,300),font:s.fontSize,fg:s.color,bg:s.backgroundColor,scroll:[e.scrollWidth,e.clientWidth,e.scrollHeight,e.clientHeight],display:s.display}};
     const selectorsOut=Object.fromEntries(Object.entries(selectors).map(([k,s])=>[k,snap(document.querySelector(s))]));
-    let dialog=document.querySelector('.imm-dialog:not([hidden])'),nav=document.querySelector('.imm-dialog:not([hidden]) .imm-panel-switcher'),body=document.querySelector('.imm-dialog:not([hidden]) .imm-dialog-body'),roleNav=document.querySelector('.imm-role-nav'); 
+    let dialog=document.querySelector('.imm-dialog:not([hidden])'),nav=document.querySelector('.imm-dialog:not([hidden]) .imm-panel-switcher'),body=document.querySelector('.imm-dialog:not([hidden]) .imm-dialog-body'),roleNav=document.querySelector('.imm-role-nav');
     const vb=body&&b(body),rn=roleNav&&b(roleNav);const usable=vb?Math.max(0,vb.height-(rn&&rn.y<vb.bottom&&rn.height?Math.min(rn.height,vb.height):0)):null;
     const bounds={dialog:snap(dialog),nav:snap(nav),body:snap(body),roleNav:snap(roleNav)};
     const scope=dialog||document.querySelector('.imm-hud'),visible=scope?[...scope.querySelectorAll('button,summary,a[href],select')].filter(e=>{let a=b(e),cs=getComputedStyle(e);return a.width>0&&a.height>0&&a.right>0&&a.bottom>0&&a.x<innerWidth&&a.y<innerHeight&&cs.visibility!=='hidden'}):[];
