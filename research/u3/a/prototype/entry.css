@@ -1,0 +1,49 @@
+/* U3 isolated opening treatment using current plaza map and initial outfit art as surrogates only.
+  Final title picture is not produced or authorized by this candidate. */
+.immersive-frame[data-u3-art=context] .p3-entry {padding:calc(var(--safe-top) + 8px) var(--safe-right) var(--safe-bottom) var(--safe-left); background:radial-gradient(ellipse at 30% 30%,#354350,#17232e 65%); gap:clamp(12px,3vw,48px); align-content:center; grid-template-columns:minmax(0,1.2fr) minmax(240px,.8fr);}
+.immersive-frame[data-u3-art=context] .p3-entry::before {content:"";width:100%;max-width:800px;aspect-ratio:3/2; max-height:min(100%,65vh);background: url('/assets/main-city/maps/radial-formal.webp') center / contain no-repeat;box-shadow:0 0 0 1px #b4a37c77;justify-self:center;}
+.immersive-frame[data-u3-art=context] .p3-entry-inner{background:#18232f;border:1px solid #9d8b6b;color:#f6eee0;border-radius:8px;box-shadow:0 18px 44px #06131e88;width:min(100%,500px);justify-self:center;gap:12px;}
+.immersive-frame[data-u3-art=context] .p3-entry-inner h1{color:#f4d9a2;font-family:"Noto Serif TC","Noto Serif CJK TC","PMingLiU",serif;letter-spacing:.06em;}
+.immersive-frame[data-u3-art=context] .p3-brand{color:#dfbf85;}
+.immersive-frame[data-u3-art=context] .p3-entry-inner button{background:#2b3a49;color:#f6eee0;border:1px solid #78889a;border-radius:5px;}
+.immersive-frame[data-u3-art=context] .p3-entry-inner>button:first-of-type{background:#dfbf85;color:#29231e;font-weight:700;}
+.immersive-frame[data-u3-art=context] .p3-entry-inner :is(button,input):focus-visible{outline:2px solid #ffe4a8;outline-offset:-2px;}
+.immersive-frame[data-u3-art=context] .p3-entry-inner .p3-file{color:#c4ced7;}
+.immersive-frame[data-u3-art=context] .p3-entry:has(.p3-character){grid-template-columns:1fr;}
+.immersive-frame[data-u3-art=context] .p3-entry:has(.p3-character)::before{display:none;}
+.immersive-frame[data-u3-art=context] .p3-entry:has(.p3-character) .p3-entry-inner{width:min(100%,690px);}
+.p3-character img[data-u3-portrait]{display:none!important;}
+.immersive-frame[data-u3-art=context] .p3-character button{position:relative;min-height:0;grid-template-columns:1fr;gap:4px;align-content:center;}
+.immersive-frame[data-u3-art=context] .p3-character img[data-u3-portrait]{display:block!important;width:100%;height:min(31dvh,240px);object-fit:contain;}
+.immersive-frame[data-u3-art=context] .p3-character button>img:not([data-u3-portrait]){position:absolute;bottom:31px;right:5px;width:34px;height:39px;background:#15212d;border-radius:3px;}
+@media(max-width:760px) and (orientation:portrait){
+ .immersive-frame[data-u3-art=context] .p3-entry{display:grid;grid-template-columns:1fr;grid-template-rows:auto auto;gap:12px;align-content:safe center;padding-top:var(--safe-top);}
+ .immersive-frame[data-u3-art=context] .p3-entry::before {width:min(100%,470px);max-height:31dvh;}
+ .immersive-frame[data-u3-art=context] .p3-entry:has(.p3-character){grid-template-rows:auto;}
+ .immersive-frame[data-u3-art=context] .p3-character img[data-u3-portrait]{height:min(32dvh,215px);}
+}
+@media(orientation:landscape) and (max-height:570px){
+ .immersive-frame[data-u3-art=context] .p3-entry {gap:12px;padding-top:var(--safe-top);grid-template-columns:minmax(0,1fr) minmax(230px,1fr);}
+ .immersive-frame[data-u3-art=context] .p3-entry::before{max-height:75vh;}
+ .immersive-frame[data-u3-art=context] .p3-entry-inner{gap:6px;padding:12px;}
+ .immersive-frame[data-u3-art=context] .p3-entry:has(.p3-character){grid-template-columns:1fr;}
+ .immersive-frame[data-u3-art=context] .p3-character img[data-u3-portrait]{height:30dvh;}
+ .immersive-frame[data-u3-art=context] .p3-character button>img:not([data-u3-portrait]){height:30px;width:27px;bottom:27px;}
+}
+/* R2 interaction hierarchy: Back is never the primary command in character choice. */
+.immersive-frame[data-u3-art=context] .p3-entry-inner:has(.p3-character)>button:first-of-type{background:#2b3a49;color:#f6eee0;border:1px solid #78889a}
+.immersive-frame[data-u3-art=context] .p3-character button:hover:not(:disabled){border-color:#dfbf85;background:#354556}
+@media(orientation:landscape) and (max-height:570px){
+ .immersive-frame[data-u3-art=context] .p3-entry{padding-top:calc(var(--safe-top) + 45px)}
+ .immersive-frame[data-u3-art=context] .p3-entry::before{width:min(100%,112.5vh);max-height:none}
+ .immersive-frame[data-u3-art=context] .p3-entry-inner{gap:5px;padding:10px}
+ .immersive-frame[data-u3-art=context] .p3-entry-inner h1{font-size:26px;line-height:1.25}
+ .immersive-frame[data-u3-art=context] .p3-entry:has(.p3-character) .p3-entry-inner{width:min(100%,850px);grid-template-columns:minmax(160px,.62fr) minmax(0,1.38fr);grid-template-rows:auto auto auto 1fr;align-items:start;column-gap:14px}
+ .immersive-frame[data-u3-art=context] .p3-entry-inner:has(.p3-character)>.p3-brand{grid-column:1;grid-row:1}
+ .immersive-frame[data-u3-art=context] .p3-entry-inner:has(.p3-character)>h1{grid-column:1;grid-row:2}
+ .immersive-frame[data-u3-art=context] .p3-entry-inner:has(.p3-character)>.p3-entry-detail{grid-column:1;grid-row:3}
+ .immersive-frame[data-u3-art=context] .p3-entry-inner:has(.p3-character)>button:first-of-type{grid-column:1;grid-row:4;align-self:end}
+ .immersive-frame[data-u3-art=context] .p3-entry-inner:has(.p3-character)>.p3-character{grid-column:2;grid-row:1/span 4}
+ .immersive-frame[data-u3-art=context] .p3-character img[data-u3-portrait]{height:min(53vh,205px)}
+ .immersive-frame[data-u3-art=context] .p3-entry-inner:has(.p3-character)>.p3-error{grid-column:1/-1;grid-row:5}
+}

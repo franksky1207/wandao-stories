@@ -1,0 +1,148 @@
+{
+  "scope": "Actual lawful isolated D03 author bundle; existing story/challenge/quiz, canonical core asset IDs bound to existing test points only. Verify exact tracked non-dialogue direct activity does not unlock NPC; actual opening/select dialogues do. No new formal content.",
+  "checks": [
+    {
+      "label": "actual-task-opening-core",
+      "version": 6,
+      "location": {
+        "mapId": "academy-01",
+        "sceneId": null,
+        "x": 1064,
+        "y": 1880,
+        "direction": "right"
+      },
+      "discovered": {
+        "version": 1,
+        "scenes": [],
+        "characters": [
+          "npc-01-01"
+        ]
+      },
+      "quota": 100,
+      "abilities": {
+        "推理": 40,
+        "感知": 40,
+        "操控": 40,
+        "構造": 40,
+        "轉化": 40,
+        "生命": 40,
+        "精神": 40,
+        "時序": 40,
+        "協調": 40,
+        "策略": 40
+      },
+      "resources": {
+        "gold": 0,
+        "岩芯鋼": 0,
+        "韌藤絲": 0,
+        "隕晶砂": 0,
+        "幻獸鱗": 0,
+        "護苔絮": 0,
+        "耐蝕鹽": 0,
+        "偏光片": 0,
+        "定彩粉": 0,
+        "承紋坯": 0,
+        "定相砂": 0,
+        "映靈露": 0
+      }
+    },
+    {
+      "label": "direct-npc02-activity-no-dialogue",
+      "version": 6,
+      "location": {
+        "mapId": "academy-02",
+        "sceneId": null,
+        "x": 1696,
+        "y": 1856,
+        "direction": "right"
+      },
+      "discovered": {
+        "version": 1,
+        "scenes": [],
+        "characters": [
+          "npc-01-01"
+        ]
+      },
+      "quota": 99,
+      "abilities": {
+        "推理": 40,
+        "感知": 40,
+        "操控": 40,
+        "構造": 40,
+        "轉化": 40,
+        "生命": 40,
+        "精神": 40,
+        "時序": 40,
+        "協調": 40,
+        "策略": 40
+      },
+      "resources": {
+        "gold": 0,
+        "岩芯鋼": 0,
+        "韌藤絲": 0,
+        "隕晶砂": 0,
+        "幻獸鱗": 0,
+        "護苔絮": 0,
+        "耐蝕鹽": 0,
+        "偏光片": 0,
+        "定彩粉": 0,
+        "承紋坯": 0,
+        "定相砂": 0,
+        "映靈露": 0
+      }
+    },
+    {
+      "label": "talk-npc-02-01",
+      "version": 6,
+      "location": {
+        "mapId": "academy-02",
+        "sceneId": null,
+        "x": 1696,
+        "y": 1856,
+        "direction": "right"
+      },
+      "discovered": {
+        "version": 1,
+        "scenes": [],
+        "characters": [
+          "npc-01-01",
+          "npc-02-01"
+        ]
+      },
+      "quota": 98,
+      "abilities": {
+        "推理": 40,
+        "感知": 40,
+        "操控": 40,
+        "構造": 40,
+        "轉化": 40,
+        "生命": 40,
+        "精神": 40,
+        "時序": 40,
+        "協調": 40,
+        "策略": 40
+      },
+      "resources": {
+        "gold": 0,
+        "岩芯鋼": 0,
+        "韌藤絲": 0,
+        "隕晶砂": 0,
+        "幻獸鱗": 0,
+        "護苔絮": 0,
+        "耐蝕鹽": 0,
+        "偏光片": 0,
+        "定彩粉": 0,
+        "承紋坯": 0,
+        "定相砂": 0,
+        "映靈露": 0
+      }
+    }
+  ],
+  "errors": [],
+  "http": [],
+  "authorDryRun": {
+    "blockers": []
+  },
+  "browser": "151.0.7922.34",
+  "success": true
+}

@@ -1,0 +1,4024 @@
+{
+  "phase": "U3 audio actual D03 player flow; baseline observed or candidate response only; no formal content or publication",
+  "mode": "baseline",
+  "checks": [
+    {
+      "label": "01-author-start",
+      "geom": {
+        "viewport": [
+          390,
+          844
+        ],
+        "doc": [
+          390,
+          844
+        ],
+        "frame": 1
+      },
+      "location": {
+        "mapId": "academy-02",
+        "sceneId": null,
+        "x": 1599,
+        "y": 1846,
+        "direction": "up"
+      },
+      "story": 100,
+      "study": 100,
+      "skill": 0,
+      "fragments": {},
+      "tasks": {},
+      "worldAudio": {
+        "selection": "auto",
+        "cityVisible": false,
+        "externalMusicActive": false,
+        "muted": false,
+        "mode": "ambient",
+        "paused": false,
+        "disposed": false,
+        "unlocked": false,
+        "contextState": "not-created",
+        "needsUnlock": true,
+        "error": "",
+        "ambient": false,
+        "track": {
+          "trackId": null,
+          "playing": false,
+          "paused": true,
+          "muted": false,
+          "musicVolume": 0.45499999999999996,
+          "sfxVolume": 0,
+          "position": 0,
+          "duration": 0,
+          "unlocked": false,
+          "activeVoices": 0,
+          "musicSources": 0,
+          "speed": 1,
+          "loop": true,
+          "lastError": null,
+          "audioRuntime": {
+            "state": "not-created",
+            "contextCreates": 0,
+            "unlockAttempts": 0,
+            "activeOwners": 2,
+            "owners": [
+              "city-ambience",
+              "city-bgm"
+            ],
+            "cacheBytes": 0,
+            "cacheEntries": 0,
+            "pendingDecodes": 0,
+            "lastError": null
+          },
+          "metrics": {
+            "requested": 0,
+            "played": 0,
+            "merged": 0,
+            "dropped": 0,
+            "failed": 0,
+            "peakVoices": 0,
+            "ducks": 0,
+            "passiveHealsSilent": 0,
+            "zoneRefreshSilent": 0,
+            "scheduledVoiceSeconds": 0,
+            "scheduledGainSquaredSeconds": 0,
+            "cacheBytes": 0,
+            "errors": 0,
+            "musicCache": 0,
+            "sfxCache": 0,
+            "routeCache": {
+              "hits": 0,
+              "misses": 0,
+              "size": 0,
+              "limit": 8192
+            },
+            "ducking": false
+          }
+        },
+        "metrics": {
+          "steps": 0,
+          "noiseStarts": 0,
+          "trackStarts": 0,
+          "rotations": 0,
+          "engineCreates": 1
+        }
+      },
+      "audioTrace": []
+    },
+    {
+      "label": "02-before-autoaccept",
+      "geom": {
+        "viewport": [
+          390,
+          844
+        ],
+        "doc": [
+          390,
+          844
+        ],
+        "frame": 1
+      },
+      "location": {
+        "mapId": "academy-01",
+        "sceneId": null,
+        "x": 1064,
+        "y": 1880,
+        "direction": "right"
+      },
+      "story": 100,
+      "study": 100,
+      "skill": 0,
+      "fragments": {},
+      "tasks": {},
+      "worldAudio": {
+        "selection": "auto",
+        "cityVisible": false,
+        "externalMusicActive": false,
+        "muted": false,
+        "mode": "ambient",
+        "paused": false,
+        "disposed": false,
+        "unlocked": true,
+        "contextState": "running",
+        "needsUnlock": false,
+        "error": "",
+        "ambient": false,
+        "track": {
+          "trackId": "bgm-contest-light-01",
+          "playing": true,
+          "paused": false,
+          "muted": false,
+          "musicVolume": 0.45499999999999996,
+          "sfxVolume": 0,
+          "position": 0,
+          "duration": 80,
+          "unlocked": true,
+          "activeVoices": 0,
+          "musicSources": 0,
+          "speed": 1,
+          "loop": false,
+          "lastError": null,
+          "audioRuntime": {
+            "state": "running",
+            "contextCreates": 1,
+            "unlockAttempts": 0,
+            "activeOwners": 2,
+            "owners": [
+              "city-ambience",
+              "city-bgm"
+            ],
+            "cacheBytes": 0,
+            "cacheEntries": 0,
+            "pendingDecodes": 1,
+            "lastError": null
+          },
+          "metrics": {
+            "requested": 0,
+            "played": 0,
+            "merged": 0,
+            "dropped": 0,
+            "failed": 0,
+            "peakVoices": 0,
+            "ducks": 0,
+            "passiveHealsSilent": 0,
+            "zoneRefreshSilent": 0,
+            "scheduledVoiceSeconds": 0,
+            "scheduledGainSquaredSeconds": 0,
+            "cacheBytes": 0,
+            "errors": 0,
+            "musicCache": 0,
+            "sfxCache": 0,
+            "routeCache": {
+              "hits": 0,
+              "misses": 0,
+              "size": 0,
+              "limit": 8192
+            },
+            "ducking": false
+          }
+        },
+        "metrics": {
+          "steps": 0,
+          "noiseStarts": 3,
+          "trackStarts": 1,
+          "rotations": 0,
+          "engineCreates": 1
+        }
+      },
+      "audioTrace": []
+    },
+    {
+      "label": "03-accepted",
+      "geom": {
+        "viewport": [
+          390,
+          844
+        ],
+        "doc": [
+          390,
+          844
+        ],
+        "frame": 1
+      },
+      "location": {
+        "mapId": "academy-01",
+        "sceneId": null,
+        "x": 1064,
+        "y": 1880,
+        "direction": "right"
+      },
+      "story": 100,
+      "study": 100,
+      "skill": 0,
+      "fragments": {},
+      "tasks": {
+        "cdv-task-01A-1": {
+          "targetId": "01A-1",
+          "definitionRevision": 1,
+          "accepted": true,
+          "points": {
+            "q": {
+              "kind": "quiz",
+              "status": "available"
+            },
+            "n": {
+              "kind": "narrative",
+              "status": "available"
+            },
+            "c": {
+              "kind": "challenge",
+              "status": "available"
+            }
+          },
+          "items": {
+            "observation-sheet": {
+              "quantity": 1,
+              "acquired": 0,
+              "held": 0,
+              "delivered": 0
+            }
+          },
+          "completed": false,
+          "reported": false
+        }
+      },
+      "worldAudio": {
+        "selection": "auto",
+        "cityVisible": true,
+        "externalMusicActive": false,
+        "muted": false,
+        "mode": "ambient",
+        "paused": false,
+        "disposed": false,
+        "unlocked": true,
+        "contextState": "running",
+        "needsUnlock": false,
+        "error": "",
+        "ambient": true,
+        "track": {
+          "trackId": "bgm-contest-light-01",
+          "playing": true,
+          "paused": false,
+          "muted": false,
+          "musicVolume": 0.45499999999999996,
+          "sfxVolume": 0,
+          "position": 1.120362811791383,
+          "duration": 80,
+          "unlocked": true,
+          "activeVoices": 0,
+          "musicSources": 1,
+          "speed": 1,
+          "loop": false,
+          "lastError": null,
+          "audioRuntime": {
+            "state": "running",
+            "contextCreates": 1,
+            "unlockAttempts": 0,
+            "activeOwners": 2,
+            "owners": [
+              "city-ambience",
+              "city-bgm"
+            ],
+            "cacheBytes": 28224000,
+            "cacheEntries": 1,
+            "pendingDecodes": 0,
+            "lastError": null
+          },
+          "metrics": {
+            "requested": 0,
+            "played": 0,
+            "merged": 0,
+            "dropped": 0,
+            "failed": 0,
+            "peakVoices": 0,
+            "ducks": 0,
+            "passiveHealsSilent": 0,
+            "zoneRefreshSilent": 0,
+            "scheduledVoiceSeconds": 0,
+            "scheduledGainSquaredSeconds": 0,
+            "cacheBytes": 28224000,
+            "errors": 0,
+            "musicCache": 1,
+            "sfxCache": 0,
+            "routeCache": {
+              "hits": 0,
+              "misses": 0,
+              "size": 0,
+              "limit": 8192
+            },
+            "ducking": false
+          }
+        },
+        "metrics": {
+          "steps": 0,
+          "noiseStarts": 4,
+          "trackStarts": 1,
+          "rotations": 0,
+          "engineCreates": 1
+        }
+      },
+      "audioTrace": []
+    },
+    {
+      "label": "quiz-playing-start",
+      "geom": {
+        "viewport": [
+          390,
+          844
+        ],
+        "doc": [
+          390,
+          844
+        ],
+        "frame": 1
+      },
+      "location": {
+        "mapId": "academy-01",
+        "sceneId": null,
+        "x": 1064,
+        "y": 1880,
+        "direction": "right"
+      },
+      "story": 100,
+      "study": 100,
+      "skill": 0,
+      "fragments": {},
+      "tasks": {
+        "cdv-task-01A-1": {
+          "targetId": "01A-1",
+          "definitionRevision": 1,
+          "accepted": true,
+          "points": {
+            "q": {
+              "kind": "quiz",
+              "status": "entered"
+            },
+            "n": {
+              "kind": "narrative",
+              "status": "available"
+            },
+            "c": {
+              "kind": "challenge",
+              "status": "available"
+            }
+          },
+          "items": {
+            "observation-sheet": {
+              "quantity": 1,
+              "acquired": 0,
+              "held": 0,
+              "delivered": 0
+            }
+          },
+          "completed": false,
+          "reported": false
+        }
+      },
+      "worldAudio": {
+        "selection": "auto",
+        "cityVisible": false,
+        "externalMusicActive": true,
+        "muted": false,
+        "mode": "ambient",
+        "paused": false,
+        "disposed": false,
+        "unlocked": true,
+        "contextState": "running",
+        "needsUnlock": false,
+        "error": "",
+        "ambient": false,
+        "track": {
+          "trackId": "bgm-contest-light-01",
+          "playing": false,
+          "paused": true,
+          "muted": false,
+          "musicVolume": 0.45499999999999996,
+          "sfxVolume": 0,
+          "position": 2.2494331065759634,
+          "duration": 80,
+          "unlocked": true,
+          "activeVoices": 0,
+          "musicSources": 0,
+          "speed": 1,
+          "loop": false,
+          "lastError": null,
+          "audioRuntime": {
+            "state": "running",
+            "contextCreates": 1,
+            "unlockAttempts": 0,
+            "activeOwners": 2,
+            "owners": [
+              "city-ambience",
+              "city-bgm"
+            ],
+            "cacheBytes": 28224000,
+            "cacheEntries": 1,
+            "pendingDecodes": 0,
+            "lastError": null
+          },
+          "metrics": {
+            "requested": 0,
+            "played": 0,
+            "merged": 0,
+            "dropped": 0,
+            "failed": 0,
+            "peakVoices": 0,
+            "ducks": 0,
+            "passiveHealsSilent": 0,
+            "zoneRefreshSilent": 0,
+            "scheduledVoiceSeconds": 0,
+            "scheduledGainSquaredSeconds": 0,
+            "cacheBytes": 28224000,
+            "errors": 0,
+            "musicCache": 1,
+            "sfxCache": 0,
+            "routeCache": {
+              "hits": 0,
+              "misses": 0,
+              "size": 0,
+              "limit": 8192
+            },
+            "ducking": false
+          }
+        },
+        "metrics": {
+          "steps": 0,
+          "noiseStarts": 7,
+          "trackStarts": 1,
+          "rotations": 0,
+          "engineCreates": 1
+        }
+      },
+      "audioTrace": []
+    },
+    {
+      "label": "quiz-playing-later",
+      "geom": {
+        "viewport": [
+          390,
+          844
+        ],
+        "doc": [
+          390,
+          844
+        ],
+        "frame": 1
+      },
+      "location": {
+        "mapId": "academy-01",
+        "sceneId": null,
+        "x": 1064,
+        "y": 1880,
+        "direction": "right"
+      },
+      "story": 100,
+      "study": 100,
+      "skill": 0,
+      "fragments": {},
+      "tasks": {
+        "cdv-task-01A-1": {
+          "targetId": "01A-1",
+          "definitionRevision": 1,
+          "accepted": true,
+          "points": {
+            "q": {
+              "kind": "quiz",
+              "status": "entered"
+            },
+            "n": {
+              "kind": "narrative",
+              "status": "available"
+            },
+            "c": {
+              "kind": "challenge",
+              "status": "available"
+            }
+          },
+          "items": {
+            "observation-sheet": {
+              "quantity": 1,
+              "acquired": 0,
+              "held": 0,
+              "delivered": 0
+            }
+          },
+          "completed": false,
+          "reported": false
+        }
+      },
+      "worldAudio": {
+        "selection": "auto",
+        "cityVisible": false,
+        "externalMusicActive": true,
+        "muted": false,
+        "mode": "ambient",
+        "paused": false,
+        "disposed": false,
+        "unlocked": true,
+        "contextState": "running",
+        "needsUnlock": false,
+        "error": "",
+        "ambient": false,
+        "track": {
+          "trackId": "bgm-contest-light-01",
+          "playing": false,
+          "paused": true,
+          "muted": false,
+          "musicVolume": 0.45499999999999996,
+          "sfxVolume": 0,
+          "position": 2.2494331065759634,
+          "duration": 80,
+          "unlocked": true,
+          "activeVoices": 0,
+          "musicSources": 0,
+          "speed": 1,
+          "loop": false,
+          "lastError": null,
+          "audioRuntime": {
+            "state": "running",
+            "contextCreates": 1,
+            "unlockAttempts": 0,
+            "activeOwners": 2,
+            "owners": [
+              "city-ambience",
+              "city-bgm"
+            ],
+            "cacheBytes": 28224000,
+            "cacheEntries": 1,
+            "pendingDecodes": 0,
+            "lastError": null
+          },
+          "metrics": {
+            "requested": 0,
+            "played": 0,
+            "merged": 0,
+            "dropped": 0,
+            "failed": 0,
+            "peakVoices": 0,
+            "ducks": 0,
+            "passiveHealsSilent": 0,
+            "zoneRefreshSilent": 0,
+            "scheduledVoiceSeconds": 0,
+            "scheduledGainSquaredSeconds": 0,
+            "cacheBytes": 28224000,
+            "errors": 0,
+            "musicCache": 1,
+            "sfxCache": 0,
+            "routeCache": {
+              "hits": 0,
+              "misses": 0,
+              "size": 0,
+              "limit": 8192
+            },
+            "ducking": false
+          }
+        },
+        "metrics": {
+          "steps": 0,
+          "noiseStarts": 7,
+          "trackStarts": 1,
+          "rotations": 0,
+          "engineCreates": 1
+        }
+      },
+      "audioTrace": []
+    },
+    {
+      "label": "04-quiz-failed-free",
+      "geom": {
+        "viewport": [
+          390,
+          844
+        ],
+        "doc": [
+          390,
+          844
+        ],
+        "frame": 1
+      },
+      "location": {
+        "mapId": "academy-01",
+        "sceneId": null,
+        "x": 1064,
+        "y": 1880,
+        "direction": "right"
+      },
+      "story": 100,
+      "study": 100,
+      "skill": 0,
+      "fragments": {},
+      "tasks": {
+        "cdv-task-01A-1": {
+          "targetId": "01A-1",
+          "definitionRevision": 1,
+          "accepted": true,
+          "points": {
+            "q": {
+              "kind": "quiz",
+              "status": "entered"
+            },
+            "n": {
+              "kind": "narrative",
+              "status": "available"
+            },
+            "c": {
+              "kind": "challenge",
+              "status": "available"
+            }
+          },
+          "items": {
+            "observation-sheet": {
+              "quantity": 1,
+              "acquired": 0,
+              "held": 0,
+              "delivered": 0
+            }
+          },
+          "completed": false,
+          "reported": false
+        }
+      },
+      "worldAudio": {
+        "selection": "auto",
+        "cityVisible": false,
+        "externalMusicActive": true,
+        "muted": false,
+        "mode": "ambient",
+        "paused": false,
+        "disposed": false,
+        "unlocked": true,
+        "contextState": "running",
+        "needsUnlock": false,
+        "error": "",
+        "ambient": false,
+        "track": {
+          "trackId": "bgm-contest-light-01",
+          "playing": false,
+          "paused": true,
+          "muted": false,
+          "musicVolume": 0.45499999999999996,
+          "sfxVolume": 0,
+          "position": 2.2494331065759634,
+          "duration": 80,
+          "unlocked": true,
+          "activeVoices": 0,
+          "musicSources": 0,
+          "speed": 1,
+          "loop": false,
+          "lastError": null,
+          "audioRuntime": {
+            "state": "running",
+            "contextCreates": 1,
+            "unlockAttempts": 0,
+            "activeOwners": 2,
+            "owners": [
+              "city-ambience",
+              "city-bgm"
+            ],
+            "cacheBytes": 28224000,
+            "cacheEntries": 1,
+            "pendingDecodes": 0,
+            "lastError": null
+          },
+          "metrics": {
+            "requested": 0,
+            "played": 0,
+            "merged": 0,
+            "dropped": 0,
+            "failed": 0,
+            "peakVoices": 0,
+            "ducks": 0,
+            "passiveHealsSilent": 0,
+            "zoneRefreshSilent": 0,
+            "scheduledVoiceSeconds": 0,
+            "scheduledGainSquaredSeconds": 0,
+            "cacheBytes": 28224000,
+            "errors": 0,
+            "musicCache": 1,
+            "sfxCache": 0,
+            "routeCache": {
+              "hits": 0,
+              "misses": 0,
+              "size": 0,
+              "limit": 8192
+            },
+            "ducking": false
+          }
+        },
+        "metrics": {
+          "steps": 0,
+          "noiseStarts": 7,
+          "trackStarts": 1,
+          "rotations": 0,
+          "engineCreates": 1
+        }
+      },
+      "audioTrace": []
+    },
+    {
+      "label": "quiz-result",
+      "geom": {
+        "viewport": [
+          390,
+          844
+        ],
+        "doc": [
+          390,
+          844
+        ],
+        "frame": 1
+      },
+      "location": {
+        "mapId": "academy-01",
+        "sceneId": null,
+        "x": 1064,
+        "y": 1880,
+        "direction": "right"
+      },
+      "story": 99,
+      "study": 100,
+      "skill": 0,
+      "fragments": {},
+      "tasks": {
+        "cdv-task-01A-1": {
+          "targetId": "01A-1",
+          "definitionRevision": 1,
+          "accepted": true,
+          "points": {
+            "q": {
+              "kind": "quiz",
+              "status": "completed"
+            },
+            "n": {
+              "kind": "narrative",
+              "status": "available"
+            },
+            "c": {
+              "kind": "challenge",
+              "status": "available"
+            }
+          },
+          "items": {
+            "observation-sheet": {
+              "quantity": 1,
+              "acquired": 0,
+              "held": 0,
+              "delivered": 0
+            }
+          },
+          "completed": false,
+          "reported": false
+        }
+      },
+      "worldAudio": {
+        "selection": "auto",
+        "cityVisible": false,
+        "externalMusicActive": true,
+        "muted": false,
+        "mode": "ambient",
+        "paused": false,
+        "disposed": false,
+        "unlocked": true,
+        "contextState": "running",
+        "needsUnlock": false,
+        "error": "",
+        "ambient": false,
+        "track": {
+          "trackId": "bgm-contest-light-01",
+          "playing": false,
+          "paused": true,
+          "muted": false,
+          "musicVolume": 0.45499999999999996,
+          "sfxVolume": 0,
+          "position": 2.2494331065759634,
+          "duration": 80,
+          "unlocked": true,
+          "activeVoices": 0,
+          "musicSources": 0,
+          "speed": 1,
+          "loop": false,
+          "lastError": null,
+          "audioRuntime": {
+            "state": "running",
+            "contextCreates": 1,
+            "unlockAttempts": 0,
+            "activeOwners": 2,
+            "owners": [
+              "city-ambience",
+              "city-bgm"
+            ],
+            "cacheBytes": 28224000,
+            "cacheEntries": 1,
+            "pendingDecodes": 0,
+            "lastError": null
+          },
+          "metrics": {
+            "requested": 0,
+            "played": 0,
+            "merged": 0,
+            "dropped": 0,
+            "failed": 0,
+            "peakVoices": 0,
+            "ducks": 0,
+            "passiveHealsSilent": 0,
+            "zoneRefreshSilent": 0,
+            "scheduledVoiceSeconds": 0,
+            "scheduledGainSquaredSeconds": 0,
+            "cacheBytes": 28224000,
+            "errors": 0,
+            "musicCache": 1,
+            "sfxCache": 0,
+            "routeCache": {
+              "hits": 0,
+              "misses": 0,
+              "size": 0,
+              "limit": 8192
+            },
+            "ducking": false
+          }
+        },
+        "metrics": {
+          "steps": 0,
+          "noiseStarts": 7,
+          "trackStarts": 1,
+          "rotations": 0,
+          "engineCreates": 1
+        }
+      },
+      "audioTrace": []
+    },
+    {
+      "label": "quiz-return",
+      "geom": {
+        "viewport": [
+          390,
+          844
+        ],
+        "doc": [
+          390,
+          844
+        ],
+        "frame": 1
+      },
+      "location": {
+        "mapId": "academy-01",
+        "sceneId": null,
+        "x": 1064,
+        "y": 1880,
+        "direction": "right"
+      },
+      "story": 99,
+      "study": 100,
+      "skill": 0,
+      "fragments": {},
+      "tasks": {
+        "cdv-task-01A-1": {
+          "targetId": "01A-1",
+          "definitionRevision": 1,
+          "accepted": true,
+          "points": {
+            "q": {
+              "kind": "quiz",
+              "status": "completed"
+            },
+            "n": {
+              "kind": "narrative",
+              "status": "available"
+            },
+            "c": {
+              "kind": "challenge",
+              "status": "available"
+            }
+          },
+          "items": {
+            "observation-sheet": {
+              "quantity": 1,
+              "acquired": 0,
+              "held": 0,
+              "delivered": 0
+            }
+          },
+          "completed": false,
+          "reported": false
+        }
+      },
+      "worldAudio": {
+        "selection": "auto",
+        "cityVisible": true,
+        "externalMusicActive": false,
+        "muted": false,
+        "mode": "ambient",
+        "paused": false,
+        "disposed": false,
+        "unlocked": true,
+        "contextState": "running",
+        "needsUnlock": false,
+        "error": "",
+        "ambient": true,
+        "track": {
+          "trackId": "bgm-contest-light-01",
+          "playing": true,
+          "paused": false,
+          "muted": false,
+          "musicVolume": 0.45499999999999996,
+          "sfxVolume": 0,
+          "position": 2.940226757369611,
+          "duration": 80,
+          "unlocked": true,
+          "activeVoices": 0,
+          "musicSources": 1,
+          "speed": 1,
+          "loop": false,
+          "lastError": null,
+          "audioRuntime": {
+            "state": "running",
+            "contextCreates": 1,
+            "unlockAttempts": 0,
+            "activeOwners": 2,
+            "owners": [
+              "city-ambience",
+              "city-bgm"
+            ],
+            "cacheBytes": 28224000,
+            "cacheEntries": 1,
+            "pendingDecodes": 0,
+            "lastError": null
+          },
+          "metrics": {
+            "requested": 0,
+            "played": 0,
+            "merged": 0,
+            "dropped": 0,
+            "failed": 0,
+            "peakVoices": 0,
+            "ducks": 0,
+            "passiveHealsSilent": 0,
+            "zoneRefreshSilent": 0,
+            "scheduledVoiceSeconds": 0,
+            "scheduledGainSquaredSeconds": 0,
+            "cacheBytes": 28224000,
+            "errors": 0,
+            "musicCache": 1,
+            "sfxCache": 0,
+            "routeCache": {
+              "hits": 0,
+              "misses": 0,
+              "size": 0,
+              "limit": 8192
+            },
+            "ducking": false
+          }
+        },
+        "metrics": {
+          "steps": 0,
+          "noiseStarts": 8,
+          "trackStarts": 1,
+          "rotations": 0,
+          "engineCreates": 1
+        }
+      },
+      "audioTrace": []
+    },
+    {
+      "label": "narrative-playing-start",
+      "geom": {
+        "viewport": [
+          390,
+          844
+        ],
+        "doc": [
+          390,
+          844
+        ],
+        "frame": 1
+      },
+      "location": {
+        "mapId": "academy-01",
+        "sceneId": null,
+        "x": 1064,
+        "y": 1880,
+        "direction": "right"
+      },
+      "story": 99,
+      "study": 100,
+      "skill": 0,
+      "fragments": {},
+      "tasks": {
+        "cdv-task-01A-1": {
+          "targetId": "01A-1",
+          "definitionRevision": 1,
+          "accepted": true,
+          "points": {
+            "q": {
+              "kind": "quiz",
+              "status": "completed"
+            },
+            "n": {
+              "kind": "narrative",
+              "status": "entered"
+            },
+            "c": {
+              "kind": "challenge",
+              "status": "available"
+            }
+          },
+          "items": {
+            "observation-sheet": {
+              "quantity": 1,
+              "acquired": 0,
+              "held": 0,
+              "delivered": 0
+            }
+          },
+          "completed": false,
+          "reported": false
+        }
+      },
+      "worldAudio": {
+        "selection": "auto",
+        "cityVisible": false,
+        "externalMusicActive": true,
+        "muted": false,
+        "mode": "ambient",
+        "paused": false,
+        "disposed": false,
+        "unlocked": true,
+        "contextState": "running",
+        "needsUnlock": false,
+        "error": "",
+        "ambient": false,
+        "track": {
+          "trackId": "bgm-contest-light-01",
+          "playing": false,
+          "paused": true,
+          "muted": false,
+          "musicVolume": 0.45499999999999996,
+          "sfxVolume": 0,
+          "position": 3.8893424036281163,
+          "duration": 80,
+          "unlocked": true,
+          "activeVoices": 0,
+          "musicSources": 0,
+          "speed": 1,
+          "loop": false,
+          "lastError": null,
+          "audioRuntime": {
+            "state": "running",
+            "contextCreates": 1,
+            "unlockAttempts": 0,
+            "activeOwners": 2,
+            "owners": [
+              "city-ambience",
+              "city-bgm"
+            ],
+            "cacheBytes": 28224000,
+            "cacheEntries": 1,
+            "pendingDecodes": 0,
+            "lastError": null
+          },
+          "metrics": {
+            "requested": 0,
+            "played": 0,
+            "merged": 0,
+            "dropped": 0,
+            "failed": 0,
+            "peakVoices": 0,
+            "ducks": 0,
+            "passiveHealsSilent": 0,
+            "zoneRefreshSilent": 0,
+            "scheduledVoiceSeconds": 0,
+            "scheduledGainSquaredSeconds": 0,
+            "cacheBytes": 28224000,
+            "errors": 0,
+            "musicCache": 1,
+            "sfxCache": 0,
+            "routeCache": {
+              "hits": 0,
+              "misses": 0,
+              "size": 0,
+              "limit": 8192
+            },
+            "ducking": false
+          }
+        },
+        "metrics": {
+          "steps": 0,
+          "noiseStarts": 10,
+          "trackStarts": 1,
+          "rotations": 0,
+          "engineCreates": 1
+        }
+      },
+      "audioTrace": []
+    },
+    {
+      "label": "narrative-playing-later",
+      "geom": {
+        "viewport": [
+          390,
+          844
+        ],
+        "doc": [
+          390,
+          844
+        ],
+        "frame": 1
+      },
+      "location": {
+        "mapId": "academy-01",
+        "sceneId": null,
+        "x": 1064,
+        "y": 1880,
+        "direction": "right"
+      },
+      "story": 99,
+      "study": 100,
+      "skill": 0,
+      "fragments": {},
+      "tasks": {
+        "cdv-task-01A-1": {
+          "targetId": "01A-1",
+          "definitionRevision": 1,
+          "accepted": true,
+          "points": {
+            "q": {
+              "kind": "quiz",
+              "status": "completed"
+            },
+            "n": {
+              "kind": "narrative",
+              "status": "entered"
+            },
+            "c": {
+              "kind": "challenge",
+              "status": "available"
+            }
+          },
+          "items": {
+            "observation-sheet": {
+              "quantity": 1,
+              "acquired": 0,
+              "held": 0,
+              "delivered": 0
+            }
+          },
+          "completed": false,
+          "reported": false
+        }
+      },
+      "worldAudio": {
+        "selection": "auto",
+        "cityVisible": false,
+        "externalMusicActive": true,
+        "muted": false,
+        "mode": "ambient",
+        "paused": false,
+        "disposed": false,
+        "unlocked": true,
+        "contextState": "running",
+        "needsUnlock": false,
+        "error": "",
+        "ambient": false,
+        "track": {
+          "trackId": "bgm-contest-light-01",
+          "playing": false,
+          "paused": true,
+          "muted": false,
+          "musicVolume": 0.45499999999999996,
+          "sfxVolume": 0,
+          "position": 3.8893424036281163,
+          "duration": 80,
+          "unlocked": true,
+          "activeVoices": 0,
+          "musicSources": 0,
+          "speed": 1,
+          "loop": false,
+          "lastError": null,
+          "audioRuntime": {
+            "state": "running",
+            "contextCreates": 1,
+            "unlockAttempts": 0,
+            "activeOwners": 2,
+            "owners": [
+              "city-ambience",
+              "city-bgm"
+            ],
+            "cacheBytes": 28224000,
+            "cacheEntries": 1,
+            "pendingDecodes": 0,
+            "lastError": null
+          },
+          "metrics": {
+            "requested": 0,
+            "played": 0,
+            "merged": 0,
+            "dropped": 0,
+            "failed": 0,
+            "peakVoices": 0,
+            "ducks": 0,
+            "passiveHealsSilent": 0,
+            "zoneRefreshSilent": 0,
+            "scheduledVoiceSeconds": 0,
+            "scheduledGainSquaredSeconds": 0,
+            "cacheBytes": 28224000,
+            "errors": 0,
+            "musicCache": 1,
+            "sfxCache": 0,
+            "routeCache": {
+              "hits": 0,
+              "misses": 0,
+              "size": 0,
+              "limit": 8192
+            },
+            "ducking": false
+          }
+        },
+        "metrics": {
+          "steps": 0,
+          "noiseStarts": 10,
+          "trackStarts": 1,
+          "rotations": 0,
+          "engineCreates": 1
+        }
+      },
+      "audioTrace": []
+    },
+    {
+      "label": "05-narrative-author",
+      "geom": {
+        "viewport": [
+          390,
+          844
+        ],
+        "doc": [
+          390,
+          844
+        ],
+        "frame": 1
+      },
+      "location": {
+        "mapId": "academy-01",
+        "sceneId": null,
+        "x": 1064,
+        "y": 1880,
+        "direction": "right"
+      },
+      "story": 98,
+      "study": 100,
+      "skill": 0,
+      "fragments": {},
+      "tasks": {
+        "cdv-task-01A-1": {
+          "targetId": "01A-1",
+          "definitionRevision": 1,
+          "accepted": true,
+          "points": {
+            "q": {
+              "kind": "quiz",
+              "status": "completed"
+            },
+            "n": {
+              "kind": "narrative",
+              "status": "completed"
+            },
+            "c": {
+              "kind": "challenge",
+              "status": "available"
+            }
+          },
+          "items": {
+            "observation-sheet": {
+              "quantity": 1,
+              "acquired": 0,
+              "held": 0,
+              "delivered": 0
+            }
+          },
+          "completed": false,
+          "reported": false
+        }
+      },
+      "worldAudio": {
+        "selection": "auto",
+        "cityVisible": false,
+        "externalMusicActive": true,
+        "muted": false,
+        "mode": "ambient",
+        "paused": false,
+        "disposed": false,
+        "unlocked": true,
+        "contextState": "running",
+        "needsUnlock": false,
+        "error": "",
+        "ambient": false,
+        "track": {
+          "trackId": "bgm-contest-light-01",
+          "playing": false,
+          "paused": true,
+          "muted": false,
+          "musicVolume": 0.45499999999999996,
+          "sfxVolume": 0,
+          "position": 3.8893424036281163,
+          "duration": 80,
+          "unlocked": true,
+          "activeVoices": 0,
+          "musicSources": 0,
+          "speed": 1,
+          "loop": false,
+          "lastError": null,
+          "audioRuntime": {
+            "state": "running",
+            "contextCreates": 1,
+            "unlockAttempts": 0,
+            "activeOwners": 2,
+            "owners": [
+              "city-ambience",
+              "city-bgm"
+            ],
+            "cacheBytes": 28224000,
+            "cacheEntries": 1,
+            "pendingDecodes": 0,
+            "lastError": null
+          },
+          "metrics": {
+            "requested": 0,
+            "played": 0,
+            "merged": 0,
+            "dropped": 0,
+            "failed": 0,
+            "peakVoices": 0,
+            "ducks": 0,
+            "passiveHealsSilent": 0,
+            "zoneRefreshSilent": 0,
+            "scheduledVoiceSeconds": 0,
+            "scheduledGainSquaredSeconds": 0,
+            "cacheBytes": 28224000,
+            "errors": 0,
+            "musicCache": 1,
+            "sfxCache": 0,
+            "routeCache": {
+              "hits": 0,
+              "misses": 0,
+              "size": 0,
+              "limit": 8192
+            },
+            "ducking": false
+          }
+        },
+        "metrics": {
+          "steps": 0,
+          "noiseStarts": 10,
+          "trackStarts": 1,
+          "rotations": 0,
+          "engineCreates": 1
+        }
+      },
+      "audioTrace": []
+    },
+    {
+      "label": "narrative-return",
+      "geom": {
+        "viewport": [
+          390,
+          844
+        ],
+        "doc": [
+          390,
+          844
+        ],
+        "frame": 1
+      },
+      "location": {
+        "mapId": "academy-01",
+        "sceneId": null,
+        "x": 1064,
+        "y": 1880,
+        "direction": "right"
+      },
+      "story": 98,
+      "study": 100,
+      "skill": 0,
+      "fragments": {},
+      "tasks": {
+        "cdv-task-01A-1": {
+          "targetId": "01A-1",
+          "definitionRevision": 1,
+          "accepted": true,
+          "points": {
+            "q": {
+              "kind": "quiz",
+              "status": "completed"
+            },
+            "n": {
+              "kind": "narrative",
+              "status": "completed"
+            },
+            "c": {
+              "kind": "challenge",
+              "status": "available"
+            }
+          },
+          "items": {
+            "observation-sheet": {
+              "quantity": 1,
+              "acquired": 0,
+              "held": 0,
+              "delivered": 0
+            }
+          },
+          "completed": false,
+          "reported": false
+        }
+      },
+      "worldAudio": {
+        "selection": "auto",
+        "cityVisible": true,
+        "externalMusicActive": false,
+        "muted": false,
+        "mode": "ambient",
+        "paused": false,
+        "disposed": false,
+        "unlocked": true,
+        "contextState": "running",
+        "needsUnlock": false,
+        "error": "",
+        "ambient": true,
+        "track": {
+          "trackId": "bgm-contest-light-01",
+          "playing": true,
+          "paused": false,
+          "muted": false,
+          "musicVolume": 0.45499999999999996,
+          "sfxVolume": 0,
+          "position": 3.999637188208616,
+          "duration": 80,
+          "unlocked": true,
+          "activeVoices": 0,
+          "musicSources": 1,
+          "speed": 1,
+          "loop": false,
+          "lastError": null,
+          "audioRuntime": {
+            "state": "running",
+            "contextCreates": 1,
+            "unlockAttempts": 0,
+            "activeOwners": 2,
+            "owners": [
+              "city-ambience",
+              "city-bgm"
+            ],
+            "cacheBytes": 28224000,
+            "cacheEntries": 1,
+            "pendingDecodes": 0,
+            "lastError": null
+          },
+          "metrics": {
+            "requested": 0,
+            "played": 0,
+            "merged": 0,
+            "dropped": 0,
+            "failed": 0,
+            "peakVoices": 0,
+            "ducks": 0,
+            "passiveHealsSilent": 0,
+            "zoneRefreshSilent": 0,
+            "scheduledVoiceSeconds": 0,
+            "scheduledGainSquaredSeconds": 0,
+            "cacheBytes": 28224000,
+            "errors": 0,
+            "musicCache": 1,
+            "sfxCache": 0,
+            "routeCache": {
+              "hits": 0,
+              "misses": 0,
+              "size": 0,
+              "limit": 8192
+            },
+            "ducking": false
+          }
+        },
+        "metrics": {
+          "steps": 0,
+          "noiseStarts": 11,
+          "trackStarts": 1,
+          "rotations": 0,
+          "engineCreates": 1
+        }
+      },
+      "audioTrace": []
+    },
+    {
+      "label": "challenge-interaction-playing",
+      "geom": {
+        "viewport": [
+          390,
+          844
+        ],
+        "doc": [
+          390,
+          844
+        ],
+        "frame": 1
+      },
+      "location": {
+        "mapId": "academy-02",
+        "sceneId": null,
+        "x": 1696,
+        "y": 1856,
+        "direction": "right"
+      },
+      "story": 98,
+      "study": 100,
+      "skill": 0,
+      "fragments": {},
+      "tasks": {
+        "cdv-task-01A-1": {
+          "targetId": "01A-1",
+          "definitionRevision": 1,
+          "accepted": true,
+          "points": {
+            "q": {
+              "kind": "quiz",
+              "status": "completed"
+            },
+            "n": {
+              "kind": "narrative",
+              "status": "completed"
+            },
+            "c": {
+              "kind": "challenge",
+              "status": "entered"
+            }
+          },
+          "items": {
+            "observation-sheet": {
+              "quantity": 1,
+              "acquired": 1,
+              "held": 1,
+              "delivered": 0
+            }
+          },
+          "completed": false,
+          "reported": false
+        }
+      },
+      "worldAudio": {
+        "selection": "auto",
+        "cityVisible": false,
+        "externalMusicActive": true,
+        "muted": false,
+        "mode": "ambient",
+        "paused": false,
+        "disposed": false,
+        "unlocked": true,
+        "contextState": "running",
+        "needsUnlock": false,
+        "error": "",
+        "ambient": false,
+        "track": {
+          "trackId": "bgm-contest-light-01",
+          "playing": false,
+          "paused": true,
+          "muted": false,
+          "musicVolume": 0.45499999999999996,
+          "sfxVolume": 0,
+          "position": 6.629297052154193,
+          "duration": 80,
+          "unlocked": true,
+          "activeVoices": 0,
+          "musicSources": 0,
+          "speed": 1,
+          "loop": false,
+          "lastError": null,
+          "audioRuntime": {
+            "state": "running",
+            "contextCreates": 1,
+            "unlockAttempts": 0,
+            "activeOwners": 3,
+            "owners": [
+              "city-ambience",
+              "city-bgm",
+              "exploration-challenge"
+            ],
+            "cacheBytes": 28224000,
+            "cacheEntries": 1,
+            "pendingDecodes": 0,
+            "lastError": null
+          },
+          "metrics": {
+            "requested": 0,
+            "played": 0,
+            "merged": 0,
+            "dropped": 0,
+            "failed": 0,
+            "peakVoices": 0,
+            "ducks": 0,
+            "passiveHealsSilent": 0,
+            "zoneRefreshSilent": 0,
+            "scheduledVoiceSeconds": 0,
+            "scheduledGainSquaredSeconds": 0,
+            "cacheBytes": 28224000,
+            "errors": 0,
+            "musicCache": 1,
+            "sfxCache": 0,
+            "routeCache": {
+              "hits": 0,
+              "misses": 0,
+              "size": 0,
+              "limit": 8192
+            },
+            "ducking": false
+          }
+        },
+        "metrics": {
+          "steps": 0,
+          "noiseStarts": 16,
+          "trackStarts": 1,
+          "rotations": 0,
+          "engineCreates": 1
+        }
+      },
+      "audioTrace": [
+        {
+          "id": "sfx-ui-click-01",
+          "phase": "task-challenge",
+          "story": 98,
+          "begin": 34771.89999999106,
+          "returned": false,
+          "end": 34772.20000000298,
+          "status": {
+            "trackId": null,
+            "playing": false,
+            "paused": true,
+            "muted": false,
+            "musicVolume": 0.7,
+            "sfxVolume": 0.35,
+            "position": 0,
+            "duration": 0,
+            "unlocked": true,
+            "activeVoices": 0,
+            "musicSources": 0,
+            "speed": 1,
+            "loop": true,
+            "lastError": null,
+            "audioRuntime": {
+              "state": "running",
+              "contextCreates": 1,
+              "unlockAttempts": 0,
+              "activeOwners": 3,
+              "owners": [
+                "city-ambience",
+                "city-bgm",
+                "exploration-challenge"
+              ],
+              "cacheBytes": 28224000,
+              "cacheEntries": 1,
+              "pendingDecodes": 0,
+              "lastError": null
+            },
+            "metrics": {
+              "requested": 1,
+              "played": 0,
+              "merged": 0,
+              "dropped": 0,
+              "failed": 1,
+              "peakVoices": 0,
+              "ducks": 0,
+              "passiveHealsSilent": 0,
+              "zoneRefreshSilent": 0,
+              "scheduledVoiceSeconds": 0,
+              "scheduledGainSquaredSeconds": 0,
+              "cacheBytes": 0,
+              "errors": 0,
+              "musicCache": 0,
+              "sfxCache": 0,
+              "routeCache": {
+                "hits": 0,
+                "misses": 0,
+                "size": 0,
+                "limit": 8192
+              },
+              "ducking": false
+            }
+          }
+        },
+        {
+          "id": "sfx-ui-click-01",
+          "phase": "task-challenge",
+          "story": 98,
+          "begin": 35411.20000000298,
+          "returned": false,
+          "end": 35411.20000000298,
+          "status": {
+            "trackId": null,
+            "playing": false,
+            "paused": true,
+            "muted": false,
+            "musicVolume": 0.7,
+            "sfxVolume": 0.35,
+            "position": 0,
+            "duration": 0,
+            "unlocked": true,
+            "activeVoices": 0,
+            "musicSources": 0,
+            "speed": 1,
+            "loop": true,
+            "lastError": null,
+            "audioRuntime": {
+              "state": "running",
+              "contextCreates": 1,
+              "unlockAttempts": 0,
+              "activeOwners": 3,
+              "owners": [
+                "city-ambience",
+                "city-bgm",
+                "exploration-challenge"
+              ],
+              "cacheBytes": 28224000,
+              "cacheEntries": 1,
+              "pendingDecodes": 0,
+              "lastError": null
+            },
+            "metrics": {
+              "requested": 2,
+              "played": 0,
+              "merged": 0,
+              "dropped": 0,
+              "failed": 2,
+              "peakVoices": 0,
+              "ducks": 0,
+              "passiveHealsSilent": 0,
+              "zoneRefreshSilent": 0,
+              "scheduledVoiceSeconds": 0,
+              "scheduledGainSquaredSeconds": 0,
+              "cacheBytes": 0,
+              "errors": 0,
+              "musicCache": 0,
+              "sfxCache": 0,
+              "routeCache": {
+                "hits": 0,
+                "misses": 0,
+                "size": 0,
+                "limit": 8192
+              },
+              "ducking": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "label": "06-new-external-board-success",
+      "geom": {
+        "viewport": [
+          390,
+          844
+        ],
+        "doc": [
+          390,
+          844
+        ],
+        "frame": 1
+      },
+      "location": {
+        "mapId": "academy-02",
+        "sceneId": null,
+        "x": 1696,
+        "y": 1856,
+        "direction": "right"
+      },
+      "story": 97,
+      "study": 100,
+      "skill": 0,
+      "fragments": {},
+      "tasks": {
+        "cdv-task-01A-1": {
+          "targetId": "01A-1",
+          "definitionRevision": 1,
+          "accepted": true,
+          "points": {
+            "q": {
+              "kind": "quiz",
+              "status": "completed"
+            },
+            "n": {
+              "kind": "narrative",
+              "status": "completed"
+            },
+            "c": {
+              "kind": "challenge",
+              "status": "completed"
+            }
+          },
+          "items": {
+            "observation-sheet": {
+              "quantity": 1,
+              "acquired": 1,
+              "held": 1,
+              "delivered": 0
+            }
+          },
+          "completed": false,
+          "reported": false
+        }
+      },
+      "worldAudio": {
+        "selection": "auto",
+        "cityVisible": false,
+        "externalMusicActive": true,
+        "muted": false,
+        "mode": "ambient",
+        "paused": false,
+        "disposed": false,
+        "unlocked": true,
+        "contextState": "running",
+        "needsUnlock": false,
+        "error": "",
+        "ambient": false,
+        "track": {
+          "trackId": "bgm-contest-light-01",
+          "playing": false,
+          "paused": true,
+          "muted": false,
+          "musicVolume": 0.45499999999999996,
+          "sfxVolume": 0,
+          "position": 6.629297052154193,
+          "duration": 80,
+          "unlocked": true,
+          "activeVoices": 0,
+          "musicSources": 0,
+          "speed": 1,
+          "loop": false,
+          "lastError": null,
+          "audioRuntime": {
+            "state": "running",
+            "contextCreates": 1,
+            "unlockAttempts": 0,
+            "activeOwners": 2,
+            "owners": [
+              "city-ambience",
+              "city-bgm"
+            ],
+            "cacheBytes": 28224000,
+            "cacheEntries": 1,
+            "pendingDecodes": 0,
+            "lastError": null
+          },
+          "metrics": {
+            "requested": 0,
+            "played": 0,
+            "merged": 0,
+            "dropped": 0,
+            "failed": 0,
+            "peakVoices": 0,
+            "ducks": 0,
+            "passiveHealsSilent": 0,
+            "zoneRefreshSilent": 0,
+            "scheduledVoiceSeconds": 0,
+            "scheduledGainSquaredSeconds": 0,
+            "cacheBytes": 28224000,
+            "errors": 0,
+            "musicCache": 1,
+            "sfxCache": 0,
+            "routeCache": {
+              "hits": 0,
+              "misses": 0,
+              "size": 0,
+              "limit": 8192
+            },
+            "ducking": false
+          }
+        },
+        "metrics": {
+          "steps": 0,
+          "noiseStarts": 16,
+          "trackStarts": 1,
+          "rotations": 0,
+          "engineCreates": 1
+        }
+      },
+      "audioTrace": [
+        {
+          "id": "sfx-ui-click-01",
+          "phase": "task-challenge",
+          "story": 98,
+          "begin": 34771.89999999106,
+          "returned": false,
+          "end": 34772.20000000298,
+          "status": {
+            "trackId": null,
+            "playing": false,
+            "paused": true,
+            "muted": false,
+            "musicVolume": 0.7,
+            "sfxVolume": 0.35,
+            "position": 0,
+            "duration": 0,
+            "unlocked": true,
+            "activeVoices": 0,
+            "musicSources": 0,
+            "speed": 1,
+            "loop": true,
+            "lastError": null,
+            "audioRuntime": {
+              "state": "running",
+              "contextCreates": 1,
+              "unlockAttempts": 0,
+              "activeOwners": 3,
+              "owners": [
+                "city-ambience",
+                "city-bgm",
+                "exploration-challenge"
+              ],
+              "cacheBytes": 28224000,
+              "cacheEntries": 1,
+              "pendingDecodes": 0,
+              "lastError": null
+            },
+            "metrics": {
+              "requested": 1,
+              "played": 0,
+              "merged": 0,
+              "dropped": 0,
+              "failed": 1,
+              "peakVoices": 0,
+              "ducks": 0,
+              "passiveHealsSilent": 0,
+              "zoneRefreshSilent": 0,
+              "scheduledVoiceSeconds": 0,
+              "scheduledGainSquaredSeconds": 0,
+              "cacheBytes": 0,
+              "errors": 0,
+              "musicCache": 0,
+              "sfxCache": 0,
+              "routeCache": {
+                "hits": 0,
+                "misses": 0,
+                "size": 0,
+                "limit": 8192
+              },
+              "ducking": false
+            }
+          }
+        },
+        {
+          "id": "sfx-ui-click-01",
+          "phase": "task-challenge",
+          "story": 98,
+          "begin": 35411.20000000298,
+          "returned": false,
+          "end": 35411.20000000298,
+          "status": {
+            "trackId": null,
+            "playing": false,
+            "paused": true,
+            "muted": false,
+            "musicVolume": 0.7,
+            "sfxVolume": 0.35,
+            "position": 0,
+            "duration": 0,
+            "unlocked": true,
+            "activeVoices": 0,
+            "musicSources": 0,
+            "speed": 1,
+            "loop": true,
+            "lastError": null,
+            "audioRuntime": {
+              "state": "running",
+              "contextCreates": 1,
+              "unlockAttempts": 0,
+              "activeOwners": 3,
+              "owners": [
+                "city-ambience",
+                "city-bgm",
+                "exploration-challenge"
+              ],
+              "cacheBytes": 28224000,
+              "cacheEntries": 1,
+              "pendingDecodes": 0,
+              "lastError": null
+            },
+            "metrics": {
+              "requested": 2,
+              "played": 0,
+              "merged": 0,
+              "dropped": 0,
+              "failed": 2,
+              "peakVoices": 0,
+              "ducks": 0,
+              "passiveHealsSilent": 0,
+              "zoneRefreshSilent": 0,
+              "scheduledVoiceSeconds": 0,
+              "scheduledGainSquaredSeconds": 0,
+              "cacheBytes": 0,
+              "errors": 0,
+              "musicCache": 0,
+              "sfxCache": 0,
+              "routeCache": {
+                "hits": 0,
+                "misses": 0,
+                "size": 0,
+                "limit": 8192
+              },
+              "ducking": false
+            }
+          }
+        },
+        {
+          "id": "sfx-shared-success-01",
+          "phase": "task-challenge",
+          "story": 98,
+          "begin": 36186.70000000298,
+          "returned": false,
+          "end": 36187,
+          "status": {
+            "trackId": null,
+            "playing": false,
+            "paused": true,
+            "muted": false,
+            "musicVolume": 0.7,
+            "sfxVolume": 0.35,
+            "position": 0,
+            "duration": 0,
+            "unlocked": true,
+            "activeVoices": 0,
+            "musicSources": 0,
+            "speed": 1,
+            "loop": true,
+            "lastError": null,
+            "audioRuntime": {
+              "state": "running",
+              "contextCreates": 1,
+              "unlockAttempts": 0,
+              "activeOwners": 3,
+              "owners": [
+                "city-ambience",
+                "city-bgm",
+                "exploration-challenge"
+              ],
+              "cacheBytes": 28224000,
+              "cacheEntries": 1,
+              "pendingDecodes": 0,
+              "lastError": null
+            },
+            "metrics": {
+              "requested": 4,
+              "played": 0,
+              "merged": 0,
+              "dropped": 0,
+              "failed": 4,
+              "peakVoices": 0,
+              "ducks": 0,
+              "passiveHealsSilent": 0,
+              "zoneRefreshSilent": 0,
+              "scheduledVoiceSeconds": 0,
+              "scheduledGainSquaredSeconds": 0,
+              "cacheBytes": 0,
+              "errors": 0,
+              "musicCache": 0,
+              "sfxCache": 0,
+              "routeCache": {
+                "hits": 0,
+                "misses": 0,
+                "size": 0,
+                "limit": 8192
+              },
+              "ducking": false
+            }
+          }
+        },
+        {
+          "id": "sfx-ui-click-01",
+          "phase": "task-challenge",
+          "story": 98,
+          "begin": 36186.89999999106,
+          "returned": false,
+          "end": 36187,
+          "status": {
+            "trackId": null,
+            "playing": false,
+            "paused": true,
+            "muted": false,
+            "musicVolume": 0.7,
+            "sfxVolume": 0.35,
+            "position": 0,
+            "duration": 0,
+            "unlocked": true,
+            "activeVoices": 0,
+            "musicSources": 0,
+            "speed": 1,
+            "loop": true,
+            "lastError": null,
+            "audioRuntime": {
+              "state": "running",
+              "contextCreates": 1,
+              "unlockAttempts": 0,
+              "activeOwners": 3,
+              "owners": [
+                "city-ambience",
+                "city-bgm",
+                "exploration-challenge"
+              ],
+              "cacheBytes": 28224000,
+              "cacheEntries": 1,
+              "pendingDecodes": 0,
+              "lastError": null
+            },
+            "metrics": {
+              "requested": 4,
+              "played": 0,
+              "merged": 0,
+              "dropped": 0,
+              "failed": 4,
+              "peakVoices": 0,
+              "ducks": 0,
+              "passiveHealsSilent": 0,
+              "zoneRefreshSilent": 0,
+              "scheduledVoiceSeconds": 0,
+              "scheduledGainSquaredSeconds": 0,
+              "cacheBytes": 0,
+              "errors": 0,
+              "musicCache": 0,
+              "sfxCache": 0,
+              "routeCache": {
+                "hits": 0,
+                "misses": 0,
+                "size": 0,
+                "limit": 8192
+              },
+              "ducking": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "label": "challenge-result-tail-350ms",
+      "geom": {
+        "viewport": [
+          390,
+          844
+        ],
+        "doc": [
+          390,
+          844
+        ],
+        "frame": 1
+      },
+      "location": {
+        "mapId": "academy-02",
+        "sceneId": null,
+        "x": 1696,
+        "y": 1856,
+        "direction": "right"
+      },
+      "story": 97,
+      "study": 100,
+      "skill": 0,
+      "fragments": {},
+      "tasks": {
+        "cdv-task-01A-1": {
+          "targetId": "01A-1",
+          "definitionRevision": 1,
+          "accepted": true,
+          "points": {
+            "q": {
+              "kind": "quiz",
+              "status": "completed"
+            },
+            "n": {
+              "kind": "narrative",
+              "status": "completed"
+            },
+            "c": {
+              "kind": "challenge",
+              "status": "completed"
+            }
+          },
+          "items": {
+            "observation-sheet": {
+              "quantity": 1,
+              "acquired": 1,
+              "held": 1,
+              "delivered": 0
+            }
+          },
+          "completed": false,
+          "reported": false
+        }
+      },
+      "worldAudio": {
+        "selection": "auto",
+        "cityVisible": false,
+        "externalMusicActive": true,
+        "muted": false,
+        "mode": "ambient",
+        "paused": false,
+        "disposed": false,
+        "unlocked": true,
+        "contextState": "running",
+        "needsUnlock": false,
+        "error": "",
+        "ambient": false,
+        "track": {
+          "trackId": "bgm-contest-light-01",
+          "playing": false,
+          "paused": true,
+          "muted": false,
+          "musicVolume": 0.45499999999999996,
+          "sfxVolume": 0,
+          "position": 6.629297052154193,
+          "duration": 80,
+          "unlocked": true,
+          "activeVoices": 0,
+          "musicSources": 0,
+          "speed": 1,
+          "loop": false,
+          "lastError": null,
+          "audioRuntime": {
+            "state": "running",
+            "contextCreates": 1,
+            "unlockAttempts": 0,
+            "activeOwners": 2,
+            "owners": [
+              "city-ambience",
+              "city-bgm"
+            ],
+            "cacheBytes": 28224000,
+            "cacheEntries": 1,
+            "pendingDecodes": 0,
+            "lastError": null
+          },
+          "metrics": {
+            "requested": 0,
+            "played": 0,
+            "merged": 0,
+            "dropped": 0,
+            "failed": 0,
+            "peakVoices": 0,
+            "ducks": 0,
+            "passiveHealsSilent": 0,
+            "zoneRefreshSilent": 0,
+            "scheduledVoiceSeconds": 0,
+            "scheduledGainSquaredSeconds": 0,
+            "cacheBytes": 28224000,
+            "errors": 0,
+            "musicCache": 1,
+            "sfxCache": 0,
+            "routeCache": {
+              "hits": 0,
+              "misses": 0,
+              "size": 0,
+              "limit": 8192
+            },
+            "ducking": false
+          }
+        },
+        "metrics": {
+          "steps": 0,
+          "noiseStarts": 16,
+          "trackStarts": 1,
+          "rotations": 0,
+          "engineCreates": 1
+        }
+      },
+      "audioTrace": [
+        {
+          "id": "sfx-ui-click-01",
+          "phase": "task-challenge",
+          "story": 98,
+          "begin": 34771.89999999106,
+          "returned": false,
+          "end": 34772.20000000298,
+          "status": {
+            "trackId": null,
+            "playing": false,
+            "paused": true,
+            "muted": false,
+            "musicVolume": 0.7,
+            "sfxVolume": 0.35,
+            "position": 0,
+            "duration": 0,
+            "unlocked": true,
+            "activeVoices": 0,
+            "musicSources": 0,
+            "speed": 1,
+            "loop": true,
+            "lastError": null,
+            "audioRuntime": {
+              "state": "running",
+              "contextCreates": 1,
+              "unlockAttempts": 0,
+              "activeOwners": 3,
+              "owners": [
+                "city-ambience",
+                "city-bgm",
+                "exploration-challenge"
+              ],
+              "cacheBytes": 28224000,
+              "cacheEntries": 1,
+              "pendingDecodes": 0,
+              "lastError": null
+            },
+            "metrics": {
+              "requested": 1,
+              "played": 0,
+              "merged": 0,
+              "dropped": 0,
+              "failed": 1,
+              "peakVoices": 0,
+              "ducks": 0,
+              "passiveHealsSilent": 0,
+              "zoneRefreshSilent": 0,
+              "scheduledVoiceSeconds": 0,
+              "scheduledGainSquaredSeconds": 0,
+              "cacheBytes": 0,
+              "errors": 0,
+              "musicCache": 0,
+              "sfxCache": 0,
+              "routeCache": {
+                "hits": 0,
+                "misses": 0,
+                "size": 0,
+                "limit": 8192
+              },
+              "ducking": false
+            }
+          }
+        },
+        {
+          "id": "sfx-ui-click-01",
+          "phase": "task-challenge",
+          "story": 98,
+          "begin": 35411.20000000298,
+          "returned": false,
+          "end": 35411.20000000298,
+          "status": {
+            "trackId": null,
+            "playing": false,
+            "paused": true,
+            "muted": false,
+            "musicVolume": 0.7,
+            "sfxVolume": 0.35,
+            "position": 0,
+            "duration": 0,
+            "unlocked": true,
+            "activeVoices": 0,
+            "musicSources": 0,
+            "speed": 1,
+            "loop": true,
+            "lastError": null,
+            "audioRuntime": {
+              "state": "running",
+              "contextCreates": 1,
+              "unlockAttempts": 0,
+              "activeOwners": 3,
+              "owners": [
+                "city-ambience",
+                "city-bgm",
+                "exploration-challenge"
+              ],
+              "cacheBytes": 28224000,
+              "cacheEntries": 1,
+              "pendingDecodes": 0,
+              "lastError": null
+            },
+            "metrics": {
+              "requested": 2,
+              "played": 0,
+              "merged": 0,
+              "dropped": 0,
+              "failed": 2,
+              "peakVoices": 0,
+              "ducks": 0,
+              "passiveHealsSilent": 0,
+              "zoneRefreshSilent": 0,
+              "scheduledVoiceSeconds": 0,
+              "scheduledGainSquaredSeconds": 0,
+              "cacheBytes": 0,
+              "errors": 0,
+              "musicCache": 0,
+              "sfxCache": 0,
+              "routeCache": {
+                "hits": 0,
+                "misses": 0,
+                "size": 0,
+                "limit": 8192
+              },
+              "ducking": false
+            }
+          }
+        },
+        {
+          "id": "sfx-shared-success-01",
+          "phase": "task-challenge",
+          "story": 98,
+          "begin": 36186.70000000298,
+          "returned": false,
+          "end": 36187,
+          "status": {
+            "trackId": null,
+            "playing": false,
+            "paused": true,
+            "muted": false,
+            "musicVolume": 0.7,
+            "sfxVolume": 0.35,
+            "position": 0,
+            "duration": 0,
+            "unlocked": true,
+            "activeVoices": 0,
+            "musicSources": 0,
+            "speed": 1,
+            "loop": true,
+            "lastError": null,
+            "audioRuntime": {
+              "state": "running",
+              "contextCreates": 1,
+              "unlockAttempts": 0,
+              "activeOwners": 3,
+              "owners": [
+                "city-ambience",
+                "city-bgm",
+                "exploration-challenge"
+              ],
+              "cacheBytes": 28224000,
+              "cacheEntries": 1,
+              "pendingDecodes": 0,
+              "lastError": null
+            },
+            "metrics": {
+              "requested": 4,
+              "played": 0,
+              "merged": 0,
+              "dropped": 0,
+              "failed": 4,
+              "peakVoices": 0,
+              "ducks": 0,
+              "passiveHealsSilent": 0,
+              "zoneRefreshSilent": 0,
+              "scheduledVoiceSeconds": 0,
+              "scheduledGainSquaredSeconds": 0,
+              "cacheBytes": 0,
+              "errors": 0,
+              "musicCache": 0,
+              "sfxCache": 0,
+              "routeCache": {
+                "hits": 0,
+                "misses": 0,
+                "size": 0,
+                "limit": 8192
+              },
+              "ducking": false
+            }
+          }
+        },
+        {
+          "id": "sfx-ui-click-01",
+          "phase": "task-challenge",
+          "story": 98,
+          "begin": 36186.89999999106,
+          "returned": false,
+          "end": 36187,
+          "status": {
+            "trackId": null,
+            "playing": false,
+            "paused": true,
+            "muted": false,
+            "musicVolume": 0.7,
+            "sfxVolume": 0.35,
+            "position": 0,
+            "duration": 0,
+            "unlocked": true,
+            "activeVoices": 0,
+            "musicSources": 0,
+            "speed": 1,
+            "loop": true,
+            "lastError": null,
+            "audioRuntime": {
+              "state": "running",
+              "contextCreates": 1,
+              "unlockAttempts": 0,
+              "activeOwners": 3,
+              "owners": [
+                "city-ambience",
+                "city-bgm",
+                "exploration-challenge"
+              ],
+              "cacheBytes": 28224000,
+              "cacheEntries": 1,
+              "pendingDecodes": 0,
+              "lastError": null
+            },
+            "metrics": {
+              "requested": 4,
+              "played": 0,
+              "merged": 0,
+              "dropped": 0,
+              "failed": 4,
+              "peakVoices": 0,
+              "ducks": 0,
+              "passiveHealsSilent": 0,
+              "zoneRefreshSilent": 0,
+              "scheduledVoiceSeconds": 0,
+              "scheduledGainSquaredSeconds": 0,
+              "cacheBytes": 0,
+              "errors": 0,
+              "musicCache": 0,
+              "sfxCache": 0,
+              "routeCache": {
+                "hits": 0,
+                "misses": 0,
+                "size": 0,
+                "limit": 8192
+              },
+              "ducking": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "label": "challenge-result-tail-complete",
+      "geom": {
+        "viewport": [
+          390,
+          844
+        ],
+        "doc": [
+          390,
+          844
+        ],
+        "frame": 1
+      },
+      "location": {
+        "mapId": "academy-02",
+        "sceneId": null,
+        "x": 1696,
+        "y": 1856,
+        "direction": "right"
+      },
+      "story": 97,
+      "study": 100,
+      "skill": 0,
+      "fragments": {},
+      "tasks": {
+        "cdv-task-01A-1": {
+          "targetId": "01A-1",
+          "definitionRevision": 1,
+          "accepted": true,
+          "points": {
+            "q": {
+              "kind": "quiz",
+              "status": "completed"
+            },
+            "n": {
+              "kind": "narrative",
+              "status": "completed"
+            },
+            "c": {
+              "kind": "challenge",
+              "status": "completed"
+            }
+          },
+          "items": {
+            "observation-sheet": {
+              "quantity": 1,
+              "acquired": 1,
+              "held": 1,
+              "delivered": 0
+            }
+          },
+          "completed": false,
+          "reported": false
+        }
+      },
+      "worldAudio": {
+        "selection": "auto",
+        "cityVisible": false,
+        "externalMusicActive": true,
+        "muted": false,
+        "mode": "ambient",
+        "paused": false,
+        "disposed": false,
+        "unlocked": true,
+        "contextState": "running",
+        "needsUnlock": false,
+        "error": "",
+        "ambient": false,
+        "track": {
+          "trackId": "bgm-contest-light-01",
+          "playing": false,
+          "paused": true,
+          "muted": false,
+          "musicVolume": 0.45499999999999996,
+          "sfxVolume": 0,
+          "position": 6.629297052154193,
+          "duration": 80,
+          "unlocked": true,
+          "activeVoices": 0,
+          "musicSources": 0,
+          "speed": 1,
+          "loop": false,
+          "lastError": null,
+          "audioRuntime": {
+            "state": "running",
+            "contextCreates": 1,
+            "unlockAttempts": 0,
+            "activeOwners": 2,
+            "owners": [
+              "city-ambience",
+              "city-bgm"
+            ],
+            "cacheBytes": 28224000,
+            "cacheEntries": 1,
+            "pendingDecodes": 0,
+            "lastError": null
+          },
+          "metrics": {
+            "requested": 0,
+            "played": 0,
+            "merged": 0,
+            "dropped": 0,
+            "failed": 0,
+            "peakVoices": 0,
+            "ducks": 0,
+            "passiveHealsSilent": 0,
+            "zoneRefreshSilent": 0,
+            "scheduledVoiceSeconds": 0,
+            "scheduledGainSquaredSeconds": 0,
+            "cacheBytes": 28224000,
+            "errors": 0,
+            "musicCache": 1,
+            "sfxCache": 0,
+            "routeCache": {
+              "hits": 0,
+              "misses": 0,
+              "size": 0,
+              "limit": 8192
+            },
+            "ducking": false
+          }
+        },
+        "metrics": {
+          "steps": 0,
+          "noiseStarts": 16,
+          "trackStarts": 1,
+          "rotations": 0,
+          "engineCreates": 1
+        }
+      },
+      "audioTrace": [
+        {
+          "id": "sfx-ui-click-01",
+          "phase": "task-challenge",
+          "story": 98,
+          "begin": 34771.89999999106,
+          "returned": false,
+          "end": 34772.20000000298,
+          "status": {
+            "trackId": null,
+            "playing": false,
+            "paused": true,
+            "muted": false,
+            "musicVolume": 0.7,
+            "sfxVolume": 0.35,
+            "position": 0,
+            "duration": 0,
+            "unlocked": true,
+            "activeVoices": 0,
+            "musicSources": 0,
+            "speed": 1,
+            "loop": true,
+            "lastError": null,
+            "audioRuntime": {
+              "state": "running",
+              "contextCreates": 1,
+              "unlockAttempts": 0,
+              "activeOwners": 3,
+              "owners": [
+                "city-ambience",
+                "city-bgm",
+                "exploration-challenge"
+              ],
+              "cacheBytes": 28224000,
+              "cacheEntries": 1,
+              "pendingDecodes": 0,
+              "lastError": null
+            },
+            "metrics": {
+              "requested": 1,
+              "played": 0,
+              "merged": 0,
+              "dropped": 0,
+              "failed": 1,
+              "peakVoices": 0,
+              "ducks": 0,
+              "passiveHealsSilent": 0,
+              "zoneRefreshSilent": 0,
+              "scheduledVoiceSeconds": 0,
+              "scheduledGainSquaredSeconds": 0,
+              "cacheBytes": 0,
+              "errors": 0,
+              "musicCache": 0,
+              "sfxCache": 0,
+              "routeCache": {
+                "hits": 0,
+                "misses": 0,
+                "size": 0,
+                "limit": 8192
+              },
+              "ducking": false
+            }
+          }
+        },
+        {
+          "id": "sfx-ui-click-01",
+          "phase": "task-challenge",
+          "story": 98,
+          "begin": 35411.20000000298,
+          "returned": false,
+          "end": 35411.20000000298,
+          "status": {
+            "trackId": null,
+            "playing": false,
+            "paused": true,
+            "muted": false,
+            "musicVolume": 0.7,
+            "sfxVolume": 0.35,
+            "position": 0,
+            "duration": 0,
+            "unlocked": true,
+            "activeVoices": 0,
+            "musicSources": 0,
+            "speed": 1,
+            "loop": true,
+            "lastError": null,
+            "audioRuntime": {
+              "state": "running",
+              "contextCreates": 1,
+              "unlockAttempts": 0,
+              "activeOwners": 3,
+              "owners": [
+                "city-ambience",
+                "city-bgm",
+                "exploration-challenge"
+              ],
+              "cacheBytes": 28224000,
+              "cacheEntries": 1,
+              "pendingDecodes": 0,
+              "lastError": null
+            },
+            "metrics": {
+              "requested": 2,
+              "played": 0,
+              "merged": 0,
+              "dropped": 0,
+              "failed": 2,
+              "peakVoices": 0,
+              "ducks": 0,
+              "passiveHealsSilent": 0,
+              "zoneRefreshSilent": 0,
+              "scheduledVoiceSeconds": 0,
+              "scheduledGainSquaredSeconds": 0,
+              "cacheBytes": 0,
+              "errors": 0,
+              "musicCache": 0,
+              "sfxCache": 0,
+              "routeCache": {
+                "hits": 0,
+                "misses": 0,
+                "size": 0,
+                "limit": 8192
+              },
+              "ducking": false
+            }
+          }
+        },
+        {
+          "id": "sfx-shared-success-01",
+          "phase": "task-challenge",
+          "story": 98,
+          "begin": 36186.70000000298,
+          "returned": false,
+          "end": 36187,
+          "status": {
+            "trackId": null,
+            "playing": false,
+            "paused": true,
+            "muted": false,
+            "musicVolume": 0.7,
+            "sfxVolume": 0.35,
+            "position": 0,
+            "duration": 0,
+            "unlocked": true,
+            "activeVoices": 0,
+            "musicSources": 0,
+            "speed": 1,
+            "loop": true,
+            "lastError": null,
+            "audioRuntime": {
+              "state": "running",
+              "contextCreates": 1,
+              "unlockAttempts": 0,
+              "activeOwners": 3,
+              "owners": [
+                "city-ambience",
+                "city-bgm",
+                "exploration-challenge"
+              ],
+              "cacheBytes": 28224000,
+              "cacheEntries": 1,
+              "pendingDecodes": 0,
+              "lastError": null
+            },
+            "metrics": {
+              "requested": 4,
+              "played": 0,
+              "merged": 0,
+              "dropped": 0,
+              "failed": 4,
+              "peakVoices": 0,
+              "ducks": 0,
+              "passiveHealsSilent": 0,
+              "zoneRefreshSilent": 0,
+              "scheduledVoiceSeconds": 0,
+              "scheduledGainSquaredSeconds": 0,
+              "cacheBytes": 0,
+              "errors": 0,
+              "musicCache": 0,
+              "sfxCache": 0,
+              "routeCache": {
+                "hits": 0,
+                "misses": 0,
+                "size": 0,
+                "limit": 8192
+              },
+              "ducking": false
+            }
+          }
+        },
+        {
+          "id": "sfx-ui-click-01",
+          "phase": "task-challenge",
+          "story": 98,
+          "begin": 36186.89999999106,
+          "returned": false,
+          "end": 36187,
+          "status": {
+            "trackId": null,
+            "playing": false,
+            "paused": true,
+            "muted": false,
+            "musicVolume": 0.7,
+            "sfxVolume": 0.35,
+            "position": 0,
+            "duration": 0,
+            "unlocked": true,
+            "activeVoices": 0,
+            "musicSources": 0,
+            "speed": 1,
+            "loop": true,
+            "lastError": null,
+            "audioRuntime": {
+              "state": "running",
+              "contextCreates": 1,
+              "unlockAttempts": 0,
+              "activeOwners": 3,
+              "owners": [
+                "city-ambience",
+                "city-bgm",
+                "exploration-challenge"
+              ],
+              "cacheBytes": 28224000,
+              "cacheEntries": 1,
+              "pendingDecodes": 0,
+              "lastError": null
+            },
+            "metrics": {
+              "requested": 4,
+              "played": 0,
+              "merged": 0,
+              "dropped": 0,
+              "failed": 4,
+              "peakVoices": 0,
+              "ducks": 0,
+              "passiveHealsSilent": 0,
+              "zoneRefreshSilent": 0,
+              "scheduledVoiceSeconds": 0,
+              "scheduledGainSquaredSeconds": 0,
+              "cacheBytes": 0,
+              "errors": 0,
+              "musicCache": 0,
+              "sfxCache": 0,
+              "routeCache": {
+                "hits": 0,
+                "misses": 0,
+                "size": 0,
+                "limit": 8192
+              },
+              "ducking": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "label": "challenge-return",
+      "geom": {
+        "viewport": [
+          390,
+          844
+        ],
+        "doc": [
+          390,
+          844
+        ],
+        "frame": 1
+      },
+      "location": {
+        "mapId": "academy-02",
+        "sceneId": null,
+        "x": 1696,
+        "y": 1856,
+        "direction": "right"
+      },
+      "story": 97,
+      "study": 100,
+      "skill": 0,
+      "fragments": {},
+      "tasks": {
+        "cdv-task-01A-1": {
+          "targetId": "01A-1",
+          "definitionRevision": 1,
+          "accepted": true,
+          "points": {
+            "q": {
+              "kind": "quiz",
+              "status": "completed"
+            },
+            "n": {
+              "kind": "narrative",
+              "status": "completed"
+            },
+            "c": {
+              "kind": "challenge",
+              "status": "completed"
+            }
+          },
+          "items": {
+            "observation-sheet": {
+              "quantity": 1,
+              "acquired": 1,
+              "held": 1,
+              "delivered": 0
+            }
+          },
+          "completed": false,
+          "reported": false
+        }
+      },
+      "worldAudio": {
+        "selection": "auto",
+        "cityVisible": true,
+        "externalMusicActive": false,
+        "muted": false,
+        "mode": "ambient",
+        "paused": false,
+        "disposed": false,
+        "unlocked": true,
+        "contextState": "running",
+        "needsUnlock": false,
+        "error": "",
+        "ambient": true,
+        "track": {
+          "trackId": "bgm-contest-light-01",
+          "playing": true,
+          "paused": false,
+          "muted": false,
+          "musicVolume": 0.45499999999999996,
+          "sfxVolume": 0,
+          "position": 6.890521541950111,
+          "duration": 80,
+          "unlocked": true,
+          "activeVoices": 0,
+          "musicSources": 1,
+          "speed": 1,
+          "loop": false,
+          "lastError": null,
+          "audioRuntime": {
+            "state": "running",
+            "contextCreates": 1,
+            "unlockAttempts": 0,
+            "activeOwners": 2,
+            "owners": [
+              "city-ambience",
+              "city-bgm"
+            ],
+            "cacheBytes": 28224000,
+            "cacheEntries": 1,
+            "pendingDecodes": 0,
+            "lastError": null
+          },
+          "metrics": {
+            "requested": 0,
+            "played": 0,
+            "merged": 0,
+            "dropped": 0,
+            "failed": 0,
+            "peakVoices": 0,
+            "ducks": 0,
+            "passiveHealsSilent": 0,
+            "zoneRefreshSilent": 0,
+            "scheduledVoiceSeconds": 0,
+            "scheduledGainSquaredSeconds": 0,
+            "cacheBytes": 28224000,
+            "errors": 0,
+            "musicCache": 1,
+            "sfxCache": 0,
+            "routeCache": {
+              "hits": 0,
+              "misses": 0,
+              "size": 0,
+              "limit": 8192
+            },
+            "ducking": false
+          }
+        },
+        "metrics": {
+          "steps": 0,
+          "noiseStarts": 17,
+          "trackStarts": 1,
+          "rotations": 0,
+          "engineCreates": 1
+        }
+      },
+      "audioTrace": [
+        {
+          "id": "sfx-ui-click-01",
+          "phase": "task-challenge",
+          "story": 98,
+          "begin": 34771.89999999106,
+          "returned": false,
+          "end": 34772.20000000298,
+          "status": {
+            "trackId": null,
+            "playing": false,
+            "paused": true,
+            "muted": false,
+            "musicVolume": 0.7,
+            "sfxVolume": 0.35,
+            "position": 0,
+            "duration": 0,
+            "unlocked": true,
+            "activeVoices": 0,
+            "musicSources": 0,
+            "speed": 1,
+            "loop": true,
+            "lastError": null,
+            "audioRuntime": {
+              "state": "running",
+              "contextCreates": 1,
+              "unlockAttempts": 0,
+              "activeOwners": 3,
+              "owners": [
+                "city-ambience",
+                "city-bgm",
+                "exploration-challenge"
+              ],
+              "cacheBytes": 28224000,
+              "cacheEntries": 1,
+              "pendingDecodes": 0,
+              "lastError": null
+            },
+            "metrics": {
+              "requested": 1,
+              "played": 0,
+              "merged": 0,
+              "dropped": 0,
+              "failed": 1,
+              "peakVoices": 0,
+              "ducks": 0,
+              "passiveHealsSilent": 0,
+              "zoneRefreshSilent": 0,
+              "scheduledVoiceSeconds": 0,
+              "scheduledGainSquaredSeconds": 0,
+              "cacheBytes": 0,
+              "errors": 0,
+              "musicCache": 0,
+              "sfxCache": 0,
+              "routeCache": {
+                "hits": 0,
+                "misses": 0,
+                "size": 0,
+                "limit": 8192
+              },
+              "ducking": false
+            }
+          }
+        },
+        {
+          "id": "sfx-ui-click-01",
+          "phase": "task-challenge",
+          "story": 98,
+          "begin": 35411.20000000298,
+          "returned": false,
+          "end": 35411.20000000298,
+          "status": {
+            "trackId": null,
+            "playing": false,
+            "paused": true,
+            "muted": false,
+            "musicVolume": 0.7,
+            "sfxVolume": 0.35,
+            "position": 0,
+            "duration": 0,
+            "unlocked": true,
+            "activeVoices": 0,
+            "musicSources": 0,
+            "speed": 1,
+            "loop": true,
+            "lastError": null,
+            "audioRuntime": {
+              "state": "running",
+              "contextCreates": 1,
+              "unlockAttempts": 0,
+              "activeOwners": 3,
+              "owners": [
+                "city-ambience",
+                "city-bgm",
+                "exploration-challenge"
+              ],
+              "cacheBytes": 28224000,
+              "cacheEntries": 1,
+              "pendingDecodes": 0,
+              "lastError": null
+            },
+            "metrics": {
+              "requested": 2,
+              "played": 0,
+              "merged": 0,
+              "dropped": 0,
+              "failed": 2,
+              "peakVoices": 0,
+              "ducks": 0,
+              "passiveHealsSilent": 0,
+              "zoneRefreshSilent": 0,
+              "scheduledVoiceSeconds": 0,
+              "scheduledGainSquaredSeconds": 0,
+              "cacheBytes": 0,
+              "errors": 0,
+              "musicCache": 0,
+              "sfxCache": 0,
+              "routeCache": {
+                "hits": 0,
+                "misses": 0,
+                "size": 0,
+                "limit": 8192
+              },
+              "ducking": false
+            }
+          }
+        },
+        {
+          "id": "sfx-shared-success-01",
+          "phase": "task-challenge",
+          "story": 98,
+          "begin": 36186.70000000298,
+          "returned": false,
+          "end": 36187,
+          "status": {
+            "trackId": null,
+            "playing": false,
+            "paused": true,
+            "muted": false,
+            "musicVolume": 0.7,
+            "sfxVolume": 0.35,
+            "position": 0,
+            "duration": 0,
+            "unlocked": true,
+            "activeVoices": 0,
+            "musicSources": 0,
+            "speed": 1,
+            "loop": true,
+            "lastError": null,
+            "audioRuntime": {
+              "state": "running",
+              "contextCreates": 1,
+              "unlockAttempts": 0,
+              "activeOwners": 3,
+              "owners": [
+                "city-ambience",
+                "city-bgm",
+                "exploration-challenge"
+              ],
+              "cacheBytes": 28224000,
+              "cacheEntries": 1,
+              "pendingDecodes": 0,
+              "lastError": null
+            },
+            "metrics": {
+              "requested": 4,
+              "played": 0,
+              "merged": 0,
+              "dropped": 0,
+              "failed": 4,
+              "peakVoices": 0,
+              "ducks": 0,
+              "passiveHealsSilent": 0,
+              "zoneRefreshSilent": 0,
+              "scheduledVoiceSeconds": 0,
+              "scheduledGainSquaredSeconds": 0,
+              "cacheBytes": 0,
+              "errors": 0,
+              "musicCache": 0,
+              "sfxCache": 0,
+              "routeCache": {
+                "hits": 0,
+                "misses": 0,
+                "size": 0,
+                "limit": 8192
+              },
+              "ducking": false
+            }
+          }
+        },
+        {
+          "id": "sfx-ui-click-01",
+          "phase": "task-challenge",
+          "story": 98,
+          "begin": 36186.89999999106,
+          "returned": false,
+          "end": 36187,
+          "status": {
+            "trackId": null,
+            "playing": false,
+            "paused": true,
+            "muted": false,
+            "musicVolume": 0.7,
+            "sfxVolume": 0.35,
+            "position": 0,
+            "duration": 0,
+            "unlocked": true,
+            "activeVoices": 0,
+            "musicSources": 0,
+            "speed": 1,
+            "loop": true,
+            "lastError": null,
+            "audioRuntime": {
+              "state": "running",
+              "contextCreates": 1,
+              "unlockAttempts": 0,
+              "activeOwners": 3,
+              "owners": [
+                "city-ambience",
+                "city-bgm",
+                "exploration-challenge"
+              ],
+              "cacheBytes": 28224000,
+              "cacheEntries": 1,
+              "pendingDecodes": 0,
+              "lastError": null
+            },
+            "metrics": {
+              "requested": 4,
+              "played": 0,
+              "merged": 0,
+              "dropped": 0,
+              "failed": 4,
+              "peakVoices": 0,
+              "ducks": 0,
+              "passiveHealsSilent": 0,
+              "zoneRefreshSilent": 0,
+              "scheduledVoiceSeconds": 0,
+              "scheduledGainSquaredSeconds": 0,
+              "cacheBytes": 0,
+              "errors": 0,
+              "musicCache": 0,
+              "sfxCache": 0,
+              "routeCache": {
+                "hits": 0,
+                "misses": 0,
+                "size": 0,
+                "limit": 8192
+              },
+              "ducking": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "label": "07-legal-skill-acquisition",
+      "geom": {
+        "viewport": [
+          390,
+          844
+        ],
+        "doc": [
+          390,
+          844
+        ],
+        "frame": 1
+      },
+      "location": {
+        "mapId": "academy-01",
+        "sceneId": null,
+        "x": 1064,
+        "y": 1880,
+        "direction": "right"
+      },
+      "story": 97,
+      "study": 100,
+      "skill": 1,
+      "fragments": {},
+      "tasks": {
+        "cdv-task-01A-1": {
+          "targetId": "01A-1",
+          "definitionRevision": 1,
+          "accepted": true,
+          "points": {
+            "q": {
+              "kind": "quiz",
+              "status": "completed"
+            },
+            "n": {
+              "kind": "narrative",
+              "status": "completed"
+            },
+            "c": {
+              "kind": "challenge",
+              "status": "completed"
+            }
+          },
+          "items": {
+            "observation-sheet": {
+              "quantity": 1,
+              "acquired": 1,
+              "held": 0,
+              "delivered": 1
+            }
+          },
+          "completed": true,
+          "reported": true,
+          "completionReceipt": {
+            "taskId": "cdv-task-01A-1",
+            "targetId": "01A-1",
+            "completedPointIds": [
+              "q",
+              "n",
+              "c"
+            ]
+          }
+        }
+      },
+      "worldAudio": {
+        "selection": "auto",
+        "cityVisible": false,
+        "externalMusicActive": false,
+        "muted": false,
+        "mode": "ambient",
+        "paused": false,
+        "disposed": false,
+        "unlocked": true,
+        "contextState": "running",
+        "needsUnlock": false,
+        "error": "",
+        "ambient": false,
+        "track": {
+          "trackId": "bgm-contest-light-01",
+          "playing": true,
+          "paused": false,
+          "muted": false,
+          "musicVolume": 0.45499999999999996,
+          "sfxVolume": 0,
+          "position": 9.40117913832199,
+          "duration": 80,
+          "unlocked": true,
+          "activeVoices": 0,
+          "musicSources": 1,
+          "speed": 1,
+          "loop": false,
+          "lastError": null,
+          "audioRuntime": {
+            "state": "running",
+            "contextCreates": 1,
+            "unlockAttempts": 0,
+            "activeOwners": 2,
+            "owners": [
+              "city-ambience",
+              "city-bgm"
+            ],
+            "cacheBytes": 28224000,
+            "cacheEntries": 1,
+            "pendingDecodes": 0,
+            "lastError": null
+          },
+          "metrics": {
+            "requested": 0,
+            "played": 0,
+            "merged": 0,
+            "dropped": 0,
+            "failed": 0,
+            "peakVoices": 0,
+            "ducks": 0,
+            "passiveHealsSilent": 0,
+            "zoneRefreshSilent": 0,
+            "scheduledVoiceSeconds": 0,
+            "scheduledGainSquaredSeconds": 0,
+            "cacheBytes": 28224000,
+            "errors": 0,
+            "musicCache": 1,
+            "sfxCache": 0,
+            "routeCache": {
+              "hits": 0,
+              "misses": 0,
+              "size": 0,
+              "limit": 8192
+            },
+            "ducking": false
+          }
+        },
+        "metrics": {
+          "steps": 0,
+          "noiseStarts": 23,
+          "trackStarts": 1,
+          "rotations": 0,
+          "engineCreates": 1
+        }
+      },
+      "audioTrace": [
+        {
+          "id": "sfx-ui-click-01",
+          "phase": "task-challenge",
+          "story": 98,
+          "begin": 34771.89999999106,
+          "returned": false,
+          "end": 34772.20000000298,
+          "status": {
+            "trackId": null,
+            "playing": false,
+            "paused": true,
+            "muted": false,
+            "musicVolume": 0.7,
+            "sfxVolume": 0.35,
+            "position": 0,
+            "duration": 0,
+            "unlocked": true,
+            "activeVoices": 0,
+            "musicSources": 0,
+            "speed": 1,
+            "loop": true,
+            "lastError": null,
+            "audioRuntime": {
+              "state": "running",
+              "contextCreates": 1,
+              "unlockAttempts": 0,
+              "activeOwners": 3,
+              "owners": [
+                "city-ambience",
+                "city-bgm",
+                "exploration-challenge"
+              ],
+              "cacheBytes": 28224000,
+              "cacheEntries": 1,
+              "pendingDecodes": 0,
+              "lastError": null
+            },
+            "metrics": {
+              "requested": 1,
+              "played": 0,
+              "merged": 0,
+              "dropped": 0,
+              "failed": 1,
+              "peakVoices": 0,
+              "ducks": 0,
+              "passiveHealsSilent": 0,
+              "zoneRefreshSilent": 0,
+              "scheduledVoiceSeconds": 0,
+              "scheduledGainSquaredSeconds": 0,
+              "cacheBytes": 0,
+              "errors": 0,
+              "musicCache": 0,
+              "sfxCache": 0,
+              "routeCache": {
+                "hits": 0,
+                "misses": 0,
+                "size": 0,
+                "limit": 8192
+              },
+              "ducking": false
+            }
+          }
+        },
+        {
+          "id": "sfx-ui-click-01",
+          "phase": "task-challenge",
+          "story": 98,
+          "begin": 35411.20000000298,
+          "returned": false,
+          "end": 35411.20000000298,
+          "status": {
+            "trackId": null,
+            "playing": false,
+            "paused": true,
+            "muted": false,
+            "musicVolume": 0.7,
+            "sfxVolume": 0.35,
+            "position": 0,
+            "duration": 0,
+            "unlocked": true,
+            "activeVoices": 0,
+            "musicSources": 0,
+            "speed": 1,
+            "loop": true,
+            "lastError": null,
+            "audioRuntime": {
+              "state": "running",
+              "contextCreates": 1,
+              "unlockAttempts": 0,
+              "activeOwners": 3,
+              "owners": [
+                "city-ambience",
+                "city-bgm",
+                "exploration-challenge"
+              ],
+              "cacheBytes": 28224000,
+              "cacheEntries": 1,
+              "pendingDecodes": 0,
+              "lastError": null
+            },
+            "metrics": {
+              "requested": 2,
+              "played": 0,
+              "merged": 0,
+              "dropped": 0,
+              "failed": 2,
+              "peakVoices": 0,
+              "ducks": 0,
+              "passiveHealsSilent": 0,
+              "zoneRefreshSilent": 0,
+              "scheduledVoiceSeconds": 0,
+              "scheduledGainSquaredSeconds": 0,
+              "cacheBytes": 0,
+              "errors": 0,
+              "musicCache": 0,
+              "sfxCache": 0,
+              "routeCache": {
+                "hits": 0,
+                "misses": 0,
+                "size": 0,
+                "limit": 8192
+              },
+              "ducking": false
+            }
+          }
+        },
+        {
+          "id": "sfx-shared-success-01",
+          "phase": "task-challenge",
+          "story": 98,
+          "begin": 36186.70000000298,
+          "returned": false,
+          "end": 36187,
+          "status": {
+            "trackId": null,
+            "playing": false,
+            "paused": true,
+            "muted": false,
+            "musicVolume": 0.7,
+            "sfxVolume": 0.35,
+            "position": 0,
+            "duration": 0,
+            "unlocked": true,
+            "activeVoices": 0,
+            "musicSources": 0,
+            "speed": 1,
+            "loop": true,
+            "lastError": null,
+            "audioRuntime": {
+              "state": "running",
+              "contextCreates": 1,
+              "unlockAttempts": 0,
+              "activeOwners": 3,
+              "owners": [
+                "city-ambience",
+                "city-bgm",
+                "exploration-challenge"
+              ],
+              "cacheBytes": 28224000,
+              "cacheEntries": 1,
+              "pendingDecodes": 0,
+              "lastError": null
+            },
+            "metrics": {
+              "requested": 4,
+              "played": 0,
+              "merged": 0,
+              "dropped": 0,
+              "failed": 4,
+              "peakVoices": 0,
+              "ducks": 0,
+              "passiveHealsSilent": 0,
+              "zoneRefreshSilent": 0,
+              "scheduledVoiceSeconds": 0,
+              "scheduledGainSquaredSeconds": 0,
+              "cacheBytes": 0,
+              "errors": 0,
+              "musicCache": 0,
+              "sfxCache": 0,
+              "routeCache": {
+                "hits": 0,
+                "misses": 0,
+                "size": 0,
+                "limit": 8192
+              },
+              "ducking": false
+            }
+          }
+        },
+        {
+          "id": "sfx-ui-click-01",
+          "phase": "task-challenge",
+          "story": 98,
+          "begin": 36186.89999999106,
+          "returned": false,
+          "end": 36187,
+          "status": {
+            "trackId": null,
+            "playing": false,
+            "paused": true,
+            "muted": false,
+            "musicVolume": 0.7,
+            "sfxVolume": 0.35,
+            "position": 0,
+            "duration": 0,
+            "unlocked": true,
+            "activeVoices": 0,
+            "musicSources": 0,
+            "speed": 1,
+            "loop": true,
+            "lastError": null,
+            "audioRuntime": {
+              "state": "running",
+              "contextCreates": 1,
+              "unlockAttempts": 0,
+              "activeOwners": 3,
+              "owners": [
+                "city-ambience",
+                "city-bgm",
+                "exploration-challenge"
+              ],
+              "cacheBytes": 28224000,
+              "cacheEntries": 1,
+              "pendingDecodes": 0,
+              "lastError": null
+            },
+            "metrics": {
+              "requested": 4,
+              "played": 0,
+              "merged": 0,
+              "dropped": 0,
+              "failed": 4,
+              "peakVoices": 0,
+              "ducks": 0,
+              "passiveHealsSilent": 0,
+              "zoneRefreshSilent": 0,
+              "scheduledVoiceSeconds": 0,
+              "scheduledGainSquaredSeconds": 0,
+              "cacheBytes": 0,
+              "errors": 0,
+              "musicCache": 0,
+              "sfxCache": 0,
+              "routeCache": {
+                "hits": 0,
+                "misses": 0,
+                "size": 0,
+                "limit": 8192
+              },
+              "ducking": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "label": "08-persisted",
+      "geom": {
+        "viewport": [
+          390,
+          844
+        ],
+        "doc": [
+          390,
+          844
+        ],
+        "frame": 1
+      },
+      "location": {
+        "mapId": "academy-01",
+        "sceneId": null,
+        "x": 1064,
+        "y": 1880,
+        "direction": "right"
+      },
+      "story": 97,
+      "study": 100,
+      "skill": 1,
+      "fragments": {},
+      "tasks": {
+        "cdv-task-01A-1": {
+          "targetId": "01A-1",
+          "definitionRevision": 1,
+          "accepted": true,
+          "points": {
+            "q": {
+              "kind": "quiz",
+              "status": "completed"
+            },
+            "n": {
+              "kind": "narrative",
+              "status": "completed"
+            },
+            "c": {
+              "kind": "challenge",
+              "status": "completed"
+            }
+          },
+          "items": {
+            "observation-sheet": {
+              "quantity": 1,
+              "acquired": 1,
+              "held": 0,
+              "delivered": 1
+            }
+          },
+          "completed": true,
+          "reported": true,
+          "completionReceipt": {
+            "taskId": "cdv-task-01A-1",
+            "targetId": "01A-1",
+            "completedPointIds": [
+              "q",
+              "n",
+              "c"
+            ]
+          }
+        }
+      },
+      "worldAudio": {
+        "selection": "auto",
+        "cityVisible": false,
+        "externalMusicActive": true,
+        "muted": false,
+        "mode": "ambient",
+        "paused": false,
+        "disposed": false,
+        "unlocked": false,
+        "contextState": "not-created",
+        "needsUnlock": true,
+        "error": "",
+        "ambient": false,
+        "track": {
+          "trackId": null,
+          "playing": false,
+          "paused": true,
+          "muted": false,
+          "musicVolume": 0.45499999999999996,
+          "sfxVolume": 0,
+          "position": 0,
+          "duration": 0,
+          "unlocked": false,
+          "activeVoices": 0,
+          "musicSources": 0,
+          "speed": 1,
+          "loop": true,
+          "lastError": null,
+          "audioRuntime": {
+            "state": "not-created",
+            "contextCreates": 0,
+            "unlockAttempts": 0,
+            "activeOwners": 2,
+            "owners": [
+              "city-ambience",
+              "city-bgm"
+            ],
+            "cacheBytes": 0,
+            "cacheEntries": 0,
+            "pendingDecodes": 0,
+            "lastError": null
+          },
+          "metrics": {
+            "requested": 0,
+            "played": 0,
+            "merged": 0,
+            "dropped": 0,
+            "failed": 0,
+            "peakVoices": 0,
+            "ducks": 0,
+            "passiveHealsSilent": 0,
+            "zoneRefreshSilent": 0,
+            "scheduledVoiceSeconds": 0,
+            "scheduledGainSquaredSeconds": 0,
+            "cacheBytes": 0,
+            "errors": 0,
+            "musicCache": 0,
+            "sfxCache": 0,
+            "routeCache": {
+              "hits": 0,
+              "misses": 0,
+              "size": 0,
+              "limit": 8192
+            },
+            "ducking": false
+          }
+        },
+        "metrics": {
+          "steps": 0,
+          "noiseStarts": 0,
+          "trackStarts": 0,
+          "rotations": 0,
+          "engineCreates": 1
+        }
+      },
+      "audioTrace": []
+    }
+  ],
+  "errors": [],
+  "http": [],
+  "authorDryRun": {
+    "mode": "cdv",
+    "bundleSha256": "496fe0365203c63c1caeaf0b50f680689ad790dc782edfdbce4f5a72b7d18416",
+    "domainStructure": "valid",
+    "definedTargets": 3,
+    "fixedNpcs": 3,
+    "exactAuthorSites": 3,
+    "quizBanks": 1,
+    "challengeConfigs": 1,
+    "challengeVersions": 1,
+    "acquisition": {
+      "routes": 120,
+      "targets": 480,
+      "routeKinds": {
+        "combat": 64,
+        "production": 16,
+        "fragment": 40
+      },
+      "dependencyEdges": 440,
+      "acyclic": true,
+      "topologicalLayers": [
+        120,
+        120,
+        120,
+        120
+      ],
+      "forbidden": 112,
+      "positive": 368,
+      "exactBoundaryOpen": 480,
+      "individualMissingDenied": 884
+    },
+    "connectedProjection": 3,
+    "summary": [
+      {
+        "taskId": "cdv-task-01A-1",
+        "targetId": "01A-1",
+        "revision": 1,
+        "points": 3,
+        "kinds": {
+          "challenge": 1,
+          "narrative": 1,
+          "quiz": 1
+        },
+        "hosts": [
+          "academy-01",
+          "academy-02"
+        ],
+        "scenes": [
+          "bg-01-01"
+        ],
+        "npcs": [
+          "cdv-npc-astro-guide",
+          "cdv-npc-math-guide"
+        ],
+        "ownershipRequirements": []
+      },
+      {
+        "taskId": "cdv-task-01D-1",
+        "targetId": "01D-1",
+        "revision": 1,
+        "points": 1,
+        "kinds": {
+          "battle": 1
+        },
+        "hosts": [
+          "academy-01"
+        ],
+        "scenes": [
+          "bg-01-01"
+        ],
+        "npcs": [
+          "cdv-npc-math-contact"
+        ],
+        "ownershipRequirements": []
+      },
+      {
+        "taskId": "cdv-task-02D-1",
+        "targetId": "02D-1",
+        "revision": 1,
+        "points": 1,
+        "kinds": {
+          "battle": 1
+        },
+        "hosts": [
+          "academy-01",
+          "academy-02"
+        ],
+        "scenes": [
+          "bg-01-01"
+        ],
+        "npcs": [
+          "cdv-npc-astro-guide",
+          "cdv-npc-math-contact"
+        ],
+        "ownershipRequirements": []
+      }
+    ],
+    "warnings": [
+      {
+        "task": "cdv-task-01A-1",
+        "kind": "reference-length-review",
+        "actual": 3,
+        "reference": [
+          6,
+          10
+        ]
+      },
+      {
+        "task": "cdv-task-01D-1",
+        "kind": "reference-length-review",
+        "actual": 1,
+        "reference": [
+          6,
+          10
+        ]
+      },
+      {
+        "task": "cdv-task-01D-1",
+        "kind": "narrative-motivation-review",
+        "reason": "免費開場／回報可含劇情；不能只憑N數量判斷"
+      },
+      {
+        "task": "cdv-task-02D-1",
+        "kind": "reference-length-review",
+        "actual": 1,
+        "reference": [
+          6,
+          10
+        ]
+      },
+      {
+        "task": "cdv-task-02D-1",
+        "kind": "narrative-motivation-review",
+        "reason": "免費開場／回報可含劇情；不能只憑N數量判斷"
+      }
+    ],
+    "blockers": [],
+    "delta": null,
+    "structureOnly": true,
+    "gameplayWitness": "required independently; no claim of solved, equivalent difficulty, factually reviewed, or publication-ready content",
+    "authorCandidate": false,
+    "publicationAuthorized": false
+  },
+  "browser": "151.0.7922.34",
+  "disposed": {
+    "state": "not-created",
+    "contextCreates": 0,
+    "unlockAttempts": 0,
+    "activeOwners": 0,
+    "owners": [],
+    "cacheBytes": 0,
+    "cacheEntries": 0,
+    "pendingDecodes": 0,
+    "lastError": null
+  },
+  "namespace": "wandao.player.cdv.test.v1.session.b0001921-0169-449d-85c1-91a98c9178c9",
+  "success": true
+}

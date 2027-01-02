@@ -1,0 +1,91 @@
+/* U3-A research-only view overlay. Requires explicit data-u3-art="context".
+   Semantic roles, not global element types; never change stage geometry or result authority. */
+.immersive-frame[data-u3-art=context]{
+ --u3-surface:#18232f;--u3-raised:#253341;--u3-ink:#f6eee0;--u3-muted:#c4ced7;--u3-title:#f4d9a2;--u3-edge:#9d8b6b;--u3-rule:#78889a;--u3-control-edge:#78889a;
+ --u3-action:#2b3a49;--u3-action-ink:#f6eee0;--u3-primary:#dfbf85;--u3-primary-ink:#29231e;--u3-focus:#ffe4a8;
+ --u3-ok:#bde7bd;--u3-warn:#ffd1a6;--u3-danger:#ffded4;--u3-danger-fill:#693b37;
+ --imm-control:#19232ef2;--imm-line:#a39778;--imm-gold:#eed7a8;--explore-gold:#f4d9a2;
+ color:var(--u3-ink);
+}
+/* Material scopes: reading/tasks trial warm paper; safety stays neutral ink. Forge/halls use their own material.
+   These are compared candidates, not mandatory palette rules. */
+.immersive-frame[data-u3-art=context] .imm-dialog:is([data-panel=tasks],[data-panel=task]){
+ --u3-surface:#f0e6d2;--u3-raised:#e5dac3;--u3-ink:#302e29;--u3-muted:#514b43;--u3-title:#66472d;--u3-edge:#a48965;--u3-rule:#8d7f6b;--u3-control-edge:#786b58;
+ --u3-action:#e4d6bd;--u3-action-ink:#302e29;--u3-primary:#6d4a2e;--u3-primary-ink:#fff4df;--u3-focus:#62492d;
+ --u3-ok:#285935;--u3-warn:#824421;--u3-danger:#fff5ee;--u3-danger-fill:#843b35;
+}
+.immersive-frame[data-u3-art=context] .imm-dialog:is([data-panel=equipment-workshop],[data-panel=appearance-hall]),
+.immersive-frame[data-u3-art=context] .imm-dialog[data-panel=role]:has([data-role-panel=gear]:not([hidden])){
+ --u3-surface:#292722;--u3-raised:#39332b;--u3-ink:#f7edde;--u3-muted:#dbcfbc;--u3-title:#f3d098;--u3-edge:#b99d79;--u3-rule:#827665;--u3-control-edge:#a2937e;
+ --u3-action:#443c32;--u3-action-ink:#fff0d7;--u3-primary:#e4c18b;--u3-primary-ink:#2e2418;--u3-focus:#f9dd9e;
+}
+.immersive-frame[data-u3-art=context] .imm-dialog{background:var(--u3-surface);color:var(--u3-ink);border:1px solid var(--u3-edge);border-radius:10px;box-shadow:0 16px 52px #09121d99}
+.immersive-frame[data-u3-art=context] .imm-dialog-head{background:var(--u3-raised);border-bottom:1px solid var(--u3-edge);position:relative}
+.immersive-frame[data-u3-art=context] .imm-dialog-head h2{font-family:"Noto Serif TC","Noto Serif CJK TC","PMingLiU",serif;color:var(--u3-title);font-size:20px;font-weight:700;letter-spacing:.035em;padding-left:11px;border-left:3px solid var(--u3-edge)}
+.immersive-frame[data-u3-art=context] .imm-dialog :is(.imm-btn,.eq-button,.imm-role-nav button,.imm-role-tools button,.imm-role-go,.ability-view-ranks>button,.study-planner button,.formal-appearance button,.explore-btn,.p3-file input){background:var(--u3-action);color:var(--u3-action-ink);border:1px solid var(--u3-control-edge);border-radius:5px}
+.immersive-frame[data-u3-art=context] .imm-dialog :is(.imm-role-tools select,.explore-task-tools select,.eq-field select,.study-planner input,.formal-appearance select,.formal-appearance input){background:var(--u3-action);color:var(--u3-action-ink);border-color:var(--u3-control-edge)}
+.immersive-frame[data-u3-art=context] .imm-dialog :is(.imm-panel-switcher,.imm-role-nav){background:var(--u3-surface);border:0;border-bottom:1px solid var(--u3-rule);border-radius:0;box-shadow:none}
+.immersive-frame[data-u3-art=context] .imm-dialog :is(.imm-role-nav,.imm-panel-switcher) button{background:transparent;color:var(--u3-ink);border:1px solid transparent;border-bottom:2px solid transparent}
+.immersive-frame[data-u3-art=context] .imm-dialog :is(.imm-role-nav button[aria-selected=true],.imm-panel-switcher button[aria-pressed=true],.ability-view-ranks>button[aria-pressed=true],.eq-button[aria-pressed=true],.eq-primary,.study-choice-active,.study-plan-confirm,.imm-role-primary,.explore-primary,.explore-task-row .explore-btn,.formal-appearance button[aria-pressed=true],.formal-appearance button[data-appearance-action]:not(:disabled)){background:var(--u3-primary);color:var(--u3-primary-ink);border:1px solid var(--u3-primary);font-weight:700}
+.immersive-frame[data-u3-art=context] .imm-dialog :is(.imm-role-nav button[aria-selected=true],.imm-panel-switcher button[aria-pressed=true],.study-choice-active){opacity:1;border-bottom-color:var(--u3-primary-ink)}
+.immersive-frame[data-u3-art=context] .imm-dialog :is(.imm-btn.p3-danger,.eq-button.eq-danger){background:var(--u3-danger-fill)!important;color:var(--u3-danger)!important;border-color:var(--u3-danger-fill)}
+.immersive-frame[data-u3-art=context] .imm-dialog :is(button,summary,a,select,input):focus-visible{outline:2px solid var(--u3-focus);outline-offset:-2px}
+.immersive-frame[data-u3-art=context] .imm-dialog :is(.imm-role,.ability-view,.ability-view-disclosure,.ability-view-title,.explore-task-route,.explore-task-progress,.explore-task-row,.equipment-ui,.study-planner,.formal-appearance){color:var(--u3-ink)}
+.immersive-frame[data-u3-art=context] .imm-dialog :is(.imm-role-card,.imm-role-row,.imm-role-target,.explore-task-route,.explore-task-row,.eq-card,.eq-slot,.study-planner-option,.study-axis-grid>span){background:transparent;border:0;border-bottom:1px solid var(--u3-rule);border-radius:0;box-shadow:none}
+.immersive-frame[data-u3-art=context] .imm-dialog :is(.imm-role-card[open],.explore-task-route[open],.study-draft-pane,.eq-materials,.eq-message,.eq-confirm,.imm-reward-card){background:var(--u3-raised);border:1px solid var(--u3-edge);border-radius:5px}
+.immersive-frame[data-u3-art=context] .imm-dialog :is(.ability-view,.ability-view-disclosure){background:transparent;border:0;border-left:1px solid var(--u3-rule);border-radius:0}
+.immersive-frame[data-u3-art=context] .imm-dialog :is(.explore-task-progress,.explore-task-tools,.explore-task-items){background:transparent;color:var(--u3-ink);border-color:var(--u3-rule)}
+.immersive-frame[data-u3-art=context] .imm-dialog :is(.imm-role-card .ability-view-title strong,.explore-task-route .ability-view-title strong,.ability-view-title strong,.p3-save-panel h3){color:var(--u3-ink)}
+.immersive-frame[data-u3-art=context] .imm-dialog :is(.imm-role-panel h3,.imm-role-panel h4,.ability-view-detail-title,.imm-role-row strong,.ability-view-metrics dd,.ability-view-extra>summary,.ability-view-disclosure>summary,.ability-view-affixes strong,.imm-role-card>summary .imm-role-card-state,.eq-number,.eq-materials dd,.eq-materials dd small,.eq-owned-quality,.eq-owned-name strong,.eq-card h3,.eq-card h4,.study-axis-value,.study-planned-goals,.formal-appearance-header strong,.p3-save-panel h3){color:var(--u3-title)}
+.immersive-frame[data-u3-art=context] .imm-dialog :is(.imm-role-hint,.imm-role-count,.imm-role-resource small,.ability-view-basis,.ability-view-title small,.ability-view-metrics dt,.ability-view-metrics small,.ability-view-affixes,.ability-view-rules,.explore-route-kind,.explore-route-count,.explore-task-status,.explore-task-fragment-note,.explore-task-tools label,.eq-muted,.eq-table-note,.eq-field,.eq-eyebrow,.eq-tier,.eq-owned-state,.eq-cap-note,.study-axis-name,.study-planner p,.study-empty,.formal-appearance-status,.formal-appearance-desc,.formal-appearance-reason,.p3-file){color:var(--u3-muted)}
+.immersive-frame[data-u3-art=context] .imm-dialog :is(.explore-condition-met,.study-axis-gain){color:var(--u3-ok)}
+.immersive-frame[data-u3-art=context] .imm-dialog :is(.explore-condition-missing,.ability-view-mixed-note,.eq-materials dd[data-insufficient=true],.eq-message[data-error=true],.eq-reason,.study-plan-error,.p3-error){color:var(--u3-warn)}
+.immersive-frame[data-u3-art=context] .imm-dialog:is([data-panel=tasks],[data-panel=task]) :is(.ability-view-type,.ability-view-basis){background:var(--u3-raised);border-color:var(--u3-rule);color:var(--u3-ink)}
+.immersive-frame[data-u3-art=context] .imm-dialog[data-panel=world] .imm-world-selector button[aria-current=true]{background:var(--u3-primary);color:var(--u3-primary-ink);border-color:var(--u3-edge);opacity:1}
+.immersive-frame[data-u3-art=context] .imm-dialog .imm-role-card[data-owned=false]>summary .imm-role-card-state{color:var(--u3-muted)}
+/* Scene chrome: no art tint, no hidden labels, no new HUD. */
+.immersive-frame[data-u3-art=context][data-screen=map] :is(.imm-identity,.imm-meters,.imm-track,.imm-shortcuts .imm-btn,.imm-controls .imm-btn){background:#19232ef2;border-color:#c2ab7db8;border-radius:5px;box-shadow:none}
+.immersive-frame[data-u3-art=context] .imm-location{font-family:"Noto Serif TC","Noto Serif CJK TC","PMingLiU",serif;letter-spacing:.035em}
+.immersive-frame[data-u3-art=context] .imm-meter span{color:#e2dfd8}.immersive-frame[data-u3-art=context] .imm-meter strong{color:#f8e8bd}
+/* Activity surface: protect authored canvases, timers, font sizes, hit geometry. Only chrome and result semantic accents. */
+.immersive-frame[data-u3-art=context] .exploration-activity-head{border-color:var(--u3-rule)}
+.immersive-frame[data-u3-art=context] .exploration-activity-head h2{color:var(--u3-title);font-family:"Noto Serif TC","Noto Serif CJK TC","PMingLiU",serif;letter-spacing:.025em}
+.immersive-frame[data-u3-art=context] .exploration-activity :is(.primary-button,.story-view-next){background:var(--u3-primary);color:var(--u3-primary-ink);border:1px solid var(--u3-primary)}
+.immersive-frame[data-u3-art=context] .exploration-activity :is(.exploration-activity-actions .secondary-button,button[data-contest-id][aria-pressed=false],.story-view-choice):not(.correct):not(.wrong){background:var(--u3-action);color:var(--u3-action-ink);border:1px solid var(--u3-rule)}
+.immersive-frame[data-u3-art=context] .exploration-activity :is(.exploration-opening,.exploration-result-detail,.exploration-contest-result,.exploration-contest-reward){border-color:var(--u3-edge);color:var(--u3-ink)}
+.immersive-frame[data-u3-art=context] .story-view-dialog{background:linear-gradient(155deg,#23303bea,#182630f2);border-color:#9d8b6b}
+.immersive-frame[data-u3-art=context] .story-view-speaker{color:#f4d9a2}
+/* Safe short horizontal adaptation only for role/tasks reading; equipment compare NEVER rail. */
+@media(orientation:landscape) and (max-height:570px){
+ .immersive-frame[data-u3-art=context] .imm-dialog:has(>.imm-panel-switcher):is([data-panel=role],[data-panel=tasks],[data-panel=task]):not(:has([data-role-panel=gear]:not([hidden]))){display:grid;grid-template-columns:minmax(100px,15%) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+ .immersive-frame[data-u3-art=context] .imm-dialog:has(>.imm-panel-switcher):is([data-panel=role],[data-panel=tasks],[data-panel=task]):not(:has([data-role-panel=gear]:not([hidden])))>.imm-dialog-head{grid-column:1/-1;grid-row:1}
+ .immersive-frame[data-u3-art=context] .imm-dialog:has(>.imm-panel-switcher):is([data-panel=role],[data-panel=tasks],[data-panel=task]):not(:has([data-role-panel=gear]:not([hidden])))>.imm-panel-switcher{grid-column:1;grid-row:2;align-content:start;display:grid;padding:8px 6px;border-right:1px solid var(--u3-rule);overflow-y:auto}
+ .immersive-frame[data-u3-art=context] .imm-dialog:has(>.imm-panel-switcher):is([data-panel=role],[data-panel=tasks],[data-panel=task]):not(:has([data-role-panel=gear]:not([hidden])))>.imm-panel-switcher .imm-btn{min-height:44px;width:100%}
+ .immersive-frame[data-u3-art=context] .imm-dialog:has(>.imm-panel-switcher):is([data-panel=role],[data-panel=tasks],[data-panel=task]):not(:has([data-role-panel=gear]:not([hidden])))>.imm-dialog-body{grid-column:2;grid-row:2}
+}
+/* Correct actual first comparison: task list summary inherited old pale gold; preserve high contrast. */
+.immersive-frame[data-u3-art=context] .imm-dialog:is([data-panel=tasks],[data-panel=task]) :is(.explore-task-progress summary,.explore-task-route>summary,.explore-task-route>summary::after,.ability-view-disclosure summary,.ability-view-disclosure>summary::after){color:var(--u3-title)}
+.immersive-frame[data-u3-art=context] .imm-dialog:is([data-panel=tasks],[data-panel=task]) .explore-task-route>summary::after,.immersive-frame[data-u3-art=context] .imm-dialog:is([data-panel=tasks],[data-panel=task]) .ability-view-disclosure>summary::after{color:var(--u3-title)}
+.immersive-frame[data-u3-art=context] .imm-dialog:is([data-panel=tasks],[data-panel=task]) .explore-task-progress summary .ability-view-title small{color:var(--u3-muted)}
+/* Equipment R2: scoped compare table maps all text and base surfaces to same forge/ink palette.
+   No change to values, raw/delta rows, logical columns, or candidate choice. */
+.immersive-frame[data-u3-art=context] .imm-dialog .eq-compare-table{background:var(--u3-surface);color:var(--u3-ink);border-color:var(--u3-edge)}
+.immersive-frame[data-u3-art=context] .imm-dialog .eq-compare-table :is(th,td){border-color:var(--u3-rule)}
+.immersive-frame[data-u3-art=context] .imm-dialog .eq-compare-table :is(thead th,tr>th:first-child,.eq-table-affix-info td,.eq-table-cap-note td){background:var(--u3-raised);color:var(--u3-ink)}
+.immersive-frame[data-u3-art=context] .imm-dialog .eq-table-cap-heading th{background:var(--u3-raised)!important;color:var(--u3-title)!important}
+.immersive-frame[data-u3-art=context] .imm-dialog :is(.eq-table-label,.eq-table-affix-name,.eq-table-arrow,.eq-table-total,.eq-table-quality,.eq-table-cap-limit){color:var(--u3-title)}
+.immersive-frame[data-u3-art=context] .imm-dialog :is(.eq-table-item-name,.eq-table-tier,.eq-table-quality-label,.eq-table-raw,.eq-table-delta){color:var(--u3-muted)}
+.immersive-frame[data-u3-art=context] .imm-dialog :is(.eq-table-delta[data-eq-delta=up],.eq-table-delta[data-eq-delta=new]){color:var(--u3-ok)}
+.immersive-frame[data-u3-art=context] .imm-dialog :is(.eq-table-delta[data-eq-delta=down],.eq-table-delta[data-eq-delta=lost],.eq-table-cap-over){color:var(--u3-warn)}
+
+.immersive-frame[data-u3-art=context] .exploration-activity button[data-contest-id][aria-pressed=true]{background:var(--u3-primary);color:var(--u3-primary-ink);border:1px solid var(--u3-primary);font-weight:700}
+@media(orientation:landscape) and (max-height:570px){
+ .immersive-frame[data-u3-art=context] .p3-save-panel:has(>.p3-file){max-width:none;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto auto auto auto auto;gap:7px 14px;align-items:end}
+ .immersive-frame[data-u3-art=context] .p3-save-panel:has(>.p3-file)>h3{grid-column:1/-1;grid-row:1}
+ .immersive-frame[data-u3-art=context] .p3-save-panel:has(>.p3-file)>p{grid-column:1/-1;grid-row:2}
+ .immersive-frame[data-u3-art=context] .p3-save-panel:has(>.p3-file)>button:first-of-type{grid-column:1;grid-row:3;align-self:end}
+ .immersive-frame[data-u3-art=context] .p3-save-panel:has(>.p3-file)>.p3-file{grid-column:2;grid-row:3;margin:0;gap:3px}
+ .immersive-frame[data-u3-art=context] .p3-save-panel:has(>.p3-file)>button:nth-of-type(2){grid-column:2;grid-row:4}
+ .immersive-frame[data-u3-art=context] .p3-save-panel:has(>.p3-file)>button:nth-of-type(3){grid-column:1;grid-row:4}
+ .immersive-frame[data-u3-art=context] .p3-save-panel:has(>.p3-file)>output{grid-column:1/-1;grid-row:5}
+}
