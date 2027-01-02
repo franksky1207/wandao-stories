@@ -1,5 +1,9 @@
 # 重要變更紀錄
 
+## 2027-01-02 19:23｜U1正式結案及U2研究授權
+
+- U1外部複核、使用者裁決正式通過；[U1證據](research/u1/README.md)保留。U2七線動態平行深入研究，C線含問答內容品質；不量產、正式施工、發布或進入U3。
+
 ## 2027-01-02｜獨立通用知識庫引用及維護責任
 
 - 承接[本次知識庫架構重整](https://github.com/franksky1207/game-dev-knowledge/commit/432ebdddfdb017382fcece22050c671214105cea)，修正本專案現行管理與優先研修入口，明確由應用專案主動查閱、評估並維護引用；保留有效固定SHA歷史證據。正式責任見[協作規範](AGENTS.md#外部通用知識的應用與維護)及[技術架構](docs/12-技術架構規格.md#independent-knowledge-reference)。
