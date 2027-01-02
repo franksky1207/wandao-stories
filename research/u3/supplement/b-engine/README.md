@@ -48,7 +48,7 @@ WANDAO_REPO=/path/to/wandao-stories PLAYWRIGHT_MODULE=playwright \
 # 顯示網址後開 test/ 與 game/；server僅bind localhost，沒有發布
 ```
 原型用獨立 `wandao-u3-resource-prototype` IDB 與 `wandao-u3-shell-1` Cache、實際 scope。測試利用對照別名與瀏覽器網路記錄，而非只模擬領域函數。[瀏覽器JSON收據](evidence/browser-result.json)，[手機直向畫面](evidence/mobile-first.png)、[桌機修復後畫面](evidence/desktop-repair.png)。Chromium 151.0.7922.34 本輪 18/18 定點案例通過（實際原型驗證12.674秒；不含研究、讀碼或其他工作時間）。已完成UI暫停、重載、跨頁首下載、真實清單digest、舊版pin、失敗原子切換、雙頁寫入互斥、完整性檢查/修復、清除兩次確認、同origin他專案Cache/獨立IDB/存檔保護、清除後另一已開頁及離線新頁不能進入。原型以真正瀏覽器發出網路請求、離線由 Playwright offline 模式，未停止 HTTP 伺服器，未做瀏覽器關閉/重啟冷啟。與前作成熟全量離線重啟證據分開。
- 
+
 已知限制：原型每次校驗逐檔、每新增一檔再次全掃，僅五檔研究不能擴大為5千檔原樣上線；SW每次取整blob重算hash、無Range/真正模組封印、無持久pin client mapping或回收、未完成quota填滿與Web Locks替代，也未持久化 pending 更新標記；原型只證明失敗保留舊active，未證明前作「已知待更新時阻擋新分頁的舊版啟動」契約（U4直接承接前作）；更新來源同一研究server，不能聲稱對公開Pages高負載、實際CORS、Safari/PWA storage partition或完整資源已通過。另一頁清除後門禁重新檢查，未實作主動通知已在戰鬥者、所有長生命期解碼資源即時清除；正式須以安全退出或停用後通知。實際 raw 固定提交地圖切片的 HEAD 為200、ACAO:*、114820B，GET SHA-256 與稽核相符（[headers](evidence/raw-cors-headers.txt)、[GET digest](evidence/raw-cors-get-sha256.txt)）；這僅為一筆實際HTTP來源驗證，非全量跨域瀏覽器驗收。研究 UI 版本選擇器與 fault endpoint 只供隔離驗證，不進公開。沒有將研究原型直接當正式施工。
 
 ## 4. 小檔封包取捨
