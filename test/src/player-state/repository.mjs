@@ -14,7 +14,7 @@ export function finalizeInterruptedEquipment(state){
  const p=state.gear.pending;if(p===null)return false;
  if(p.kind==='craft'){
   const first=p.candidates[0];invariant(first&&id(first.id)&&!Object.hasOwn(state.gear.inventory,first.id),'invalid interrupted craft candidate');
-  state.gear.inventory[first.id]=copy(first);
+  state.gear.inventory[first.id]={...copy(first),newUnread:true};
  }else invariant(p.kind==='wash','invalid interrupted equipment selection');
  state.gear.pending=null;return true;
 }
@@ -46,7 +46,7 @@ function updateRecord(r,state,receipts){const current=seal(state,receipts);retur
 function createExport(current,scope){const payload=openSeal(current),body={format:EXPORT_FORMAT,version:SCHEMA_VERSION,scope,payload};return {...body,checksum:checksum(body)};}
 export function parseExport(serialized,{expectedScope}={}){
  const e=typeof serialized==='string'?JSON.parse(serialized):copy(serialized);
- invariant(sameKeys(e,['format','version','scope','payload','checksum'])&&e.format===EXPORT_FORMAT&&[0,1,2,3,SCHEMA_VERSION].includes(e.version)&&['formal','isolated-test'].includes(e.scope)&&(!expectedScope||e.scope===expectedScope)&&sameKeys(e.payload,['state','receipts'])&&e.payload.state.version===e.version&&e.checksum===checksum({format:e.format,version:e.version,scope:e.scope,payload:e.payload}),'invalid export, checksum or namespace scope');
+ invariant(sameKeys(e,['format','version','scope','payload','checksum'])&&e.format===EXPORT_FORMAT&&[0,1,2,3,4,SCHEMA_VERSION].includes(e.version)&&['formal','isolated-test'].includes(e.scope)&&(!expectedScope||e.scope===expectedScope)&&sameKeys(e.payload,['state','receipts'])&&e.payload.state.version===e.version&&e.checksum===checksum({format:e.format,version:e.version,scope:e.scope,payload:e.payload}),'invalid export, checksum or namespace scope');
  validateReceipts(e.payload.receipts);return {state:migrateState(e.payload.state),receipts:copy(e.payload.receipts)};
 }
 /** Pure atomic record transition, reusable by IDB and deterministic tests. */
@@ -119,7 +119,7 @@ export async function openPlayerRepository({namespace,indexedDB=globalThis.index
   if(r!==null){
    invariant(!imported&&!requireMissing,'existing formal save; initial creation cannot overwrite it');
    // Version migration is atomic and preserves the verified previous snapshot.
-   if([0,1,2,3].includes(r.current?.body?.state?.version)){
+   if([0,1,2,3,4].includes(r.current?.body?.state?.version)){
     try{checkMeta(r);const migrated=openSeal(r.current,{migrate:true});const next={...updateRecord(r,identity(migrated.state),migrated.receipts),fence:r.fence+1,owner:null};return {write:true,record:next,result:true};}catch{/* retain corrupted/unsupported source for explicit recovery */}
    }
    return {write:false,result:true};

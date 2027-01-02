@@ -14,7 +14,7 @@ const DOUBLE_CRAFT=Object.freeze({weapon:'20D',armor:'23D',accessory:'27D'});
 const MATERIALS=Object.freeze({weapon:Object.freeze(['岩芯鋼','韌藤絲','隕晶砂']),armor:Object.freeze(['幻獸鱗','護苔絮','耐蝕鹽']),accessory:Object.freeze(['偏光片','定彩粉','承紋坯']),wash:Object.freeze(['定相砂','映靈露'])});
 const DISCOUNT=Object.freeze({岩芯鋼:'05D',韌藤絲:'12D',隕晶砂:'02D',幻獸鱗:'10D',護苔絮:'11D',耐蝕鹽:'06D',偏光片:'08D',定彩粉:'33D',承紋坯:'39D',定相砂:'03D',映靈露:'13D'});
 const ROMAN=['','I','II','III','IV'];
-const ITEM_KEYS=['id','baseId','kind','tier','main','lines','locked','createdAt','revision'];
+const ITEM_KEYS=['id','baseId','kind','tier','main','lines','locked','createdAt','revision','newUnread'];
 const LINE_KEYS=['lineId','id','main','value'];
 const PENDING_KEYS=['id','kind','cost','lockedLineIds','originalId','originalRevision','candidates'];
 const uuid=()=>globalThis.crypto.randomUUID();
@@ -23,7 +23,7 @@ export const EQUIPMENT_BASES=Object.freeze(SLOTS.flatMap(kind=>FORMAL_AFFIXES.fi
 const BASES=new Map(EQUIPMENT_BASES.map(x=>[x.baseId,x]));
 invariant(BASES.size===28,'28 formal equipment bases required');
 const checkItem=(item)=>{
- invariant(sameKeys(item,ITEM_KEYS)&&id(item.id)&&typeof item.locked==='boolean'&&integer(item.createdAt)&&integer(item.revision),'invalid equipment identity');
+ invariant(sameKeys(item,ITEM_KEYS)&&id(item.id)&&typeof item.locked==='boolean'&&typeof item.newUnread==='boolean'&&integer(item.createdAt)&&integer(item.revision),'invalid equipment identity');
  const base=BASES.get(item.baseId);
  invariant(base&&base.kind===item.kind&&base.tier===item.tier&&base.main===item.main,'equipment base/slot/tier mismatch');
  invariant(Array.isArray(item.lines)&&item.lines.length===item.tier+1&&item.lines.every(l=>sameKeys(l,LINE_KEYS)&&id(l.lineId)&&typeof l.main==='boolean'&&typeof l.value==='number'),'invalid equipment lines');
@@ -58,7 +58,7 @@ export function validateEquipmentState(s){
   const one=p.candidates[0],two=p.candidates[1];
   for(const candidate of p.candidates){
    checkItem(candidate);checkSkill(s,candidate);
-   invariant(candidate.baseId===one.baseId&&!candidate.locked&&candidate.revision===0&&!usedIds.has(candidate.id),'invalid craft candidate identity');
+   invariant(candidate.baseId===one.baseId&&!candidate.locked&&candidate.newUnread&&candidate.revision===0&&!usedIds.has(candidate.id),'invalid craft candidate identity');
    usedIds.add(candidate.id);
    for(const l of candidate.lines){invariant(!usedLines.has(l.lineId),'duplicated candidate line identity');usedLines.add(l.lineId);}
   }
@@ -72,7 +72,7 @@ export function validateEquipmentState(s){
   checkItem(p.candidates[0]);invariant(sameItem(p.candidates[0],original),'wash original must be unchanged');
   for(const item of p.candidates.slice(1)){
    checkItem(item);
-   invariant(item.id===original.id&&item.baseId===original.baseId&&item.kind===original.kind&&item.tier===original.tier&&item.main===original.main&&item.createdAt===original.createdAt&&item.locked===original.locked&&item.revision===original.revision+1,'wash cannot replace equipment identity or type');
+   invariant(item.id===original.id&&item.baseId===original.baseId&&item.kind===original.kind&&item.tier===original.tier&&item.main===original.main&&item.createdAt===original.createdAt&&item.locked===original.locked&&item.newUnread===original.newUnread&&item.revision===original.revision+1,'wash cannot replace equipment identity or type');
    invariant(item.lines.every((l,i)=>l.lineId===original.lines[i].lineId&&l.id===original.lines[i].id&&l.main===original.lines[i].main&&(!locked.has(l.lineId)||l.value===original.lines[i].value)),'wash cannot change line identity or locked value');
   }
   invariant(sameCost(p.cost,costFor(s,MATERIALS.wash,WASH_MATERIAL_COST[locked.size])),'illegal wash charge');
@@ -92,8 +92,20 @@ export function affixQuality(line,tier){const baseline=affixBaseline(line.id,tie
  const label=percentile>=.99?'極品':percentile>=.9?'傳說':percentile>=.75?'史詩':percentile>=.5?'稀有':percentile>=.25?'優良':'普通';
  return {percentile,label,ratio};
 }
+// Equip quality is a presentation ratio, not damage or the percentile of
+// any single affix. Every actual line compares against its own tier and
+// main/sub baseline; keep the complete ratio until the UI formats it.
+export function equipmentQuality(item){
+ checkItem(item);return item.lines.reduce((total,line)=>total+line.value/affixBaseline(line.id,item.tier,line.main),0)/item.lines.length;
+}
+export function compareEquipment(a,b,mode='tier-quality'){
+ invariant(['tier-quality','quality-tier'].includes(mode),'unknown equipment sort');
+ const tier=b.tier-a.tier,quality=equipmentQuality(b)-equipmentQuality(a);
+ const primary=mode==='tier-quality'?(tier||quality):(quality||tier);
+ return primary||b.createdAt-a.createdAt||String(a.id).localeCompare(String(b.id));
+}
 export function describeEquipment(item){
- checkItem(item);return {...copy(item),name:BASES.get(item.baseId).name,quality:affixQuality(item.lines[0],item.tier).percentile,
+ return {...copy(item),name:BASES.get(item.baseId)?.name,quality:equipmentQuality(item),
   lines:item.lines.map(l=>({...copy(l),name:byAffix.get(l.id).name,baseline:affixBaseline(l.id,item.tier,l.main),quality:affixQuality(l,item.tier)}))};
 }
 const blockReason=s=>s.gear.pending?'請先完成裝備選擇':s.activity?'目前活動尚未完成':s.time.sleepNotice?'請先確認休眠回歸':null;
@@ -141,7 +153,7 @@ function debit(s,cost){
 function draw(base,createdAt,rng,makeId){
  const pool=FORMAL_AFFIXES.filter(a=>a.kind===KIND[base.kind]&&a.pool.includes('副')).map(a=>a.id);
  for(let j=0;j<base.tier;j++){const i=j+Math.floor(rng()*(pool.length-j));[pool[j],pool[i]]=[pool[i],pool[j]];}
- const item={id:makeId(),baseId:base.baseId,kind:base.kind,tier:base.tier,main:base.main,lines:[base.main,...pool.slice(0,base.tier)].map((id,i)=>({lineId:makeId(),id,main:i===0,value:sampleAffix(id,base.tier,i===0,rng)})),locked:false,createdAt,revision:0};
+ const item={id:makeId(),baseId:base.baseId,kind:base.kind,tier:base.tier,main:base.main,lines:[base.main,...pool.slice(0,base.tier)].map((id,i)=>({lineId:makeId(),id,main:i===0,value:sampleAffix(id,base.tier,i===0,rng)})),locked:false,createdAt,revision:0,newUnread:true};
  return checkItem(item);
 }
 const assertQuote=q=>invariant(q.allowed,q.reason??'此操作不可執行');
@@ -167,7 +179,7 @@ export function beginWash(s,equipmentId,lockedLineIds,{rng=Math.random,makeId=uu
 }
 export function chooseEquipment(s,txId,index){
  invariant(!s.activity&&!s.time.sleepNotice,'目前無法完成裝備選擇');
- const p=s.gear.pending;invariant(p&&p.id===txId&&integer(index,0,p.candidates.length-1),'候選選擇已失效或不合法');
+ const p=s.gear.pending;invariant(p&&p.id===txId&&integer(index,0,p.candidates.length-1),'這次裝備選擇已失效，請重新操作');
  validateEquipmentState(s);const item=p.candidates[index];
  if(p.kind==='craft'||index!==0)s.gear.inventory[item.id]=copy(item);
  s.gear.pending=null;return {status:'selected',equipmentId:item.id};
@@ -188,6 +200,15 @@ export function lockEquipment(s,equipmentId,locked){
  invariant(item&&typeof locked==='boolean','收藏鎖定無效');
  if(item.locked!==locked){item.locked=locked;item.revision++;}
  return {status:'locked',equipmentId,locked};
+}
+// Viewing does not affect a piece's values, equipment revision or cost.
+// Explicit UI inspection alone calls this operation; previews and washing do
+// not make a new piece read, and a later wash cannot make it new again.
+export function markEquipmentViewed(s,equipmentId){
+ invariant(!blockReason(s),blockReason(s));const item=Object.hasOwn(s.gear.inventory,equipmentId)?s.gear.inventory[equipmentId]:null;
+ invariant(item,'裝備不存在');const changed=item.newUnread;
+ item.newUnread=false;
+ return {status:'viewed',equipmentId,changed};
 }
 export function salvageEquipment(s,ids,{expectedRevisions}={}){
  const q=salvageQuote(s,ids);assertQuote(q);
@@ -217,6 +238,10 @@ export function createEquipmentActions(service){
   choose:(txId,index,opts)=>run('equipment-choice',{txId,index},s=>chooseEquipment(s,txId,index),opts),
   equip:(slot,equipmentId,opts)=>run('equipment-equip',{slot,equipmentId},s=>equipEquipment(s,slot,equipmentId),opts),
   lock:(equipmentId,locked,opts)=>run('equipment-lock',{equipmentId,locked},s=>lockEquipment(s,equipmentId,locked),opts),
+  // Non-economic UI metadata still passes through the same owning service,
+  // whose transaction queue serializes rapid views with craft/wash/salvage.
+  // Do not reserve the in-flight economic action slot for a read flag.
+  markViewed:(equipmentId,opts)=>service.command('equipment-view',{equipmentId},s=>markEquipmentViewed(s,equipmentId),opts),
   salvage:(ids,opts={})=>{
    const keys=copy(ids),{expectedRevisions,operationId}=opts;
    if(!Array.isArray(keys)||!sameKeys(expectedRevisions,keys)||!keys.every(key=>integer(expectedRevisions[key])))return Promise.reject(new Error('請先確認分解裝備及版本'));

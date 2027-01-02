@@ -39,6 +39,7 @@ function legalInitialOptions(route,chosen){
  const copy={};const numeric=['ability','gold','materials','story','study','storySeconds','studySeconds',...(route==='contest'?['contestQ']:[]),...(route==='off-campus'?['battleCleared','battleToday']:[])];
  for(const key of numeric)if(typeof chosen?.[key]==='number'&&Number.isFinite(chosen[key]))copy[key]=chosen[key];
  if(route==='off-campus'&&['beginner','multi'].includes(chosen?.battleLoadout))copy.battleLoadout=chosen.battleLoadout;
+ if(route==='workshop'&&['standard','advanced'].includes(chosen?.workshopLoadout))copy.workshopLoadout=chosen.workshopLoadout;
  if(route==='study'&&/^academy-(?:0[1-9]|[1-3]\d|40)$/.test(chosen?.mapId??''))copy.mapId=chosen.mapId;
  if(['exploration','study',...roleVariants.map(v=>v.id)].includes(route)&&['male','female'].includes(chosen?.gender))copy.gender=chosen.gender;
  return copy;
