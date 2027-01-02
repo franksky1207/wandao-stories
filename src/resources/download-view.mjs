@@ -26,14 +26,14 @@ export function mountDownloadView(container,controller){
  const size=x=>Number.isFinite(x)?(x/1e6).toLocaleString('zh-TW',{maximumFractionDigits:2})+' MB':'—';
  const titles={first:'首次下載',update:'資源更新',repair:'資源修復'},states={checking:'正在檢查資源版本…',required:'尚未完成必要資源',downloading:'正在下載及驗證…',paused:'已暫停，完成的檔案仍會保留',verifying:'正在驗證完整性…',ready:'資源已備妥',error:'未能完成資源準備',clearing:'正在清除下載資源…'};
  const unsubscribe=controller.subscribe(s=>{
-  if(disposed)return;current=s;heading.textContent=controller.management?'遊戲資源管理':titles[s.mode]||'準備遊戲資源';const announcement=states[s.phase]||'正在檢查…';if(status.textContent!==announcement)status.textContent=announcement;
+  if(disposed)return;current=s;heading.textContent=controller.management?'遊戲資源管理':s.phase==='ready'?'資源已備妥':titles[s.mode]||'準備遊戲資源';const announcement=states[s.phase]||'正在檢查…';if(status.textContent!==announcement)status.textContent=announcement;
   files.textContent=num(s.doneFiles)+' / '+num(s.totalFiles);bytes.textContent=size(s.doneBytes)+' / '+size(s.totalBytes);stored.textContent=size(s.storedBytes);revision.title=s.releaseId||'';revision.textContent=s.releaseId?.length>14?s.releaseId.slice(0,12)+'…':s.releaseId||'—';
   progress.value=s.totalBytes>0?Math.max(0,Math.min(1,s.doneBytes/s.totalBytes)):0;
   if(s.error){showError(s.error);}else{error.hidden=true;}
   const running=s.phase==='downloading',busy=running||['checking','verifying','clearing'].includes(s.phase),ready=s.phase==='ready';
   primary.hidden=busy||(ready&&controller.management);primary.textContent=ready?'進入萬道學園':s.phase==='paused'?'繼續下載':s.phase==='error'?'重試下載':'開始下載';
   pause.hidden=!running;cancel.hidden=!running&&!['paused','error'].includes(s.phase);
-  check.hidden=busy;repair.hidden=busy;update.hidden=busy;clear.hidden=busy;close.hidden=!controller.management;close.disabled=busy;
+  const empty=s.mode==='first'&&s.doneFiles===0&&s.storedBytes===0&&!controller.management&&s.phase==='required';check.hidden=busy||empty;repair.hidden=busy||empty;update.hidden=busy||empty;clear.hidden=busy||empty;close.hidden=!controller.management;close.disabled=busy;
  });
  return ()=>{disposed=true;unsubscribe?.();panel.remove();};
 }
