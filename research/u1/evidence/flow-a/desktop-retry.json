@@ -1,0 +1,171 @@
+{
+  "source": "ab618171eca6925b659c3c2399f511475c5718d4",
+  "browser": "151.0.7922.34",
+  "runs": [
+    {
+      "name": "desktop",
+      "viewport": [
+        1280,
+        900
+      ],
+      "steps": [
+        {
+          "label": "plaza initial",
+          "location": {
+            "mapId": "radial",
+            "sceneId": null,
+            "x": 768,
+            "y": 490,
+            "direction": "down"
+          },
+          "screen": "map"
+        },
+        {
+          "label": "world selector",
+          "choices": 41,
+          "labels": [
+            "返回主城",
+            "數學學院",
+            "天文學院",
+            "時間學院",
+            "空間學院",
+            "大地學院",
+            "海洋學院",
+            "氣象學院",
+            "光影學院",
+            "醫學學院",
+            "幻獸學院",
+            "生態學院",
+            "植物學院",
+            "靈魂學院",
+            "夢境學院",
+            "記憶學院",
+            "命運學院",
+            "心靈學院",
+            "神話學院",
+            "怪談學院",
+            "機械學院",
+            "鍊金學院",
+            "魔法學院",
+            "建築學院",
+            "異界學院",
+            "資訊學院",
+            "教育學院",
+            "工藝學院",
+            "歷史學院",
+            "語言學院",
+            "法律學院",
+            "經濟學院",
+            "音樂學院",
+            "美術學院",
+            "文學學院",
+            "表演學院",
+            "美食學院",
+            "競技學院",
+            "武術學院",
+            "遺物學院",
+            "創世學院"
+          ]
+        },
+        {
+          "label": "transferred academy-01",
+          "choices": 41,
+          "elapsedMs": 284,
+          "location": {
+            "mapId": "academy-01",
+            "sceneId": null,
+            "x": 992,
+            "y": 1916,
+            "direction": "up"
+          }
+        },
+        {
+          "label": "local map entrance list",
+          "labels": [
+            "◇ 空王廣場",
+            "◇ 立證萬物館",
+            "◇ 白結草海",
+            "◇ 學院對外出入口"
+          ],
+          "ids": [
+            "math-plaza",
+            "math-proof",
+            "math-meadow",
+            "academy-exit"
+          ]
+        },
+        {
+          "label": "actual local scene entry",
+          "location": {
+            "mapId": "academy-01",
+            "sceneId": "bg-01-02",
+            "x": 356.03,
+            "y": 725.13,
+            "direction": "up"
+          },
+          "scene": {
+            "id": "bg-01-02",
+            "mode": "sphere",
+            "panorama": {
+              "visible": true,
+              "pose": {
+                "yaw": 0,
+                "pitch": 0
+              },
+              "renderedPose": {
+                "yaw": 0,
+                "pitch": 0
+              },
+              "textureReady": true,
+              "bytes": 9243276,
+              "decodedBytes": 6294152,
+              "draws": 1,
+              "pendingFrame": false,
+              "sceneId": "bg-01-02"
+            },
+            "decodedOriginalBytes": 6290064,
+            "deadlinePending": false,
+            "images": 2
+          }
+        },
+        {
+          "label": "scene returned",
+          "location": {
+            "mapId": "academy-01",
+            "sceneId": null,
+            "x": 356.03,
+            "y": 725.13,
+            "direction": "up"
+          }
+        },
+        {
+          "label": "transferred academy-40",
+          "choices": 41,
+          "elapsedMs": 323,
+          "location": {
+            "mapId": "academy-40",
+            "sceneId": null,
+            "x": 137,
+            "y": 1957,
+            "direction": "up"
+          }
+        },
+        {
+          "label": "transferred radial",
+          "choices": 41,
+          "elapsedMs": 306,
+          "location": {
+            "mapId": "radial",
+            "sceneId": null,
+            "x": 768,
+            "y": 490,
+            "direction": "down"
+          }
+        }
+      ],
+      "error": [],
+      "http": [],
+      "ok": true
+    }
+  ]
+}

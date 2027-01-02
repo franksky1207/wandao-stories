@@ -1,0 +1,426 @@
+{
+  "source": "ab618171eca6925b659c3c2399f511475c5718d4",
+  "browser": "151.0.7922.34",
+  "runs": [
+    {
+      "name": "portrait-visual",
+      "viewport": [
+        390,
+        844
+      ],
+      "steps": [
+        {
+          "label": "task manual interrupted",
+          "actionText": "失準的觀測紀錄\n未承接\n與發布人物完成開場對話",
+          "location": {
+            "mapId": "academy-01",
+            "sceneId": null,
+            "x": 992,
+            "y": 1916,
+            "direction": "up"
+          }
+        },
+        {
+          "label": "task resumed accepted",
+          "story": 100
+        }
+      ],
+      "error": [],
+      "http": [],
+      "failure": "TimeoutError: locator.waitFor: Timeout 20000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.story-view-npc').first() to be visible\u001b[22m\n"
+    },
+    {
+      "name": "short",
+      "viewport": [
+        1024,
+        360
+      ],
+      "steps": [
+        {
+          "label": "actual study visible",
+          "study": {
+            "academy": "01",
+            "gender": "male",
+            "loading": false,
+            "playing": true,
+            "elapsed": 333.28999999999996,
+            "sceneCount": 1,
+            "resources": 26,
+            "state": {
+              "quota": 19,
+              "nextAt": 1798870301683,
+              "values": {
+                "推理": 0,
+                "感知": 0,
+                "操控": 0,
+                "構造": 0,
+                "轉化": 0,
+                "生命": 0,
+                "精神": 0,
+                "時序": 0,
+                "協調": 0,
+                "策略": 0
+              },
+              "authorityState": {
+                "version": 5,
+                "location": {
+                  "mapId": "academy-01",
+                  "sceneId": "bg-01-02",
+                  "x": 356.03,
+                  "y": 725.13,
+                  "direction": "up"
+                },
+                "abilities": {
+                  "推理": 0,
+                  "感知": 0,
+                  "操控": 0,
+                  "構造": 0,
+                  "轉化": 0,
+                  "生命": 0,
+                  "精神": 0,
+                  "時序": 0,
+                  "協調": 0,
+                  "策略": 0
+                },
+                "skills": {},
+                "fragments": {},
+                "items": [],
+                "resources": {
+                  "gold": 0,
+                  "岩芯鋼": 0,
+                  "韌藤絲": 0,
+                  "隕晶砂": 0,
+                  "幻獸鱗": 0,
+                  "護苔絮": 0,
+                  "耐蝕鹽": 0,
+                  "偏光片": 0,
+                  "定彩粉": 0,
+                  "承紋坯": 0,
+                  "定相砂": 0,
+                  "映靈露": 0
+                },
+                "production": {
+                  "rates": {
+                    "gold": 100,
+                    "岩芯鋼": 5,
+                    "韌藤絲": 5,
+                    "隕晶砂": 5,
+                    "幻獸鱗": 5,
+                    "護苔絮": 5,
+                    "耐蝕鹽": 5,
+                    "偏光片": 5,
+                    "定彩粉": 5,
+                    "承紋坯": 5,
+                    "定相砂": 5,
+                    "映靈露": 5
+                  },
+                  "remainder": {
+                    "gold": 127600,
+                    "岩芯鋼": 25520,
+                    "韌藤絲": 25520,
+                    "隕晶砂": 25520,
+                    "幻獸鱗": 25520,
+                    "護苔絮": 25520,
+                    "耐蝕鹽": 25520,
+                    "偏光片": 25520,
+                    "定彩粉": 25520,
+                    "承紋坯": 25520,
+                    "定相砂": 25520,
+                    "映靈露": 25520
+                  }
+                },
+                "gear": {
+                  "inventory": {},
+                  "equipped": {
+                    "weapon": null,
+                    "armor": null,
+                    "accessory": null
+                  },
+                  "pending": null
+                },
+                "appearance": {
+                  "residences": [
+                    "residence-00"
+                  ],
+                  "outfits": [
+                    "initial"
+                  ],
+                  "residenceId": "residence-00",
+                  "outfitId": "initial"
+                },
+                "collections": {
+                  "actions": {
+                    "version": 1,
+                    "ordered": [
+                      {
+                        "kind": "study",
+                        "id": "a211f59c-f9cb-4d64-b017-62e645b36e4c"
+                      }
+                    ],
+                    "selected": {
+                      "kind": "study",
+                      "id": "a211f59c-f9cb-4d64-b017-62e645b36e4c"
+                    }
+                  },
+                  "trackedTask": null,
+                  "studyPlan": {
+                    "id": "a211f59c-f9cb-4d64-b017-62e645b36e4c",
+                    "segments": [
+                      {
+                        "academyId": "01",
+                        "count": 1
+                      }
+                    ],
+                    "done": 0,
+                    "activeBatchId": "c99bb397-06b3-4874-9efe-2b90ce0a975c",
+                    "cancelAfterBatch": false,
+                    "status": "running",
+                    "beforeAbilities": {
+                      "推理": 0,
+                      "感知": 0,
+                      "操控": 0,
+                      "構造": 0,
+                      "轉化": 0,
+                      "生命": 0,
+                      "精神": 0,
+                      "時序": 0,
+                      "協調": 0,
+                      "策略": 0
+                    },
+                    "gains": {
+                      "推理": 0,
+                      "感知": 0,
+                      "操控": 0,
+                      "構造": 0,
+                      "轉化": 0,
+                      "生命": 0,
+                      "精神": 0,
+                      "時序": 0,
+                      "協調": 0,
+                      "策略": 0
+                    },
+                    "newTargets": [],
+                    "greatCount": 0
+                  },
+                  "studySummary": null
+                },
+                "tasks": {},
+                "contest": {
+                  "q": {
+                    "0": 24,
+                    "1": 24,
+                    "2": 24,
+                    "3": 24,
+                    "4": 24,
+                    "5": 24,
+                    "6": 24,
+                    "7": 24,
+                    "8": 24,
+                    "9": 24,
+                    "10": 24,
+                    "11": 24,
+                    "12": 24
+                  },
+                  "used": [],
+                  "trophies": {}
+                },
+                "battle": {
+                  "cleared": 0,
+                  "successesToday": 0
+                },
+                "quotas": {
+                  "story": {
+                    "points": 100,
+                    "remainingMs": 600000
+                  },
+                  "study": {
+                    "points": 19,
+                    "remainingMs": 35724
+                  }
+                },
+                "time": {
+                  "wallMs": 1798870265959,
+                  "day": 20820,
+                  "lastResetDay": 20820,
+                  "covered": [
+                    [
+                      1798870264683,
+                      1798870265959
+                    ]
+                  ],
+                  "untrusted": [],
+                  "dayLedger": [
+                    [
+                      20820,
+                      20821
+                    ]
+                  ],
+                  "sleepNotice": null,
+                  "anomaly": null
+                },
+                "activity": {
+                  "id": "c99bb397-06b3-4874-9efe-2b90ce0a975c",
+                  "type": "study",
+                  "startDay": 20820,
+                  "payload": {
+                    "academyId": "01",
+                    "gender": "male",
+                    "count": 1,
+                    "axes": [
+                      "推理",
+                      "感知",
+                      "時序"
+                    ],
+                    "results": [
+                      false
+                    ],
+                    "studyPlanId": "a211f59c-f9cb-4d64-b017-62e645b36e4c"
+                  },
+                  "returnPoint": {
+                    "mapId": "academy-01",
+                    "sceneId": "bg-01-02",
+                    "x": 356.03,
+                    "y": 725.13,
+                    "direction": "up"
+                  }
+                },
+                "activityIds": {
+                  "c99bb397-06b3-4874-9efe-2b90ce0a975c": true
+                },
+                "settings": {
+                  "progressionFixture": "cdv-v1"
+                }
+              },
+              "pending": {
+                "id": "c99bb397-06b3-4874-9efe-2b90ce0a975c",
+                "academy": "01",
+                "gender": "male",
+                "axes": [
+                  "推理",
+                  "感知",
+                  "時序"
+                ],
+                "results": [
+                  false
+                ]
+              }
+            },
+            "presentation": {
+              "planId": "a211f59c-f9cb-4d64-b017-62e645b36e4c",
+              "batchId": "c99bb397-06b3-4874-9efe-2b90ce0a975c",
+              "completedBatch": 0,
+              "batchSize": 1,
+              "academyDone": 0,
+              "academyNumber": 1,
+              "academyTotal": 1,
+              "overallDone": 0,
+              "overallTotal": 1,
+              "gains": {
+                "推理": 0,
+                "感知": 0,
+                "操控": 0,
+                "構造": 0,
+                "轉化": 0,
+                "生命": 0,
+                "精神": 0,
+                "時序": 0,
+                "協調": 0,
+                "策略": 0
+              },
+              "positive": [],
+              "last": null
+            },
+            "audio": {
+              "trackId": "bgm-contest-light-02",
+              "playing": true,
+              "paused": false,
+              "muted": false,
+              "musicVolume": 0.7,
+              "sfxVolume": 0.35,
+              "position": 0,
+              "duration": 66.460998,
+              "unlocked": true,
+              "activeVoices": 0,
+              "musicSources": 0,
+              "speed": 1,
+              "loop": true,
+              "lastError": null,
+              "audioRuntime": {
+                "state": "running",
+                "contextCreates": 1,
+                "unlockAttempts": 0,
+                "activeOwners": 3,
+                "owners": [
+                  "city-ambience",
+                  "city-bgm",
+                  "study-workshop"
+                ],
+                "cacheBytes": 28224000,
+                "cacheEntries": 1,
+                "pendingDecodes": 1,
+                "lastError": null
+              },
+              "metrics": {
+                "requested": 0,
+                "played": 0,
+                "merged": 0,
+                "dropped": 0,
+                "failed": 0,
+                "peakVoices": 0,
+                "ducks": 0,
+                "passiveHealsSilent": 0,
+                "zoneRefreshSilent": 0,
+                "scheduledVoiceSeconds": 0,
+                "scheduledGainSquaredSeconds": 0,
+                "cacheBytes": 0,
+                "errors": 0,
+                "musicCache": 0,
+                "sfxCache": 0,
+                "routeCache": {
+                  "hits": 0,
+                  "misses": 0,
+                  "size": 0,
+                  "limit": 8192
+                },
+                "ducking": false
+              }
+            }
+          },
+          "stage": {
+            "x": 142.46875,
+            "y": 58,
+            "width": 294,
+            "height": 294
+          }
+        },
+        {
+          "label": "short study settled",
+          "summary": {
+            "id": "a211f59c-f9cb-4d64-b017-62e645b36e4c",
+            "status": "completed",
+            "done": 1,
+            "total": 1,
+            "gains": {
+              "推理": 3,
+              "感知": 1,
+              "操控": 0,
+              "構造": 0,
+              "轉化": 0,
+              "生命": 0,
+              "精神": 0,
+              "時序": 1,
+              "協調": 0,
+              "策略": 0
+            },
+            "greatCount": 0,
+            "newTargets": []
+          },
+          "quota": 19
+        }
+      ],
+      "error": [],
+      "http": [],
+      "ok": true
+    }
+  ]
+}

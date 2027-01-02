@@ -1,0 +1,56 @@
+{
+  "browser": "151.0.7922.34",
+  "checks": [
+    {
+      "label": "locked ordinary contest result",
+      "contestId": "0",
+      "place": 5,
+      "rounds": 3,
+      "qualified": true,
+      "activity": "450ea3f8-bc32-4af9-aa82-e7f866b0f994"
+    },
+    {
+      "label": "settlement and real audio",
+      "used": [
+        "0"
+      ],
+      "rewards": {
+        "gold": 25600,
+        "定相砂": 800,
+        "映靈露": 800
+      },
+      "resourceDelta": {
+        "gold": 25600,
+        "定相砂": 800,
+        "映靈露": 800
+      },
+      "calibratedQ": 72.66990291262135,
+      "audio": {
+        "track": "bgm-contest-light-01",
+        "positionA": 0.00870748299319729,
+        "positionB": 0.029024943310657636
+      }
+    },
+    {
+      "label": "used contest hides impossible action; other contest remains available without leaving hall",
+      "location": {
+        "mapId": "radial",
+        "sceneId": "city-hall-contest",
+        "x": 1330,
+        "y": 414,
+        "direction": "down"
+      },
+      "used": [
+        "0"
+      ]
+    },
+    {
+      "label": "insufficient competition blocks starting, exact planner target",
+      "used": [],
+      "planner": "已為「學術辯論大賽」預排最少 24 次，確認前可調整。",
+      "segments": 3
+    }
+  ],
+  "js": [],
+  "http": []
+}

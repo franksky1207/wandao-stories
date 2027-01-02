@@ -1,0 +1,24 @@
+{
+  "source": "local main ab618171",
+  "browser": "151.0.7922.34",
+  "results": [
+    {
+      "width": 844,
+      "height": 390,
+      "checks": [
+        "dual craft exact selected ID; unselected absent",
+        "actual result with new unread and no automatic equip",
+        "immediate equip/wash exact ID; original kept, unread preserved",
+        "New clears only on inventory open; isolation and no horizontal overflow"
+      ],
+      "errors": [],
+      "http": [
+        [
+          404,
+          "http://127.0.0.1:38597/release-info.json"
+        ]
+      ],
+      "failure": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ [\n+   [\n+     404,\n+     'http://127.0.0.1:38597/release-info.json'\n+   ]\n+ ]\n- []\n\n    at /tmp/u1-flowb-run/equipment.cjs:48:41"
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "browser": "151.0.7922.34",
+  "checks": [
+    {
+      "name": "persistent reload",
+      "initial": {
+        "mapId": "academy-01",
+        "sceneId": null,
+        "x": 992,
+        "y": 1916,
+        "direction": "up"
+      },
+      "saved": {
+        "mapId": "academy-01",
+        "sceneId": null,
+        "x": 996.24,
+        "y": 1969.61,
+        "direction": "down"
+      },
+      "restored": {
+        "mapId": "academy-01",
+        "sceneId": null,
+        "x": 996.24,
+        "y": 1969.61,
+        "direction": "down"
+      },
+      "dbs": [
+        "wandao.player.cdv.test.v1.session.00000000-0000-4000-8000-000000000001"
+      ],
+      "equal": true
+    },
+    {
+      "name": "export backup",
+      "filename": "萬道學園-探索試玩存檔.json",
+      "scope": "isolated-test",
+      "version": 5
+    },
+    {
+      "name": "actual backup import",
+      "location": {
+        "mapId": "academy-01",
+        "sceneId": null,
+        "x": 996.24,
+        "y": 1969.61,
+        "direction": "down"
+      },
+      "dbs": [
+        "wandao.player.cdv.test.v1.session.00000000-0000-4000-8000-000000000001"
+      ]
+    }
+  ],
+  "errors": [],
+  "http": []
+}

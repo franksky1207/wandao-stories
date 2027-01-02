@@ -1,0 +1,248 @@
+{
+  "source": "ab618171eca6925b659c3c2399f511475c5718d4",
+  "browser": "151.0.7922.34",
+  "runs": [
+    {
+      "name": "desktop",
+      "viewport": [
+        1280,
+        900
+      ],
+      "steps": [
+        {
+          "label": "plaza initial",
+          "location": {
+            "mapId": "radial",
+            "sceneId": null,
+            "x": 768,
+            "y": 490,
+            "direction": "down"
+          },
+          "screen": "map"
+        },
+        {
+          "label": "world selector",
+          "choices": 41,
+          "labels": [
+            "返回主城",
+            "數學學院",
+            "天文學院",
+            "時間學院",
+            "空間學院",
+            "大地學院",
+            "海洋學院",
+            "氣象學院",
+            "光影學院",
+            "醫學學院",
+            "幻獸學院",
+            "生態學院",
+            "植物學院",
+            "靈魂學院",
+            "夢境學院",
+            "記憶學院",
+            "命運學院",
+            "心靈學院",
+            "神話學院",
+            "怪談學院",
+            "機械學院",
+            "鍊金學院",
+            "魔法學院",
+            "建築學院",
+            "異界學院",
+            "資訊學院",
+            "教育學院",
+            "工藝學院",
+            "歷史學院",
+            "語言學院",
+            "法律學院",
+            "經濟學院",
+            "音樂學院",
+            "美術學院",
+            "文學學院",
+            "表演學院",
+            "美食學院",
+            "競技學院",
+            "武術學院",
+            "遺物學院",
+            "創世學院"
+          ]
+        },
+        {
+          "label": "transferred academy-01",
+          "choices": 41,
+          "elapsedMs": 390,
+          "location": {
+            "mapId": "academy-01",
+            "sceneId": null,
+            "x": 992,
+            "y": 1916,
+            "direction": "up"
+          }
+        },
+        {
+          "label": "local map entrance list",
+          "labels": [
+            "◇ 空王廣場",
+            "◇ 立證萬物館",
+            "◇ 白結草海",
+            "◇ 學院對外出入口"
+          ],
+          "ids": [
+            "math-plaza",
+            "math-proof",
+            "math-meadow",
+            "academy-exit"
+          ]
+        },
+        {
+          "label": "actual local scene entry",
+          "location": {
+            "mapId": "academy-01",
+            "sceneId": "bg-01-02",
+            "x": 356.03,
+            "y": 725.13,
+            "direction": "up"
+          },
+          "scene": {
+            "id": "bg-01-02",
+            "mode": "sphere",
+            "panorama": {
+              "visible": true,
+              "pose": {
+                "yaw": 0,
+                "pitch": 0
+              },
+              "renderedPose": {
+                "yaw": 0,
+                "pitch": 0
+              },
+              "textureReady": true,
+              "bytes": 9243276,
+              "decodedBytes": 6294152,
+              "draws": 1,
+              "pendingFrame": false,
+              "sceneId": "bg-01-02"
+            },
+            "decodedOriginalBytes": 6290064,
+            "deadlinePending": false,
+            "images": 2
+          }
+        }
+      ],
+      "error": [],
+      "http": [],
+      "failure": "TimeoutError: locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: '返回原探索位置', exact: true })\u001b[22m\n"
+    },
+    {
+      "name": "portrait",
+      "viewport": [
+        390,
+        844
+      ],
+      "steps": [
+        {
+          "label": "accepted",
+          "elapsedMs": 998,
+          "story": 100
+        },
+        {
+          "label": "narrative reward",
+          "story": 99,
+          "point": {
+            "kind": "narrative",
+            "status": "completed"
+          }
+        },
+        {
+          "label": "returned task preserved",
+          "location": {
+            "mapId": "academy-01",
+            "sceneId": null,
+            "x": 1064,
+            "y": 1880,
+            "direction": "right"
+          },
+          "actionText": "失準的觀測紀錄\n1/3\n2 個目標 · 選擇"
+        },
+        {
+          "label": "manual interrupt",
+          "temporary": "前往 競賽館\n等待繼續\n×",
+          "taskStillVisible": true
+        },
+        {
+          "label": "resumed to selection",
+          "scene": {
+            "mapId": "radial",
+            "sceneId": "city-hall-contest",
+            "x": 1330,
+            "y": 414,
+            "direction": "right"
+          },
+          "entries": 3
+        }
+      ],
+      "error": [],
+      "http": [],
+      "ok": true
+    },
+    {
+      "name": "landscape",
+      "viewport": [
+        844,
+        390
+      ],
+      "steps": [
+        {
+          "label": "role initial",
+          "text": "能力\n技能\n特殊道具\n裝備\n資源\n研習能力\n\n研習提升能力值；任務開放門檻達成後即可前往指定學院取得技能。能力值不會消耗。\n\n推理\n120\n感知\n120\n操控\n120\n構造\n120\n轉化\n120\n生命\n120\n精神\n120\n時序\n120\n協調\n120\n策略\n120\n前往研習\n查看能力任務"
+        },
+        {
+          "label": "skill preview",
+          "count": 80,
+          "text": "01 折線截擊\n戰鬥技能\nI階\nI階\n目前習得\nII階\n預覽\nIII階\n預覽\nIV階\n預覽\n直擊\n基礎傷害以攻擊力百分比表示\n\n切出貫穿折線，稍後沿原路反斬。\n\n去程首擊\n275%\n折返首擊\n40%\n每條路徑\n最多 3 名\n冷卻\n4.8 秒\n基礎距離\n9 單位\n詳細效果\n去程後續目標\n247.5%／222.75%\n折返後續目標\n36%／32.4%\n0.48 秒 後反斬\n敵人仍在返程路徑中才可能再次命中。\n\n適用的技能詞綴：全域傷害、暴擊率、暴擊傷害、一般敵人傷害、魔王傷害、每次擊殺恢復、直擊傷害、冷卻縮減、作用距離。\n\nIV階・未達條件\n\n折線截擊 1／3 未達、推理 120／1080 未達\n\n查看此階任務"
+        },
+        {
+          "label": "item preview",
+          "count": 40,
+          "text": "01 聚證圓規\n特殊道具\n0／4 碎片\n道具傷害\n傷害未另註時，以攻擊力百分比表示\n\n同一次直擊打傷多名敵人時，對其中仍存活且最大生命最高的敵人補上一擊。\n\n追加傷害\n36%\n命中門檻\n2 名以上\n詳細效果\n\n集齊四片才永久生效；碎片本身沒有能力。\n\n第 1 片・可承接\n查看碎片任務\n第 2 片・未達條件\n\n聚證圓規 0／1 未達\n\n查看碎片任務\n第 3 片・未達條件\n\n聚證圓規 0／2 未達\n\n查看碎片任務\n第 4 片・未達條件\n\n聚證圓規 0／3 未達、折線截擊 1／3 未達、遞推落印 0／3 未達\n\n查看碎片任務"
+        },
+        {
+          "label": "study 2 genuine results",
+          "elapsedMs": 23555,
+          "before": 20,
+          "after": 18,
+          "summary": {
+            "id": "2c0f0e4f-4d33-41a4-8dd4-358c6874130b",
+            "status": "completed",
+            "done": 2,
+            "total": 2,
+            "gains": {
+              "推理": 3,
+              "感知": 4,
+              "操控": 1,
+              "構造": 0,
+              "轉化": 0,
+              "生命": 0,
+              "精神": 0,
+              "時序": 2,
+              "協調": 0,
+              "策略": 0
+            },
+            "greatCount": 0,
+            "newTargets": []
+          },
+          "location": {
+            "mapId": "academy-02",
+            "sceneId": "bg-02-01",
+            "x": 438.28,
+            "y": 507.9,
+            "direction": "left"
+          }
+        }
+      ],
+      "error": [],
+      "http": [],
+      "ok": true
+    }
+  ]
+}

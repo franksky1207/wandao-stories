@@ -1,0 +1,138 @@
+{
+  "browser": "151.0.7922.34",
+  "checks": [
+    {
+      "name": "offcampus battle start",
+      "size": [
+        1280,
+        900
+      ],
+      "before": {
+        "cleared": 0,
+        "successesToday": 0
+      },
+      "worldAudio": "bgm-contest-light-01",
+      "track": "bgm-battle-general-02",
+      "audioPositions": [
+        0.058049886621315494,
+        12.669387755102042
+      ]
+    },
+    {
+      "name": "offcampus true result",
+      "after": {
+        "cleared": 1,
+        "successesToday": 1
+      },
+      "body": "校外戰鬥\n\n試玩\n\n完成！\n\n戰鬥時間 51.3 秒・擊倒 220 名敵人・剩餘 HP 762.36\n\n本關成果已結算。\n\n下一關：2・今日剩餘 9 關\n\n挑戰下一關\n返回探索",
+      "audio": {
+        "trackId": "bgm-contest-light-01",
+        "playing": true,
+        "paused": false,
+        "muted": false,
+        "musicVolume": 0.13,
+        "sfxVolume": 0,
+        "position": 0.8678458049886716,
+        "duration": 80,
+        "unlocked": true,
+        "activeVoices": 0,
+        "musicSources": 1,
+        "speed": 1,
+        "loop": false,
+        "lastError": null,
+        "audioRuntime": {
+          "state": "running",
+          "contextCreates": 1,
+          "unlockAttempts": 0,
+          "activeOwners": 2,
+          "owners": [
+            "city-ambience",
+            "city-bgm"
+          ],
+          "cacheBytes": 64295436,
+          "cacheEntries": 31,
+          "pendingDecodes": 0,
+          "lastError": null
+        },
+        "metrics": {
+          "requested": 0,
+          "played": 0,
+          "merged": 0,
+          "dropped": 0,
+          "failed": 0,
+          "peakVoices": 0,
+          "ducks": 0,
+          "passiveHealsSilent": 0,
+          "zoneRefreshSilent": 0,
+          "scheduledVoiceSeconds": 0,
+          "scheduledGainSquaredSeconds": 0,
+          "cacheBytes": 28224000,
+          "errors": 0,
+          "musicCache": 1,
+          "sfxCache": 0,
+          "routeCache": {
+            "hits": 0,
+            "misses": 0,
+            "size": 0,
+            "limit": 8192
+          },
+          "ducking": false
+        }
+      }
+    },
+    {
+      "name": "offcampus return",
+      "location": {
+        "mapId": "radial",
+        "sceneId": "city-hall-battle",
+        "x": 174,
+        "y": 552,
+        "direction": "down"
+      },
+      "music": "bgm-contest-light-01",
+      "position": 1.5789569160997803,
+      "dbs": [
+        "wandao.player.cdv.test.v1.session.46cf6520-4a76-4a80-933c-d907d88af936"
+      ]
+    },
+    {
+      "name": "persistent reload",
+      "initial": {
+        "mapId": "academy-01",
+        "sceneId": null,
+        "x": 992,
+        "y": 1916,
+        "direction": "up"
+      },
+      "saved": {
+        "mapId": "academy-01",
+        "sceneId": null,
+        "x": 996.24,
+        "y": 1969.61,
+        "direction": "down"
+      },
+      "restored": {
+        "mapId": "academy-01",
+        "sceneId": null,
+        "x": 996.24,
+        "y": 1969.61,
+        "direction": "down"
+      },
+      "dbs": [
+        "wandao.player.cdv.test.v1.session.00000000-0000-4000-8000-000000000001"
+      ],
+      "equal": true
+    },
+    {
+      "name": "failure",
+      "size": [
+        390,
+        844
+      ],
+      "error": "locator.waitFor: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.p3-save-panel') to be visible\u001b[22m\n\n    at /tmp/u1-flowb-run/battle-save.cjs:16:113\n    at async task (/tmp/u1-flowb-run/battle-save.cjs:9:328)\n    at async /tmp/u1-flowb-run/battle-save.cjs:14:1"
+    }
+  ],
+  "errors": [],
+  "http": [],
+  "notes": "隔離備份面板在初次腳本定位時誤用了正式面板 selector；見 save-results.json 專用隔離面板複測。"
+}
