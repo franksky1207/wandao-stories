@@ -1,0 +1,162 @@
+{
+  "browser": "151.0.7922.34",
+  "runs": [
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "errors": [],
+      "http": [],
+      "steps": [
+        {
+          "transferGrid": {
+            "all": 41,
+            "visible": 37,
+            "cell": {
+              "x": 10,
+              "y": 127,
+              "width": 118,
+              "height": 48,
+              "top": 127,
+              "right": 128,
+              "bottom": 175,
+              "left": 10
+            },
+            "body": {
+              "x": 1,
+              "y": 62,
+              "width": 388,
+              "height": 781,
+              "top": 62,
+              "right": 389,
+              "bottom": 843,
+              "left": 1
+            }
+          }
+        },
+        {
+          "actualMap": {
+            "mapId": "academy-01",
+            "sceneId": null,
+            "x": 992,
+            "y": 1916,
+            "direction": "up"
+          },
+          "config": {
+            "mapId": "academy-01",
+            "gender": "male",
+            "size": 80,
+            "density": "rich",
+            "time": "day",
+            "weather": "clear",
+            "autoDay": true,
+            "autoWeather": true,
+            "bgmMode": "auto",
+            "audio": "ambient",
+            "shortcut": "route",
+            "mapMode": "route",
+            "returnMode": "door",
+            "immersive": false
+          },
+          "camera": {
+            "x": 742,
+            "y": 965.948717948718,
+            "scale": 0.78,
+            "width": 500,
+            "height": 1082.051282051282
+          },
+          "doors": [
+            {
+              "id": "math-plaza",
+              "label": "空王廣場",
+              "icon": "♛",
+              "x": 658.17,
+              "y": 401.76,
+              "scenePath": "assets/backgrounds/01/01-01.webp",
+              "kind": "scene"
+            },
+            {
+              "id": "math-proof",
+              "label": "立證萬物館",
+              "icon": "◇",
+              "x": 356.03,
+              "y": 725.13,
+              "scenePath": "assets/backgrounds/01/01-02.webp",
+              "kind": "scene"
+            },
+            {
+              "id": "math-meadow",
+              "label": "白結草海",
+              "icon": "✿",
+              "x": 1824.26,
+              "y": 1187.32,
+              "scenePath": "assets/backgrounds/01/01-03.webp",
+              "kind": "scene"
+            },
+            {
+              "id": "academy-exit",
+              "label": "學院對外出入口",
+              "icon": "↪",
+              "x": 996.24,
+              "y": 1969.61,
+              "kind": "exit"
+            }
+          ],
+          "tiles": {
+            "total": 6,
+            "loaded": 6,
+            "pending": 0,
+            "decodedBytes": 6291456,
+            "errors": []
+          }
+        },
+        {
+          "legendDoors": 4
+        },
+        {
+          "scene": {
+            "id": "bg-01-01",
+            "mode": "sphere",
+            "panorama": {
+              "visible": true,
+              "pose": {
+                "yaw": 0,
+                "pitch": 0
+              },
+              "renderedPose": {
+                "yaw": 0,
+                "pitch": 0
+              },
+              "textureReady": true,
+              "bytes": 7610796,
+              "decodedBytes": 6294152,
+              "draws": 1,
+              "pendingFrame": false,
+              "sceneId": "bg-01-01"
+            },
+            "decodedOriginalBytes": 6290064,
+            "deadlinePending": false,
+            "images": 2
+          },
+          "location": {
+            "mapId": "academy-01",
+            "sceneId": "bg-01-01",
+            "x": 658.17,
+            "y": 401.76,
+            "direction": "up"
+          }
+        },
+        {
+          "return": {
+            "mapId": "academy-01",
+            "sceneId": null,
+            "x": 658.17,
+            "y": 401.76,
+            "direction": "up"
+          }
+        }
+      ]
+    }
+  ]
+}

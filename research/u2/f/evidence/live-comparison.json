@@ -1,0 +1,200 @@
+{
+  "source": "local main da65e455",
+  "browser": "151.0.7922.34",
+  "results": [
+    {
+      "width": 390,
+      "height": 844,
+      "checks": [
+        "dual craft exact selected ID; unselected absent",
+        "actual result with new unread and no automatic equip",
+        "immediate equip/wash exact ID; original kept, unread preserved",
+        "New clears only on inventory open; isolation and no horizontal overflow"
+      ],
+      "errors": [],
+      "http": [
+        [
+          404,
+          "http://127.0.0.1:44739/release-info.json"
+        ]
+      ],
+      "baseline": [
+        {
+          "size": [
+            1280,
+            900
+          ],
+          "table": {
+            "top": 211.375,
+            "total": 577.6875,
+            "head": 98.1875,
+            "foot": 59,
+            "footBottom": 787.0625
+          },
+          "clip": [
+            {
+              "name": "imm-dialog-body",
+              "top": 136,
+              "bottom": 829,
+              "height": 693,
+              "scrollHeight": 693,
+              "scrollTop": 0
+            }
+          ],
+          "top": 136,
+          "bottom": 829,
+          "visibleRows": 8,
+          "rows": 8,
+          "actionsVisible": true,
+          "horizontalOverflow": false
+        },
+        {
+          "size": [
+            1440,
+            900
+          ],
+          "table": {
+            "top": 211.375,
+            "total": 577.6875,
+            "head": 98.1875,
+            "foot": 59,
+            "footBottom": 787.0625
+          },
+          "clip": [
+            {
+              "name": "imm-dialog-body",
+              "top": 136,
+              "bottom": 829,
+              "height": 693,
+              "scrollHeight": 693,
+              "scrollTop": 0
+            }
+          ],
+          "top": 136,
+          "bottom": 829,
+          "visibleRows": 8,
+          "rows": 8,
+          "actionsVisible": true,
+          "horizontalOverflow": false
+        },
+        {
+          "size": [
+            390,
+            844
+          ],
+          "table": {
+            "top": 128.375,
+            "total": 843.296875,
+            "head": 93.296875,
+            "foot": 57,
+            "footBottom": 969.671875
+          },
+          "clip": [
+            {
+              "name": "imm-dialog-body",
+              "top": 62,
+              "bottom": 843,
+              "height": 781,
+              "scrollHeight": 928,
+              "scrollTop": 0
+            }
+          ],
+          "top": 62,
+          "bottom": 843,
+          "visibleRows": 7,
+          "rows": 8,
+          "actionsVisible": false,
+          "horizontalOverflow": false
+        },
+        {
+          "size": [
+            320,
+            720
+          ],
+          "table": {
+            "top": 128.375,
+            "total": 857.46875,
+            "head": 93.296875,
+            "foot": 57,
+            "footBottom": 983.84375
+          },
+          "clip": [
+            {
+              "name": "imm-dialog-body",
+              "top": 62,
+              "bottom": 719,
+              "height": 657,
+              "scrollHeight": 942,
+              "scrollTop": 0
+            }
+          ],
+          "top": 62,
+          "bottom": 719,
+          "visibleRows": 4,
+          "rows": 8,
+          "actionsVisible": false,
+          "horizontalOverflow": false
+        },
+        {
+          "size": [
+            844,
+            390
+          ],
+          "table": {
+            "top": 126.375,
+            "total": 531.6875,
+            "head": 94.1875,
+            "foot": 49,
+            "footBottom": 656.0625
+          },
+          "clip": [
+            {
+              "name": "imm-dialog-body",
+              "top": 64,
+              "bottom": 381,
+              "height": 317,
+              "scrollHeight": 607,
+              "scrollTop": 0
+            }
+          ],
+          "top": 64,
+          "bottom": 381,
+          "visibleRows": 2,
+          "rows": 8,
+          "actionsVisible": false,
+          "horizontalOverflow": false
+        },
+        {
+          "size": [
+            1024,
+            360
+          ],
+          "table": {
+            "top": 126.375,
+            "total": 531.6875,
+            "head": 94.1875,
+            "foot": 49,
+            "footBottom": 656.0625
+          },
+          "clip": [
+            {
+              "name": "imm-dialog-body",
+              "top": 64,
+              "bottom": 351,
+              "height": 287,
+              "scrollHeight": 607,
+              "scrollTop": 0
+            }
+          ],
+          "top": 64,
+          "bottom": 351,
+          "visibleRows": 1,
+          "rows": 8,
+          "actionsVisible": false,
+          "horizontalOverflow": false
+        }
+      ],
+      "ok": true
+    }
+  ]
+}

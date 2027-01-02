@@ -1,0 +1,118 @@
+{
+  "gear": {
+    "inventory": {
+      "84fcaf98-5d01-44a0-acb1-0039d2762133": {
+        "id": "84fcaf98-5d01-44a0-acb1-0039d2762133",
+        "baseId": "weapon-dmg-4",
+        "kind": "weapon",
+        "tier": 4,
+        "main": "dmg",
+        "lines": [
+          {
+            "lineId": "ffecab16-74c2-4f47-8184-d541b66a3766",
+            "id": "dmg",
+            "main": true,
+            "value": 0.26813635668380564
+          },
+          {
+            "lineId": "1b154b89-a375-468b-a847-a2616cd2f75f",
+            "id": "crit",
+            "main": false,
+            "value": 0.061831702417737014
+          },
+          {
+            "lineId": "6700d57a-bfe8-4c83-964e-fa7cc041edbb",
+            "id": "dmg",
+            "main": false,
+            "value": 0.12531596871072515
+          },
+          {
+            "lineId": "4d2c1755-d475-4506-ae6a-6b022fa313dd",
+            "id": "boss",
+            "main": false,
+            "value": 0.22066906289761354
+          },
+          {
+            "lineId": "f1f56e65-accf-4805-a530-8ce2637ac27d",
+            "id": "critd",
+            "main": false,
+            "value": 0.1565921012441248
+          }
+        ],
+        "locked": false,
+        "createdAt": 1798889173249,
+        "revision": 1,
+        "newUnread": false
+      }
+    },
+    "equipped": {
+      "weapon": "84fcaf98-5d01-44a0-acb1-0039d2762133",
+      "armor": null,
+      "accessory": null
+    },
+    "pending": {
+      "id": "beefa112-6f21-4f0d-a6fa-2997d540babe",
+      "kind": "craft",
+      "cost": {
+        "岩芯鋼": 400,
+        "韌藤絲": 400,
+        "隕晶砂": 400
+      },
+      "lockedLineIds": [],
+      "originalId": null,
+      "originalRevision": null,
+      "candidates": [
+        {
+          "id": "85c278c6-a4f0-400d-bc0e-cf6c0f580138",
+          "baseId": "weapon-dmg-1",
+          "kind": "weapon",
+          "tier": 1,
+          "main": "dmg",
+          "lines": [
+            {
+              "lineId": "920b6178-cdc9-47a2-9dfd-7d1879a1f3ad",
+              "id": "dmg",
+              "main": true,
+              "value": 0.11416817553150144
+            },
+            {
+              "lineId": "2e4d23f1-654e-4406-8b64-1f7a3f992976",
+              "id": "crit",
+              "main": false,
+              "value": 0.023541615605120397
+            }
+          ],
+          "locked": false,
+          "createdAt": 1798889175107,
+          "revision": 0,
+          "newUnread": true
+        },
+        {
+          "id": "314dd3fc-cd07-4255-bd24-f3a76eb8af22",
+          "baseId": "weapon-dmg-1",
+          "kind": "weapon",
+          "tier": 1,
+          "main": "dmg",
+          "lines": [
+            {
+              "lineId": "db2459fa-7033-4227-b4fb-df0d784c3074",
+              "id": "dmg",
+              "main": true,
+              "value": 0.10112776986217392
+            },
+            {
+              "lineId": "b53d3fc9-cc7a-447a-9acc-982715aaf785",
+              "id": "dmg",
+              "main": false,
+              "value": 0.05531935046376921
+            }
+          ],
+          "locked": false,
+          "createdAt": 1798889175107,
+          "revision": 0,
+          "newUnread": true
+        }
+      ]
+    }
+  }
+}

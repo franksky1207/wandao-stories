@@ -1,0 +1,10 @@
+/* R3: nested task sheet retained its original blue, therefore brown/dark text
+   from the local folio palette failed. Pair surface + text in this scope. */
+.immersive-frame[data-u2-art=folio] .imm-dialog[data-panel=tasks] .explore-task-progress{
+ background:var(--a-bg);color:var(--a-ink);border:0;border-radius:0;padding:7px 6px
+}
+.immersive-frame[data-u2-art=folio] .imm-dialog[data-panel=tasks] .explore-task-progress>summary{color:var(--a-title)}
+.immersive-frame[data-u2-art=folio] .imm-dialog[data-panel=tasks] .explore-task-tools label{color:var(--a-secondary)}
+.immersive-frame[data-u2-art=folio] .imm-dialog[data-panel=tasks] .explore-task-route>summary :is(strong,.ability-view-title strong){color:var(--a-ink)}
+/* Only panel scope; no blanket monochrome CSS. */
+.immersive-frame[data-u2-art=folio] .imm-dialog[data-panel=tasks] :is(.explore-condition-met,.explore-condition-missing){font-weight:500}

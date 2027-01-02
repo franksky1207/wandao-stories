@@ -1,0 +1,33 @@
+<!doctype html><html lang=zh-Hant><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>資料館收藏承載研究</title><style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;font-family:"Noto Sans CJK TC",system-ui,sans-serif;color:#f6eacc}
+body{background:#152e3b url('/assets/main-city/halls/library.webp') center/cover;display:grid;place-items:center}
+main{width:min(1060px,100%);height:min(820px,100%);overflow:auto;padding:16px;background:linear-gradient(110deg,#172d39f5,#172d3999);border:1px solid #ebcc9170}
+h1{font-size:26px;margin:0}header p{margin:4px 0 12px;color:#efcfa0;font-size:13px}
+.shelf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+button{border:1px solid #b3a07d88;background:#233840e6;color:inherit;text-align:left;cursor:pointer;min-width:0;border-radius:7px;padding:9px;display:grid;grid-template-columns:100px 1fr;gap:12px;align-items:center;font:inherit;min-height:100px}
+button:focus-visible,button.active{outline:2px solid #eacb80}
+button img{width:100px;height:100px;object-fit:contain;border-radius:5px}
+button strong{font-size:17px;color:#f8dfa3;display:block}button p{margin:2px 0;font-size:13px;line-height:1.4;color:#d7e1db}
+#details{border-top:1px solid #b3a07d88;margin-top:14px;padding:12px;background:#1b3039ec;line-height:1.5;font-size:14px}
+#details h2{font-size:19px;margin:0 0 6px}#details p{margin:4px 0}
+#details img{max-width:100%;height:100px;object-fit:contain}
+@media(max-width:600px) and (orientation:portrait){main{padding:9px}.shelf{grid-template-columns:1fr;gap:7px}button{grid-template-columns:72px 1fr;min-height:79px;padding:4px 8px;gap:10px}button img{width:72px;height:72px}h1{font-size:22px}header p{margin-bottom:7px}#details{margin-top:7px;padding:8px}}
+@media(max-height:450px) and (orientation:landscape){main{padding:9px}h1{font-size:20px}header p{margin:0 0 6px;font-size:11px}button{grid-template-columns:60px 1fr;min-height:70px;gap:8px;padding:5px}button img{width:60px;height:60px}button strong{font-size:15px}button p{font-size:12px}#details{margin-top:8px;padding:8px}}
+</style><main><header><h1>資料館・回顧入口研究</h1><p>既有美術示意｜此處合列的是分開的隔離操作證據，不是一份正式玩家進度。</p></header><div class=shelf></div><section id=details aria-live=polite></section></main>
+<script type=module>
+const s=await(await fetch('/u2/evidence/appearance-state.json')).json();
+const examples=[
+ ['紀事錄','assets/main-city/ui/chronicle/book.webp','目前只有試看閱讀。同一書本原型已結案。','正式篇章、粒度、收錄門檻與未讀提示尚待裁決；保留既有防劇透。','不可預覽未揭露篇章；不重新進入已完成任務。'],
+ ['衣裝與住宅','assets/outfits/01/03/male-front.webp','此隔離進度已買 '+(s.appearance.outfits.length-1)+'／120 造型、'+(s.appearance.residences.length-1)+'／40 住宅。','由現有永久所有權即時投影；不新增持有資料。','預覽≠購買；免費初始不計入付費收藏。'],
+ ['競賽獎盃','assets/ui/icons/trophies/champion.webp','U1 分開情境：學術辯論大賽冠軍。','現有正式結算保存 contest.trophies 每賽4名次計數與last。','可回顧名次及次數，不增額外獎勵、不聲稱已實作展館。'],
+ ['學院場景','assets/backgrounds/01/01-01.webp','40院120景既有美術。','正式探索未保存可證「所有曾看過場景」的收藏權威。','展示公開美術的目錄或以通過任務推導解鎖，需要U3裁決；未知保留不顯示。']
+];
+const detail=document.querySelector('#details'),shelf=document.querySelector('.shelf');
+for(const [i,[name,path,sub,desc,rules]] of examples.entries()){
+ const b=document.createElement('button');const im=document.createElement('img');im.alt='';im.src='/'+path;im.onerror=()=>{im.onerror=null;im.src='/assets/main-city/halls/library.webp'};
+ const content=document.createElement('span'),title=document.createElement('strong'),p=document.createElement('p');title.textContent=name;p.textContent=sub;content.append(title,p);b.append(im,content);
+ b.onclick=()=>{for(const o of shelf.children)o.classList.toggle('active',o===b);detail.replaceChildren();const h=document.createElement('h2'),a=document.createElement('p'),c=document.createElement('p');h.textContent=name;a.textContent=desc;c.textContent=rules;detail.append(h,a,c);document.body.dataset.selected=String(i)};
+ shelf.append(b);
+}shelf.children[0].click();window.ready=true;
+</script>

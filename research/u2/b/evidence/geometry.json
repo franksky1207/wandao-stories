@@ -1,0 +1,526 @@
+{
+  "model": "Actual map&local legality, conservative sprite AABB and snapped camera; no full route/test or real occupancy",
+  "maps": 41,
+  "doorPosesByViewport": 34416,
+  "doorTotals": {
+    "visibleDoorSamples": 47232,
+    "oldOverlap": 7668,
+    "newOverlap": 0,
+    "oldOff": 1040,
+    "newOff": 1,
+    "oldLabel": 212,
+    "newLabel": 60
+  },
+  "npcCandidates": 1936,
+  "zeroOld": 0,
+  "zeroExtended": 0,
+  "pointsNoCandidateOld": 0,
+  "pointsNoCandidateExtended": 0,
+  "localApproachCount": 11709,
+  "meanOld": 1371.5140666008112,
+  "meanNew": 444.1613716495086,
+  "maxOld": 2136.5209917355373,
+  "maxNew": 874.3322583541548,
+  "byViewport": [
+    {
+      "viewport": [
+        1280,
+        900
+      ],
+      "visibleDoorSamples": 10164,
+      "oldOverlap": 1278,
+      "newOverlap": 0,
+      "oldOff": 356,
+      "newOff": 0,
+      "oldLabel": 17,
+      "newLabel": 10
+    },
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "visibleDoorSamples": 12249,
+      "oldOverlap": 1278,
+      "newOverlap": 0,
+      "oldOff": 273,
+      "newOff": 0,
+      "oldLabel": 17,
+      "newLabel": 10
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "visibleDoorSamples": 6276,
+      "oldOverlap": 1278,
+      "newOverlap": 0,
+      "oldOff": 68,
+      "newOff": 0,
+      "oldLabel": 17,
+      "newLabel": 10
+    },
+    {
+      "viewport": [
+        320,
+        720
+      ],
+      "visibleDoorSamples": 6060,
+      "oldOverlap": 1278,
+      "newOverlap": 0,
+      "oldOff": 65,
+      "newOff": 1,
+      "oldLabel": 17,
+      "newLabel": 10
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "visibleDoorSamples": 6067,
+      "oldOverlap": 1278,
+      "newOverlap": 0,
+      "oldOff": 55,
+      "newOff": 0,
+      "oldLabel": 17,
+      "newLabel": 10
+    },
+    {
+      "viewport": [
+        1024,
+        360
+      ],
+      "visibleDoorSamples": 6416,
+      "oldOverlap": 1278,
+      "newOverlap": 0,
+      "oldOff": 223,
+      "newOff": 0,
+      "oldLabel": 127,
+      "newLabel": 10
+    }
+  ],
+  "footSamples": [
+    {
+      "map": "academy-40",
+      "door": "creation-waterfall",
+      "hero": {
+        "x": 767.59,
+        "y": 495.18,
+        "label": "creation-waterfall"
+      },
+      "projected": {
+        "x": 195,
+        "y": 398.72040000000004
+      },
+      "camera": [
+        517.59,
+        0
+      ],
+      "old": {
+        "r": {
+          "x": 179,
+          "y": 275.72040000000004,
+          "w": 32,
+          "h": 32
+        },
+        "offset": [
+          0,
+          -107
+        ]
+      },
+      "proposed": {
+        "idx": 6,
+        "offset": [
+          0,
+          26
+        ],
+        "r": {
+          "x": 179,
+          "y": 408.72040000000004,
+          "w": 32,
+          "h": 32
+        }
+      }
+    },
+    {
+      "map": "academy-40",
+      "door": "creation-waterfall",
+      "hero": {
+        "x": 744.9625830020306,
+        "y": 488.5525830020305,
+        "label": "creation-waterfall"
+      },
+      "projected": {
+        "x": 212.6493852584162,
+        "y": 398.72040000000004
+      },
+      "camera": [
+        494.96258300203056,
+        0
+      ],
+      "old": {
+        "r": {
+          "x": 196.6493852584162,
+          "y": 275.72040000000004,
+          "w": 32,
+          "h": 32
+        },
+        "offset": [
+          0,
+          -107
+        ]
+      },
+      "proposed": {
+        "idx": 6,
+        "offset": [
+          0,
+          26
+        ],
+        "r": {
+          "x": 196.6493852584162,
+          "y": 408.72040000000004,
+          "w": 32,
+          "h": 32
+        }
+      }
+    },
+    {
+      "map": "academy-40",
+      "door": "creation-waterfall",
+      "hero": {
+        "x": 767.59,
+        "y": 479.18,
+        "label": "creation-waterfall"
+      },
+      "projected": {
+        "x": 195,
+        "y": 398.72040000000004
+      },
+      "camera": [
+        517.59,
+        0
+      ],
+      "old": {
+        "r": {
+          "x": 179,
+          "y": 275.72040000000004,
+          "w": 32,
+          "h": 32
+        },
+        "offset": [
+          0,
+          -107
+        ]
+      },
+      "proposed": {
+        "idx": 6,
+        "offset": [
+          0,
+          26
+        ],
+        "r": {
+          "x": 179,
+          "y": 408.72040000000004,
+          "w": 32,
+          "h": 32
+        }
+      }
+    },
+    {
+      "map": "academy-40",
+      "door": "creation-waterfall",
+      "hero": {
+        "x": 790.2174169979695,
+        "y": 488.5525830020305,
+        "label": "creation-waterfall"
+      },
+      "projected": {
+        "x": 177.35061474158383,
+        "y": 398.72040000000004
+      },
+      "camera": [
+        540.2174169979695,
+        0
+      ],
+      "old": {
+        "r": {
+          "x": 161.35061474158383,
+          "y": 275.72040000000004,
+          "w": 32,
+          "h": 32
+        },
+        "offset": [
+          0,
+          -107
+        ]
+      },
+      "proposed": {
+        "idx": 6,
+        "offset": [
+          0,
+          26
+        ],
+        "r": {
+          "x": 161.35061474158383,
+          "y": 408.72040000000004,
+          "w": 32,
+          "h": 32
+        }
+      }
+    },
+    {
+      "map": "academy-40",
+      "door": "creation-waterfall",
+      "hero": {
+        "x": 737.891515190165,
+        "y": 481.481515190165,
+        "label": "creation-waterfall"
+      },
+      "projected": {
+        "x": 218.1648181516713,
+        "y": 398.72040000000004
+      },
+      "camera": [
+        487.891515190165,
+        0
+      ],
+      "old": {
+        "r": {
+          "x": 202.1648181516713,
+          "y": 275.72040000000004,
+          "w": 32,
+          "h": 32
+        },
+        "offset": [
+          0,
+          -107
+        ]
+      },
+      "proposed": {
+        "idx": 6,
+        "offset": [
+          0,
+          26
+        ],
+        "r": {
+          "x": 202.1648181516713,
+          "y": 408.72040000000004,
+          "w": 32,
+          "h": 32
+        }
+      }
+    },
+    {
+      "map": "academy-40",
+      "door": "creation-waterfall",
+      "hero": {
+        "x": 797.288484809835,
+        "y": 481.481515190165,
+        "label": "creation-waterfall"
+      },
+      "projected": {
+        "x": 171.8351818483287,
+        "y": 398.72040000000004
+      },
+      "camera": [
+        547.288484809835,
+        0
+      ],
+      "old": {
+        "r": {
+          "x": 155.8351818483287,
+          "y": 275.72040000000004,
+          "w": 32,
+          "h": 32
+        },
+        "offset": [
+          0,
+          -107
+        ]
+      },
+      "proposed": {
+        "idx": 6,
+        "offset": [
+          0,
+          26
+        ],
+        "r": {
+          "x": 155.8351818483287,
+          "y": 408.72040000000004,
+          "w": 32,
+          "h": 32
+        }
+      }
+    },
+    {
+      "map": "academy-40",
+      "door": "creation-waterfall",
+      "hero": {
+        "x": 727.9920202535534,
+        "y": 471.58202025355337,
+        "label": "creation-waterfall"
+      },
+      "projected": {
+        "x": 225.8864242022284,
+        "y": 398.72040000000004
+      },
+      "camera": [
+        477.9920202535534,
+        0
+      ],
+      "old": {
+        "r": {
+          "x": 209.8864242022284,
+          "y": 275.72040000000004,
+          "w": 32,
+          "h": 32
+        },
+        "offset": [
+          0,
+          -107
+        ]
+      },
+      "proposed": {
+        "idx": 6,
+        "offset": [
+          0,
+          26
+        ],
+        "r": {
+          "x": 209.8864242022284,
+          "y": 408.72040000000004,
+          "w": 32,
+          "h": 32
+        }
+      }
+    },
+    {
+      "map": "academy-40",
+      "door": "creation-waterfall",
+      "hero": {
+        "x": 807.1879797464467,
+        "y": 471.5820202535533,
+        "label": "creation-waterfall"
+      },
+      "projected": {
+        "x": 164.11357579777163,
+        "y": 398.72040000000004
+      },
+      "camera": [
+        557.1879797464467,
+        0
+      ],
+      "old": {
+        "r": {
+          "x": 148.11357579777163,
+          "y": 275.72040000000004,
+          "w": 32,
+          "h": 32
+        },
+        "offset": [
+          0,
+          -107
+        ]
+      },
+      "proposed": {
+        "idx": 6,
+        "offset": [
+          0,
+          26
+        ],
+        "r": {
+          "x": 148.11357579777163,
+          "y": 408.72040000000004,
+          "w": 32,
+          "h": 32
+        }
+      }
+    },
+    {
+      "map": "academy-40",
+      "door": "creation-fish",
+      "hero": {
+        "x": 1803.02,
+        "y": 645.44,
+        "label": "creation-fish"
+      },
+      "projected": {
+        "x": 198.91559999999998,
+        "y": 434.48
+      },
+      "camera": [
+        1548,
+        104.41435897435906
+      ],
+      "old": {
+        "r": {
+          "x": 182.91559999999998,
+          "y": 311.48,
+          "w": 32,
+          "h": 32
+        },
+        "offset": [
+          0,
+          -107
+        ]
+      },
+      "proposed": {
+        "idx": 6,
+        "offset": [
+          0,
+          26
+        ],
+        "r": {
+          "x": 182.91559999999998,
+          "y": 444.48,
+          "w": 32,
+          "h": 32
+        }
+      }
+    },
+    {
+      "map": "academy-40",
+      "door": "creation-fish",
+      "hero": {
+        "x": 1780.3925830020305,
+        "y": 638.8125830020306,
+        "label": "creation-fish"
+      },
+      "projected": {
+        "x": 212.6493852584162,
+        "y": 439.6493852584162
+      },
+      "camera": [
+        1530.3925830020305,
+        97.78694197638958
+      ],
+      "old": {
+        "r": {
+          "x": 196.6493852584162,
+          "y": 316.6493852584162,
+          "w": 32,
+          "h": 32
+        },
+        "offset": [
+          0,
+          -107
+        ]
+      },
+      "proposed": {
+        "idx": 6,
+        "offset": [
+          0,
+          26
+        ],
+        "r": {
+          "x": 196.6493852584162,
+          "y": 449.6493852584162,
+          "w": 32,
+          "h": 32
+        }
+      }
+    }
+  ]
+}

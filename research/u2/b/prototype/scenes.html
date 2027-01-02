@@ -1,0 +1,28 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>U2 學院環景視角隔離比較</title><style>
+*{box-sizing:border-box}body{margin:0;background:#101e29;overflow:hidden}canvas{width:100vw;height:100dvh;display:block}header{position:absolute;top:12px;left:12px;padding:8px 12px;background:#12242bd9;color:#f4e4c4;border-radius:8px;font:14px system-ui}header small{display:block;font-size:11px;color:#d5c5a3}#state{position:absolute;bottom:10px;left:10px;color:#fff;text-shadow:0 1px 3px black;font:11px system-ui}
+</style><canvas></canvas><header><span id="title"></span><small>U2 獨立視角比較・不接正式玩法</small></header><div id="state"></div><script type=module>
+import {normalizeSphereScene,sphereViewport,boundSpherePose,moveSpherePose} from '/src/panorama/sphere.mjs';
+import {createSphereRenderer} from '/src/panorama/warp-renderer.mjs';
+let params=new URLSearchParams(location.search), code=params.get('scene')||'01-01', mode=params.get('mode')||'current';
+const paths=['/assets/backgrounds/scene-index.json','/assets/residences/residence-index.json','/assets/main-city/index.json'];
+const val=await Promise.all(paths.map(async p=>await(await fetch(p)).json()));
+const rows=[...val[0].scenes,...val[1].residences,...val[2].rows].filter(x=>x.panorama);
+const row=rows.find(x=>x.panorama.path.includes('/'+code+'-pano.webp'));
+if(!row)throw Error('scene absent '+code);
+const scene=normalizeSphereScene({id:row.id,...row.panorama}),canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d');
+const load=async(src)=>{let i=new Image();i.src='/'+src;await i.decode();return i;};const original=await load(row.path),texture=await load(row.panorama.path);
+let yaw=0,pitch=0,drag=null;const renderer=createSphereRenderer();
+function render(){
+ const sw=innerWidth,sh=innerHeight,dpr=Math.min(devicePixelRatio||1,2,1024/Math.max(sw,sh)),w=canvas.width=Math.max(1,Math.round(sw*dpr)),h=canvas.height=Math.max(1,Math.round(sh*dpr));
+ const view=sphereViewport(scene,sw,sh,{longAxisLimit:mode==='soft'?125:mode==='tight'?112:145}),p=boundSpherePose(scene,{yaw,pitch});let st=performance.now();
+ if(mode==='static'){const k=Math.min(w/original.naturalWidth,h/original.naturalHeight);ctx.fillStyle='#14242b';ctx.fillRect(0,0,w,h);ctx.drawImage(original,(w-original.naturalWidth*k)/2,(h-original.naturalHeight*k)/2,original.naturalWidth*k,original.naturalHeight*k)}
+ else renderer.draw(ctx,texture,null,view,p,w,h);
+ window.observed={scene:row.id,name:row.name,mode,viewport:[sw,sh],canvas:[w,h],viewFov:view.viewFov,pose:p,edgeMag:1/Math.cos(Math.max(view.viewFov.horizontal,view.viewFov.vertical)*Math.PI/360)**2,drawSubmitMs:performance.now()-st,rendererBytes:renderer.bytes??null};
+ document.querySelector('#state').textContent=mode+'｜'+view.viewFov.horizontal.toFixed(1)+'° × '+view.viewFov.vertical.toFixed(1)+'°';
+}
+document.querySelector('#title').textContent=row.name;
+canvas.onpointerdown=e=>{drag={x:e.clientX,y:e.clientY};canvas.setPointerCapture(e.pointerId)};
+canvas.onpointermove=e=>{if(!drag)return;const view=sphereViewport(scene,innerWidth,innerHeight,{longAxisLimit:mode==='soft'?125:mode==='tight'?112:145});const p=moveSpherePose(view,{yaw,pitch},e.clientX-drag.x,e.clientY-drag.y,innerWidth,innerHeight);yaw=p.yaw;pitch=p.pitch;drag={x:e.clientX,y:e.clientY};render()};
+canvas.onpointerup=()=>drag=null;canvas.onpointercancel=()=>drag=null;
+window.addEventListener('resize',render);window.addEventListener('pagehide',()=>renderer.dispose());render()
+</script></html>

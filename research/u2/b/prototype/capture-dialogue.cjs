@@ -1,0 +1,9 @@
+const {chromium}=require(process.env.PLAYWRIGHT_PATH||'/opt/codex/runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright');const fs=require('fs'),path=require('path');const server=require('./serve.cjs')();const out=path.resolve(__dirname,'../evidence');
+(async()=>{await new Promise(r=>server.listen(0,'127.0.0.1',r));const base='http://127.0.0.1:'+server.address().port;const b=await chromium.launch({executablePath:process.env.CHROMIUM||'/tmp/p5chrome/chrome-headless-shell-linux64/chrome-headless-shell',args:['--no-sandbox','--disable-dev-shm-usage','--enable-unsafe-swiftshader']});const rows=[];
+const cases=[[390,844,'identity','dialogue'],[320,720,'identity','dialogue'],[844,390,'identity','dialogue']];
+try{for(const [w,h,topic,mode,map,phase,weather] of cases){ const c=await b.newContext({viewport:{width:w,height:h},deviceScaleFactor:1,hasTouch:w<500||h<500,isMobile:w<500||h<500}),p=await c.newPage();let errors=[];p.on('pageerror',e=>errors.push(e.message));await p.goto(base+'/prototype/world-layer.html?topic='+topic+'&mode='+mode+'&map='+map+'&phase='+phase+'&weather='+weather);await p.waitForFunction(()=>!!window.observed,{timeout:15000});
+ let info=await p.evaluate(()=>window.observed);await p.screenshot({path:out+'/world-'+topic+'-'+w+'x'+h+'-'+mode+'.jpg',type:'jpeg',quality:74});
+ if(topic==='marker'){await p.locator('#mark').click();info.click=await p.evaluate(()=>window.lastSelected);if(info.click?.doorId!=='creation-waterfall')errors.push('wrong foot routing')}
+ if(topic==='identity'&&mode==='dialogue'){await p.locator('#identity').click();info.portrait=await p.evaluate(()=>window.portraitSelected);}
+ rows.push({...info,viewport:[w,h],errors});await c.close();console.log(topic,w,h,mode,errors)
+ }}finally{await b.close();server.close();fs.writeFileSync(out+'/world-layer-dialogue-browser.json',JSON.stringify(rows,null,2))}})().catch(e=>{console.error(e);server.close();process.exitCode=1})

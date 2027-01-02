@@ -1,0 +1,2592 @@
+{
+  "sums": {
+    "maps": 41,
+    "tiles": 646,
+    "doorCount": 168,
+    "academyScenes": 120,
+    "hallPano": 7,
+    "residences": 41,
+    "panorama": 168,
+    "npcIndexRootKeys": [
+      "status",
+      "purpose",
+      "sourceCommit",
+      "characters"
+    ],
+    "visualMapCount": 41,
+    "entryAssets": 18,
+    "entryBytes": 1444612,
+    "entryManifestDirect": [
+      "assets/main-city/ui/entry/academies.webp"
+    ]
+  },
+  "maps": [
+    {
+      "id": "radial",
+      "name": "萬道廣場・中央放射",
+      "background": "assets/main-city/maps/radial-formal.webp",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "tiles": 6,
+      "doorCount": 8,
+      "sceneCount": 0,
+      "pointCount": 0,
+      "npcPoints": 0,
+      "environment": {
+        "water": 5,
+        "flags": 4,
+        "lamps": 13,
+        "foliage": 6
+      },
+      "occlusionRegions": 1,
+      "formalVisualKinds": [
+        "waterfall",
+        "fountain",
+        "waterfall",
+        "glow"
+      ],
+      "formalVisualSegments": 4
+    },
+    {
+      "id": "academy-01",
+      "name": "01 數學學院",
+      "background": "assets/academies/01/maps/math-formal.webp",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "tiles": 16,
+      "doorCount": 4,
+      "sceneCount": 3,
+      "pointCount": 58,
+      "npcPoints": 55,
+      "environment": {
+        "water": 2,
+        "foliage": 3,
+        "lamps": 4,
+        "flags": 0
+      },
+      "occlusionRegions": 2,
+      "formalVisualKinds": [
+        "fountain",
+        "water"
+      ],
+      "formalVisualSegments": 2
+    },
+    {
+      "id": "academy-02",
+      "name": "02 天文學院",
+      "background": "assets/academies/02/maps/academy-02-formal.webp",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "tiles": 16,
+      "doorCount": 4,
+      "sceneCount": 3,
+      "pointCount": 58,
+      "npcPoints": 58,
+      "environment": {
+        "water": 0,
+        "foliage": 3,
+        "lamps": 3,
+        "flags": 0
+      },
+      "occlusionRegions": 1,
+      "formalVisualKinds": [
+        "metal"
+      ],
+      "formalVisualSegments": 1
+    },
+    {
+      "id": "academy-03",
+      "name": "03 時間學院",
+      "background": "assets/academies/03/maps/academy-03-formal.webp",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "tiles": 16,
+      "doorCount": 4,
+      "sceneCount": 3,
+      "pointCount": 64,
+      "npcPoints": 63,
+      "environment": {
+        "water": 0,
+        "foliage": 3,
+        "lamps": 3,
+        "flags": 0
+      },
+      "occlusionRegions": 0,
+      "formalVisualKinds": [
+        "shore",
+        "cloth"
+      ],
+      "formalVisualSegments": 2
+    },
+    {
+      "id": "academy-04",
+      "name": "04 空間學院",
+      "background": "assets/academies/04/maps/academy-04-formal.webp",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "tiles": 16,
+      "doorCount": 4,
+      "sceneCount": 3,
+      "pointCount": 56,
+      "npcPoints": 53,
+      "environment": {
+        "water": 0,
+        "foliage": 3,
+        "lamps": 3,
+        "flags": 0
+      },
+      "occlusionRegions": 1,
+      "formalVisualKinds": [
+        "foliage"
+      ],
+      "formalVisualSegments": 1
+    },
+    {
+      "id": "academy-05",
+      "name": "05 大地學院",
+      "background": "assets/academies/05/maps/academy-05-formal.webp",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "tiles": 16,
+      "doorCount": 4,
+      "sceneCount": 3,
+      "pointCount": 60,
+      "npcPoints": 57,
+      "environment": {
+        "water": 0,
+        "foliage": 3,
+        "lamps": 4,
+        "flags": 0
+      },
+      "occlusionRegions": 1,
+      "formalVisualKinds": [
+        "dapple"
+      ],
+      "formalVisualSegments": 1
+    },
+    {
+      "id": "academy-06",
+      "name": "06 海洋學院",
+      "background": "assets/academies/06/maps/academy-06-formal.webp",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "tiles": 16,
+      "doorCount": 4,
+      "sceneCount": 3,
+      "pointCount": 55,
+      "npcPoints": 52,
+      "environment": {
+        "water": 3,
+        "foliage": 3,
+        "lamps": 3,
+        "flags": 0
+      },
+      "occlusionRegions": 2,
+      "formalVisualKinds": [
+        "waterfall",
+        "water"
+      ],
+      "formalVisualSegments": 2
+    },
+    {
+      "id": "academy-07",
+      "name": "07 氣象學院",
+      "background": "assets/academies/07/maps/academy-07-formal.webp",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "tiles": 16,
+      "doorCount": 4,
+      "sceneCount": 3,
+      "pointCount": 49,
+      "npcPoints": 44,
+      "environment": {
+        "water": 0,
+        "foliage": 0,
+        "lamps": 0,
+        "flags": 0
+      },
+      "occlusionRegions": 1,
+      "formalVisualKinds": [
+        "cloth",
+        "foliage"
+      ],
+      "formalVisualSegments": 2
+    },
+    {
+      "id": "academy-08",
+      "name": "08 光影學院",
+      "background": "assets/academies/08/maps/academy-08-formal.webp",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "tiles": 16,
+      "doorCount": 4,
+      "sceneCount": 3,
+      "pointCount": 63,
+      "npcPoints": 62,
+      "environment": {
+        "water": 0,
+        "foliage": 3,
+        "lamps": 4,
+        "flags": 0
+      },
+      "occlusionRegions": 2,
+      "formalVisualKinds": [
+        "dapple"
+      ],
+      "formalVisualSegments": 1
+    },
+    {
+      "id": "academy-09",
+      "name": "09 醫學學院",
+      "background": "assets/academies/09/maps/academy-09-formal.webp",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "tiles": 16,
+      "doorCount": 4,
+      "sceneCount": 3,
+      "pointCount": 50,
+      "npcPoints": 45,
+      "environment": {
+        "water": 2,
+        "foliage": 2,
+        "lamps": 2,
+        "flags": 0
+      },
+      "occlusionRegions": 0,
+      "formalVisualKinds": [
+        "water"
+      ],
+      "formalVisualSegments": 1
+    },
+    {
+      "id": "academy-10",
+      "name": "10 幻獸學院",
+      "background": "assets/academies/10/maps/academy-10-formal.webp",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "tiles": 16,
+      "doorCount": 4,
+      "sceneCount": 3,
+      "pointCount": 52,
+      "npcPoints": 44,
+      "environment": {
+        "water": 0,
+        "foliage": 2,
+        "lamps": 4,
+        "flags": 0
+      },
+      "occlusionRegions": 2,
+      "formalVisualKinds": [
+        "foliage"
+      ],
+      "formalVisualSegments": 1
+    },
+    {
+      "id": "academy-11",
+      "name": "11 生態學院",
+      "background": "assets/academies/11/maps/academy-11-formal.webp",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "tiles": 16,
+      "doorCount": 4,
+      "sceneCount": 3,
+      "pointCount": 54,
+      "npcPoints": 48,
+      "environment": {
+        "water": 2,
+        "foliage": 1,
+        "lamps": 2,
+        "flags": 0
+      },
+      "occlusionRegions": 2,
+      "formalVisualKinds": [
+        "water"
+      ],
+      "formalVisualSegments": 1
+    },
+    {
+      "id": "academy-12",
+      "name": "12 植物學院",
+      "background": "assets/academies/12/maps/academy-12-formal.webp",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "tiles": 16,
+      "doorCount": 4,
+      "sceneCount": 3,
+      "pointCount": 53,
+      "npcPoints": 49,
+      "environment": {
+        "water": 0,
+        "foliage": 2,
+        "lamps": 3,
+        "flags": 0
+      },
+      "occlusionRegions": 3,
+      "formalVisualKinds": [
+        "glow",
+        "dapple"
+      ],
+      "formalVisualSegments": 2
+    },
+    {
+      "id": "academy-13",
+      "name": "13 靈魂學院",
+      "background": "assets/academies/13/maps/academy-13-formal.webp",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "tiles": 16,
+      "doorCount": 4,
+      "sceneCount": 3,
+      "pointCount": 47,
+      "npcPoints": 42,
+      "environment": {
+        "water": 1,
+        "foliage": 1,
+        "lamps": 2,
+        "flags": 0
+      },
+      "occlusionRegions": 1,
+      "formalVisualKinds": [
+        "shore",
+        "steam"
+      ],
+      "formalVisualSegments": 2
+    },
+    {
+      "id": "academy-14",
+      "name": "14 夢境學院",
+      "background": "assets/academies/14/maps/academy-14-formal.webp",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "tiles": 16,
+      "doorCount": 4,
+      "sceneCount": 3,
+      "pointCount": 47,
+      "npcPoints": 41,
+      "environment": {
+        "water": 2,
+        "foliage": 1,
+        "lamps": 2,
+        "flags": 0
+      },
+      "occlusionRegions": 3,
+      "formalVisualKinds": [
+        "water"
+      ],
+      "formalVisualSegments": 1
+    },
+    {
+      "id": "academy-15",
+      "name": "15 記憶學院",
+      "background": "assets/academies/15/maps/academy-15-formal.webp",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "tiles": 16,
+      "doorCount": 4,
+      "sceneCount": 3,
+      "pointCount": 49,
+      "npcPoints": 45,
+      "environment": {
+        "water": 1,
+        "foliage": 1,
+        "lamps": 2,
+        "flags": 0
+      },
+      "occlusionRegions": 3,
+      "formalVisualKinds": [
+        "waterfall"
+      ],
+      "formalVisualSegments": 1
+    },
+    {
+      "id": "academy-16",
+      "name": "16 命運學院",
+      "background": "assets/academies/16/maps/academy-16-formal.webp",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "tiles": 16,
+      "doorCount": 4,
+      "sceneCount": 3,
+      "pointCount": 57,
+      "npcPoints": 48,
+      "environment": {
+        "water": 1,
+        "foliage": 1,
+        "lamps": 3,
+        "flags": 0
+      },
+      "occlusionRegions": 0,
+      "formalVisualKinds": [
+        "water"
+      ],
+      "formalVisualSegments": 1
+    },
+    {
+      "id": "academy-17",
+      "name": "17 心靈學院",
+      "background": "assets/academies/17/maps/academy-17-formal.webp",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "tiles": 16,
+      "doorCount": 4,
+      "sceneCount": 3,
+      "pointCount": 60,
+      "npcPoints": 56,
+      "environment": {
+        "water": 1,
+        "foliage": 1,
+        "lamps": 3,
+        "flags": 0
+      },
+      "occlusionRegions": 3,
+      "formalVisualKinds": [
+        "shore"
+      ],
+      "formalVisualSegments": 1
+    },
+    {
+      "id": "academy-18",
+      "name": "18 神話學院",
+      "background": "assets/academies/18/maps/academy-18-formal.webp",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "tiles": 16,
+      "doorCount": 4,
+      "sceneCount": 3,
+      "pointCount": 50,
+      "npcPoints": 45,
+      "environment": {
+        "water": 1,
+        "foliage": 1,
+        "lamps": 2,
+        "flags": 0
+      },
+      "occlusionRegions": 1,
+      "formalVisualKinds": [
+        "water"
+      ],
+      "formalVisualSegments": 1
+    },
+    {
+      "id": "academy-19",
+      "name": "19 怪談學院",
+      "background": "assets/academies/19/maps/academy-19-formal.webp",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "tiles": 16,
+      "doorCount": 4,
+      "sceneCount": 3,
+      "pointCount": 56,
+      "npcPoints": 52,
+      "environment": {
+        "water": 1,
+        "foliage": 3,
+        "lamps": 3,
+        "flags": 0
+      },
+      "occlusionRegions": 2,
+      "formalVisualKinds": [
+        "water"
+      ],
+      "formalVisualSegments": 1
+    },
+    {
+      "id": "academy-20",
+      "name": "20 機械學院",
+      "background": "assets/academies/20/maps/academy-20-formal.webp",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "tiles": 16,
+      "doorCount": 4,
+      "sceneCount": 3,
+      "pointCount": 51,
+      "npcPoints": 46,
+      "environment": {
+        "water": 2,
+        "foliage": 0,
+        "lamps": 2,
+        "flags": 0
+      },
+      "occlusionRegions": 3,
+      "formalVisualKinds": [
+        "water",
+        "metal"
+      ],
+      "formalVisualSegments": 2
+    },
+    {
+      "id": "academy-21",
+      "name": "21 鍊金學院",
+      "background": "assets/academies/21/maps/academy-21-formal.webp",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "tiles": 16,
+      "doorCount": 4,
+      "sceneCount": 3,
+      "pointCount": 51,
+      "npcPoints": 48,
+      "environment": {
+        "water": 0,
+        "foliage": 0,
+        "lamps": 2,
+        "flags": 0
+      },
+      "occlusionRegions": 1,
+      "formalVisualKinds": [
+        "steam"
+      ],
+      "formalVisualSegments": 1
+    },
+    {
+      "id": "academy-22",
+      "name": "22 魔法學院",
+      "background": "assets/academies/22/maps/academy-22-formal.webp",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "tiles": 16,
+      "doorCount": 4,
+      "sceneCount": 3,
+      "pointCount": 52,
+      "npcPoints": 50,
+      "environment": {
+        "water": 1,
+        "foliage": 0,
+        "lamps": 0,
+        "flags": 0
+      },
+      "occlusionRegions": 1,
+      "formalVisualKinds": [
+        "water"
+      ],
+      "formalVisualSegments": 1
+    },
+    {
+      "id": "academy-23",
+      "name": "23 建築學院",
+      "background": "assets/academies/23/maps/academy-23-formal.webp",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "tiles": 16,
+      "doorCount": 4,
+      "sceneCount": 3,
+      "pointCount": 43,
+      "npcPoints": 40,
+      "environment": {
+        "water": 2,
+        "foliage": 0,
+        "lamps": 0,
+        "flags": 0
+      },
+      "occlusionRegions": 3,
+      "formalVisualKinds": [
+        "water"
+      ],
+      "formalVisualSegments": 1
+    },
+    {
+      "id": "academy-24",
+      "name": "24 異界學院",
+      "background": "assets/academies/24/maps/academy-24-formal.webp",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "tiles": 16,
+      "doorCount": 4,
+      "sceneCount": 3,
+      "pointCount": 46,
+      "npcPoints": 43,
+      "environment": {
+        "water": 2,
+        "foliage": 0,
+        "lamps": 0,
+        "flags": 0
+      },
+      "occlusionRegions": 3,
+      "formalVisualKinds": [
+        "water",
+        "shore"
+      ],
+      "formalVisualSegments": 2
+    },
+    {
+      "id": "academy-25",
+      "name": "25 資訊學院",
+      "background": "assets/academies/25/maps/academy-25-formal.webp",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "tiles": 16,
+      "doorCount": 4,
+      "sceneCount": 3,
+      "pointCount": 46,
+      "npcPoints": 45,
+      "environment": {
+        "water": 1,
+        "foliage": 0,
+        "lamps": 0,
+        "flags": 0
+      },
+      "occlusionRegions": 3,
+      "formalVisualKinds": [
+        "water"
+      ],
+      "formalVisualSegments": 1
+    },
+    {
+      "id": "academy-26",
+      "name": "26 教育學院",
+      "background": "assets/academies/26/maps/academy-26-formal.webp",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "tiles": 16,
+      "doorCount": 4,
+      "sceneCount": 3,
+      "pointCount": 46,
+      "npcPoints": 44,
+      "environment": {
+        "water": 2,
+        "foliage": 0,
+        "lamps": 0,
+        "flags": 0
+      },
+      "occlusionRegions": 2,
+      "formalVisualKinds": [
+        "fountain"
+      ],
+      "formalVisualSegments": 1
+    },
+    {
+      "id": "academy-27",
+      "name": "27 工藝學院",
+      "background": "assets/academies/27/maps/academy-27-formal.webp",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "tiles": 16,
+      "doorCount": 4,
+      "sceneCount": 3,
+      "pointCount": 47,
+      "npcPoints": 45,
+      "environment": {
+        "water": 1,
+        "foliage": 0,
+        "lamps": 0,
+        "flags": 0
+      },
+      "occlusionRegions": 2,
+      "formalVisualKinds": [
+        "water"
+      ],
+      "formalVisualSegments": 1
+    },
+    {
+      "id": "academy-28",
+      "name": "28 歷史學院",
+      "background": "assets/academies/28/maps/academy-28-formal.webp",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "tiles": 16,
+      "doorCount": 4,
+      "sceneCount": 3,
+      "pointCount": 50,
+      "npcPoints": 49,
+      "environment": {
+        "water": 1,
+        "foliage": 0,
+        "lamps": 0,
+        "flags": 0
+      },
+      "occlusionRegions": 2,
+      "formalVisualKinds": [
+        "shore"
+      ],
+      "formalVisualSegments": 1
+    },
+    {
+      "id": "academy-29",
+      "name": "29 語言學院",
+      "background": "assets/academies/29/maps/academy-29-formal.webp",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "tiles": 16,
+      "doorCount": 4,
+      "sceneCount": 3,
+      "pointCount": 47,
+      "npcPoints": 45,
+      "environment": {
+        "water": 0,
+        "foliage": 0,
+        "lamps": 0,
+        "flags": 0
+      },
+      "occlusionRegions": 4,
+      "formalVisualKinds": [],
+      "formalVisualSegments": 0
+    },
+    {
+      "id": "academy-30",
+      "name": "30 法律學院",
+      "background": "assets/academies/30/maps/academy-30-formal.webp",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "tiles": 16,
+      "doorCount": 4,
+      "sceneCount": 3,
+      "pointCount": 49,
+      "npcPoints": 47,
+      "environment": {
+        "water": 1,
+        "foliage": 0,
+        "lamps": 1,
+        "flags": 0
+      },
+      "occlusionRegions": 1,
+      "formalVisualKinds": [
+        "water"
+      ],
+      "formalVisualSegments": 1
+    },
+    {
+      "id": "academy-31",
+      "name": "31 經濟學院",
+      "background": "assets/academies/31/maps/academy-31-formal.webp",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "tiles": 16,
+      "doorCount": 4,
+      "sceneCount": 3,
+      "pointCount": 56,
+      "npcPoints": 48,
+      "environment": {
+        "water": 2,
+        "foliage": 0,
+        "lamps": 0,
+        "flags": 0
+      },
+      "occlusionRegions": 1,
+      "formalVisualKinds": [
+        "water"
+      ],
+      "formalVisualSegments": 1
+    },
+    {
+      "id": "academy-32",
+      "name": "32 音樂學院",
+      "background": "assets/academies/32/maps/academy-32-formal.webp",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "tiles": 16,
+      "doorCount": 4,
+      "sceneCount": 3,
+      "pointCount": 55,
+      "npcPoints": 47,
+      "environment": {
+        "water": 0,
+        "foliage": 0,
+        "lamps": 0,
+        "flags": 0
+      },
+      "occlusionRegions": 2,
+      "formalVisualKinds": [],
+      "formalVisualSegments": 0
+    },
+    {
+      "id": "academy-33",
+      "name": "33 美術學院",
+      "background": "assets/academies/33/maps/academy-33-formal.webp",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "tiles": 16,
+      "doorCount": 4,
+      "sceneCount": 3,
+      "pointCount": 54,
+      "npcPoints": 46,
+      "environment": {
+        "water": 2,
+        "foliage": 2,
+        "lamps": 2,
+        "flags": 0
+      },
+      "occlusionRegions": 4,
+      "formalVisualKinds": [
+        "fountain"
+      ],
+      "formalVisualSegments": 1
+    },
+    {
+      "id": "academy-34",
+      "name": "34 文學學院",
+      "background": "assets/academies/34/maps/academy-34-formal.webp",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "tiles": 16,
+      "doorCount": 4,
+      "sceneCount": 3,
+      "pointCount": 55,
+      "npcPoints": 47,
+      "environment": {
+        "water": 1,
+        "foliage": 3,
+        "lamps": 0,
+        "flags": 0
+      },
+      "occlusionRegions": 3,
+      "formalVisualKinds": [
+        "water"
+      ],
+      "formalVisualSegments": 1
+    },
+    {
+      "id": "academy-35",
+      "name": "35 表演學院",
+      "background": "assets/academies/35/maps/academy-35-formal.webp",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "tiles": 16,
+      "doorCount": 4,
+      "sceneCount": 3,
+      "pointCount": 53,
+      "npcPoints": 45,
+      "environment": {
+        "water": 1,
+        "foliage": 2,
+        "lamps": 1,
+        "flags": 0
+      },
+      "occlusionRegions": 1,
+      "formalVisualKinds": [
+        "water"
+      ],
+      "formalVisualSegments": 1
+    },
+    {
+      "id": "academy-36",
+      "name": "36 美食學院",
+      "background": "assets/academies/36/maps/academy-36-formal.webp",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "tiles": 16,
+      "doorCount": 4,
+      "sceneCount": 3,
+      "pointCount": 56,
+      "npcPoints": 48,
+      "environment": {
+        "water": 1,
+        "foliage": 3,
+        "lamps": 0,
+        "flags": 0
+      },
+      "occlusionRegions": 2,
+      "formalVisualKinds": [],
+      "formalVisualSegments": 0
+    },
+    {
+      "id": "academy-37",
+      "name": "37 競技學院",
+      "background": "assets/academies/37/maps/academy-37-formal.webp",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "tiles": 16,
+      "doorCount": 4,
+      "sceneCount": 3,
+      "pointCount": 57,
+      "npcPoints": 49,
+      "environment": {
+        "water": 1,
+        "foliage": 2,
+        "lamps": 2,
+        "flags": 0
+      },
+      "occlusionRegions": 2,
+      "formalVisualKinds": [
+        "water",
+        "shore"
+      ],
+      "formalVisualSegments": 2
+    },
+    {
+      "id": "academy-38",
+      "name": "38 武術學院",
+      "background": "assets/academies/38/maps/academy-38-formal.webp",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "tiles": 16,
+      "doorCount": 4,
+      "sceneCount": 3,
+      "pointCount": 57,
+      "npcPoints": 49,
+      "environment": {
+        "water": 1,
+        "foliage": 2,
+        "lamps": 0,
+        "flags": 0
+      },
+      "occlusionRegions": 3,
+      "formalVisualKinds": [
+        "water"
+      ],
+      "formalVisualSegments": 1
+    },
+    {
+      "id": "academy-39",
+      "name": "39 遺物學院",
+      "background": "assets/academies/39/maps/academy-39-formal.webp",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "tiles": 16,
+      "doorCount": 4,
+      "sceneCount": 3,
+      "pointCount": 51,
+      "npcPoints": 43,
+      "environment": {
+        "water": 2,
+        "foliage": 2,
+        "lamps": 1,
+        "flags": 0
+      },
+      "occlusionRegions": 4,
+      "formalVisualKinds": [
+        "waterfall",
+        "water"
+      ],
+      "formalVisualSegments": 2
+    },
+    {
+      "id": "academy-40",
+      "name": "40 創世學院",
+      "background": "assets/academies/40/maps/academy-40-formal.webp",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "tiles": 16,
+      "doorCount": 4,
+      "sceneCount": 3,
+      "pointCount": 61,
+      "npcPoints": 53,
+      "environment": {
+        "water": 2,
+        "foliage": 3,
+        "lamps": 1,
+        "flags": 0
+      },
+      "occlusionRegions": 3,
+      "formalVisualKinds": [
+        "waterfall",
+        "water"
+      ],
+      "formalVisualSegments": 2
+    }
+  ],
+  "entryAssets": [
+    {
+      "id": "city-entry-craft",
+      "path": "assets/main-city/ui/entry/craft.webp",
+      "bytes": 66558
+    },
+    {
+      "id": "city-entry-wash",
+      "path": "assets/main-city/ui/entry/wash.webp",
+      "bytes": 89542
+    },
+    {
+      "id": "city-entry-gear",
+      "path": "assets/main-city/ui/entry/gear.webp",
+      "bytes": 98986
+    },
+    {
+      "id": "city-entry-materials",
+      "path": "assets/main-city/ui/entry/materials.webp",
+      "bytes": 95616
+    },
+    {
+      "id": "city-entry-battle",
+      "path": "assets/main-city/ui/entry/battle.webp",
+      "bytes": 74086
+    },
+    {
+      "id": "city-entry-contest",
+      "path": "assets/main-city/ui/entry/contest.webp",
+      "bytes": 59138
+    },
+    {
+      "id": "city-entry-trophy",
+      "path": "assets/main-city/ui/entry/trophy.webp",
+      "bytes": 87716
+    },
+    {
+      "id": "city-entry-arcade",
+      "path": "assets/main-city/ui/entry/arcade.webp",
+      "bytes": 63100
+    },
+    {
+      "id": "city-entry-week",
+      "path": "assets/main-city/ui/entry/week.webp",
+      "bytes": 70662
+    },
+    {
+      "id": "city-entry-academies",
+      "path": "assets/main-city/ui/entry/academies.webp",
+      "bytes": 86472
+    },
+    {
+      "id": "city-entry-stories",
+      "path": "assets/main-city/ui/entry/stories.webp",
+      "bytes": 80396
+    },
+    {
+      "id": "city-entry-chronicle",
+      "path": "assets/main-city/ui/entry/chronicle.webp",
+      "bytes": 86880
+    },
+    {
+      "id": "city-entry-abilities",
+      "path": "assets/main-city/ui/entry/abilities.webp",
+      "bytes": 71068
+    },
+    {
+      "id": "city-entry-study",
+      "path": "assets/main-city/ui/entry/study.webp",
+      "bytes": 92000
+    },
+    {
+      "id": "city-entry-scenes",
+      "path": "assets/main-city/ui/entry/scenes.webp",
+      "bytes": 58160
+    },
+    {
+      "id": "city-entry-replay",
+      "path": "assets/main-city/ui/entry/replay.webp",
+      "bytes": 69298
+    },
+    {
+      "id": "city-entry-residence",
+      "path": "assets/main-city/ui/entry/residence.webp",
+      "bytes": 99442
+    },
+    {
+      "id": "city-entry-outfit",
+      "path": "assets/main-city/ui/entry/outfit.webp",
+      "bytes": 95492
+    }
+  ],
+  "scenes": [
+    {
+      "id": "bg-01-01",
+      "academy": "01",
+      "name": "空王廣場",
+      "path": "assets/backgrounds/01/01-01.webp",
+      "isStudyBackground": false,
+      "fov": {
+        "horizontal": 96,
+        "vertical": 96
+      },
+      "panorama": "assets/backgrounds/01/01-01-pano.webp"
+    },
+    {
+      "id": "bg-01-02",
+      "academy": "01",
+      "name": "立證萬物館",
+      "path": "assets/backgrounds/01/01-02.webp",
+      "isStudyBackground": true,
+      "fov": {
+        "horizontal": 112,
+        "vertical": 112
+      },
+      "panorama": "assets/backgrounds/01/01-02-pano.webp"
+    },
+    {
+      "id": "bg-01-03",
+      "academy": "01",
+      "name": "白結草海",
+      "path": "assets/backgrounds/01/01-03.webp",
+      "isStudyBackground": false,
+      "fov": {
+        "horizontal": 112,
+        "vertical": 112
+      },
+      "panorama": "assets/backgrounds/01/01-03-pano.webp"
+    },
+    {
+      "id": "bg-02-01",
+      "academy": "02",
+      "name": "白環之下",
+      "path": "assets/backgrounds/02/02-01.webp",
+      "isStudyBackground": true,
+      "fov": {
+        "horizontal": 110,
+        "vertical": 110
+      },
+      "panorama": "assets/backgrounds/02/02-01-pano.webp"
+    },
+    {
+      "id": "bg-02-02",
+      "academy": "02",
+      "name": "早餐兩次街",
+      "path": "assets/backgrounds/02/02-02.webp",
+      "isStudyBackground": false,
+      "fov": {
+        "horizontal": 100,
+        "vertical": 100
+      },
+      "panorama": "assets/backgrounds/02/02-02-pano.webp"
+    },
+    {
+      "id": "bg-02-03",
+      "academy": "02",
+      "name": "倒星垂崖",
+      "path": "assets/backgrounds/02/02-03.webp",
+      "isStudyBackground": false,
+      "fov": {
+        "horizontal": 110,
+        "vertical": 110
+      },
+      "panorama": "assets/backgrounds/02/02-03-pano.webp"
+    },
+    {
+      "id": "bg-03-01",
+      "academy": "03",
+      "name": "懸雨崖",
+      "path": "assets/backgrounds/03/03-01.webp",
+      "isStudyBackground": true,
+      "fov": {
+        "horizontal": 100,
+        "vertical": 100
+      },
+      "panorama": "assets/backgrounds/03/03-01-pano.webp"
+    },
+    {
+      "id": "bg-03-02",
+      "academy": "03",
+      "name": "三拍子巷",
+      "path": "assets/backgrounds/03/03-02.webp",
+      "isStudyBackground": false,
+      "fov": {
+        "horizontal": 110,
+        "vertical": 110
+      },
+      "panorama": "assets/backgrounds/03/03-02-pano.webp"
+    },
+    {
+      "id": "bg-03-03",
+      "academy": "03",
+      "name": "未定砂岸",
+      "path": "assets/backgrounds/03/03-03.webp",
+      "isStudyBackground": false,
+      "fov": {
+        "horizontal": 110,
+        "vertical": 110
+      },
+      "panorama": "assets/backgrounds/03/03-03-pano.webp"
+    },
+    {
+      "id": "bg-04-01",
+      "academy": "04",
+      "name": "天裙觀坡臺",
+      "path": "assets/backgrounds/04/04-01.webp",
+      "isStudyBackground": true,
+      "fov": {
+        "horizontal": 110,
+        "vertical": 110
+      },
+      "panorama": "assets/backgrounds/04/04-01-pano.webp"
+    },
+    {
+      "id": "bg-04-02",
+      "academy": "04",
+      "name": "展城大東西廣場",
+      "path": "assets/backgrounds/04/04-02.webp",
+      "isStudyBackground": false,
+      "fov": {
+        "horizontal": 110,
+        "vertical": 110
+      },
+      "panorama": "assets/backgrounds/04/04-02-pano.webp"
+    },
+    {
+      "id": "bg-04-03",
+      "academy": "04",
+      "name": "一扇荒原",
+      "path": "assets/backgrounds/04/04-03.webp",
+      "isStudyBackground": false,
+      "fov": {
+        "horizontal": 110,
+        "vertical": 110
+      },
+      "panorama": "assets/backgrounds/04/04-03-pano.webp"
+    },
+    {
+      "id": "bg-05-01",
+      "academy": "05",
+      "name": "山擔底下",
+      "path": "assets/backgrounds/05/05-01.webp",
+      "isStudyBackground": false,
+      "fov": {
+        "horizontal": 110,
+        "vertical": 110
+      },
+      "panorama": "assets/backgrounds/05/05-01-pano.webp"
+    },
+    {
+      "id": "bg-05-02",
+      "academy": "05",
+      "name": "兩碑等山",
+      "path": "assets/backgrounds/05/05-02.webp",
+      "isStudyBackground": true,
+      "fov": {
+        "horizontal": 110,
+        "vertical": 110
+      },
+      "panorama": "assets/backgrounds/05/05-02-pano.webp"
+    },
+    {
+      "id": "bg-05-03",
+      "academy": "05",
+      "name": "斗笠底下",
+      "path": "assets/backgrounds/05/05-03.webp",
+      "isStudyBackground": false,
+      "fov": {
+        "horizontal": 110,
+        "vertical": 110
+      },
+      "panorama": "assets/backgrounds/05/05-03-pano.webp"
+    },
+    {
+      "id": "bg-06-01",
+      "academy": "06",
+      "name": "白砂雙門",
+      "path": "assets/backgrounds/06/06-01.webp",
+      "isStudyBackground": false,
+      "fov": {
+        "horizontal": 110,
+        "vertical": 110
+      },
+      "panorama": "assets/backgrounds/06/06-01-pano.webp"
+    },
+    {
+      "id": "bg-06-02",
+      "academy": "06",
+      "name": "翻山的海",
+      "path": "assets/backgrounds/06/06-02.webp",
+      "isStudyBackground": true,
+      "fov": {
+        "horizontal": 110,
+        "vertical": 110
+      },
+      "panorama": "assets/backgrounds/06/06-02-pano.webp"
+    },
+    {
+      "id": "bg-06-03",
+      "academy": "06",
+      "name": "深潭螺窗",
+      "path": "assets/backgrounds/06/06-03.webp",
+      "isStudyBackground": false,
+      "fov": {
+        "horizontal": 110,
+        "vertical": 110
+      },
+      "panorama": "assets/backgrounds/06/06-03-pano.webp"
+    },
+    {
+      "id": "bg-07-01",
+      "academy": "07",
+      "name": "晴處等雨",
+      "path": "assets/backgrounds/07/07-01.webp",
+      "isStudyBackground": true,
+      "fov": {
+        "horizontal": 110,
+        "vertical": 110
+      },
+      "panorama": "assets/backgrounds/07/07-01-pano.webp"
+    },
+    {
+      "id": "bg-07-02",
+      "academy": "07",
+      "name": "帆廊天井",
+      "path": "assets/backgrounds/07/07-02.webp",
+      "isStudyBackground": false,
+      "fov": {
+        "horizontal": 110,
+        "vertical": 110
+      },
+      "panorama": "assets/backgrounds/07/07-02-pano.webp"
+    },
+    {
+      "id": "bg-07-03",
+      "academy": "07",
+      "name": "雷篩石窗",
+      "path": "assets/backgrounds/07/07-03.webp",
+      "isStudyBackground": false,
+      "fov": {
+        "horizontal": 110,
+        "vertical": 110
+      },
+      "panorama": "assets/backgrounds/07/07-03-pano.webp"
+    },
+    {
+      "id": "bg-08-01",
+      "academy": "08",
+      "name": "日光之翼",
+      "path": "assets/backgrounds/08/08-01.webp",
+      "isStudyBackground": true,
+      "fov": {
+        "horizontal": 110,
+        "vertical": 110
+      },
+      "panorama": "assets/backgrounds/08/08-01-pano.webp"
+    },
+    {
+      "id": "bg-08-02",
+      "academy": "08",
+      "name": "掛影騎樓",
+      "path": "assets/backgrounds/08/08-02.webp",
+      "isStudyBackground": false,
+      "fov": {
+        "horizontal": 110,
+        "vertical": 110
+      },
+      "panorama": "assets/backgrounds/08/08-02-pano.webp"
+    },
+    {
+      "id": "bg-08-03",
+      "academy": "08",
+      "name": "古海洞・白螺回廊",
+      "path": "assets/backgrounds/08/08-03.webp",
+      "isStudyBackground": false,
+      "fov": {
+        "horizontal": 110,
+        "vertical": 110
+      },
+      "panorama": "assets/backgrounds/08/08-03-pano.webp"
+    },
+    {
+      "id": "bg-09-01",
+      "academy": "09",
+      "name": "遠山的哈欠",
+      "path": "assets/backgrounds/09/09-01.webp",
+      "isStudyBackground": true,
+      "fov": {
+        "horizontal": 110,
+        "vertical": 110
+      },
+      "panorama": "assets/backgrounds/09/09-01-pano.webp"
+    },
+    {
+      "id": "bg-09-02",
+      "academy": "09",
+      "name": "空衣三層席",
+      "path": "assets/backgrounds/09/09-02.webp",
+      "isStudyBackground": false,
+      "fov": {
+        "horizontal": 100,
+        "vertical": 100
+      },
+      "panorama": "assets/backgrounds/09/09-02-pano.webp"
+    },
+    {
+      "id": "bg-09-03",
+      "academy": "09",
+      "name": "白殼赭溪",
+      "path": "assets/backgrounds/09/09-03.webp",
+      "isStudyBackground": false,
+      "fov": {
+        "horizontal": 100,
+        "vertical": 100
+      },
+      "panorama": "assets/backgrounds/09/09-03-pano.webp"
+    },
+    {
+      "id": "bg-10-01",
+      "academy": "10",
+      "name": "原野在呼吸",
+      "path": "assets/backgrounds/10/10-01.webp",
+      "isStudyBackground": true,
+      "fov": {
+        "horizontal": 100,
+        "vertical": 100
+      },
+      "panorama": "assets/backgrounds/10/10-01-pano.webp"
+    },
+    {
+      "id": "bg-10-02",
+      "academy": "10",
+      "name": "磨背街坊",
+      "path": "assets/backgrounds/10/10-02.webp",
+      "isStudyBackground": false,
+      "fov": {
+        "horizontal": 110,
+        "vertical": 110
+      },
+      "panorama": "assets/backgrounds/10/10-02-pano.webp"
+    },
+    {
+      "id": "bg-10-03",
+      "academy": "10",
+      "name": "落鱗谷・銀金河磨背崖",
+      "path": "assets/backgrounds/10/10-03.webp",
+      "isStudyBackground": false,
+      "fov": {
+        "horizontal": 110,
+        "vertical": 110
+      },
+      "panorama": "assets/backgrounds/10/10-03-pano.webp"
+    },
+    {
+      "id": "bg-11-01",
+      "academy": "11",
+      "name": "漏日活席",
+      "path": "assets/backgrounds/11/11-01.webp",
+      "isStudyBackground": true,
+      "fov": {
+        "horizontal": 100,
+        "vertical": 100
+      },
+      "panorama": "assets/backgrounds/11/11-01-pano.webp"
+    },
+    {
+      "id": "bg-11-02",
+      "academy": "11",
+      "name": "兩分巷",
+      "path": "assets/backgrounds/11/11-02.webp",
+      "isStudyBackground": false,
+      "fov": {
+        "horizontal": 110,
+        "vertical": 110
+      },
+      "panorama": "assets/backgrounds/11/11-02-pano.webp"
+    },
+    {
+      "id": "bg-11-03",
+      "academy": "11",
+      "name": "晚霞水席・紫階石灘",
+      "path": "assets/backgrounds/11/11-03.webp",
+      "isStudyBackground": false,
+      "fov": {
+        "horizontal": 100,
+        "vertical": 100
+      },
+      "panorama": "assets/backgrounds/11/11-03-pano.webp"
+    },
+    {
+      "id": "bg-12-01",
+      "academy": "12",
+      "name": "蝴蝶結市場",
+      "path": "assets/backgrounds/12/12-01.webp",
+      "isStudyBackground": false,
+      "fov": {
+        "horizontal": 110,
+        "vertical": 110
+      },
+      "panorama": "assets/backgrounds/12/12-01-pano.webp"
+    },
+    {
+      "id": "bg-12-02",
+      "academy": "12",
+      "name": "倒掛森林下",
+      "path": "assets/backgrounds/12/12-02.webp",
+      "isStudyBackground": true,
+      "fov": {
+        "horizontal": 110,
+        "vertical": 110
+      },
+      "panorama": "assets/backgrounds/12/12-02-pano.webp"
+    },
+    {
+      "id": "bg-12-03",
+      "academy": "12",
+      "name": "倒栽原・爆莢坡",
+      "path": "assets/backgrounds/12/12-03.webp",
+      "isStudyBackground": false,
+      "fov": {
+        "horizontal": 100,
+        "vertical": 100
+      },
+      "panorama": "assets/backgrounds/12/12-03-pano.webp"
+    },
+    {
+      "id": "bg-13-01",
+      "academy": "13",
+      "name": "見身湖岸",
+      "path": "assets/backgrounds/13/13-01.webp",
+      "isStudyBackground": true,
+      "fov": {
+        "horizontal": 100,
+        "vertical": 100
+      },
+      "panorama": "assets/backgrounds/13/13-01-pano.webp"
+    },
+    {
+      "id": "bg-13-02",
+      "academy": "13",
+      "name": "三把手街",
+      "path": "assets/backgrounds/13/13-02.webp",
+      "isStudyBackground": false,
+      "fov": {
+        "horizontal": 100,
+        "vertical": 100
+      },
+      "panorama": "assets/backgrounds/13/13-02-pano.webp"
+    },
+    {
+      "id": "bg-13-03",
+      "academy": "13",
+      "name": "醜鴨釉棚",
+      "path": "assets/backgrounds/13/13-03.webp",
+      "isStudyBackground": false,
+      "fov": {
+        "horizontal": 110,
+        "vertical": 110
+      },
+      "panorama": "assets/backgrounds/13/13-03-pano.webp"
+    },
+    {
+      "id": "bg-14-01",
+      "academy": "14",
+      "name": "夢折白崖",
+      "path": "assets/backgrounds/14/14-01.webp",
+      "isStudyBackground": true,
+      "fov": {
+        "horizontal": 100,
+        "vertical": 100
+      },
+      "panorama": "assets/backgrounds/14/14-01-pano.webp"
+    },
+    {
+      "id": "bg-14-02",
+      "academy": "14",
+      "name": "織簷戲埕",
+      "path": "assets/backgrounds/14/14-02.webp",
+      "isStudyBackground": false,
+      "fov": {
+        "horizontal": 110,
+        "vertical": 110
+      },
+      "panorama": "assets/backgrounds/14/14-02-pano.webp"
+    },
+    {
+      "id": "bg-14-03",
+      "academy": "14",
+      "name": "空帆渡口",
+      "path": "assets/backgrounds/14/14-03.webp",
+      "isStudyBackground": false,
+      "fov": {
+        "horizontal": 100,
+        "vertical": 100
+      },
+      "panorama": "assets/backgrounds/14/14-03-pano.webp"
+    },
+    {
+      "id": "bg-15-01",
+      "academy": "15",
+      "name": "兔耳峽棚",
+      "path": "assets/backgrounds/15/15-01.webp",
+      "isStudyBackground": true,
+      "fov": {
+        "horizontal": 116,
+        "vertical": 116
+      },
+      "panorama": "assets/backgrounds/15/15-01-pano.webp"
+    },
+    {
+      "id": "bg-15-02",
+      "academy": "15",
+      "name": "六十窗塔下",
+      "path": "assets/backgrounds/15/15-02.webp",
+      "isStudyBackground": false,
+      "fov": {
+        "horizontal": 108,
+        "vertical": 108
+      },
+      "panorama": "assets/backgrounds/15/15-02-pano.webp"
+    },
+    {
+      "id": "bg-15-03",
+      "academy": "15",
+      "name": "瓷弧溪畔",
+      "path": "assets/backgrounds/15/15-03.webp",
+      "isStudyBackground": false,
+      "fov": {
+        "horizontal": 108,
+        "vertical": 108
+      },
+      "panorama": "assets/backgrounds/15/15-03-pano.webp"
+    },
+    {
+      "id": "bg-16-01",
+      "academy": "16",
+      "name": "山嘴之間",
+      "path": "assets/backgrounds/16/16-01.webp",
+      "isStudyBackground": true,
+      "fov": {
+        "horizontal": 110,
+        "vertical": 110
+      },
+      "panorama": "assets/backgrounds/16/16-01-pano.webp"
+    },
+    {
+      "id": "bg-16-02",
+      "academy": "16",
+      "name": "雙門花冠巷",
+      "path": "assets/backgrounds/16/16-02.webp",
+      "isStudyBackground": false,
+      "fov": {
+        "horizontal": 110,
+        "vertical": 110
+      },
+      "panorama": "assets/backgrounds/16/16-02-pano.webp"
+    },
+    {
+      "id": "bg-16-03",
+      "academy": "16",
+      "name": "滿袖江・舊扇岸",
+      "path": "assets/backgrounds/16/16-03.webp",
+      "isStudyBackground": false,
+      "fov": {
+        "horizontal": 110,
+        "vertical": 110
+      },
+      "panorama": "assets/backgrounds/16/16-03-pano.webp"
+    },
+    {
+      "id": "bg-17-01",
+      "academy": "17",
+      "name": "懸浪港",
+      "path": "assets/backgrounds/17/17-01.webp",
+      "isStudyBackground": false,
+      "fov": {
+        "horizontal": 110,
+        "vertical": 110
+      },
+      "panorama": "assets/backgrounds/17/17-01-pano.webp"
+    },
+    {
+      "id": "bg-17-02",
+      "academy": "17",
+      "name": "半心露臺劇場",
+      "path": "assets/backgrounds/17/17-02.webp",
+      "isStudyBackground": false,
+      "fov": {
+        "horizontal": 100,
+        "vertical": 100
+      },
+      "panorama": "assets/backgrounds/17/17-02-pano.webp"
+    },
+    {
+      "id": "bg-17-03",
+      "academy": "17",
+      "name": "寂聲森林・聽花庭",
+      "path": "assets/backgrounds/17/17-03.webp",
+      "isStudyBackground": true,
+      "fov": {
+        "horizontal": 110,
+        "vertical": 110
+      },
+      "panorama": "assets/backgrounds/17/17-03-pano.webp"
+    },
+    {
+      "id": "bg-18-01",
+      "academy": "18",
+      "name": "白冠草海",
+      "path": "assets/backgrounds/18/18-01.webp",
+      "isStudyBackground": true,
+      "fov": {
+        "horizontal": 100,
+        "vertical": 100
+      },
+      "panorama": "assets/backgrounds/18/18-01-pano.webp"
+    },
+    {
+      "id": "bg-18-02",
+      "academy": "18",
+      "name": "腳掌湖・最後一步茶岸",
+      "path": "assets/backgrounds/18/18-02.webp",
+      "isStudyBackground": false,
+      "fov": {
+        "horizontal": 110,
+        "vertical": 110
+      },
+      "panorama": "assets/backgrounds/18/18-02-pano.webp"
+    },
+    {
+      "id": "bg-18-03",
+      "academy": "18",
+      "name": "神喝剩的那條街",
+      "path": "assets/backgrounds/18/18-03.webp",
+      "isStudyBackground": false,
+      "fov": {
+        "horizontal": 100,
+        "vertical": 100
+      },
+      "panorama": "assets/backgrounds/18/18-03-pano.webp"
+    },
+    {
+      "id": "bg-19-01",
+      "academy": "19",
+      "name": "七十二扇沒開的門",
+      "path": "assets/backgrounds/19/19-01.webp",
+      "isStudyBackground": true,
+      "fov": {
+        "horizontal": 100,
+        "vertical": 100
+      },
+      "panorama": "assets/backgrounds/19/19-01-pano.webp"
+    },
+    {
+      "id": "bg-19-02",
+      "academy": "19",
+      "name": "萬戶城・空椅長街",
+      "path": "assets/backgrounds/19/19-02.webp",
+      "isStudyBackground": false,
+      "fov": {
+        "horizontal": 110,
+        "vertical": 110
+      },
+      "panorama": "assets/backgrounds/19/19-02-pano.webp"
+    },
+    {
+      "id": "bg-19-03",
+      "academy": "19",
+      "name": "紫幕溪橋",
+      "path": "assets/backgrounds/19/19-03.webp",
+      "isStudyBackground": false,
+      "fov": {
+        "horizontal": 110,
+        "vertical": 110
+      },
+      "panorama": "assets/backgrounds/19/19-03-pano.webp"
+    },
+    {
+      "id": "bg-20-01",
+      "academy": "20",
+      "name": "巨人捧著一座湖",
+      "path": "assets/backgrounds/20/20-01.webp",
+      "isStudyBackground": true,
+      "fov": {
+        "horizontal": 120,
+        "vertical": 120
+      },
+      "panorama": "assets/backgrounds/20/20-01-pano.webp"
+    },
+    {
+      "id": "bg-20-02",
+      "academy": "20",
+      "name": "倒城劇場",
+      "path": "assets/backgrounds/20/20-02.webp",
+      "isStudyBackground": false,
+      "fov": {
+        "horizontal": 110,
+        "vertical": 110
+      },
+      "panorama": "assets/backgrounds/20/20-02-pano.webp"
+    },
+    {
+      "id": "bg-20-03",
+      "academy": "20",
+      "name": "走物巷",
+      "path": "assets/backgrounds/20/20-03.webp",
+      "isStudyBackground": false,
+      "fov": {
+        "horizontal": 100,
+        "vertical": 100
+      },
+      "panorama": "assets/backgrounds/20/20-03-pano.webp"
+    },
+    {
+      "id": "bg-21-01",
+      "academy": "21",
+      "name": "破壺礦材環廊",
+      "path": "assets/backgrounds/21/21-01.webp",
+      "isStudyBackground": true,
+      "fov": {
+        "horizontal": 110,
+        "vertical": 110
+      },
+      "panorama": "assets/backgrounds/21/21-01-pano.webp"
+    },
+    {
+      "id": "bg-21-02",
+      "academy": "21",
+      "name": "百質簷下",
+      "path": "assets/backgrounds/21/21-02.webp",
+      "isStudyBackground": false,
+      "fov": {
+        "horizontal": 110,
+        "vertical": 110
+      },
+      "panorama": "assets/backgrounds/21/21-02-pano.webp"
+    },
+    {
+      "id": "bg-21-03",
+      "academy": "21",
+      "name": "泡石灘・白孔斜岸",
+      "path": "assets/backgrounds/21/21-03.webp",
+      "isStudyBackground": false,
+      "fov": {
+        "horizontal": 100,
+        "vertical": 100
+      },
+      "panorama": "assets/backgrounds/21/21-03-pano.webp"
+    },
+    {
+      "id": "bg-22-01",
+      "academy": "22",
+      "name": "兩掌間的風",
+      "path": "assets/backgrounds/22/22-01.webp",
+      "isStudyBackground": true,
+      "fov": {
+        "horizontal": 100,
+        "vertical": 100
+      },
+      "panorama": "assets/backgrounds/22/22-01-pano.webp"
+    },
+    {
+      "id": "bg-22-02",
+      "academy": "22",
+      "name": "銅盒底下",
+      "path": "assets/backgrounds/22/22-02.webp",
+      "isStudyBackground": false,
+      "fov": {
+        "horizontal": 116,
+        "vertical": 116
+      },
+      "panorama": "assets/backgrounds/22/22-02-pano.webp"
+    },
+    {
+      "id": "bg-22-03",
+      "academy": "22",
+      "name": "吹花湖・白口柳岸",
+      "path": "assets/backgrounds/22/22-03.webp",
+      "isStudyBackground": false,
+      "fov": {
+        "horizontal": 104,
+        "vertical": 104
+      },
+      "panorama": "assets/backgrounds/22/22-03-pano.webp"
+    },
+    {
+      "id": "bg-23-01",
+      "academy": "23",
+      "name": "曬房間的地方",
+      "path": "assets/backgrounds/23/23-01.webp",
+      "isStudyBackground": true,
+      "fov": {
+        "horizontal": 110,
+        "vertical": 110
+      },
+      "panorama": "assets/backgrounds/23/23-01-pano.webp"
+    },
+    {
+      "id": "bg-23-02",
+      "academy": "23",
+      "name": "百院借簷",
+      "path": "assets/backgrounds/23/23-02.webp",
+      "isStudyBackground": false,
+      "fov": {
+        "horizontal": 110,
+        "vertical": 110
+      },
+      "panorama": "assets/backgrounds/23/23-02-pano.webp"
+    },
+    {
+      "id": "bg-23-03",
+      "academy": "23",
+      "name": "蓮池在屋頂",
+      "path": "assets/backgrounds/23/23-03.webp",
+      "isStudyBackground": false,
+      "fov": {
+        "horizontal": 110,
+        "vertical": 110
+      },
+      "panorama": "assets/backgrounds/23/23-03-pano.webp"
+    },
+    {
+      "id": "bg-24-01",
+      "academy": "24",
+      "name": "白鰭盆谷",
+      "path": "assets/backgrounds/24/24-01.webp",
+      "isStudyBackground": true,
+      "fov": {
+        "horizontal": 110,
+        "vertical": 110
+      },
+      "panorama": "assets/backgrounds/24/24-01-pano.webp"
+    },
+    {
+      "id": "bg-24-02",
+      "academy": "24",
+      "name": "銅匙半餐街",
+      "path": "assets/backgrounds/24/24-02.webp",
+      "isStudyBackground": false,
+      "fov": {
+        "horizontal": 110,
+        "vertical": 110
+      },
+      "panorama": "assets/backgrounds/24/24-02-pano.webp"
+    },
+    {
+      "id": "bg-24-03",
+      "academy": "24",
+      "name": "大地拉鍊",
+      "path": "assets/backgrounds/24/24-03.webp",
+      "isStudyBackground": false,
+      "fov": {
+        "horizontal": 100,
+        "vertical": 100
+      },
+      "panorama": "assets/backgrounds/24/24-03-pano.webp"
+    },
+    {
+      "id": "bg-25-01",
+      "academy": "25",
+      "name": "倒匣天原",
+      "path": "assets/backgrounds/25/25-01.webp",
+      "isStudyBackground": true,
+      "fov": {
+        "horizontal": 110,
+        "vertical": 110
+      },
+      "panorama": "assets/backgrounds/25/25-01-pano.webp"
+    },
+    {
+      "id": "bg-25-02",
+      "academy": "25",
+      "name": "百萬屜街區",
+      "path": "assets/backgrounds/25/25-02.webp",
+      "isStudyBackground": false,
+      "fov": {
+        "horizontal": 100,
+        "vertical": 100
+      },
+      "panorama": "assets/backgrounds/25/25-02-pano.webp"
+    },
+    {
+      "id": "bg-25-03",
+      "academy": "25",
+      "name": "草間低星",
+      "path": "assets/backgrounds/25/25-03.webp",
+      "isStudyBackground": false,
+      "fov": {
+        "horizontal": 110,
+        "vertical": 110
+      },
+      "panorama": "assets/backgrounds/25/25-03-pano.webp"
+    },
+    {
+      "id": "bg-26-01",
+      "academy": "26",
+      "name": "萬階鯨岸",
+      "path": "assets/backgrounds/26/26-01.webp",
+      "isStudyBackground": true,
+      "fov": {
+        "horizontal": 100,
+        "vertical": 100
+      },
+      "panorama": "assets/backgrounds/26/26-01-pano.webp"
+    },
+    {
+      "id": "bg-26-02",
+      "academy": "26",
+      "name": "八腳手套坊",
+      "path": "assets/backgrounds/26/26-02.webp",
+      "isStudyBackground": false,
+      "fov": {
+        "horizontal": 110,
+        "vertical": 110
+      },
+      "panorama": "assets/backgrounds/26/26-02-pano.webp"
+    },
+    {
+      "id": "bg-26-03",
+      "academy": "26",
+      "name": "半窟坡・七十二碟雨岸",
+      "path": "assets/backgrounds/26/26-03.webp",
+      "isStudyBackground": false,
+      "fov": {
+        "horizontal": 110,
+        "vertical": 110
+      },
+      "panorama": "assets/backgrounds/26/26-03-pano.webp"
+    },
+    {
+      "id": "bg-27-01",
+      "academy": "27",
+      "name": "大衣底下・百孔庭",
+      "path": "assets/backgrounds/27/27-01.webp",
+      "isStudyBackground": true,
+      "fov": {
+        "horizontal": 100,
+        "vertical": 100
+      },
+      "panorama": "assets/backgrounds/27/27-01-pano.webp"
+    },
+    {
+      "id": "bg-27-02",
+      "academy": "27",
+      "name": "花穴織街",
+      "path": "assets/backgrounds/27/27-02.webp",
+      "isStudyBackground": false,
+      "fov": {
+        "horizontal": 110,
+        "vertical": 110
+      },
+      "panorama": "assets/backgrounds/27/27-02-pano.webp"
+    },
+    {
+      "id": "bg-27-03",
+      "academy": "27",
+      "name": "方河馬在發呆",
+      "path": "assets/backgrounds/27/27-03.webp",
+      "isStudyBackground": false,
+      "fov": {
+        "horizontal": 110,
+        "vertical": 110
+      },
+      "panorama": "assets/backgrounds/27/27-03-pano.webp"
+    },
+    {
+      "id": "bg-28-01",
+      "academy": "28",
+      "name": "倒街底下",
+      "path": "assets/backgrounds/28/28-01.webp",
+      "isStudyBackground": true,
+      "fov": {
+        "horizontal": 110,
+        "vertical": 110
+      },
+      "panorama": "assets/backgrounds/28/28-01-pano.webp"
+    },
+    {
+      "id": "bg-28-02",
+      "academy": "28",
+      "name": "千層街・失業門廊",
+      "path": "assets/backgrounds/28/28-02.webp",
+      "isStudyBackground": false,
+      "fov": {
+        "horizontal": 110,
+        "vertical": 110
+      },
+      "panorama": "assets/backgrounds/28/28-02-pano.webp"
+    },
+    {
+      "id": "bg-28-03",
+      "academy": "28",
+      "name": "赭紅河原・石花海岸",
+      "path": "assets/backgrounds/28/28-03.webp",
+      "isStudyBackground": false,
+      "fov": {
+        "horizontal": 100,
+        "vertical": 100
+      },
+      "panorama": "assets/backgrounds/28/28-03-pano.webp"
+    },
+    {
+      "id": "bg-29-01",
+      "academy": "29",
+      "name": "百舌曬場",
+      "path": "assets/backgrounds/29/29-01.webp",
+      "isStudyBackground": true,
+      "fov": {
+        "horizontal": 100,
+        "vertical": 100
+      },
+      "panorama": "assets/backgrounds/29/29-01-pano.webp"
+    },
+    {
+      "id": "bg-29-02",
+      "academy": "29",
+      "name": "翻牌街市",
+      "path": "assets/backgrounds/29/29-02.webp",
+      "isStudyBackground": false,
+      "fov": {
+        "horizontal": 100,
+        "vertical": 100
+      },
+      "panorama": "assets/backgrounds/29/29-02-pano.webp"
+    },
+    {
+      "id": "bg-29-03",
+      "academy": "29",
+      "name": "白鹽郵岸",
+      "path": "assets/backgrounds/29/29-03.webp",
+      "isStudyBackground": false,
+      "fov": {
+        "horizontal": 100,
+        "vertical": 100
+      },
+      "panorama": "assets/backgrounds/29/29-03-pano.webp"
+    },
+    {
+      "id": "bg-30-01",
+      "academy": "30",
+      "name": "畫線原・半乾河岸",
+      "path": "assets/backgrounds/30/30-01.webp",
+      "isStudyBackground": true,
+      "fov": {
+        "horizontal": 110,
+        "vertical": 110
+      },
+      "panorama": "assets/backgrounds/30/30-01-pano.webp"
+    },
+    {
+      "id": "bg-30-02",
+      "academy": "30",
+      "name": "一線市場",
+      "path": "assets/backgrounds/30/30-02.webp",
+      "isStudyBackground": false,
+      "fov": {
+        "horizontal": 110,
+        "vertical": 110
+      },
+      "panorama": "assets/backgrounds/30/30-02-pano.webp"
+    },
+    {
+      "id": "bg-30-03",
+      "academy": "30",
+      "name": "彈人谷",
+      "path": "assets/backgrounds/30/30-03.webp",
+      "isStudyBackground": false,
+      "fov": {
+        "horizontal": 100,
+        "vertical": 100
+      },
+      "panorama": "assets/backgrounds/30/30-03-pano.webp"
+    },
+    {
+      "id": "bg-31-01",
+      "academy": "31",
+      "name": "浮秤坪",
+      "path": "assets/backgrounds/31/31-01.webp",
+      "isStudyBackground": true,
+      "fov": {
+        "horizontal": 100,
+        "vertical": 100
+      },
+      "panorama": "assets/backgrounds/31/31-01-pano.webp"
+    },
+    {
+      "id": "bg-31-02",
+      "academy": "31",
+      "name": "千流滑軌市",
+      "path": "assets/backgrounds/31/31-02.webp",
+      "isStudyBackground": false,
+      "fov": {
+        "horizontal": 100,
+        "vertical": 100
+      },
+      "panorama": "assets/backgrounds/31/31-02-pano.webp"
+    },
+    {
+      "id": "bg-31-03",
+      "academy": "31",
+      "name": "過氣泥沼",
+      "path": "assets/backgrounds/31/31-03.webp",
+      "isStudyBackground": false,
+      "fov": {
+        "horizontal": 100,
+        "vertical": 100
+      },
+      "panorama": "assets/backgrounds/31/31-03-pano.webp"
+    },
+    {
+      "id": "bg-32-01",
+      "academy": "32",
+      "name": "天空長弦・鳴雪原",
+      "path": "assets/backgrounds/32/32-01.webp",
+      "isStudyBackground": false,
+      "fov": {
+        "horizontal": 100,
+        "vertical": 100
+      },
+      "panorama": "assets/backgrounds/32/32-01-pano.webp"
+    },
+    {
+      "id": "bg-32-02",
+      "academy": "32",
+      "name": "高原聲廊",
+      "path": "assets/backgrounds/32/32-02.webp",
+      "isStudyBackground": true,
+      "fov": {
+        "horizontal": 100,
+        "vertical": 100
+      },
+      "panorama": "assets/backgrounds/32/32-02-pano.webp"
+    },
+    {
+      "id": "bg-32-03",
+      "academy": "32",
+      "name": "藍瓦街・醜聲展館",
+      "path": "assets/backgrounds/32/32-03.webp",
+      "isStudyBackground": false,
+      "fov": {
+        "horizontal": 100,
+        "vertical": 100
+      },
+      "panorama": "assets/backgrounds/32/32-03-pano.webp"
+    },
+    {
+      "id": "bg-33-01",
+      "academy": "33",
+      "name": "三秒純白",
+      "path": "assets/backgrounds/33/33-01.webp",
+      "isStudyBackground": true,
+      "fov": {
+        "horizontal": 100,
+        "vertical": 100
+      },
+      "panorama": "assets/backgrounds/33/33-01-pano.webp"
+    },
+    {
+      "id": "bg-33-02",
+      "academy": "33",
+      "name": "正面漂亮街",
+      "path": "assets/backgrounds/33/33-02.webp",
+      "isStudyBackground": false,
+      "fov": {
+        "horizontal": 100,
+        "vertical": 100
+      },
+      "panorama": "assets/backgrounds/33/33-02-pano.webp"
+    },
+    {
+      "id": "bg-33-03",
+      "academy": "33",
+      "name": "厚塗岩階・黑玻璃墨灘",
+      "path": "assets/backgrounds/33/33-03.webp",
+      "isStudyBackground": false,
+      "fov": {
+        "horizontal": 100,
+        "vertical": 100
+      },
+      "panorama": "assets/backgrounds/33/33-03-pano.webp"
+    },
+    {
+      "id": "bg-34-01",
+      "academy": "34",
+      "name": "等山魚",
+      "path": "assets/backgrounds/34/34-01.webp",
+      "isStudyBackground": true,
+      "fov": {
+        "horizontal": 116,
+        "vertical": 116
+      },
+      "panorama": "assets/backgrounds/34/34-01-pano.webp"
+    },
+    {
+      "id": "bg-34-02",
+      "academy": "34",
+      "name": "長篇城・爛尾館長巷",
+      "path": "assets/backgrounds/34/34-02.webp",
+      "isStudyBackground": false,
+      "fov": {
+        "horizontal": 112,
+        "vertical": 112
+      },
+      "panorama": "assets/backgrounds/34/34-02-pano.webp"
+    },
+    {
+      "id": "bg-34-03",
+      "academy": "34",
+      "name": "古河床・沒拼完的船尾岸",
+      "path": "assets/backgrounds/34/34-03.webp",
+      "isStudyBackground": false,
+      "fov": {
+        "horizontal": 116,
+        "vertical": 116
+      },
+      "panorama": "assets/backgrounds/34/34-03-pano.webp"
+    },
+    {
+      "id": "bg-35-01",
+      "academy": "35",
+      "name": "山在鼓掌",
+      "path": "assets/backgrounds/35/35-01.webp",
+      "isStudyBackground": false,
+      "fov": {
+        "horizontal": 100,
+        "vertical": 100
+      },
+      "panorama": "assets/backgrounds/35/35-01-pano.webp"
+    },
+    {
+      "id": "bg-35-02",
+      "academy": "35",
+      "name": "下場城後台",
+      "path": "assets/backgrounds/35/35-02.webp",
+      "isStudyBackground": true,
+      "fov": {
+        "horizontal": 124,
+        "vertical": 124
+      },
+      "panorama": "assets/backgrounds/35/35-02-pano.webp"
+    },
+    {
+      "id": "bg-35-03",
+      "academy": "35",
+      "name": "黑溪洗手灘",
+      "path": "assets/backgrounds/35/35-03.webp",
+      "isStudyBackground": false,
+      "fov": {
+        "horizontal": 100,
+        "vertical": 100
+      },
+      "panorama": "assets/backgrounds/35/35-03-pano.webp"
+    },
+    {
+      "id": "bg-36-01",
+      "academy": "36",
+      "name": "開席谷・千味石臺",
+      "path": "assets/backgrounds/36/36-01.webp",
+      "isStudyBackground": true,
+      "fov": {
+        "horizontal": 112,
+        "vertical": 112
+      },
+      "panorama": "assets/backgrounds/36/36-01-pano.webp"
+    },
+    {
+      "id": "bg-36-02",
+      "academy": "36",
+      "name": "多添一張椅子",
+      "path": "assets/backgrounds/36/36-02.webp",
+      "isStudyBackground": false,
+      "fov": {
+        "horizontal": 112,
+        "vertical": 112
+      },
+      "panorama": "assets/backgrounds/36/36-02-pano.webp"
+    },
+    {
+      "id": "bg-36-03",
+      "academy": "36",
+      "name": "荒宴原・走香白崖",
+      "path": "assets/backgrounds/36/36-03.webp",
+      "isStudyBackground": false,
+      "fov": {
+        "horizontal": 104,
+        "vertical": 104
+      },
+      "panorama": "assets/backgrounds/36/36-03-pano.webp"
+    },
+    {
+      "id": "bg-37-01",
+      "academy": "37",
+      "name": "兩環之間",
+      "path": "assets/backgrounds/37/37-01.webp",
+      "isStudyBackground": true,
+      "fov": {
+        "horizontal": 120,
+        "vertical": 120
+      },
+      "panorama": "assets/backgrounds/37/37-01-pano.webp"
+    },
+    {
+      "id": "bg-37-02",
+      "academy": "37",
+      "name": "牽水街",
+      "path": "assets/backgrounds/37/37-02.webp",
+      "isStudyBackground": false,
+      "fov": {
+        "horizontal": 116,
+        "vertical": 116
+      },
+      "panorama": "assets/backgrounds/37/37-02-pano.webp"
+    },
+    {
+      "id": "bg-37-03",
+      "academy": "37",
+      "name": "白鞋湖邊",
+      "path": "assets/backgrounds/37/37-03.webp",
+      "isStudyBackground": false,
+      "fov": {
+        "horizontal": 120,
+        "vertical": 120
+      },
+      "panorama": "assets/backgrounds/37/37-03-pano.webp"
+    },
+    {
+      "id": "bg-38-01",
+      "academy": "38",
+      "name": "伸臂赤峽",
+      "path": "assets/backgrounds/38/38-01.webp",
+      "isStudyBackground": true,
+      "fov": {
+        "horizontal": 116,
+        "vertical": 116
+      },
+      "panorama": "assets/backgrounds/38/38-01-pano.webp"
+    },
+    {
+      "id": "bg-38-02",
+      "academy": "38",
+      "name": "搭手半步",
+      "path": "assets/backgrounds/38/38-02.webp",
+      "isStudyBackground": false,
+      "fov": {
+        "horizontal": 100,
+        "vertical": 100
+      },
+      "panorama": "assets/backgrounds/38/38-02-pano.webp"
+    },
+    {
+      "id": "bg-38-03",
+      "academy": "38",
+      "name": "金扇岸",
+      "path": "assets/backgrounds/38/38-03.webp",
+      "isStudyBackground": false,
+      "fov": {
+        "horizontal": 100,
+        "vertical": 100
+      },
+      "panorama": "assets/backgrounds/38/38-03-pano.webp"
+    },
+    {
+      "id": "bg-39-01",
+      "academy": "39",
+      "name": "空碟坪",
+      "path": "assets/backgrounds/39/39-01.webp",
+      "isStudyBackground": true,
+      "fov": {
+        "horizontal": 116,
+        "vertical": 116
+      },
+      "panorama": "assets/backgrounds/39/39-01-pano.webp"
+    },
+    {
+      "id": "bg-39-02",
+      "academy": "39",
+      "name": "鳥喙騎樓",
+      "path": "assets/backgrounds/39/39-02.webp",
+      "isStudyBackground": false,
+      "fov": {
+        "horizontal": 116,
+        "vertical": 116
+      },
+      "panorama": "assets/backgrounds/39/39-02-pano.webp"
+    },
+    {
+      "id": "bg-39-03",
+      "academy": "39",
+      "name": "湖畔退休大鐘・三階石岸",
+      "path": "assets/backgrounds/39/39-03.webp",
+      "isStudyBackground": false,
+      "fov": {
+        "horizontal": 108,
+        "vertical": 108
+      },
+      "panorama": "assets/backgrounds/39/39-03-pano.webp"
+    },
+    {
+      "id": "bg-40-01",
+      "academy": "40",
+      "name": "七盞瀑庭",
+      "path": "assets/backgrounds/40/40-01.webp",
+      "isStudyBackground": true,
+      "fov": {
+        "horizontal": 112,
+        "vertical": 112
+      },
+      "panorama": "assets/backgrounds/40/40-01-pano.webp"
+    },
+    {
+      "id": "bg-40-02",
+      "academy": "40",
+      "name": "扁魚樓下",
+      "path": "assets/backgrounds/40/40-02.webp",
+      "isStudyBackground": false,
+      "fov": {
+        "horizontal": 112,
+        "vertical": 112
+      },
+      "panorama": "assets/backgrounds/40/40-02-pano.webp"
+    },
+    {
+      "id": "bg-40-03",
+      "academy": "40",
+      "name": "爛瓜河・歪瓜淺洲",
+      "path": "assets/backgrounds/40/40-03.webp",
+      "isStudyBackground": false,
+      "fov": {
+        "horizontal": 112,
+        "vertical": 112
+      },
+      "panorama": "assets/backgrounds/40/40-03-pano.webp"
+    }
+  ]
+}

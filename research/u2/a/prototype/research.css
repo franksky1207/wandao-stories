@@ -1,0 +1,66 @@
+/* U2 A isolated runtime overlay, never part of src/ or web/. 
+   The data-u2-art flag is set by research harness only. */
+.immersive-frame[data-u2-art]:not([data-u2-art=base]){
+ --a-bg:#17202a;--a-head:#1e2934;--a-sub:#202b36;--a-ink:#f4eddf;--a-secondary:#c2cad0;--a-title:#f0d5a0;
+ --a-edge:#988361;--a-divider:#54616c;--a-action:#263540;--a-action-ink:#f3ead9;
+ --a-primary:#e9c787;--a-primary-ink:#302518;--a-focus:#ffe0a3;--a-positive:#b0e4aa;--a-negative:#ffc5a0;
+ --imm-control:#19232eea;--imm-line:#a39778;--imm-gold:#eed7a8;
+}
+.immersive-frame[data-u2-art]:not([data-u2-art=base]) :is(.imm-dialog,.imm-role,.ability-view,.ability-view-disclosure,.ability-view-title){color:var(--a-ink)}
+.immersive-frame[data-u2-art]:not([data-u2-art=base]) .imm-dialog{background:var(--a-bg);border:1px solid var(--a-edge);border-radius:10px;box-shadow:0 18px 64px #08121b99}
+.immersive-frame[data-u2-art]:not([data-u2-art=base]) .imm-dialog-head{background:var(--a-head);border-bottom:1px solid var(--a-divider);position:relative;padding-inline:16px}
+.immersive-frame[data-u2-art]:not([data-u2-art=base]) .imm-dialog-head h2{color:var(--a-title);font-family:"Noto Serif TC","Noto Serif CJK TC","PMingLiU",serif;font-weight:700;letter-spacing:.035em;font-size:20px;line-height:1.35;border-inline-start:3px solid var(--a-edge);padding-inline-start:9px}
+.immersive-frame[data-u2-art]:not([data-u2-art=base]) :is(.imm-panel-switcher,.imm-role-nav){background:var(--a-bg);border:0;border-bottom:1px solid var(--a-divider);border-radius:0;box-shadow:none;gap:4px}
+.immersive-frame[data-u2-art]:not([data-u2-art=base]) :is(.imm-btn,.imm-role-nav button,.imm-role-tools button,.imm-role-go,.ability-view-ranks>button){background:var(--a-action);color:var(--a-action-ink);border:1px solid var(--a-divider);border-radius:5px;font-weight:600}
+.immersive-frame[data-u2-art]:not([data-u2-art=base]) :is(.imm-panel-switcher,.imm-role-nav) button{background:transparent;border:1px solid transparent;border-bottom:2px solid transparent;border-radius:3px}
+.immersive-frame[data-u2-art]:not([data-u2-art=base]) :is(.imm-panel-switcher,.imm-role-nav,.ability-view-ranks) button:is([aria-pressed=true],[aria-selected=true]){background:var(--a-primary);color:var(--a-primary-ink);border-color:var(--a-primary);border-bottom-color:var(--a-primary-ink)}
+.immersive-frame[data-u2-art]:not([data-u2-art=base]) .imm-dialog-body :is(button,.imm-btn,summary,select,input,a):focus-visible{outline:2px solid var(--a-focus);outline-offset:-2px}
+.immersive-frame[data-u2-art]:not([data-u2-art=base]) .imm-role-panel :is(h3,h4),.immersive-frame[data-u2-art]:not([data-u2-art=base]) .ability-view-detail-title{color:var(--a-title)}
+.immersive-frame[data-u2-art]:not([data-u2-art=base]) :is(.imm-role-hint,.imm-role-count,.imm-role-resource small,.ability-view-basis,.ability-view-title small,.ability-view-metrics dt,.ability-view-metrics small,.ability-view-affixes,.ability-view-rules,.explore-route-kind,.explore-route-count,.explore-task-status,.explore-task-fragment-note){color:var(--a-secondary)}
+.immersive-frame[data-u2-art]:not([data-u2-art=base]) :is(.imm-role-tools select,.explore-task-tools select){background:var(--a-action);color:var(--a-action-ink);border:1px solid var(--a-divider)}
+.immersive-frame[data-u2-art]:not([data-u2-art=base]) :is(.imm-role-row,.imm-role-target,.imm-role-card,.explore-task-route,.imm-dialog-body .explore-task-row){color:var(--a-ink);border:0;border-bottom:1px solid var(--a-divider);border-radius:0;background:transparent}
+.immersive-frame[data-u2-art]:not([data-u2-art=base]) .imm-dialog-body :is(.imm-role-card[open],.explore-task-route[open]){background:var(--a-sub);border-inline-start:3px solid var(--a-edge);border-bottom:1px solid var(--a-divider)}
+.immersive-frame[data-u2-art]:not([data-u2-art=base]) .imm-dialog-body .explore-task-route[open]>.explore-task-row{margin:0 10px 4px;padding:8px 7px}
+.immersive-frame[data-u2-art]:not([data-u2-art=base]) .imm-role-card .ability-view-title strong,.immersive-frame[data-u2-art]:not([data-u2-art=base]) .explore-task-route .ability-view-title strong{color:var(--a-ink)}
+.immersive-frame[data-u2-art]:not([data-u2-art=base]) :is(.ability-view,.imm-role-target){background:transparent;border:0;border-left:1px solid var(--a-divider);border-radius:0}
+.immersive-frame[data-u2-art]:not([data-u2-art=base]) :is(.imm-role-row strong,.ability-view-metrics dd,.ability-view-extra>summary,.ability-view-disclosure>summary,.ability-view-affixes strong,.imm-role-card>summary .imm-role-card-state),.immersive-frame[data-u2-art]:not([data-u2-art=base]) .imm-role-card>summary::after,.immersive-frame[data-u2-art]:not([data-u2-art=base]) .explore-task-route>summary::after{color:var(--a-title)}
+.immersive-frame[data-u2-art]:not([data-u2-art=base]) .imm-role-card[data-owned=false]>summary .imm-role-card-state{color:var(--a-secondary)}
+.immersive-frame[data-u2-art]:not([data-u2-art=base]) .ability-view-mixed-note{color:var(--a-negative)}
+.immersive-frame[data-u2-art]:not([data-u2-art=base]) .explore-condition-met{color:var(--a-positive)}
+.immersive-frame[data-u2-art]:not([data-u2-art=base]) .explore-condition-missing{color:var(--a-negative)}
+.immersive-frame[data-u2-art]:not([data-u2-art=base]) .imm-dialog-body .explore-task-row .explore-btn,.immersive-frame[data-u2-art]:not([data-u2-art=base]) .imm-role-go.imm-role-primary{background:var(--a-primary);color:var(--a-primary-ink);border:1px solid var(--a-edge)}
+.immersive-frame[data-u2-art]:not([data-u2-art=base]) .imm-world-grid{gap:3px 8px}
+.immersive-frame[data-u2-art]:not([data-u2-art=base]) .imm-world-grid .imm-btn{background:transparent;border:0;border-bottom:1px solid var(--a-divider);border-radius:2px;color:var(--a-ink)}
+.immersive-frame[data-u2-art]:not([data-u2-art=base]) .imm-world-grid .imm-btn:not(:disabled):hover{background:var(--a-action);border-bottom:1px solid var(--a-edge)}
+.immersive-frame[data-u2-art]:not([data-u2-art=base]) .imm-world-selector button[aria-current=true]{background:var(--a-primary);color:var(--a-primary-ink);border:1px solid var(--a-edge)}
+/* Scene chrome only; no content or hit geometry changed. Solid/semitransparent dark 
+   shell remains in map in either visual proposal. */
+.immersive-frame[data-u2-art]:not([data-u2-art=base])[data-screen=map] :is(.imm-identity,.imm-meters,.imm-track,.imm-shortcuts .imm-btn,.imm-controls .imm-btn){background:#17212ce8;border-color:#c2ab7db8;border-radius:4px;box-shadow:none}
+.immersive-frame[data-u2-art]:not([data-u2-art=base]) .imm-location{font-family:"Noto Serif TC","Noto Serif CJK TC","PMingLiU",serif;letter-spacing:.035em}
+.immersive-frame[data-u2-art]:not([data-u2-art=base]) .imm-meter span{color:#e2dfd8}
+.immersive-frame[data-u2-art]:not([data-u2-art=base]) .imm-meter strong{color:#f8e8bd}
+/* Experimental B: neutral parchment surfaces for information panels only. 
+   Projection keeps dark scene chrome unchanged. */
+.immersive-frame[data-u2-art=folio] .imm-dialog{
+ --a-bg:#f4eddd;--a-head:#eadfc6;--a-sub:#eee5d1;--a-ink:#2c302e;--a-secondary:#515852;--a-title:#603f23;
+ --a-edge:#967342;--a-divider:#b6a585;--a-action:#e2d5ba;--a-action-ink:#332b24;
+ --a-primary:#6b4728;--a-primary-ink:#fff8e7;--a-focus:#6b4920;--a-positive:#2e643d;--a-negative:#903c1e;
+}
+.immersive-frame[data-u2-art=folio] .imm-dialog .ability-view-icon{background:#222835;border-color:#967342}
+.immersive-frame[data-u2-art=folio] .imm-dialog .ability-view-type{color:#493d28;background:#e4d7bc;border-color:#967342}
+.immersive-frame[data-u2-art=folio] .imm-dialog .ability-view-type[data-type=直擊]{color:#813d1d}
+.immersive-frame[data-u2-art=folio] .imm-dialog .ability-view-type[data-type=召喚]{color:#245a72}
+.immersive-frame[data-u2-art=folio] .imm-dialog .ability-view-type[data-type=持續],.immersive-frame[data-u2-art=folio] .imm-dialog .ability-view-type[data-type=治療]{color:#356032}
+.immersive-frame[data-u2-art=folio] .imm-dialog .explore-task-row[data-task-status=ongoing] .explore-task-status{color:#735313}
+.immersive-frame[data-u2-art=folio] .imm-dialog .explore-task-row[data-task-status=completed] .explore-task-status{color:#356032}
+.immersive-frame[data-u2-art=folio] .ability-view-extra>summary::after,.immersive-frame[data-u2-art=folio] .ability-view-disclosure>summary::after{color:var(--a-title)}
+/* Experimental adaptive projection, limited to actual task/role dialogs with 
+   existing 4 primary shortcuts; no new control, no re-parenting. */
+@media(orientation:landscape) and (max-height:570px){
+ .immersive-frame:is([data-u2-art=inkrail],[data-u2-art=folio]) .imm-dialog:has(>.imm-panel-switcher):is([data-panel=role],[data-panel=tasks],[data-panel=task]){
+   display:grid;grid-template-columns:minmax(100px,15%) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+ .immersive-frame:is([data-u2-art=inkrail],[data-u2-art=folio]) .imm-dialog:has(>.imm-panel-switcher):is([data-panel=role],[data-panel=tasks],[data-panel=task])>.imm-dialog-head{grid-column:1/-1;grid-row:1}
+ .immersive-frame:is([data-u2-art=inkrail],[data-u2-art=folio]) .imm-dialog:has(>.imm-panel-switcher):is([data-panel=role],[data-panel=tasks],[data-panel=task])>.imm-panel-switcher{grid-column:1;grid-row:2;align-content:start;display:grid;padding:8px 6px;border-right:1px solid var(--a-divider);overflow-y:auto}
+ .immersive-frame:is([data-u2-art=inkrail],[data-u2-art=folio]) .imm-dialog:has(>.imm-panel-switcher):is([data-panel=role],[data-panel=tasks],[data-panel=task])>.imm-panel-switcher .imm-btn{min-height:44px;width:100%}
+ .immersive-frame:is([data-u2-art=inkrail],[data-u2-art=folio]) .imm-dialog:has(>.imm-panel-switcher):is([data-panel=role],[data-panel=tasks],[data-panel=task])>.imm-dialog-body{grid-column:2;grid-row:2}
+}

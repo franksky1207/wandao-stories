@@ -1,0 +1,54 @@
+<!doctype html><html lang=zh-Hant><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>U2 隔離裝備比較</title>
+<link rel=stylesheet href="/src/progression/equipment-ui.css">
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;font-family:"Noto Sans CJK TC","Microsoft JhengHei",system-ui,sans-serif;color:#f5ead2}
+body{background:#203642 url('/assets/main-city/halls/workshop.webp') center/cover no-repeat;display:grid;place-items:center;}
+.study{height:min(100%,780px);width:min(100%,920px);background:rgba(18,39,50,.97);box-shadow:0 0 22px #0719237c;display:grid;grid-template-rows:auto 1fr auto;border:1px solid #c5aa6d;border-radius:8px;overflow:hidden}
+.title{font-size:18px;line-height:1.3;background:#1b3037;display:flex;align-items:center;justify-content:space-between;padding:12px;border-bottom:1px solid #b8a17266;margin:0;font-weight:600}
+.title small{font-size:11px;color:#e9d2a3}
+.main{overflow:auto;min-height:0;min-width:0;padding:9px}
+.intro{margin:0 0 6px;font-size:13px;line-height:1.4;color:#cfdfdb}
+#selection{font-size:12px;display:none}
+#dock{display:none;border-top:1px solid #c5aa6d;padding:6px;background:#192f39;gap:5px;grid-template-columns:repeat(2,minmax(0,1fr))}
+#dock button{min-height:44px;font-size:13px;font-weight:600;line-height:1.2;padding:5px;background:#dfc286;border:1px solid #e2cc95;color:#19323c;border-radius:6px}
+#dock .status{grid-column:1/-1;color:#dfcda5;font-size:11px;line-height:1.2;text-align:center}
+#dock button:focus-visible,.eq-button:focus-visible{outline:2px solid white}
+button{font:inherit;color:inherit;cursor:pointer}
+.eq-button{background:#dabb80;color:#182c35;border-radius:5px;border:1px solid #f2dfaa}
+.compact .eq-compare-table{background:#142e38;border:0;border-radius:0;overflow:visible}
+.compact .eq-compare-table th,.compact .eq-compare-table td{padding:4px 4px;border-left:0;border-right:0;border-bottom:1px solid #a3b6b333}
+.compact .eq-table-heading{background:#203942}
+.compact .eq-table-heading .eq-table-item-name,.compact .eq-table-heading .eq-table-tier{display:inline;font-size:12px;margin-inline-end:4px}
+.compact .eq-table-quality-label,.compact .eq-table-quality{display:inline;font-size:12px;margin-inline-end:2px}
+.compact .eq-table-label{font-size:14px;display:block}
+.compact .eq-table-total{font-size:14px}
+.compact .eq-table-delta,.compact .eq-table-raw{font-size:12px}
+.compact .eq-table-delta-number,.compact .eq-table-unit,.compact .eq-table-change-label{display:inline;font-size:12px}.compact .eq-table-change-label{margin-inline-start:3px}
+.compact .eq-table-affix-name{min-height:28px;font-size:13px}
+.compact .eq-table-cap-note td{font-size:12px;color:#e5dbc7}
+.compact .eq-table-cap-heading th{font-size:13px}
+.compact .eq-table-actions button{font-size:13px;min-height:44px}
+.compact .eq-table-heading .eq-table-quality-label:after{content:" "}
+.docked #dock{display:grid}
+.docked .eq-compare-table tfoot{display:none}
+.docked .eq-compare-table thead{position:sticky;top:-9px;z-index:2;background:#203942}
+@media(max-width:420px){.study{height:100%;width:100%}.title{padding:10px}.main{padding:6px}.compact .eq-compare-table tr.eq-table-affix-row>th,.compact .eq-compare-table tr.eq-table-cap-row>th{padding:2px 4px}.compact .eq-table-heading .eq-table-item-name,.compact .eq-table-heading .eq-table-tier{display:block}.compact .eq-table-delta,.compact .eq-table-raw,.compact .eq-table-delta-number,.compact .eq-table-unit,.compact .eq-table-change-label{font-size:11px;white-space:normal}.compact .eq-table-total{font-size:13px}.compact .eq-table-affix-name{min-height:24px}.docked .eq-compare-table thead{top:-6px}}
+@media(max-height:420px){.study{width:min(100%,920px);height:100%}.title{padding:5px 9px;font-size:16px}.main{padding:4px 8px}.docked .eq-compare-table thead{position:static}.compact .eq-table-heading .eq-table-item-name,.compact .eq-table-heading .eq-table-tier{display:inline}}
+</style>
+<div class=study><header class=title>工坊・裝備對照 <small>研究原型・不寫入</small></header><main class=main id=main>
+<p class=intro>本次材料已消耗，選擇其中一件後立即取得。品質為相對自身階級基準，並非戰力。<span id=selection></span></p><div id=result></div></main><aside id=dock><span class=status>選擇後不再重抽；先看清楚數值與差異。</span></aside></div>
+<script type=module>
+import {renderEquipmentComparison} from '/src/progression/equipment-comparison.mjs';
+const params=new URLSearchParams(location.search),mode=params.get('mode')||'compact',type=params.get('type')||'craft';
+document.querySelector('.study').classList.add(mode==='docked'?'docked':'base',...(mode==='compact'||mode==='docked'?['compact']:[]));
+const state=await(await fetch('/u2/evidence/'+type+'-state.json')).json(),p=state.gear.pending;
+const baseline=type==='wash'?p.candidates[0]:state.gear.inventory[state.gear.equipped[p.candidates[0].kind]];
+const b=(label,item,n)=>{const x=document.createElement('button');x.type='button';x.className='eq-button eq-primary';x.textContent=label;x.onclick=()=>{document.querySelector('#selection').textContent='　已模擬選擇：'+label;document.querySelector('#selection').style.display='inline';document.querySelector('#dock .status').textContent='已模擬選擇：'+label;document.body.dataset.choice=String(n)};return {label:type==='wash'?'洗煉結果 '+n:'新裝備 '+n,item,control:x}};
+const alternatives=(type==='wash'?p.candidates.slice(1):p.candidates).map((x,i)=>b(type==='wash'?'採用結果 '+(i+1):'取得裝備 '+(i+1),x,i+1));
+document.querySelector('#result').append(renderEquipmentComparison(state,{baseline,baselineLabel:type==='wash'?'原裝備':'目前穿戴',alternatives,slot:baseline.kind}));
+if(type==='wash'){const keep=document.createElement('button');keep.type='button';keep.className='eq-button';keep.textContent='保留原裝備';keep.onclick=()=>{document.body.dataset.choice='0';document.querySelector('#selection').style.display='inline';document.querySelector('#selection').textContent='　已模擬選擇：保留原裝備';document.querySelector('#dock .status').textContent='已模擬選擇：保留原裝備'};document.querySelector('.eq-table-actions td').append(keep)}
+if(mode==='docked'){const dock=document.querySelector('#dock');for(const btn of [...document.querySelectorAll('.eq-table-actions button')])dock.append(btn);if(type==='wash')dock.style.gridTemplateColumns='repeat(3,minmax(0,1fr))'}
+if(type==='wash'){document.querySelector('.intro').firstChild.textContent='本次洗煉材料已消耗，可保留原裝備或採用整組結果。品質為相對自身階級基準，並非戰力。'}
+window.modelReady=true;
+</script>
