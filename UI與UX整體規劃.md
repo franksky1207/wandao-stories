@@ -126,7 +126,7 @@ U是完整《萬道學園》的整體品質、遊玩體驗與美術表現升級�
 | [CD](research/cd-final/README.md)、[裝備UX](research/equipment-ux/README.md)、[室內配樂](research/indoor-audio-fix/README.md) | 379項能力分層、真實持有權威、裝備二/三件共用表、取得即時回饋、品質排序、新裝管理、新增室內配樂同owner；可用相同合法情境比較改版，不能用替代資料偽證或破壞已定交易。 |
 | [紀事錄](docs/08-紀事錄設計規格.md)：真紙面曲率、固定閱讀錨點與直橫向閱讀；[校內競賽演出](docs/07-互動與演出規格.md#contest-presentation)：13種各自演出 | 作為不同玩法各有美術構圖、互動和情緒價值的參照；前者的收錄、解鎖、館舍完整規格仍待裁決，後者的效果不需要統一樣板。 |
 | [原整合構想（固定歷史5956e6ef）](https://github.com/franksky1207/wandao-stories/blob/5956e6ef10991d7c3534a69d6278150fa0d3e525/關卡設計再思考.md)及[2027-01-02 CD結案後移轉基準](https://github.com/franksky1207/wandao-stories/blob/b64638b3986d4154444428157f1e9b745914d471/關卡設計再思考.md) | 具體子空間、召喚及裝備構想、過往設計、原驗收；有效與退役內容須比對當時裁決及現行權威。 |
-| [獨立通用知識庫](https://github.com/franksky1207/game-dev-knowledge)、[首次自主研修固定版本35d1997](https://github.com/franksky1207/game-dev-knowledge/tree/35d19971904ecad54ada3db56f61c14f544e7cfd) | Taste Skill三層方法、程序化VFX技術、效能工程、權威事件與視覺代理、穩定槽位等現有成果；外部來源已明確標示原始碼確認／合成實驗，並非已套用於萬道遊戲。後續自主研修依[近期九項優先方向與現況盤點](https://github.com/franksky1207/game-dev-knowledge/blob/684b50233edf3086dd2ed539bf8342179eae4d4c/研修規則.md)與實際知識缺口動態排序，不安裝或照抄外部依賴。U1同期新增的[通用指定專題研修](research/u1/README.md#五指定專題研修與u2承接)已提交，供後續U2比較使用，不是正式遊戲方案。 |
+| [獨立通用知識庫](https://github.com/franksky1207/game-dev-knowledge)、[首次自主研修固定版本35d1997](https://github.com/franksky1207/game-dev-knowledge/tree/35d19971904ecad54ada3db56f61c14f544e7cfd) | Taste Skill三層方法、程序化VFX技術、效能工程、權威事件與視覺代理、穩定槽位等現有成果；外部來源已明確標示原始碼確認／合成實驗，並非已套用於萬道遊戲。後續自主研修依[現行優先研修方向與現況盤點](https://github.com/franksky1207/game-dev-knowledge/blob/main/management/優先研修方向.md)與實際知識缺口動態排序，不安裝或照抄外部依賴。U1同期新增的[通用指定專題研修](research/u1/README.md#五指定專題研修與u2承接)已提交，供後續U2比較使用，不是正式遊戲方案。 |
 
 既有Chromium模擬手機、桌機與實際使用者遊玩證據仍有效；未獨立充分量測真實iPhone/Safari、長時間發熱／耗電不能宣稱已驗。這不是重驗所有已結案專項的理由，U應按實際變動取樣補證，F再處理完整長期體驗。
 
@@ -229,6 +229,6 @@ U是完整《萬道學園》的整體品質、遊玩體驗與美術表現升級�
 
 ### U1研究記錄及U2承接
 
-[U1全遊戲基準盤點與U2建議](research/u1/README.md)集中完整索引、各線證據與待驗問題。U1非最終方案設計，不把盤點問題當裁決；詳細研究證據集中適當研究目錄，本檔維持整體規劃及研究入口。U與知識庫可互供題目、來源與方法，但通用技術留[知識庫](https://github.com/franksky1207/game-dev-knowledge)，萬道現況、實際遊戲證據與裁決留本庫。既有每日03:00研修不改，本次為指定額外研修。
+[U1全遊戲基準盤點與U2建議](research/u1/README.md)集中完整索引、各線證據與待驗問題。U1非最終方案設計，不把盤點問題當裁決；詳細研究證據集中適當研究目錄，本檔維持整體規劃及研究入口。U與知識庫可互供題目、來源與方法，但通用技術留[知識庫](https://github.com/franksky1207/game-dev-knowledge)，萬道現況、實際遊戲證據與裁決留本庫。後續每條研究線按需求主動查最新版主題、來源及實驗並評估適用性；本庫自行維護引用，不限制知識庫自主重構，依[共用引用規範](docs/12-技術架構規格.md#independent-knowledge-reference)。既有每日03:00研修不改，本次為指定額外研修。
 
 後續正式平行工作線、研究情境數量、原型規模、順序、機制改良與大規模美術重製皆由ChatGPT與使用者後續討論裁決；本次不修改正式遊戲玩法、數值、程式、美術、正式內容，不量產問答/NPC/故事、不部署、不重跑不必要大驗收。U1完成後停止等待外部複核及使用者裁決。
