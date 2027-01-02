@@ -1,0 +1,86 @@
+{
+  "source": "source-local",
+  "checks": [
+    {
+      "label": "normal map first touch activation",
+      "viewport": [
+        390,
+        844
+      ],
+      "track": "bgm-contest-light-01",
+      "a": 0.18866213151927436,
+      "b": 0.6588662131519274,
+      "sources": 1,
+      "metrics": {
+        "steps": 0,
+        "noiseStarts": 2,
+        "trackStarts": 1,
+        "rotations": 0,
+        "engineCreates": 1
+      },
+      "ambient": true,
+      "owners": [
+        "city-ambience",
+        "city-bgm"
+      ]
+    },
+    {
+      "label": "normal exploration → workshop",
+      "viewport": [
+        390,
+        844
+      ],
+      "track": "bgm-contest-light-01",
+      "a": 3.9590022675736964,
+      "b": 4.420498866213152,
+      "sources": 1,
+      "metrics": {
+        "steps": 0,
+        "noiseStarts": 4,
+        "trackStarts": 1,
+        "rotations": 0,
+        "engineCreates": 1
+      },
+      "ambient": false,
+      "owners": [
+        "city-ambience",
+        "city-bgm"
+      ]
+    },
+    {
+      "label": "cross-academy map same owner",
+      "viewport": [
+        390,
+        844
+      ],
+      "track": "bgm-contest-light-01",
+      "a": 5.128707482993197,
+      "b": 5.5902040816326535,
+      "sources": 1,
+      "metrics": {
+        "steps": 0,
+        "noiseStarts": 7,
+        "trackStarts": 1,
+        "rotations": 0,
+        "engineCreates": 1
+      },
+      "ambient": true,
+      "owners": [
+        "city-ambience",
+        "city-bgm"
+      ]
+    },
+    {
+      "label": "route cleanup",
+      "viewport": [
+        390,
+        844
+      ],
+      "owners": []
+    }
+  ],
+  "errors": [],
+  "http": [],
+  "browser": "151.0.7922.34",
+  "success": true
+}

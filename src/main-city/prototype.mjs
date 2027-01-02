@@ -37,7 +37,7 @@ class ImageCache {
  dispose(){this.disposed=true;this.clear()}
  stats(){let loaded=0,bytes=0,pending=0;for(const r of this.items.values()){if(r.loaded){loaded++;bytes+=r.image.naturalWidth*r.image.naturalHeight*4}else if(!r.failed)pending++}return {total:this.items.size,loaded,pending,decodedBytes:bytes,errors:[...this.errors]}}
 }
-export function createCityWorkshop({container,repoBase,assetBase,releaseInfo,inspection=null,exploration=null,isolatedPresentation=false}){
+export function createCityWorkshop({container,repoBase,assetBase,releaseInfo,inspection=null,exploration=null,isolatedPresentation=false,cityAudio=null}){
  const workshopMaps=inspection?ACADEMY_MAPS:WORKSHOP_MAPS;
  const current=inspection||exploration||isolatedPresentation?null:read(STORAGE),legacy=inspection||exploration||isolatedPresentation?null:read(LEGACY),saved=current||legacy||{};
  let config=normalizeConfig(current?.config||{gender:exploration?.gender??legacy?.config?.gender}), map=(workshopMaps.find(m=>m.id===(exploration?.location?.mapId??inspection?.mapId??current?.mapId))||workshopMaps[0]);
@@ -59,9 +59,9 @@ export function createCityWorkshop({container,repoBase,assetBase,releaseInfo,ins
  const previousPosition=exploration?.location??positions[map.id]??{};
  const initiallyRestored=movement.restore(previousPosition);
  if(exploration&&!initiallyRestored)throw new Error('探索存檔座標無法在正式地圖安全還原');
- const env=new CityEnvironment({assetBase,repoBase}),audio=new CityAudio({assetBase,repoBase});
+ const env=new CityEnvironment({assetBase,repoBase}),ownsAudio=!cityAudio,audio=cityAudio??new CityAudio({assetBase,repoBase});
  for(const k of ['density','time','weather','autoDay','autoWeather'])env.set(k,config[k]);
- audio.setSelection(config.bgmMode);audio.setPrefs(prefs);void audio.prepare();
+ if(ownsAudio){audio.setSelection(config.bgmMode);audio.setPrefs(prefs);void audio.prepare();}
  const redrawSuspended=()=>{if(externalSuspended&&!hidden&&!feature&&!disposed)render(true);};
  const tiles=new ImageCache(assetURL,10,redrawSuspended),sprites=new SpriteBank(assetURL),npcImages=new ImageCache(assetURL,6,redrawSuspended);
  function save(force=false){if(inspection||isolatedPresentation)return;const now=performance.now();if(!force&&now-saveAt<1000)return;saveAt=now;if(exploration){
@@ -263,7 +263,7 @@ export function createCityWorkshop({container,repoBase,assetBase,releaseInfo,ins
  const npc=exploration?worldNpcs.map(n=>({n,p:worldScreen(n.x,n.y)})).find(({p:q})=>Math.abs(p.x-q.x)<=24&&p.y>=q.y-config.size-28&&p.y<=q.y+14)?.n:null;
  if(npc){if(!exploration?.onNamedNavigate?.({mapId:map.id,npcId:npc.id,label:npc.name}))goNpc(npc.id);return;}const site=taskSiteMarkers.find(r=>{if(!r.point)return false;const q=worldScreen(r.x,r.y);return Math.hypot(p.x-q.x,p.y-(q.y-14))<22});if(site){if(!exploration?.onNamedNavigate?.({mapId:map.id,point:site.point,label:site.label??site.point.name}))goWorldPoint(site.point);return;}const n=movement.nearDoor();const door=map.doors.find(d=>{const m=markerScreen(d,n),foot=worldScreen(d.x,d.y);return Math.hypot(p.x-m.x,p.y-m.y)<=24||Math.hypot(p.x-foot.x,p.y-foot.y)<=22});if(door){if(!exploration?.onNamedNavigate?.({mapId:map.id,doorId:door.id,label:door.label}))goDoor(door.id);}else movement.goTo(x,y);}save(true);updateUI();}
  function cancel(e){if(gesture&&e.pointerId===gesture.id){pressedEnd();movement.cancel();save(true)}}
- function visibility(){hidden=document.hidden;if(hidden){pressedEnd();movement.cancel();npcApproach=null;pointApproach=null;save(true);stopLoop();env.pause();audio.pause()}else {audio.resume();if(!feature&&!externalSuspended){env.resume();centerCamera(true);startLoop()}else if(!feature&&externalSuspended){centerCamera(true);render(true);}}}
+ function visibility(){hidden=document.hidden;if(hidden){pressedEnd();movement.cancel();npcApproach=null;pointApproach=null;save(true);stopLoop();env.pause();if(ownsAudio)audio.pause()}else {if(ownsAudio)audio.resume();if(!feature&&!externalSuspended){env.resume();centerCamera(true);startLoop()}else if(!feature&&externalSuspended){centerCamera(true);render(true);}}}
  // Touch pointerdown is NOT a user-activation event on iOS. Capture the
  // trusted release/click even when the canvas suppresses the following click.
  // Mouse pointerdown and keyboard activation are still supported.
@@ -278,7 +278,7 @@ export function createCityWorkshop({container,repoBase,assetBase,releaseInfo,ins
   if(e.type==='keydown'&&(e.repeat||e.key==='Escape'||e.key==='Tab'))return;
   void audio.unlock().then(()=>{if(!disposed)updateUI()});
  };
- for(const type of audioGestures)container.addEventListener(type,unlockOnInteraction,true);
+ if(ownsAudio)for(const type of audioGestures)container.addEventListener(type,unlockOnInteraction,true);
  canvas.addEventListener('pointerdown',down);canvas.addEventListener('pointermove',move);canvas.addEventListener('pointerup',up);canvas.addEventListener('pointercancel',cancel);canvas.addEventListener('lostpointercapture',cancel);
  document.addEventListener('visibilitychange',visibility);window.addEventListener('pagehide',savePage);function savePage(){save(true)}
  const resizeObserver=new ResizeObserver(resize);resizeObserver.observe(canvas);
@@ -293,5 +293,5 @@ export function createCityWorkshop({container,repoBase,assetBase,releaseInfo,ins
    const point=inspectionPoints.find(p=>p.id===id);
    return goToExactPoint(movement,point);
   }
- }:{}),dispose(){if(disposed)return;if(exploration)save(true);disposed=true;save(true);stopLoop();pressedEnd();movement.cancel();env.dispose();const audioDone=audio.dispose();tiles.dispose();sprites.dispose();npcImages.dispose();resizeObserver.disconnect();for(const type of audioGestures)container.removeEventListener(type,unlockOnInteraction,true);document.removeEventListener('visibilitychange',visibility);window.removeEventListener('pagehide',savePage);canvas.removeEventListener('pointerdown',down);canvas.removeEventListener('pointermove',move);canvas.removeEventListener('pointerup',up);canvas.removeEventListener('pointercancel',cancel);canvas.removeEventListener('lostpointercapture',cancel);container.closest('#city-view')?.classList.remove('city-immersive-view');ui.dispose();return audioDone;}}
+ }:{}),dispose(){if(disposed)return;if(exploration)save(true);disposed=true;save(true);stopLoop();pressedEnd();movement.cancel();env.dispose();const audioDone=ownsAudio?audio.dispose():undefined;tiles.dispose();sprites.dispose();npcImages.dispose();resizeObserver.disconnect();if(ownsAudio)for(const type of audioGestures)container.removeEventListener(type,unlockOnInteraction,true);document.removeEventListener('visibilitychange',visibility);window.removeEventListener('pagehide',savePage);canvas.removeEventListener('pointerdown',down);canvas.removeEventListener('pointermove',move);canvas.removeEventListener('pointerup',up);canvas.removeEventListener('pointercancel',cancel);canvas.removeEventListener('lostpointercapture',cancel);container.closest('#city-view')?.classList.remove('city-immersive-view');ui.dispose();return audioDone;}}
 }

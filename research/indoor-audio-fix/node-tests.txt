@@ -1,0 +1,68 @@
+PASS 296 event mappings, pools, N03 scheduling, pause/resume, rate, mute, event guards/dedup, voice limits, duck, settlement, cleanup
+✔ src/audio/audio-engine.test.mjs (321.501498ms)
+{
+  "scope": "10-second synthetic dense fixture; fake AudioContext and indexed original durations, not actual audio or live battle; scheduled gain² s proxy excludes waveform correlation and truncation; CPU wall proxy is not browser FPS",
+  "before": null,
+  "beforeAtNewVolumes": null,
+  "after": {
+    "inputEvents": 5841,
+    "duckSamples": 6,
+    "totalSamples": 100,
+    "scheduledVoiceSeconds": 83.23814005487382,
+    "scheduledGainSquaredSeconds": 0.47940158514415215,
+    "cpuProxyMs": 56.26,
+    "ids": {
+      "AV-SAND-CLOCK": 1,
+      "P-S14-a": 25,
+      "S13-a": 25,
+      "AV-COPPER-HIT": 34,
+      "P-S02-b": 80,
+      "P-S01-b": 50,
+      "P-G02": 20,
+      "S17-b": 12,
+      "S17-a": 12,
+      "G03": 1,
+      "G01": 1,
+      "AV-BOSS-DEATH": 1
+    },
+    "requested": 861,
+    "played": 262,
+    "merged": 456,
+    "dropped": 143,
+    "failed": 0,
+    "peakVoices": 13,
+    "ducks": 3,
+    "passiveHealsSilent": 3300,
+    "zoneRefreshSilent": 1699,
+    "cacheBytes": 60000,
+    "errors": 0,
+    "musicCache": 1,
+    "sfxCache": 14,
+    "routeCache": {
+      "hits": 2529,
+      "misses": 12,
+      "size": 12,
+      "limit": 8192
+    },
+    "ducking": false
+  }
+}
+✔ src/audio/hit-feedback.test.mjs (311.414036ms)
+✔ all old test links retain their purpose and no general integrated trial (2.419436ms)
+✔ test snapshot legal world and data; full fresh session each time (22.306118ms)
+✔ all 40 study initial locations equal real legal scene doorway with designated study background (12.114563ms)
+✔ malformed scenario values rejected by existing world and progression contracts (3.000629ms)
+✔ workshop uses only lawful pre-existing qualifications, no equipment or forced rewards at test start (1.219923ms)
+✔ advanced workshop scenario has legitimate prerequisites, isolated preexisting receipts and no injected equipment (4.419832ms)
+主城第3階段：日夜／天氣獨立；八次功能進出BGM同源及時鐘延續、功能內自然輪播、單曲循環、靜音及0%仍輪播、背景頁pause/resume、無腳步、唯一音訊owner和dispose通過（共享引擎＋模擬音訊時鐘）。
+首次啟動：預備索引不建立 context；未完成 resume 可由下一次手勢接管；不重播、不解除靜音。
+共享 context 全域恢復：舊 City resume 永不resolve，獨立共用手勢恢復後仍僅一次開播。
+✔ tests/main-city/environment.test.mjs (258.784526ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1450.404439

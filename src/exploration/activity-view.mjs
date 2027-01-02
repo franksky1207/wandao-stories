@@ -35,7 +35,7 @@ export function offCampusOffer(s,{requireOwned=false}={}){
  const reason=requireOwned&&!canEnterOwnedBattle(s)?'先習得任一具有傷害能力的主動技能，才能挑戰。':stage>200?'已完成全部200關。':remaining<=0?'今日已突破10關，05:00重置後開放下一關。':null;
  return {available:!reason,stage,remaining,text:reason??'下一關：'+stage+'・今日剩餘 '+remaining+' 關'};
 }
-export async function mountActivityView({container,service,controller,onExit=()=>{},onChange=()=>{},repoBase,assetBase,activityType,context={},sharedControls=false,formalScope=false,signal,actionKey,getResults=()=>({}),consumeAwards=()=>{},onNextAction,onNextTarget,onPlanStudy}){
+export async function mountActivityView({container,service,controller,onExit=()=>{},onChange=()=>{},repoBase,assetBase,activityType,context={},sharedControls=false,formalScope=false,signal,actionKey,getResults=()=>({}),consumeAwards=()=>{},onNextAction,onNextTarget,onPlanStudy,onWorldMusicSuppressed=()=>{}}){
  if(signal?.aborted)throw new DOMException('已取消活動載入','AbortError');
  if(sharedControls&&!document.querySelector('link[data-p3-style]')){const style=mk('link');style.rel='stylesheet';style.href=styleURL;style.dataset.p3Style='';document.head.append(style);}
  const snap=()=>service.getSnapshot()?.state;
@@ -71,7 +71,7 @@ export async function mountActivityView({container,service,controller,onExit=()=
  }
  async function run(fn){if(disposed||busy)return;busy=true;announce('');try{await fn();}catch(e){const detail=e?.message??String(e);announce(/contest ability requirements not met/.test(detail)?'指定能力未達參賽門檻。':/contest unavailable or no locked outcome/.test(detail)?'今日此項競賽已參加，可選其他競賽，或等05:00重置。':playerMessage(e));}finally{busy=false;if(!disposed){quotaMeter?.project(snap());refreshEntry?.();}}}
  const back=()=>button('返回探索',exit,foot,false);
- if(type==='chronicle'){let reader=null;if(formalScope)area.append(mk('p','','尚無可回顧的篇章。'));else reader=createChronicleReader({container:area,assetURL:asset});back();const dispose=()=>{if(disposed)return;disposed=true;signal?.removeEventListener('abort',externalAbort);abort.abort();reader?.dispose();root.remove();};retire=dispose;return {canLeave:()=>true,getStats:()=>({type,reader:reader?.getStats()}),dispose};}
+ if(type==='chronicle'){onWorldMusicSuppressed(false);let reader=null;if(formalScope)area.append(mk('p','','尚無可回顧的篇章。'));else reader=createChronicleReader({container:area,assetURL:asset});back();const dispose=()=>{if(disposed)return;disposed=true;signal?.removeEventListener('abort',externalAbort);abort.abort();reader?.dispose();root.remove();};retire=dispose;return {canLeave:()=>true,getStats:()=>({type,reader:reader?.getStats()}),dispose};}
  let quotaBlock=null;
  function attachQuotaBlock(){quotaBlock?.dispose();quotaBlock=createQuotaBlockReason({kind:'story',onDue:()=>void service.checkpoint?.().catch(()=>{})});area.append(quotaBlock.root);quotaBlock.project(snap());}
  function reset(){quotaBlock?.dispose();quotaBlock=null;root.dataset.phase='active';refreshEntry=null;area.replaceChildren();foot.replaceChildren();announce('');}
@@ -123,6 +123,7 @@ export async function mountActivityView({container,service,controller,onExit=()=
   }else node.textContent='戰鬥 '+fmt(battle.time)+' 秒\n擊倒 '+(battle.counts?.killed??battle.killed??0)+'／'+(battle.counts?.planned??'—')+'\nHP '+fmt(battle.playerHp);
  }
  function showResult(v){
+  if(type==='off-campus')onWorldMusicSuppressed(false);
   reset();root.dataset.phase='result';const r=result(v);const success=r?.success??r?.result?.success;
   const title=success===true?'完成！':success===false?'本次未通過':'本次活動已中止';
   area.append(mk('h3','',title));
@@ -341,9 +342,12 @@ export async function mountActivityView({container,service,controller,onExit=()=
   if(['offcampus','off-campus','taskBattle','task-battle'].includes(type)&&v.activity)return playBattle(v);
   entry();
  }
- async function startAndDraw(params=ctx){localResult=null;seenActive=false;qKey='';await start(params);await draw();}
+ async function startAndDraw(params=ctx){localResult=null;seenActive=false;qKey='';await start(params);if(!disposed)onWorldMusicSuppressed(true);await draw();}
  function entry(){
   reset();root.dataset.phase='entry';let params=ctx;
+  // Hall selection is an ordinary indoor function. Only actual specialized
+  // gameplay takes the music owner; confirming a result restores this menu.
+  if(type==='contest'||type==='off-campus')onWorldMusicSuppressed(false);
   // In the public exploration fixture, completing the publishing dialogue
   // accepts the task automatically. This is not a second acceptance prompt.
   // Engineering-only activity mounts lacking a taskId keep their direct path.
