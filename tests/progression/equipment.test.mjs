@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {EQUIPMENT_BASES,FORMAL_AFFIXES,craftQuote,washQuote,salvageQuote,beginCraft,beginWash,chooseEquipment,equipEquipment,lockEquipment,salvageEquipment,validateEquipmentState,readEquippedGear,affixQuality,describeEquipment,createEquipmentActions} from '../../src/progression/equipment.mjs';
+import {EQUIPMENT_BASES,FORMAL_AFFIXES,craftQuote,washQuote,salvageQuote,beginCraft,beginWash,chooseEquipment,equipEquipment,lockEquipment,salvageEquipment,markEquipmentViewed,validateEquipmentState,readEquippedGear,affixQuality,equipmentQuality,compareEquipment,describeEquipment,createEquipmentActions} from '../../src/progression/equipment.mjs';
 import {freshPlayerState,SCHEMA_VERSION,migrateState,RESOURCE_KEYS,copy} from '../../src/player-state/model.mjs';
 import {affixBaseline,normalizeGear,skillRequirements} from '../../src/battle/engine/catalog.mjs';
 import {canAct,movePlayer} from '../../src/player-state/activities.mjs';
@@ -18,7 +18,7 @@ test('28 bases, 19 affixes and all legal main/sub line counts, skill types and u
   for(const l of item.lines){const b=affixBaseline(l.id,item.tier,l.main);assert(l.value>=b*.75&&l.value<=b*1.25);assert.equal(typeof affixQuality(l,item.tier).label,'string');}
   for(const [k,v] of Object.entries(q.cost))assert.equal(before[k]-s.resources[k],v);
   normalizeGear([item]);validateEquipmentState(s);
-  assert.equal(describeEquipment(item).quality,affixQuality(item.lines[0],item.tier).percentile);
+  assert.equal(describeEquipment(item).quality,item.lines.reduce((acc,l)=>acc+l.value/affixBaseline(l.id,item.tier,l.main),0)/item.lines.length);
  }
  assert.equal(Object.keys(s.gear.inventory).length,28);
  for(const id of ['armor-hp-4','weapon-dmg-4','accessory-area-2']){
@@ -73,9 +73,9 @@ test('quality unchanged truncated normal distribution and exact baseline',()=>{
  const b=affixBaseline('dmg',1,true);assert.equal(affixQuality({id:'dmg',main:true,value:b*.75},1).label,'普通');assert.equal(affixQuality({id:'dmg',main:true,value:b*1.25},1).label,'極品');
  console.log('C2 distribution 12000 main lines:',JSON.stringify({bins,meanRatio:sum/12000}));
 });
-test('v3 migration retains v3 collections/resources/gear identity, no pending candidate; v4 clone stable',()=>{
- const s=setup(),base=beginCraft(s,'weapon-dmg-1',roll(77));equipEquipment(s,'weapon',base.equipmentId);const old=copy(s);old.version=3;delete old.gear.pending;old.resources['定相砂']=3.75;
- const migrated=migrateState(old);assert.equal(migrated.version,SCHEMA_VERSION);assert.equal(migrated.gear.pending,null);assert.deepEqual(migrated.gear.inventory,s.gear.inventory);assert.deepEqual(migrated.gear.equipped,s.gear.equipped);assert.deepEqual(migrated.collections,s.collections);assert.equal(migrated.resources['定相砂'],3.75);assert.deepEqual(migrateState(migrated),migrated);
+test('v3 migration retains v3 collections/resources/gear identity, no pending candidate; current clone stable',()=>{
+ const s=setup(),base=beginCraft(s,'weapon-dmg-1',roll(77));equipEquipment(s,'weapon',base.equipmentId);const old=copy(s);old.version=3;delete old.gear.pending;delete old.gear.inventory[base.equipmentId].newUnread;old.resources['定相砂']=3.75;
+ const migrated=migrateState(old);assert.equal(migrated.version,SCHEMA_VERSION);assert.equal(migrated.gear.pending,null);assert.deepEqual(migrated.gear.inventory,{[base.equipmentId]:{...s.gear.inventory[base.equipmentId],newUnread:false}});assert.deepEqual(migrated.gear.equipped,s.gear.equipped);assert.deepEqual(migrated.collections,s.collections);assert.equal(migrated.resources['定相砂'],3.75);assert.deepEqual(migrateState(migrated),migrated);
 });
 test('rapid equivalent invocation shares same in-flight service command for one purchase',async()=>{
  let calls=0,release;const service={command(){calls++;return new Promise(r=>release=r);}};
@@ -99,4 +99,53 @@ test('formal salvage service rejects missing confirmed revisions before dispatch
  const q=salvageQuote(s,[a,b]);beginWash(s,a,[],r);chooseEquipment(s,s.gear.pending.id,2);const prior=copy(s);
  await assert.rejects(()=>actions.salvage([a,b],{expectedRevisions:q.expectedRevisions}),/裝備已變更/);assert.deepEqual(s,prior);
  const fresh=salvageQuote(s,[a,b]);await actions.salvage([a,b],{expectedRevisions:fresh.expectedRevisions});assert.equal(Object.keys(s.gear.inventory).length,0);
+});
+
+test('overall quality is an equal mean of each actual main/sub baseline; two exact descending sort orders',()=>{
+ const s=setup(),r=roll(111),a=beginCraft(s,'weapon-dmg-1',r).equipmentId,b=beginCraft(s,'weapon-crit-1',r).equipmentId,c=beginCraft(s,'armor-hp-4',r).equipmentId,d=beginCraft(s,'accessory-qty-1',r).equipmentId;
+ const [ga,gb,gc,gd]=[a,b,c,d].map(id=>s.gear.inventory[id]);
+ const setRatios=(g,ratios)=>g.lines.forEach((l,i)=>l.value=affixBaseline(l.id,g.tier,l.main)*ratios[i]);
+ setRatios(ga,[1.25,.75]);setRatios(gb,[.75,1.25]);setRatios(gc,[.8,1,1,.9,.95]);setRatios(gd,[1.00009,1]);
+ assert.equal(equipmentQuality(ga),1);assert.equal(describeEquipment(gb).quality,1);
+ assert(Math.abs(equipmentQuality(gc)-.93)<1e-12);assert(Math.abs(equipmentQuality(gd)-1.000045)<1e-12);
+ assert(affixQuality(ga.lines[0],ga.tier).percentile>affixQuality(gb.lines[0],gb.tier).percentile);
+ // Quality ties cannot depend on main-line percentile. Tier first chooses
+ // the higher grade even when another piece has superior average rolls.
+ assert.equal([ga,gc,gd].sort((a,b)=>compareEquipment(a,b,'tier-quality'))[0].id,c);
+ assert.equal([ga,gc,gd].sort((a,b)=>compareEquipment(a,b,'quality-tier'))[0].id,d);
+ assert(compareEquipment(ga,gd,'quality-tier')>0);
+ assert.equal(Math.sign(compareEquipment(ga,gb)),Math.sign(a.localeCompare(b)));
+});
+test('new gear is unread until its own explicit view; candidates, wash and salvage retain the same rule without combat or value changes',()=>{
+ const s=setup(['20D','21D']),r=roll(112),a=beginCraft(s,'armor-hp-1',r).equipmentId;
+ assert(s.gear.inventory[a].newUnread);
+ beginCraft(s,'weapon-dmg-1',r);let p=s.gear.pending;
+ assert(p.candidates.every(g=>g.newUnread));assert.equal(Object.keys(s.gear.inventory).length,1);
+ assert.throws(()=>markEquipmentViewed(s,a));
+ const b=p.candidates[1].id;chooseEquipment(s,p.id,1);assert(s.gear.inventory[b].newUnread);assert(!s.gear.inventory[p.candidates[0].id]);
+ equipEquipment(s,'armor',a);const before=copy(s),beforeBuild=readEquippedGear(s);
+ const v=markEquipmentViewed(s,a);assert(v.changed);assert(!s.gear.inventory[a].newUnread);assert(s.gear.inventory[b].newUnread);
+ before.gear.inventory[a].newUnread=false;assert.deepEqual(s,before);assert.deepEqual(readEquippedGear(s),beforeBuild);
+ assert(!markEquipmentViewed(s,a).changed);assert.deepEqual(s,before);
+ const read=s.gear.inventory[a].newUnread;beginWash(s,a,[],r);p=s.gear.pending;assert(p.candidates.every(g=>g.newUnread===read));chooseEquipment(s,p.id,2);assert(!s.gear.inventory[a].newUnread);
+ beginWash(s,b,[],r);p=s.gear.pending;assert(p.candidates.every(g=>g.newUnread));chooseEquipment(s,p.id,0);assert(s.gear.inventory[b].newUnread);
+ salvageEquipment(s,[b]);assert(!s.gear.inventory[b]);assert.throws(()=>markEquipmentViewed(s,b));validateEquipmentState(s);
+});
+test('version4 migration: prior inventory is read, interrupted craft first is new, and old wash candidate preserves read state',()=>{
+ const s=setup(['20D','21D']),r=roll(115),a=beginCraft(s,'armor-hp-1',r).equipmentId;equipEquipment(s,'armor',a);
+ beginCraft(s,'weapon-dmg-1',r);const first=s.gear.pending.candidates[0].id;
+ const legacy=x=>{const old=copy(x);old.version=4;for(const g of Object.values(old.gear.inventory))delete g.newUnread;for(const g of old.gear.pending?.candidates??[])delete g.newUnread;return old};
+ const old=legacy(s),m=migrateState(old);assert.equal(m.version,SCHEMA_VERSION);assert.equal(SCHEMA_VERSION,5);validateEquipmentState(m);
+ assert(!m.gear.inventory[a].newUnread);assert(m.gear.pending.candidates.every(g=>g.newUnread));assert.equal(m.gear.pending.candidates[0].id,first);
+ const stripped=copy(m);stripped.version=4;for(const g of Object.values(stripped.gear.inventory))delete g.newUnread;for(const g of stripped.gear.pending.candidates)delete g.newUnread;
+ assert.deepEqual(stripped,old);
+ chooseEquipment(m,m.gear.pending.id,0);assert(m.gear.inventory[first].newUnread);
+ beginWash(m,first,[],r);const w=migrateState(legacy(m));assert(!w.gear.inventory[first].newUnread);assert(w.gear.pending.candidates.every(g=>!g.newUnread));validateEquipmentState(w);
+ assert.deepEqual(migrateState(w),w);
+});
+test('strict new indicator validation and view operation contract',async()=>{
+ const s=setup(),r=roll(116),a=beginCraft(s,'armor-hp-1',r).equipmentId;
+ const bad=copy(s);bad.gear.inventory[a].newUnread='true';assert.throws(()=>validateEquipmentState(bad));
+ const service={command:async(kind,input,mutator,opts)=>{assert.equal(kind,'equipment-view');assert.deepEqual(input,{equipmentId:a});assert.deepEqual(opts,{operationId:'read-a'});return mutator(s);}};
+ const actions=createEquipmentActions(service),v=await actions.markViewed(a,{operationId:'read-a'});assert(v.changed);assert(!s.gear.inventory[a].newUnread);
 });

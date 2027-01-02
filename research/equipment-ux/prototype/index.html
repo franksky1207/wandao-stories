@@ -1,0 +1,32 @@
+<!doctype html><html lang="zh-Hant-TW"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>實際裝備資料・版面比較原型</title>
+<style>
+*{box-sizing:border-box;min-width:0}body{margin:0;padding:8px;background:#132532;color:#f5ead2;font:15px/1.4 system-ui}main{max-width:900px;margin:auto;border:1px solid #9d8664;border-radius:8px;padding:9px;background:#20323e}button{background:#dabb80;border:1px solid #f3dab0;color:#1b2b36;font:inherit;border-radius:6px;padding:6px;min-height:42px}nav{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:10px}h2,p,h3{margin:0 0 7px}h2{font-size:1.1rem;color:#f4d9a2}p{font-size:.8rem;color:#cdd2cf}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}.cards article{padding:7px;border:1px solid #a48d6060;border-radius:6px;background:#ffffff04}.cards h3{font-size:.86rem}.cards .row{border-top:1px solid #a48d6044;padding:5px 0}.cards .row strong{display:block;color:#ffdc99}.table{width:100%;table-layout:fixed;border-collapse:collapse;background:#152e39}th,td{padding:7px 3px;border:1px solid #a48d6044;vertical-align:top;text-align:center;font-size:.82rem}th:first-child,td:first-child{text-align:left;width:23%;background:#213a43}th{color:#f5d69f;font-weight:600}td strong{display:block;font-size:.96rem;color:#ffdc99;font-variant-numeric:tabular-nums;white-space:nowrap}td small{display:block;color:#cdd2cf;font-size:.7rem}.delta[data-direction=up]{color:#b6e9b2}.delta[data-direction=down]{color:#ffc5ae}.quality{color:#f5d69f}.prototype{min-width:0}
+@media(max-width:400px){body{padding:3px}main{padding:5px}th,td{padding:5px 2px;font-size:.72rem}td strong{font-size:.83rem}.cards article{padding:4px}.cards h3{font-size:.73rem}.cards .row{font-size:.72rem}td small{font-size:.68rem}}
+@media(max-width:420px){
+.table.stacked,.table.stacked thead,.table.stacked tbody{display:block}
+.table.stacked tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.table.stacked thead tr>th:first-child{display:none}
+.table.stacked tbody tr>th:first-child{grid-column:1/-1;width:auto;font-size:.9rem;border-bottom:0;padding:5px 8px}
+.table.stacked th,.table.stacked td{font-size:.82rem;padding:7px 4px}
+.table.stacked td strong{font-size:.94rem}.table.stacked td small{font-size:.75rem}
+.table.stacked th small{display:block;font-weight:400}
+}
+</style><main><h2>比較方案實際資料原型</h2><p>同一批權威工坊實際抽取資料。此頁僅研究，不接入正式遊戲。</p><nav><button id="cards">分件卡片</button><button id="table">同列對齊</button><button id="rows">窄屏列頭</button><button id="craft">製作</button><button id="wash">洗煉</button></nav><section id="content" class="prototype"></section></main>
+<script type="module">
+import {affixBaseline,FORMAL_AFFIXES} from '../../../src/battle/engine/catalog.mjs';
+const data=await fetch('./data.json').then(r=>r.json()),names=Object.fromEntries(FORMAL_AFFIXES.map(a=>[a.id,a.name]));
+const fmt=(x)=>Number(x.toFixed(2)).toString(),f=(id,v)=>fmt(v*(['hp','qty'].includes(id)?1:100))+(['hp','qty'].includes(id)?'':'%');
+const quality=item=>fmt(item.lines.reduce((sum,l)=>sum+l.value/affixBaseline(l.id,item.tier,l.main),0)*100/item.lines.length)+'%';
+let kind='craft',mode='table';const e=(tag,text,cls)=>{const n=document.createElement(tag);if(text!=null)n.textContent=text;if(cls)n.className=cls;return n};
+function draw(){
+ const state=data[kind].gear,items=kind==='craft'?[state.inventory[state.equipped.weapon],...state.pending.candidates]:state.pending.candidates,labels=kind==='craft'?['目前穿戴','新裝備 1','新裝備 2']:['原裝備','洗煉結果 1','洗煉結果 2'],root=document.querySelector('#content');root.replaceChildren();
+ const raw=item=>{const map={};for(const l of item.lines)(map[l.id]??=[]).push(l);return map},maps=items.map(raw),ids=Object.keys(Object.assign({},...maps));
+ if(mode==='cards'){
+  const box=e('div',null,'cards');items.forEach((item,i)=>{const card=e('article');card.append(e('h3',labels[i]),e('p',names[item.main]+'武器 '+item.tier+'階'),e('p','整體品質 '+quality(item),'quality'));item.lines.forEach(l=>{const row=e('div',null,'row');row.append(e('span',(l.main?'主 ':'副 ')+names[l.id]),e('strong','+'+f(l.id,l.value)));card.append(row)});box.append(card)});root.append(box);
+ }else{
+  const table=e('table',null,'table'+(mode==='rows'?' stacked':'') ),h=e('tr');h.append(e('th','詞綴'));items.forEach((it,i)=>{const th=e('th',labels[i]);th.append(e('small',names[it.main]+'武器 '+it.tier+'階'),e('small','整體品質 '+quality(it),'quality'));h.append(th)});const head=e('thead');head.append(h);table.append(head);const body=e('tbody');
+  for(const id of ids){const tr=e('tr'),base=maps[0][id]?.reduce((a,l)=>a+l.value,0)??0;tr.append(e('th',names[id]));maps.forEach((m,i)=>{const td=e('td'),lines=m[id]??[],total=lines.reduce((a,l)=>a+l.value,0);td.append(e('strong',lines.length?'+'+f(id,total):'—'));for(const l of lines)td.append(e('small',(l.main?'主 ':'副 ')+'+'+f(id,l.value)));if(i){const d=total-base,s=e('small',d>0?'+'+fmt(d*(['hp','qty'].includes(id)?1:100)):fmt(d*(['hp','qty'].includes(id)?1:100)),'delta');s.dataset.direction=d>0?'up':d<0?'down':'same';td.append(s);if(!['hp','qty'].includes(id)&&d)td.append(e('small','百分點'));if(!lines.length&&base)td.append(e('small','失去'));if(lines.length&&!base)td.append(e('small','新增'));}tr.append(td)});body.append(tr)}table.append(body);root.append(table);
+ }
+}
+for(const id of ['cards','table','rows'])document.getElementById(id).onclick=()=>{mode=id;draw()};for(const id of ['craft','wash'])document.getElementById(id).onclick=()=>{kind=id;draw()};draw();
+</script>

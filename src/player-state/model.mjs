@@ -1,7 +1,7 @@
 import {ACTIVITY_TYPES, DIRECTIONS, stableId, locationRef} from '../shared/ab-contract.mjs';
 export {ACTIVITY_TYPES};
 /** AB-01B: isolated-capable, versioned on-device player state. No gameplay adapter is wired here. */
-export const SCHEMA_VERSION=4;
+export const SCHEMA_VERSION=5;
 export const QUOTA_MAX=100;
 export const QUOTA_MS=600000;
 export const AXES=['推理','感知','操控','構造','轉化','生命','精神','時序','協調','策略'];
@@ -131,12 +131,26 @@ function migrateEquipment(s){
  invariant(plain(s.gear)&&(!Object.hasOwn(s.gear,'pending')||s.gear.pending===null),'invalid legacy equipment transaction');
  s.gear.pending=null;return s;
 }
+// v5 adds only a presentation flag. Existing owned pieces are not suddenly
+// new; a paid unfinished craft still grants a genuinely new piece on recovery.
+// Old wash candidates preserve the already-owned original's read status.
+function migrateEquipmentUnread(s){
+ invariant(plain(s.gear?.inventory),'invalid legacy equipment inventory');
+ for(const item of Object.values(s.gear.inventory)){invariant(plain(item),'invalid legacy equipment item');item.newUnread=false;}
+ const p=s.gear.pending;
+ if(p!==null){
+  invariant(plain(p)&&['craft','wash'].includes(p.kind)&&Array.isArray(p.candidates),'invalid legacy equipment selection');
+  for(const item of p.candidates){invariant(plain(item),'invalid legacy equipment candidate');item.newUnread=p.kind==='craft';}
+ }
+ return s;
+}
 /** No silent fallback: invoke an explicit migration on supported versions only. */
 export function migrateState(raw){
  invariant(plain(raw),'invalid save');
  if(raw.version===SCHEMA_VERSION)return validateState(copy(raw));
- if(raw.version===3){const migrated=copy(raw);migrated.version=SCHEMA_VERSION;return validateState(migrateEquipment(migrated));}
- if(raw.version===2){const migrated=copy(raw);migrated.version=SCHEMA_VERSION;return validateState(migrateEquipment(migrateActions(migrated)));}
+ if(raw.version===4){const migrated=copy(raw);migrated.version=SCHEMA_VERSION;return validateState(migrateEquipmentUnread(migrated));}
+ if(raw.version===3){const migrated=copy(raw);migrated.version=SCHEMA_VERSION;return validateState(migrateEquipmentUnread(migrateEquipment(migrated)));}
+ if(raw.version===2){const migrated=copy(raw);migrated.version=SCHEMA_VERSION;return validateState(migrateEquipmentUnread(migrateEquipment(migrateActions(migrated))));}
  // Explicit synthetic predecessor contract for migration testing, not an import of any legacy workshop.
  // v0 lacked elapsed coverage/day ledger and activity-ID history; preserve all existing fields,
  // resume from its committed time anchor, and conservatively mark the old processed day range.
@@ -159,7 +173,7 @@ export function migrateState(raw){
    migrated.resources[key]=Number(ticks)/Number(scale);
    migrated.production.remainder[key]=Number(n%3600000n);
   }
-  return validateState(migrateEquipment(migrateActions(migrated)));
+  return validateState(migrateEquipmentUnread(migrateEquipment(migrateActions(migrated))));
  }
  throw new Error('unsupported save version');
 }

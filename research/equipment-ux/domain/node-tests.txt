@@ -1,0 +1,42 @@
+✔ official map ID and initial state; two independent capped quota clocks (7.776905ms)
+✔ Taiwan 05:00 boundary + fixed UTC+8 irrespective timezone (1.215677ms)
+✔ 12h production cap vs 72h inclusive sleep (5.375277ms)
+✔ exact partial production, repeated observations, backward, jump, corrected monotonic (54.267882ms)
+✔ calendar corrections do not reset twice or permanently block earlier valid dates (0.660622ms)
+✔ study lock, idempotent finish and reload guards (0.720753ms)
+✔ contest locked once, cross-day natural growth retained (0.609355ms)
+✔ off-campus victory only consumes, cross-day attribution, speed 1, unfinished discard (0.572661ms)
+✔ quiz reset, 6/10 success, 0 quota prevents begin (1.474656ms)
+✔ same-scene synchronized kills across entered points and other foe types, saturates quota (1.558221ms)
+✔ detected forward jump, rollback and unverified offline replay cannot fill skipped quota/resource/day gaps (1.7636ms)
+✔ a quarantined span excludes only its overlap, including exact 05:00 endpoint (0.537338ms)
+✔ far-future anomaly and 72h sleep cannot permanently poison corrected calendar or offline coverage (0.892651ms)
+✔ old v1 snapshots remain readable and a recorded clock anomaly initializes quarantine lazily (1.309828ms)
+✔ standalone backward clock jump cannot replay an earlier unvisited interval or day (0.44568ms)
+✔ standalone backward jump overlapping a partly covered interval preserves real receipts (0.36602ms)
+✔ v2 migration preserves exact quarter balances, progress and legacy tracking in stable insertion order (11.076634ms)
+✔ v3 rejects duplicate entries, dangling selection and orphaned study state (2.281679ms)
+✔ actual same-timestamp multi-enemy skill finishes active and peer targets before ending battle, floor 0 (106.16698ms)
+C2 distribution 12000 main lines: {"bins":[2963,2935,3105,1737,1121,139],"meanRatio":1.001206557879018}
+✔ 28 bases, 19 affixes and all legal main/sub line counts, skill types and unchanged engine envelopes (27.502209ms)
+✔ only learned tiers/workshop, exact quarter discounts and refunds from pre-discount original cost (5.726404ms)
+✔ double craft one debit, candidate choice indivisible; activity, equip, lock, wash and salvage are blocked (2.057622ms)
+✔ wash original/A/B whole item; all four legal lock counts, full-lock refusal, IDs and collection lock preserved (3.255402ms)
+✔ batch salvage atomic eligibility, no duplicate IDs or locked/worn removal; forged save candidates rejected (2.707538ms)
+✔ quality unchanged truncated normal distribution and exact baseline (295.442127ms)
+✔ v3 migration retains v3 collections/resources/gear identity, no pending candidate; current clone stable (2.573727ms)
+✔ rapid equivalent invocation shares same in-flight service command for one purchase (0.604839ms)
+✔ confirmed whole-batch salvage refuses any stale item revision, including washed quality and wear/lock round trip (2.408258ms)
+✔ formal salvage service rejects missing confirmed revisions before dispatch; confirmed stale batch leaves all intact (1.563218ms)
+✔ overall quality is an equal mean of each actual main/sub baseline; two exact descending sort orders (0.91165ms)
+✔ new gear is unread until its own explicit view; candidates, wash and salvage retain the same rule without combat or value changes (1.320083ms)
+✔ version4 migration: prior inventory is read, interrupted craft first is new, and old wash candidate preserves read state (2.067717ms)
+✔ strict new indicator validation and view operation contract (0.558519ms)
+ℹ tests 33
+ℹ suites 0
+ℹ pass 33
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1264.432444

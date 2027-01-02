@@ -1,0 +1,62 @@
+{
+  "cases": [
+    {
+      "label": "paid craft/read fault/replay/wash",
+      "one": "ca22bccb-2dc6-49ba-9fb8-1041fe206ea6",
+      "selected": "4de5552d-8b1d-47be-a17e-3acf010aaf71",
+      "abortedNoWrite": true,
+      "committedReceipt": true,
+      "sameRevision": true,
+      "washReadPreserved": true,
+      "ordinaryCraftUnread": true,
+      "chosenUnread": true
+    },
+    {
+      "label": "cross-tab fence",
+      "staleReadRejected": true
+    },
+    {
+      "label": "same view persists and independent pieces",
+      "oldReadPreserved": true,
+      "unreadPreserved": true,
+      "newOwnerRead": true
+    },
+    {
+      "label": "actual old v4 IndexedDB migration + interrupted paid craft",
+      "version": 5,
+      "oldRead": true,
+      "firstNew": true,
+      "preservedCost": true,
+      "slotPreserved": true
+    },
+    {
+      "label": "real import old pending craft and new export",
+      "paid": {
+        "gold": 10000,
+        "岩芯鋼": 9600,
+        "韌藤絲": 9600,
+        "隕晶砂": 9600,
+        "幻獸鱗": 9600,
+        "護苔絮": 9600,
+        "耐蝕鹽": 9600,
+        "偏光片": 10000,
+        "定彩粉": 10000,
+        "承紋坯": 10000,
+        "定相砂": 9995,
+        "映靈露": 9995
+      },
+      "first": "d9a45413-e4f0-44a6-8631-eb04441ee3b4",
+      "readExported": true
+    },
+    {
+      "label": "legacy paid wash import never creates New; salvage removes identity",
+      "washReadPreserved": true,
+      "costPreserved": true,
+      "salvaged": true
+    }
+  ],
+  "errors": [],
+  "http": [],
+  "browser": "151.0.7922.34",
+  "success": true
+}

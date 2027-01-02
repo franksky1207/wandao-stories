@@ -47,3 +47,16 @@ test('workshop uses only lawful pre-existing qualifications, no equipment or for
  assert.throws(()=>createTestInitialState('workshop',{ability:39}));
  assert.deepEqual(parseRoute('#role?scenario=workshop'),{id:'role',variant:'workshop'});
 });
+
+test('advanced workshop scenario has legitimate prerequisites, isolated preexisting receipts and no injected equipment',()=>{
+ const s=createTestInitialState('workshop',{workshopLoadout:'advanced',ability:1080,materials:25600},1700000000000);
+ for(const id of ['20N','21N','23N','27N'])assert.equal(s.skills[id],4);
+ for(const id of ['20A','21A','23A','27A'])assert.equal(s.skills[id],3);
+ assert.deepEqual(s.items,['20D','21D','23D','27D']);
+ for(const id of s.items)assert.equal(s.fragments[id],4);
+ assert.equal(Object.keys(s.tasks).length,45);
+ assert(Object.values(s.tasks).every(t=>t.completed&&t.completionReceipt));
+ assert.deepEqual(s.gear.inventory,{});assert.equal(s.gear.pending,null);
+ assert.throws(()=>createTestInitialState('workshop',{workshopLoadout:'advanced',ability:1079}));
+ assert.throws(()=>createTestInitialState('workshop',{workshopLoadout:'unknown'}));
+});
