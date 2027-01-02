@@ -1,0 +1,744 @@
+{
+  "label": "research fixtures only; author gates, not production data",
+  "cases": [
+    {
+      "name": "isolated rich bank",
+      "expected": "accept",
+      "actual": "accept",
+      "reason": null,
+      "val": true
+    },
+    {
+      "name": "unknown asset",
+      "expected": "reject",
+      "actual": "reject",
+      "reason": "image allowlist/alt"
+    },
+    {
+      "name": "path traversal",
+      "expected": "reject",
+      "actual": "reject",
+      "reason": "image allowlist/alt"
+    },
+    {
+      "name": "image alt empty",
+      "expected": "reject",
+      "actual": "reject",
+      "reason": "image allowlist/alt"
+    },
+    {
+      "name": "arbitrary html or SVG block",
+      "expected": "reject",
+      "actual": "reject",
+      "reason": "unknown block kind"
+    },
+    {
+      "name": "positive geometry required",
+      "expected": "reject",
+      "actual": "reject",
+      "reason": "geometry"
+    },
+    {
+      "name": "chart duplicate category",
+      "expected": "reject",
+      "actual": "reject",
+      "reason": "chart"
+    },
+    {
+      "name": "fraction denominator zero",
+      "expected": "reject",
+      "actual": "reject",
+      "reason": "fraction"
+    },
+    {
+      "name": "fixed order missing justification",
+      "expected": "reject",
+      "actual": "reject",
+      "reason": "fixed order justification"
+    },
+    {
+      "name": "duplicate option identity",
+      "expected": "reject",
+      "actual": "reject",
+      "reason": "option identity/block"
+    },
+    {
+      "name": "correctId absent",
+      "expected": "reject",
+      "actual": "reject",
+      "reason": "one correct option ID"
+    },
+    {
+      "name": "duplicate equivalent fraction",
+      "expected": "reject",
+      "actual": "reject",
+      "reason": "equivalent/duplicate option"
+    },
+    {
+      "name": "numeric width equivalent",
+      "expected": "reject",
+      "actual": "reject",
+      "reason": "equivalent/duplicate option"
+    },
+    {
+      "name": "different ID shuffled duplicate",
+      "expected": "reject",
+      "actual": "reject",
+      "reason": "duplicate question under normalized option order"
+    },
+    {
+      "name": "punctuation variant duplicate",
+      "expected": "reject",
+      "actual": "reject",
+      "reason": "duplicate question under normalized option order"
+    },
+    {
+      "name": "same image with alternate caption",
+      "expected": "reject",
+      "actual": "reject",
+      "reason": "equivalent/duplicate option"
+    },
+    {
+      "name": "formal count cannot admit isolation",
+      "expected": "reject",
+      "actual": "reject",
+      "reason": "bank count"
+    },
+    {
+      "name": "valid finite narrative",
+      "expected": "accept",
+      "actual": "accept",
+      "reason": null,
+      "val": true
+    },
+    {
+      "name": "entry mismatch",
+      "expected": "reject",
+      "actual": "reject",
+      "reason": "entrance scene mismatch"
+    },
+    {
+      "name": "unregistered scene",
+      "expected": "reject",
+      "actual": "reject",
+      "reason": "故事段落的場景不存在"
+    },
+    {
+      "name": "third visible NPC",
+      "expected": "reject",
+      "actual": "reject",
+      "reason": "故事段落只允許0～2位不同人物"
+    },
+    {
+      "name": "speaker does not exist",
+      "expected": "reject",
+      "actual": "reject",
+      "reason": "說話者必須出現在目前段落"
+    },
+    {
+      "name": "arbitrary script or goto",
+      "expected": "reject",
+      "actual": "reject",
+      "reason": "invalid or duplicated beat"
+    },
+    {
+      "name": "nested branch",
+      "expected": "reject",
+      "actual": "reject",
+      "reason": "invalid or duplicated beat"
+    },
+    {
+      "name": "branch reward",
+      "expected": "reject",
+      "actual": "reject",
+      "reason": "invalid or duplicated beat"
+    },
+    {
+      "name": "duplicate beat",
+      "expected": "reject",
+      "actual": "reject",
+      "reason": "invalid or duplicated beat"
+    },
+    {
+      "name": "unknown animation or music cue",
+      "expected": "reject",
+      "actual": "reject",
+      "reason": "cue not declared"
+    },
+    {
+      "name": "missing response",
+      "expected": "reject",
+      "actual": "reject",
+      "reason": "choice"
+    }
+  ],
+  "math": [
+    {
+      "id": "fixture-q-01-01",
+      "independentValue": 13,
+      "matches": [
+        1
+      ],
+      "authorIndex": 1,
+      "agreement": true
+    },
+    {
+      "id": "fixture-q-01-02",
+      "independentValue": 75,
+      "matches": [
+        2
+      ],
+      "authorIndex": 2,
+      "agreement": true
+    },
+    {
+      "id": "fixture-q-01-03",
+      "independentValue": 10,
+      "matches": [
+        1
+      ],
+      "authorIndex": 1,
+      "agreement": true
+    },
+    {
+      "id": "fixture-q-01-04",
+      "independentValue": 19,
+      "matches": [
+        2
+      ],
+      "authorIndex": 2,
+      "agreement": true
+    },
+    {
+      "id": "fixture-q-01-05",
+      "independentValue": 6,
+      "matches": [
+        1
+      ],
+      "authorIndex": 1,
+      "agreement": true
+    },
+    {
+      "id": "fixture-q-01-06",
+      "independentValue": 29,
+      "matches": [
+        3
+      ],
+      "authorIndex": 3,
+      "agreement": true
+    },
+    {
+      "id": "fixture-q-01-07",
+      "independentValue": 14,
+      "matches": [
+        1
+      ],
+      "authorIndex": 1,
+      "agreement": true
+    },
+    {
+      "id": "fixture-q-01-08",
+      "independentValue": 0.4,
+      "matches": [
+        2
+      ],
+      "authorIndex": 2,
+      "agreement": true
+    },
+    {
+      "id": "fixture-q-01-09",
+      "independentValue": 16,
+      "matches": [
+        2
+      ],
+      "authorIndex": 2,
+      "agreement": true
+    },
+    {
+      "id": "fixture-q-01-10",
+      "independentValue": 4,
+      "matches": [
+        2
+      ],
+      "authorIndex": 2,
+      "agreement": true
+    },
+    {
+      "id": "fixture-q-01-11",
+      "independentValue": 20,
+      "matches": [
+        2
+      ],
+      "authorIndex": 2,
+      "agreement": true
+    },
+    {
+      "id": "fixture-q-01-12",
+      "independentValue": 6,
+      "matches": [
+        2
+      ],
+      "authorIndex": 2,
+      "agreement": true
+    }
+  ],
+  "shuffle": {
+    "permutations": 24,
+    "positivePositions": [
+      6,
+      6,
+      6,
+      6
+    ],
+    "cases": 24
+  },
+  "fixed": {
+    "count": 1,
+    "positions": [
+      0,
+      0,
+      1,
+      0
+    ],
+    "fixtureOnly": true
+  },
+  "sampling": {
+    "simulatedRounds": 10000,
+    "distinctEach": 10,
+    "universe": 300,
+    "min": 291,
+    "max": 381,
+    "mean": 333.3333333333333,
+    "chiSquared": 299.22799999999984,
+    "counts": [
+      318,
+      349,
+      374,
+      354,
+      335,
+      359,
+      334,
+      339,
+      314,
+      341,
+      314,
+      349,
+      310,
+      336,
+      306,
+      352,
+      337,
+      324,
+      335,
+      319,
+      309,
+      313,
+      340,
+      330,
+      327,
+      322,
+      362,
+      340,
+      360,
+      318,
+      346,
+      312,
+      361,
+      322,
+      347,
+      324,
+      331,
+      326,
+      341,
+      344,
+      311,
+      342,
+      348,
+      315,
+      311,
+      375,
+      315,
+      342,
+      339,
+      336,
+      325,
+      304,
+      331,
+      345,
+      311,
+      357,
+      345,
+      333,
+      330,
+      340,
+      307,
+      317,
+      332,
+      370,
+      344,
+      333,
+      320,
+      332,
+      356,
+      332,
+      338,
+      335,
+      330,
+      305,
+      308,
+      359,
+      319,
+      335,
+      365,
+      328,
+      339,
+      313,
+      325,
+      362,
+      348,
+      348,
+      308,
+      342,
+      343,
+      325,
+      375,
+      327,
+      349,
+      355,
+      327,
+      358,
+      326,
+      357,
+      307,
+      312,
+      320,
+      331,
+      358,
+      336,
+      316,
+      318,
+      330,
+      356,
+      326,
+      304,
+      309,
+      321,
+      350,
+      324,
+      332,
+      339,
+      339,
+      301,
+      336,
+      339,
+      330,
+      364,
+      333,
+      368,
+      307,
+      334,
+      350,
+      350,
+      330,
+      325,
+      339,
+      326,
+      355,
+      309,
+      332,
+      325,
+      320,
+      343,
+      335,
+      308,
+      319,
+      332,
+      354,
+      334,
+      333,
+      349,
+      326,
+      320,
+      353,
+      325,
+      364,
+      338,
+      336,
+      350,
+      339,
+      300,
+      309,
+      358,
+      365,
+      358,
+      308,
+      319,
+      336,
+      307,
+      359,
+      333,
+      372,
+      349,
+      333,
+      319,
+      335,
+      325,
+      357,
+      313,
+      321,
+      346,
+      351,
+      340,
+      346,
+      323,
+      357,
+      329,
+      315,
+      340,
+      325,
+      344,
+      376,
+      369,
+      315,
+      311,
+      308,
+      318,
+      353,
+      342,
+      374,
+      334,
+      335,
+      325,
+      325,
+      329,
+      329,
+      335,
+      315,
+      297,
+      327,
+      336,
+      354,
+      328,
+      320,
+      334,
+      295,
+      337,
+      325,
+      357,
+      326,
+      351,
+      323,
+      346,
+      300,
+      315,
+      347,
+      343,
+      314,
+      361,
+      381,
+      364,
+      336,
+      360,
+      312,
+      335,
+      327,
+      358,
+      316,
+      329,
+      324,
+      326,
+      349,
+      333,
+      322,
+      319,
+      311,
+      335,
+      352,
+      338,
+      306,
+      320,
+      365,
+      320,
+      340,
+      343,
+      335,
+      339,
+      352,
+      313,
+      326,
+      298,
+      359,
+      331,
+      345,
+      334,
+      302,
+      340,
+      314,
+      327,
+      291,
+      330,
+      344,
+      323,
+      353,
+      326,
+      313,
+      337,
+      354,
+      304,
+      363,
+      314,
+      304,
+      342,
+      343,
+      327,
+      337,
+      336,
+      355,
+      338,
+      299,
+      364,
+      315,
+      311,
+      307,
+      365,
+      309,
+      338,
+      307,
+      310,
+      325,
+      340,
+      306,
+      333,
+      346,
+      354
+    ]
+  },
+  "story": [
+    {
+      "branch": 0,
+      "trace": [
+        "beat0",
+        "beat1",
+        "beat2",
+        "beat3",
+        "response0",
+        "beat4"
+      ],
+      "outcome": {
+        "success": true
+      }
+    },
+    {
+      "branch": 1,
+      "trace": [
+        "beat0",
+        "beat1",
+        "beat2",
+        "beat3",
+        "response1",
+        "beat4"
+      ],
+      "outcome": {
+        "success": true
+      }
+    }
+  ],
+  "chronicles": [
+    {
+      "receipts": [],
+      "projection": {
+        "chapters": [],
+        "academies": {},
+        "categories": {}
+      }
+    },
+    {
+      "receipts": [
+        "receipt-1"
+      ],
+      "projection": {
+        "chapters": [],
+        "academies": {},
+        "categories": {}
+      }
+    },
+    {
+      "receipts": [
+        "receipt-1",
+        "receipt-2"
+      ],
+      "projection": {
+        "chapters": [
+          {
+            "id": "chapter-a",
+            "title": "隔離章目A",
+            "academyIds": [
+              "01",
+              "02"
+            ],
+            "category": "test",
+            "bodyRef": "known-a"
+          }
+        ],
+        "academies": {
+          "01": [
+            "chapter-a"
+          ],
+          "02": [
+            "chapter-a"
+          ]
+        },
+        "categories": {
+          "test": [
+            "chapter-a"
+          ]
+        }
+      }
+    },
+    {
+      "receipts": [
+        "receipt-1",
+        "receipt-2",
+        "receipt-3"
+      ],
+      "projection": {
+        "chapters": [
+          {
+            "id": "chapter-a",
+            "title": "隔離章目A",
+            "academyIds": [
+              "01",
+              "02"
+            ],
+            "category": "test",
+            "bodyRef": "known-a"
+          },
+          {
+            "id": "chapter-b",
+            "title": "未揭露測資B",
+            "academyIds": [
+              "02"
+            ],
+            "category": "test",
+            "bodyRef": "secret-b"
+          }
+        ],
+        "academies": {
+          "01": [
+            "chapter-a"
+          ],
+          "02": [
+            "chapter-a",
+            "chapter-b"
+          ]
+        },
+        "categories": {
+          "test": [
+            "chapter-a",
+            "chapter-b"
+          ]
+        }
+      }
+    }
+  ]
+}

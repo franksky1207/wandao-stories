@@ -1,0 +1,224 @@
+{
+  "label": "observed isolated fixed specimen plus abstract audit stress; no formal content or imposed position quota",
+  "scenarios": [
+    {
+      "name": "existing U3 one ascending-number fixture (C)",
+      "fixed": {
+        "n": 1,
+        "counts": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "share": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "upperBound": 1,
+        "review": "small subset: inspect every fixed rationale, no distribution inference"
+      },
+      "constantGuess": {
+        "population": 15,
+        "fixed": 1,
+        "shuffled": 14,
+        "probability": [
+          0.013238906860351564,
+          0.013238906860351564,
+          0.03919410705566407,
+          0.013238906860351564
+        ],
+        "model": "mathematical constant-position strategy, uniform unique draw + independent fair shuffled choices; NOT human pass rate, not a new quota"
+      }
+    },
+    {
+      "name": "all shuffled 300 abstract identities",
+      "fixed": {
+        "n": 0,
+        "counts": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "share": null,
+        "upperBound": null,
+        "review": "none"
+      },
+      "constantGuess": {
+        "population": 300,
+        "fixed": 0,
+        "shuffled": 300,
+        "probability": [
+          0.019727706909179688,
+          0.019727706909179688,
+          0.019727706909179688,
+          0.019727706909179688
+        ],
+        "model": "mathematical constant-position strategy, uniform unique draw + independent fair shuffled choices; NOT human pass rate, not a new quota"
+      }
+    },
+    {
+      "name": "balanced fixed abstract 100, shuffled 200",
+      "fixed": {
+        "n": 100,
+        "counts": [
+          25,
+          25,
+          25,
+          25
+        ],
+        "share": [
+          0.25,
+          0.25,
+          0.25,
+          0.25
+        ],
+        "upperBound": 1,
+        "review": "ordinary independent fixed-order review"
+      },
+      "constantGuess": {
+        "population": 300,
+        "fixed": 100,
+        "shuffled": 200,
+        "probability": [
+          0.019136692303014225,
+          0.019136692303014225,
+          0.019136692303014225,
+          0.019136692303014225
+        ],
+        "model": "mathematical constant-position strategy, uniform unique draw + independent fair shuffled choices; NOT human pass rate, not a new quota"
+      }
+    },
+    {
+      "name": "biased fixed abstract 100, shuffled 200",
+      "fixed": {
+        "n": 100,
+        "counts": [
+          3,
+          7,
+          80,
+          10
+        ],
+        "share": [
+          0.03,
+          0.07,
+          0.8,
+          0.1
+        ],
+        "upperBound": 5.066715859159293e-30,
+        "review": "priority independent bias review; never auto alter correct/natural order"
+      },
+      "constantGuess": {
+        "population": 300,
+        "fixed": 100,
+        "shuffled": 200,
+        "probability": [
+          0.003244867735956768,
+          0.0047388995001645135,
+          0.22546051856588695,
+          0.006178884086153415
+        ],
+        "model": "mathematical constant-position strategy, uniform unique draw + independent fair shuffled choices; NOT human pass rate, not a new quota"
+      }
+    },
+    {
+      "name": "same biased fixed abstract 100, all fixed pool",
+      "fixed": {
+        "n": 100,
+        "counts": [
+          3,
+          7,
+          80,
+          10
+        ],
+        "share": [
+          0.03,
+          0.07,
+          0.8,
+          0.1
+        ],
+        "upperBound": 5.066715859159293e-30,
+        "review": "priority independent bias review; never auto alter correct/natural order"
+      },
+      "constantGuess": {
+        "population": 100,
+        "fixed": 100,
+        "shuffled": 0,
+        "probability": [
+          0,
+          0.0000011881885215141586,
+          0.974535453572957,
+          0.00003182315298211258
+        ],
+        "model": "mathematical constant-position strategy, uniform unique draw + independent fair shuffled choices; NOT human pass rate, not a new quota"
+      }
+    },
+    {
+      "name": "small fixed example 4, randomized rest",
+      "fixed": {
+        "n": 4,
+        "counts": [
+          0,
+          0,
+          4,
+          0
+        ],
+        "share": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "upperBound": 0.015625,
+        "review": "small subset: inspect every fixed rationale, no distribution inference"
+      },
+      "constantGuess": {
+        "population": 300,
+        "fixed": 4,
+        "shuffled": 296,
+        "probability": [
+          0.018453702209114332,
+          0.018453702209114332,
+          0.023838978626811735,
+          0.018453702209114332
+        ],
+        "model": "mathematical constant-position strategy, uniform unique draw + independent fair shuffled choices; NOT human pass rate, not a new quota"
+      }
+    },
+    {
+      "name": "fixed family count (separate subgroups example)",
+      "fixed": {
+        "n": 12,
+        "counts": [
+          0,
+          4,
+          8,
+          0
+        ],
+        "share": [
+          0,
+          0.3333333333333333,
+          0.6666666666666666,
+          0
+        ],
+        "upperBound": 0.011126041412353516,
+        "review": "priority independent bias review; never auto alter correct/natural order"
+      },
+      "constantGuess": {
+        "population": 300,
+        "fixed": 12,
+        "shuffled": 288,
+        "probability": [
+          0.01609060505291754,
+          0.02096848254708148,
+          0.026879797255010388,
+          0.01609060505291754
+        ],
+        "model": "mathematical constant-position strategy, uniform unique draw + independent fair shuffled choices; NOT human pass rate, not a new quota"
+      }
+    }
+  ]
+}

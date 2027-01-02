@@ -1,0 +1,1196 @@
+{
+  "label": "cross-academy scene-only; actual shared view and asset failure/retry",
+  "cases": [
+    {
+      "case": "cross-academy scene from existing fixture in the same local N",
+      "cross": {
+        "trial": {
+          "status": "story",
+          "records": [
+            {
+              "id": "beat0",
+              "index": 0,
+              "scene": "bg-01-01",
+              "text": "廣場剛響起鐘聲，一封信從半空落下。上面只有一行字：請在午餐以前找到一個合理的理由。",
+              "actors": [],
+              "stats": {
+                "sceneId": "bg-01-01",
+                "active": true,
+                "mode": "sphere",
+                "pose": {
+                  "yaw": 0,
+                  "pitch": 0
+                },
+                "renderedPose": {
+                  "yaw": 0,
+                  "pitch": 0
+                },
+                "draws": 1,
+                "drawError": null,
+                "loadError": null,
+                "busy": false,
+                "consumed": false,
+                "exiting": false,
+                "npcIds": [],
+                "speakerId": null,
+                "npcVisibleHeights": [],
+                "rendererBytes": 7610796,
+                "cacheEntries": 2,
+                "cacheBytes": 12584216,
+                "pending": 0
+              },
+              "stage": {
+                "x": 0,
+                "y": 0,
+                "w": 390,
+                "h": 844,
+                "right": 390,
+                "bottom": 844
+              },
+              "dialog": {
+                "x": 8,
+                "y": 687.5,
+                "w": 374,
+                "h": 148.5,
+                "right": 382,
+                "bottom": 836
+              }
+            },
+            {
+              "id": "beat1",
+              "index": 1,
+              "scene": "bg-01-01",
+              "text": "你來得正好。我想過了，今天的研究經費一定有一個很合理的去處。",
+              "actors": [
+                "npc-01-01"
+              ],
+              "stats": {
+                "sceneId": "bg-01-01",
+                "active": true,
+                "mode": "sphere",
+                "pose": {
+                  "yaw": 0,
+                  "pitch": 0
+                },
+                "renderedPose": {
+                  "yaw": 0,
+                  "pitch": 0
+                },
+                "draws": 3,
+                "drawError": null,
+                "loadError": null,
+                "busy": false,
+                "consumed": false,
+                "exiting": false,
+                "npcIds": [
+                  "npc-01-01"
+                ],
+                "speakerId": "npc-01-01",
+                "npcVisibleHeights": [
+                  0.6580890995260663
+                ],
+                "rendererBytes": 7610796,
+                "cacheEntries": 3,
+                "cacheBytes": 18875672,
+                "pending": 0
+              },
+              "stage": {
+                "x": 0,
+                "y": 0,
+                "w": 390,
+                "h": 844,
+                "right": 390,
+                "bottom": 844
+              },
+              "dialog": {
+                "x": 8,
+                "y": 687.5,
+                "w": 374,
+                "h": 148.5,
+                "right": 382,
+                "bottom": 836
+              }
+            },
+            {
+              "id": "beat2",
+              "index": 2,
+              "scene": "bg-01-01",
+              "text": "有，午餐。",
+              "actors": [
+                "npc-01-01",
+                "npc-01-02"
+              ],
+              "stats": {
+                "sceneId": "bg-01-01",
+                "active": true,
+                "mode": "sphere",
+                "pose": {
+                  "yaw": 0,
+                  "pitch": 0
+                },
+                "renderedPose": {
+                  "yaw": 0,
+                  "pitch": 0
+                },
+                "draws": 4,
+                "drawError": null,
+                "loadError": null,
+                "busy": false,
+                "consumed": false,
+                "exiting": false,
+                "npcIds": [
+                  "npc-01-01",
+                  "npc-01-02"
+                ],
+                "speakerId": "npc-01-02",
+                "npcVisibleHeights": [
+                  0.3987936234381732,
+                  0.3987936234381732
+                ],
+                "rendererBytes": 7610796,
+                "cacheEntries": 4,
+                "cacheBytes": 25167128,
+                "pending": 0
+              },
+              "stage": {
+                "x": 0,
+                "y": 0,
+                "w": 390,
+                "h": 844,
+                "right": 390,
+                "bottom": 844
+              },
+              "dialog": {
+                "x": 8,
+                "y": 711.5,
+                "w": 374,
+                "h": 124.5,
+                "right": 382,
+                "bottom": 836
+              }
+            },
+            {
+              "id": "beat3",
+              "index": 3,
+              "scene": "bg-01-01",
+              "text": "你要不要先陪我們去看看？",
+              "actors": [
+                "npc-01-01",
+                "npc-01-02"
+              ],
+              "stats": {
+                "sceneId": "bg-01-01",
+                "active": true,
+                "mode": "sphere",
+                "pose": {
+                  "yaw": 0,
+                  "pitch": 0
+                },
+                "renderedPose": {
+                  "yaw": 0,
+                  "pitch": 0
+                },
+                "draws": 6,
+                "drawError": null,
+                "loadError": null,
+                "busy": false,
+                "consumed": false,
+                "exiting": false,
+                "npcIds": [
+                  "npc-01-01",
+                  "npc-01-02"
+                ],
+                "speakerId": "npc-01-01",
+                "npcVisibleHeights": [
+                  0.3987936234381732,
+                  0.3987936234381732
+                ],
+                "rendererBytes": 7610796,
+                "cacheEntries": 4,
+                "cacheBytes": 25167128,
+                "pending": 0
+              },
+              "stage": {
+                "x": 0,
+                "y": 0,
+                "w": 390,
+                "h": 844,
+                "right": 390,
+                "bottom": 844
+              },
+              "dialog": {
+                "x": 8,
+                "y": 609.5,
+                "w": 374,
+                "h": 226.5,
+                "right": 382,
+                "bottom": 836
+              }
+            },
+            {
+              "id": "response1",
+              "index": 3,
+              "scene": "bg-01-01",
+              "text": "你是第一個到的。你猜今天的午餐是不是也要證明才能吃？",
+              "actors": [
+                "npc-01-01",
+                "npc-01-02"
+              ],
+              "stats": {
+                "sceneId": "bg-01-01",
+                "active": true,
+                "mode": "sphere",
+                "pose": {
+                  "yaw": 0,
+                  "pitch": 0
+                },
+                "renderedPose": {
+                  "yaw": 0,
+                  "pitch": 0
+                },
+                "draws": 8,
+                "drawError": null,
+                "loadError": null,
+                "busy": false,
+                "consumed": false,
+                "exiting": false,
+                "npcIds": [
+                  "npc-01-01",
+                  "npc-01-02"
+                ],
+                "speakerId": "npc-01-01",
+                "npcVisibleHeights": [
+                  0.3987936234381732,
+                  0.3987936234381732
+                ],
+                "rendererBytes": 7610796,
+                "cacheEntries": 4,
+                "cacheBytes": 25167128,
+                "pending": 0
+              },
+              "stage": {
+                "x": 0,
+                "y": 0,
+                "w": 390,
+                "h": 844,
+                "right": 390,
+                "bottom": 844
+              },
+              "dialog": {
+                "x": 8,
+                "y": 687.5,
+                "w": 374,
+                "h": 148.5,
+                "right": 382,
+                "bottom": 836
+              }
+            },
+            {
+              "id": "beat4",
+              "index": 4,
+              "scene": "bg-01-02",
+              "text": "到了。你猜今天的午餐是不是也要證明才能吃？",
+              "actors": [
+                "npc-01-02"
+              ],
+              "stats": {
+                "sceneId": "bg-01-02",
+                "active": true,
+                "mode": "sphere",
+                "pose": {
+                  "yaw": 0,
+                  "pitch": 0
+                },
+                "renderedPose": {
+                  "yaw": 0,
+                  "pitch": 0
+                },
+                "draws": 10,
+                "drawError": null,
+                "loadError": null,
+                "busy": false,
+                "consumed": false,
+                "exiting": false,
+                "npcIds": [
+                  "npc-01-02"
+                ],
+                "speakerId": "npc-01-02",
+                "npcVisibleHeights": [
+                  0.6571879936808847
+                ],
+                "rendererBytes": 7610796,
+                "cacheEntries": 6,
+                "cacheBytes": 37751344,
+                "pending": 0
+              },
+              "stage": {
+                "x": 0,
+                "y": 0,
+                "w": 390,
+                "h": 844,
+                "right": 390,
+                "bottom": 844
+              },
+              "dialog": {
+                "x": 8,
+                "y": 711.5,
+                "w": 374,
+                "h": 124.5,
+                "right": 382,
+                "bottom": 836
+              }
+            },
+            {
+              "id": "beat5",
+              "index": 5,
+              "scene": "bg-02-01",
+              "text": "歡迎來看星星。今天有一顆特別亮，大家都說一定是自己的那顆。",
+              "actors": [
+                "npc-02-01",
+                "npc-02-02"
+              ],
+              "stats": {
+                "sceneId": "bg-02-01",
+                "active": true,
+                "mode": "sphere",
+                "pose": {
+                  "yaw": 0,
+                  "pitch": 0
+                },
+                "renderedPose": {
+                  "yaw": 0,
+                  "pitch": 0
+                },
+                "draws": 12,
+                "drawError": null,
+                "loadError": null,
+                "busy": false,
+                "consumed": false,
+                "exiting": false,
+                "npcIds": [
+                  "npc-02-01",
+                  "npc-02-02"
+                ],
+                "speakerId": "npc-02-01",
+                "npcVisibleHeights": [
+                  0.4013030134121614,
+                  0.4013030134121614
+                ],
+                "rendererBytes": 7610796,
+                "cacheEntries": 8,
+                "cacheBytes": 50334992,
+                "pending": 0
+              },
+              "stage": {
+                "x": 0,
+                "y": 0,
+                "w": 390,
+                "h": 844,
+                "right": 390,
+                "bottom": 844
+              },
+              "dialog": {
+                "x": 8,
+                "y": 687.5,
+                "w": 374,
+                "h": 148.5,
+                "right": 382,
+                "bottom": 836
+              }
+            }
+          ],
+          "completions": 0
+        },
+        "state": {
+          "index": 5,
+          "response": null,
+          "beat": {
+            "id": "beat5",
+            "sceneId": "bg-02-01",
+            "npcIds": [
+              "npc-02-01",
+              "npc-02-02"
+            ],
+            "speakerId": "npc-02-01",
+            "text": "歡迎來看星星。今天有一顆特別亮，大家都說一定是自己的那顆。"
+          },
+          "result": null,
+          "kind": "narrative",
+          "status": "active",
+          "paused": false,
+          "context": {
+            "gameplayId": "prototype-narrative",
+            "versionId": "batch0-interface",
+            "academyId": "01",
+            "fixtureId": "test-only"
+          },
+          "sessionId": 1,
+          "elapsedMs": 2911.8999999910593
+        },
+        "stats": {
+          "sceneId": "bg-02-01",
+          "active": true,
+          "mode": "sphere",
+          "pose": {
+            "yaw": 0,
+            "pitch": 0
+          },
+          "renderedPose": {
+            "yaw": 0,
+            "pitch": 0
+          },
+          "draws": 13,
+          "drawError": null,
+          "loadError": null,
+          "busy": false,
+          "consumed": false,
+          "exiting": false,
+          "npcIds": [
+            "npc-02-01",
+            "npc-02-02"
+          ],
+          "speakerId": "npc-02-01",
+          "npcVisibleHeights": [
+            0.4013030134121614,
+            0.4013030134121614
+          ],
+          "rendererBytes": 7610796,
+          "cacheEntries": 8,
+          "cacheBytes": 50334992,
+          "pending": 0
+        },
+        "errors": []
+      },
+      "final": {
+        "status": "story",
+        "records": [
+          {
+            "id": "beat0",
+            "index": 0,
+            "scene": "bg-01-01",
+            "text": "廣場剛響起鐘聲，一封信從半空落下。上面只有一行字：請在午餐以前找到一個合理的理由。",
+            "actors": [],
+            "stats": {
+              "sceneId": "bg-01-01",
+              "active": true,
+              "mode": "sphere",
+              "pose": {
+                "yaw": 0,
+                "pitch": 0
+              },
+              "renderedPose": {
+                "yaw": 0,
+                "pitch": 0
+              },
+              "draws": 1,
+              "drawError": null,
+              "loadError": null,
+              "busy": false,
+              "consumed": false,
+              "exiting": false,
+              "npcIds": [],
+              "speakerId": null,
+              "npcVisibleHeights": [],
+              "rendererBytes": 7610796,
+              "cacheEntries": 2,
+              "cacheBytes": 12584216,
+              "pending": 0
+            },
+            "stage": {
+              "x": 0,
+              "y": 0,
+              "w": 390,
+              "h": 844,
+              "right": 390,
+              "bottom": 844
+            },
+            "dialog": {
+              "x": 8,
+              "y": 687.5,
+              "w": 374,
+              "h": 148.5,
+              "right": 382,
+              "bottom": 836
+            }
+          },
+          {
+            "id": "beat1",
+            "index": 1,
+            "scene": "bg-01-01",
+            "text": "你來得正好。我想過了，今天的研究經費一定有一個很合理的去處。",
+            "actors": [
+              "npc-01-01"
+            ],
+            "stats": {
+              "sceneId": "bg-01-01",
+              "active": true,
+              "mode": "sphere",
+              "pose": {
+                "yaw": 0,
+                "pitch": 0
+              },
+              "renderedPose": {
+                "yaw": 0,
+                "pitch": 0
+              },
+              "draws": 3,
+              "drawError": null,
+              "loadError": null,
+              "busy": false,
+              "consumed": false,
+              "exiting": false,
+              "npcIds": [
+                "npc-01-01"
+              ],
+              "speakerId": "npc-01-01",
+              "npcVisibleHeights": [
+                0.6580890995260663
+              ],
+              "rendererBytes": 7610796,
+              "cacheEntries": 3,
+              "cacheBytes": 18875672,
+              "pending": 0
+            },
+            "stage": {
+              "x": 0,
+              "y": 0,
+              "w": 390,
+              "h": 844,
+              "right": 390,
+              "bottom": 844
+            },
+            "dialog": {
+              "x": 8,
+              "y": 687.5,
+              "w": 374,
+              "h": 148.5,
+              "right": 382,
+              "bottom": 836
+            }
+          },
+          {
+            "id": "beat2",
+            "index": 2,
+            "scene": "bg-01-01",
+            "text": "有，午餐。",
+            "actors": [
+              "npc-01-01",
+              "npc-01-02"
+            ],
+            "stats": {
+              "sceneId": "bg-01-01",
+              "active": true,
+              "mode": "sphere",
+              "pose": {
+                "yaw": 0,
+                "pitch": 0
+              },
+              "renderedPose": {
+                "yaw": 0,
+                "pitch": 0
+              },
+              "draws": 4,
+              "drawError": null,
+              "loadError": null,
+              "busy": false,
+              "consumed": false,
+              "exiting": false,
+              "npcIds": [
+                "npc-01-01",
+                "npc-01-02"
+              ],
+              "speakerId": "npc-01-02",
+              "npcVisibleHeights": [
+                0.3987936234381732,
+                0.3987936234381732
+              ],
+              "rendererBytes": 7610796,
+              "cacheEntries": 4,
+              "cacheBytes": 25167128,
+              "pending": 0
+            },
+            "stage": {
+              "x": 0,
+              "y": 0,
+              "w": 390,
+              "h": 844,
+              "right": 390,
+              "bottom": 844
+            },
+            "dialog": {
+              "x": 8,
+              "y": 711.5,
+              "w": 374,
+              "h": 124.5,
+              "right": 382,
+              "bottom": 836
+            }
+          },
+          {
+            "id": "beat3",
+            "index": 3,
+            "scene": "bg-01-01",
+            "text": "你要不要先陪我們去看看？",
+            "actors": [
+              "npc-01-01",
+              "npc-01-02"
+            ],
+            "stats": {
+              "sceneId": "bg-01-01",
+              "active": true,
+              "mode": "sphere",
+              "pose": {
+                "yaw": 0,
+                "pitch": 0
+              },
+              "renderedPose": {
+                "yaw": 0,
+                "pitch": 0
+              },
+              "draws": 6,
+              "drawError": null,
+              "loadError": null,
+              "busy": false,
+              "consumed": false,
+              "exiting": false,
+              "npcIds": [
+                "npc-01-01",
+                "npc-01-02"
+              ],
+              "speakerId": "npc-01-01",
+              "npcVisibleHeights": [
+                0.3987936234381732,
+                0.3987936234381732
+              ],
+              "rendererBytes": 7610796,
+              "cacheEntries": 4,
+              "cacheBytes": 25167128,
+              "pending": 0
+            },
+            "stage": {
+              "x": 0,
+              "y": 0,
+              "w": 390,
+              "h": 844,
+              "right": 390,
+              "bottom": 844
+            },
+            "dialog": {
+              "x": 8,
+              "y": 609.5,
+              "w": 374,
+              "h": 226.5,
+              "right": 382,
+              "bottom": 836
+            }
+          },
+          {
+            "id": "response1",
+            "index": 3,
+            "scene": "bg-01-01",
+            "text": "你是第一個到的。你猜今天的午餐是不是也要證明才能吃？",
+            "actors": [
+              "npc-01-01",
+              "npc-01-02"
+            ],
+            "stats": {
+              "sceneId": "bg-01-01",
+              "active": true,
+              "mode": "sphere",
+              "pose": {
+                "yaw": 0,
+                "pitch": 0
+              },
+              "renderedPose": {
+                "yaw": 0,
+                "pitch": 0
+              },
+              "draws": 8,
+              "drawError": null,
+              "loadError": null,
+              "busy": false,
+              "consumed": false,
+              "exiting": false,
+              "npcIds": [
+                "npc-01-01",
+                "npc-01-02"
+              ],
+              "speakerId": "npc-01-01",
+              "npcVisibleHeights": [
+                0.3987936234381732,
+                0.3987936234381732
+              ],
+              "rendererBytes": 7610796,
+              "cacheEntries": 4,
+              "cacheBytes": 25167128,
+              "pending": 0
+            },
+            "stage": {
+              "x": 0,
+              "y": 0,
+              "w": 390,
+              "h": 844,
+              "right": 390,
+              "bottom": 844
+            },
+            "dialog": {
+              "x": 8,
+              "y": 687.5,
+              "w": 374,
+              "h": 148.5,
+              "right": 382,
+              "bottom": 836
+            }
+          },
+          {
+            "id": "beat4",
+            "index": 4,
+            "scene": "bg-01-02",
+            "text": "到了。你猜今天的午餐是不是也要證明才能吃？",
+            "actors": [
+              "npc-01-02"
+            ],
+            "stats": {
+              "sceneId": "bg-01-02",
+              "active": true,
+              "mode": "sphere",
+              "pose": {
+                "yaw": 0,
+                "pitch": 0
+              },
+              "renderedPose": {
+                "yaw": 0,
+                "pitch": 0
+              },
+              "draws": 10,
+              "drawError": null,
+              "loadError": null,
+              "busy": false,
+              "consumed": false,
+              "exiting": false,
+              "npcIds": [
+                "npc-01-02"
+              ],
+              "speakerId": "npc-01-02",
+              "npcVisibleHeights": [
+                0.6571879936808847
+              ],
+              "rendererBytes": 7610796,
+              "cacheEntries": 6,
+              "cacheBytes": 37751344,
+              "pending": 0
+            },
+            "stage": {
+              "x": 0,
+              "y": 0,
+              "w": 390,
+              "h": 844,
+              "right": 390,
+              "bottom": 844
+            },
+            "dialog": {
+              "x": 8,
+              "y": 711.5,
+              "w": 374,
+              "h": 124.5,
+              "right": 382,
+              "bottom": 836
+            }
+          },
+          {
+            "id": "beat5",
+            "index": 5,
+            "scene": "bg-02-01",
+            "text": "歡迎來看星星。今天有一顆特別亮，大家都說一定是自己的那顆。",
+            "actors": [
+              "npc-02-01",
+              "npc-02-02"
+            ],
+            "stats": {
+              "sceneId": "bg-02-01",
+              "active": true,
+              "mode": "sphere",
+              "pose": {
+                "yaw": 0,
+                "pitch": 0
+              },
+              "renderedPose": {
+                "yaw": 0,
+                "pitch": 0
+              },
+              "draws": 12,
+              "drawError": null,
+              "loadError": null,
+              "busy": false,
+              "consumed": false,
+              "exiting": false,
+              "npcIds": [
+                "npc-02-01",
+                "npc-02-02"
+              ],
+              "speakerId": "npc-02-01",
+              "npcVisibleHeights": [
+                0.4013030134121614,
+                0.4013030134121614
+              ],
+              "rendererBytes": 7610796,
+              "cacheEntries": 8,
+              "cacheBytes": 50334992,
+              "pending": 0
+            },
+            "stage": {
+              "x": 0,
+              "y": 0,
+              "w": 390,
+              "h": 844,
+              "right": 390,
+              "bottom": 844
+            },
+            "dialog": {
+              "x": 8,
+              "y": 687.5,
+              "w": 374,
+              "h": 148.5,
+              "right": 382,
+              "bottom": 836
+            }
+          }
+        ],
+        "completions": 1,
+        "result": {
+          "success": true
+        }
+      }
+    },
+    {
+      "case": "failed optional panorama uses actual original fallback",
+      "stats": {
+        "sceneId": "bg-01-01",
+        "active": true,
+        "mode": "original",
+        "pose": {
+          "yaw": 0,
+          "pitch": 0
+        },
+        "renderedPose": null,
+        "draws": 0,
+        "drawError": null,
+        "loadError": null,
+        "busy": false,
+        "consumed": false,
+        "exiting": false,
+        "npcIds": [],
+        "speakerId": null,
+        "npcVisibleHeights": [],
+        "rendererBytes": 0,
+        "cacheEntries": 1,
+        "cacheBytes": 6290064,
+        "pending": 0
+      },
+      "errors": [
+        "故事美術載入失敗：assets/backgrounds/01/01-01-pano.webp"
+      ]
+    },
+    {
+      "case": "required actor failed, actual retry recovers before further advancement; exit has no completion",
+      "failed": {
+        "stats": {
+          "sceneId": "bg-01-01",
+          "active": true,
+          "mode": "sphere",
+          "pose": {
+            "yaw": 0,
+            "pitch": 0
+          },
+          "renderedPose": {
+            "yaw": 0,
+            "pitch": 0
+          },
+          "draws": 2,
+          "drawError": null,
+          "loadError": "故事美術載入失敗：assets/characters/01/01-01.webp",
+          "busy": false,
+          "consumed": true,
+          "exiting": false,
+          "npcIds": [],
+          "speakerId": null,
+          "npcVisibleHeights": [],
+          "rendererBytes": 7610796,
+          "cacheEntries": 2,
+          "cacheBytes": 12584216,
+          "pending": 0
+        },
+        "state": {
+          "index": 1,
+          "response": null,
+          "beat": {
+            "id": "beat1",
+            "sceneId": "bg-01-01",
+            "npcIds": [
+              "npc-01-01"
+            ],
+            "speakerId": "npc-01-01",
+            "text": "你來得正好。我想過了，今天的研究經費一定有一個很合理的去處。"
+          },
+          "result": null,
+          "kind": "narrative",
+          "status": "active",
+          "paused": false,
+          "context": {
+            "gameplayId": "prototype-narrative",
+            "versionId": "batch0-interface",
+            "academyId": "01",
+            "fixtureId": "test-only"
+          },
+          "sessionId": 3,
+          "elapsedMs": 450.30000001192093
+        },
+        "errors": [
+          "故事美術載入失敗：assets/characters/01/01-01.webp"
+        ]
+      },
+      "recovered": {
+        "stats": {
+          "sceneId": "bg-01-01",
+          "active": true,
+          "mode": "sphere",
+          "pose": {
+            "yaw": 0,
+            "pitch": 0
+          },
+          "renderedPose": {
+            "yaw": 0,
+            "pitch": 0
+          },
+          "draws": 3,
+          "drawError": null,
+          "loadError": null,
+          "busy": false,
+          "consumed": false,
+          "exiting": false,
+          "npcIds": [
+            "npc-01-01"
+          ],
+          "speakerId": "npc-01-01",
+          "npcVisibleHeights": [
+            0.6580890995260663
+          ],
+          "rendererBytes": 7610796,
+          "cacheEntries": 3,
+          "cacheBytes": 18875672,
+          "pending": 0
+        },
+        "state": {
+          "index": 1,
+          "response": null,
+          "beat": {
+            "id": "beat1",
+            "sceneId": "bg-01-01",
+            "npcIds": [
+              "npc-01-01"
+            ],
+            "speakerId": "npc-01-01",
+            "text": "你來得正好。我想過了，今天的研究經費一定有一個很合理的去處。"
+          },
+          "result": null,
+          "kind": "narrative",
+          "status": "active",
+          "paused": false,
+          "context": {
+            "gameplayId": "prototype-narrative",
+            "versionId": "batch0-interface",
+            "academyId": "01",
+            "fixtureId": "test-only"
+          },
+          "sessionId": 3,
+          "elapsedMs": 697
+        }
+      },
+      "after": {
+        "stats": {
+          "sceneId": "bg-01-01",
+          "active": true,
+          "mode": "sphere",
+          "pose": {
+            "yaw": 0,
+            "pitch": 0
+          },
+          "renderedPose": {
+            "yaw": 0,
+            "pitch": 0
+          },
+          "draws": 5,
+          "drawError": null,
+          "loadError": null,
+          "busy": false,
+          "consumed": false,
+          "exiting": false,
+          "npcIds": [
+            "npc-01-01",
+            "npc-01-02"
+          ],
+          "speakerId": "npc-01-02",
+          "npcVisibleHeights": [
+            0.3987936234381732,
+            0.3987936234381732
+          ],
+          "rendererBytes": 7610796,
+          "cacheEntries": 4,
+          "cacheBytes": 25167128,
+          "pending": 0
+        },
+        "state": {
+          "index": 2,
+          "response": null,
+          "beat": {
+            "id": "beat2",
+            "sceneId": "bg-01-01",
+            "npcIds": [
+              "npc-01-01",
+              "npc-01-02"
+            ],
+            "speakerId": "npc-01-02",
+            "text": "有，午餐。"
+          },
+          "result": null,
+          "kind": "narrative",
+          "status": "active",
+          "paused": false,
+          "context": {
+            "gameplayId": "prototype-narrative",
+            "versionId": "batch0-interface",
+            "academyId": "01",
+            "fixtureId": "test-only"
+          },
+          "sessionId": 3,
+          "elapsedMs": 984
+        }
+      },
+      "exit": {
+        "status": "cancelled",
+        "records": [
+          {
+            "id": "beat0",
+            "index": 0,
+            "scene": "bg-01-01",
+            "text": "廣場剛響起鐘聲，一封信從半空落下。上面只有一行字：請在午餐以前找到一個合理的理由。",
+            "actors": [],
+            "stats": {
+              "sceneId": "bg-01-01",
+              "active": true,
+              "mode": "sphere",
+              "pose": {
+                "yaw": 0,
+                "pitch": 0
+              },
+              "renderedPose": {
+                "yaw": 0,
+                "pitch": 0
+              },
+              "draws": 1,
+              "drawError": null,
+              "loadError": null,
+              "busy": false,
+              "consumed": false,
+              "exiting": false,
+              "npcIds": [],
+              "speakerId": null,
+              "npcVisibleHeights": [],
+              "rendererBytes": 7610796,
+              "cacheEntries": 2,
+              "cacheBytes": 12584216,
+              "pending": 0
+            },
+            "stage": {
+              "x": 0,
+              "y": 0,
+              "w": 390,
+              "h": 844,
+              "right": 390,
+              "bottom": 844
+            },
+            "dialog": {
+              "x": 8,
+              "y": 687.5,
+              "w": 374,
+              "h": 148.5,
+              "right": 382,
+              "bottom": 836
+            }
+          },
+          {
+            "id": "beat2",
+            "index": 2,
+            "scene": "bg-01-01",
+            "text": "有，午餐。",
+            "actors": [
+              "npc-01-01",
+              "npc-01-02"
+            ],
+            "stats": {
+              "sceneId": "bg-01-01",
+              "active": true,
+              "mode": "sphere",
+              "pose": {
+                "yaw": 0,
+                "pitch": 0
+              },
+              "renderedPose": {
+                "yaw": 0,
+                "pitch": 0
+              },
+              "draws": 4,
+              "drawError": null,
+              "loadError": null,
+              "busy": false,
+              "consumed": false,
+              "exiting": false,
+              "npcIds": [
+                "npc-01-01",
+                "npc-01-02"
+              ],
+              "speakerId": "npc-01-02",
+              "npcVisibleHeights": [
+                0.3987936234381732,
+                0.3987936234381732
+              ],
+              "rendererBytes": 7610796,
+              "cacheEntries": 4,
+              "cacheBytes": 25167128,
+              "pending": 0
+            },
+            "stage": {
+              "x": 0,
+              "y": 0,
+              "w": 390,
+              "h": 844,
+              "right": 390,
+              "bottom": 844
+            },
+            "dialog": {
+              "x": 8,
+              "y": 711.5,
+              "w": 374,
+              "h": 124.5,
+              "right": 382,
+              "bottom": 836
+            }
+          }
+        ],
+        "completions": 0,
+        "cancel": "story exit"
+      }
+    }
+  ],
+  "errors": [],
+  "network": [
+    {
+      "path": "/assets/backgrounds/01/01-01-pano.webp",
+      "error": "net::ERR_FAILED"
+    },
+    {
+      "path": "/assets/characters/01/01-01.webp",
+      "error": "net::ERR_FAILED"
+    }
+  ]
+}

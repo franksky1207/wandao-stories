@@ -1,0 +1,131 @@
+<!doctype html><html lang="zh-Hant-TW"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>U3 C｜隔離內容承載驗證</title>
+<link rel="stylesheet" href="/web/development-center/story-view.css">
+<link rel="stylesheet" href="/src/exploration/activity-view.css">
+<link rel="stylesheet" href="/src/immersive/frame.css">
+<link rel="stylesheet" href="/src/immersive/activity.css">
+<style>
+*{box-sizing:border-box}html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#13242c;color:#f7ebd0;font:16px system-ui,sans-serif}
+#mount{height:100dvh}#qhost{height:100%;display:grid;grid-template-rows:40px minmax(0,1fr);grid-template-columns:minmax(0,1fr);max-width:1100px;margin:auto}.bar{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #a18a62;padding:4px 10px;gap:8px;font-size:13px}.bar span{white-space:nowrap}
+#quiz{height:100%;min-width:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:7px;padding:9px}
+#quiz header{display:flex;justify-content:space-between;align-items:center;gap:9px;border-bottom:1px solid #a58e63;padding-bottom:5px;font-size:15px}.timing{display:flex;align-items:center;gap:6px}.timing progress{width:min(24vw,140px);accent-color:#d4ac61}.seconds{font-variant-numeric:tabular-nums;min-width:44px;white-space:nowrap}
+.core{min-height:0;display:grid;gap:8px;align-content:start;grid-template-columns:1fr;overflow:hidden}.core[data-loading=true]{visibility:hidden}
+.stem{display:flex;flex-direction:column;gap:5px;min-width:0;align-items:center;text-align:left;justify-content:flex-start}
+.stem .block-text{width:100%;font-size:clamp(17px,2vw,23px);line-height:1.35}
+.block-text{line-height:1.3;overflow-wrap:anywhere;white-space:normal}
+math{font-size:1.55em;align-self:center}
+.block-diagram{max-width:100%;width:100%;height:145px}
+.block-image{display:block;max-width:100%;height:100%;max-height:130px;object-fit:contain}
+.stem .block-image{width:min(70%,180px);height:130px}
+.options{min-width:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;align-content:start}
+.options button{font:500 clamp(15px,1.55vw,18px)/1.3 system-ui,sans-serif;display:flex;gap:6px;align-items:center;min-height:44px;text-align:left;padding:6px;min-width:0;border:1px solid #b99e6c;background:#24434b;color:#f9edcf;border-radius:8px}
+.option-body{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:0;flex:1}
+.letter{border:1px solid #cab07a;border-radius:50%;width:23px;height:23px;display:grid;place-items:center;flex:none;font-size:13px}
+.options button[data-correct]{background:#285c48}.options button[data-wrong]{background:#793c3f}.options .block-image{height:138px;max-height:138px;max-width:100%;object-fit:contain}
+#quiz footer{display:flex;gap:6px;align-items:center;justify-content:space-between;min-height:34px}
+#quiz footer p{margin:0;max-height:18vh;overflow:auto;font-size:14px;line-height:1.3}
+#quiz footer button,.bar button{background:#29404b;border:1px solid #b99e6c;color:#f9edcf;border-radius:5px;min-height:36px;font:inherit;padding:4px 9px;white-space:nowrap}
+.status{position:absolute;inset:40% 8%;align-items:center;text-align:center;pointer-events:none;display:flex;justify-content:center;z-index:4;height:48px;background:#13242c}.status[hidden]{display:none}
+@media(max-width:720px) and (orientation:portrait){.options:not([data-photo]){grid-template-columns:1fr}.stem .block-image{height:140px}.options .block-image{height:116px}.block-diagram{height:116px}}
+@media(orientation:landscape) and (max-height:570px){#qhost{grid-template-rows:32px minmax(0,1fr)}#quiz{padding:5px 9px;gap:4px}.core{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}.stem .block-text{font-size:17px}.block-diagram{height:105px}.stem .block-image{height:138px}.options:not([data-photo]){grid-template-columns:1fr}.options button{min-height:44px}.options .block-image{height:96px}.options[data-mixed] .block-image{height:80px}.options[data-photo] button{min-height:86px}.options[data-photo] .option-body{font-size:15px}.options[data-photo]{grid-template-columns:repeat(2,minmax(0,1fr))}.bar button,#quiz footer button{min-height:30px}}
+#host[data-cue=memory] .story-view-canvas,#host[data-cue=memory] .story-view-original{filter:saturate(.72) sepia(.12)}
+#host .story-view-stage{isolation:isolate}
+@media(prefers-reduced-motion:reduce){#host *{animation:none!important;transition:none!important}}
+</style>
+<div id="mount"></div>
+<script type="module">
+import {createQuizPrototype, QUIZ_RULES} from '/src/interaction/shared/prototypes.mjs';
+import {createSession} from '/isolated-session.mjs';
+import {quizThemes} from '/src/interaction/quiz/batch1-quiz.mjs';
+import {STORY_FIXTURES} from '/src/story/fixtures.mjs';
+import {createStorySceneView,loadStoryCatalog,validateStoryStep} from '/src/story/scene-view.mjs';
+import {validateRichBank,projectQuestion,validateProgram,narrativePrototypeFromProgram} from './content-contract.mjs';
+import {richSpecimens,storyProgram} from './fixtures.mjs';
+import {withQuestionReadiness} from './ready-session.mjs';
+import {renderBlock} from './block-view.mjs';
+const mount=document.querySelector('#mount');
+const node=(tag,cls,text)=>{const x=document.createElement(tag);if(cls)x.className=cls;if(text)x.textContent=text;return x};
+const button=(text,fn)=>{const b=node('button','',text);b.type='button';b.onclick=fn;return b};
+const bank=richSpecimens(quizThemes[0].bank);
+const images=new Set((await (await fetch('/assets/backgrounds/scene-index.json')).json()).scenes.map(s=>s.path));
+validateRichBank(bank,images);
+const find=id=>bank.find(q=>q.id===id);
+const rect=x=>{const r=x.getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height,right:r.right,bottom:r.bottom}};
+const fully=(x,clip)=>{let a=x.getBoundingClientRect(),c=clip.getBoundingClientRect();return a.width>0&&a.height>0&&a.left>=Math.max(0,c.left)-1&&a.right<=Math.min(innerWidth,c.right)+1&&a.top>=Math.max(0,c.top)-1&&a.bottom<=Math.min(innerHeight,c.bottom)+1};
+const raf=()=>new Promise(r=>requestAnimationFrame(r));
+let session=null,story=null,ticket=0,trial=null,rendering=false;
+function stop(reason){
+ ticket++;session?.leave();session=null;story?.dispose();story=null;rendering=false;window.removeEventListener('blur',background);document.removeEventListener('visibilitychange',background);window.removeEventListener('resize',resizing);
+ if(trial)trial.cancel=reason;
+}
+function background(e){if(e.type==='blur'||document.hidden){ const keep=trial;stop('background');if(keep)keep.status='cancelled';mount.textContent='離開畫面，隔離問答已作廢。';}}
+function resizing(){if(!session||!trial||session.getState().kind!=='quiz')return; const s=session.getState();if(s.ready&&!s.review){if(!geometry().all){const keep=trial;stop('unreadable rotation');keep.status='cancelled';mount.textContent='畫面無法完整顯示，問答作廢。';}}}
+function geometry(){const c=document.querySelector('.core');if(!c)return {all:false};const els=[...c.querySelectorAll('.stem > *, .options button, .options button .option-body > *')];const checks=els.map(x=>({tag:x.tagName,rect:rect(x),full:fully(x,c),natural:x.tagName==='IMG'?[x.naturalWidth,x.naturalHeight]:null}));return {all:checks.every(q=>q.full)&&c.scrollHeight<=c.clientHeight+1&&c.scrollWidth<=c.clientWidth+1,checks,container:rect(c),scroll:[c.scrollWidth,c.scrollHeight,c.clientWidth,c.clientHeight]}}
+function hud(){mount.innerHTML='<div id="qhost"><div class="bar"><span>隔離研究</span><span>故事 100／100　音量　全螢幕</span></div><section id="quiz"><header><strong id="index"></strong><span class="timing"><progress max="10000"></progress><span class="seconds"></span></span></header><div class="status" hidden>準備題目…</div><main class="core" data-loading="true" aria-hidden="true" inert><section class="stem"></section><section class="options"></section></main><footer></footer></section></div>';}
+function fail(reason){const keep=trial;stop(reason);keep.status='cancelled';mount.innerHTML='<section id="cancelled" style="padding:24px"></section>';document.querySelector('#cancelled').textContent='本次問答作廢：'+reason+'。未結算、可重新抽題。'}
+async function renderQuestion(s){
+ const tok=++ticket;rendering=true;const q=find(s.question.id),c=document.querySelector('.core'),status=document.querySelector('.status');status.hidden=false;c.dataset.loading='true';c.inert=true;c.setAttribute('aria-hidden','true');
+ document.querySelector('#index').textContent='第 '+(s.index+1)+'／'+s.total+' 題';document.querySelector('progress').value=10000;document.querySelector('.seconds').textContent='—';
+ const stem=c.querySelector('.stem'),opts=c.querySelector('.options');stem.replaceChildren(...q.stem.map(renderBlock));opts.replaceChildren();opts.toggleAttribute('data-photo',q.options.some(o=>o.blocks.some(b=>b.kind==='image')));opts.toggleAttribute('data-mixed',q.options.some(o=>o.blocks.some(b=>b.kind==='image')&&o.blocks.length>1));
+ for(const [i,id] of s.question.options.entries()){const b=button('',()=>{session?.dispatch({type:'answer',index:i,expectedIndex:s.index,sessionId:s.sessionId})});b.disabled=true;b.append(node('span','letter',String.fromCharCode(65+i)));const body=node('span','option-body');body.append(...q.options.find(o=>o.id===id).blocks.map(renderBlock));b.append(body);opts.append(b);}
+ document.querySelector('footer').replaceChildren(button('中止本次問答',()=>fail('玩家中止')));
+ const record={id:q.id,index:s.index,preparedAt:performance.now(),gateBefore:session.getState().ready,remainingBefore:session.getState().remainingMs,imgs:opts.querySelectorAll('img').length+stem.querySelectorAll('img').length};
+ trial.records.push(record);
+ try{
+   let watchdog;try{await Promise.race([Promise.all([...c.querySelectorAll('img')].map(async el=>{await el.decode();if(!el.naturalWidth||!el.naturalHeight)throw Error('無有效圖片');})).then(()=>document.fonts.ready),new Promise((_,reject)=>watchdog=setTimeout(()=>reject(Error('載入逾時')),4000))]);}finally{clearTimeout(watchdog)}
+   if(tok!==ticket||!session)return;
+   await raf();if(tok!==ticket||!session)return;
+   record.geometry=geometry();if(!record.geometry.all)throw Error('題幹與四選項未完整可見');
+   record.decodedAt=performance.now();record.remainingAtDecode=session.getState().remainingMs;
+   c.dataset.loading='false';c.inert=false;c.removeAttribute('aria-hidden');status.hidden=true;
+   // Commit the fully decoded, checked, single question. Start after its first
+   // rendering opportunity; disabled controls cannot be answered early.
+   await raf();if(tok!==ticket||!session)return;
+   record.readyAt=performance.now();record.readyAccepted=session.dispatch({type:'ready',expectedIndex:s.index,sessionId:s.sessionId});record.remainingAtReady=session.getState().remainingMs;rendering=false;for(const b of opts.children)b.disabled=false;
+   trial.status='active';
+ }catch(e){if(tok===ticket)fail(e.message)}
+}
+function change(s){
+ if(!session||s.kind!=='quiz'||s.status==='idle')return;
+ if(s.status==='complete'){trial.status='complete';trial.result=s.result;trial.answers=s.answers;mount.textContent='隔離結果：'+s.result.correct+'／'+s.result.total;return;}
+ if(s.review){const p=document.querySelector('progress');if(!p)return;p.value=s.remainingMs;document.querySelector('.seconds').textContent=Math.ceil(s.remainingMs/1000)+' 秒';const opts=[...document.querySelectorAll('.options button')];opts.forEach((b,i)=>{b.disabled=true;if(i===s.review.correctIndex)b.dataset.correct='1';if(i===s.review.selectedIndex&&!s.review.correct)b.dataset.wrong='1'});
+  const foot=document.querySelector('footer');if(!foot.querySelector('.review')){const rec=trial.records.at(-1);rec.reviewAt=performance.now();rec.review=s.review;rec.answers=s.answers.length;foot.replaceChildren(node('p','review',(s.review.timeout?'逾時':s.review.correct?'正確':'錯誤')+'。'+s.review.explanation),button(s.index===9?'查看結果':'下一題',()=>{session?.dispatch({type:'next',expectedIndex:s.index,sessionId:s.sessionId})}));}return;}
+ if(!s.ready){if(!rendering)void renderQuestion(s);return;}
+ const prog=document.querySelector('progress');if(prog){prog.value=s.remainingMs;document.querySelector('.seconds').textContent=Math.ceil(s.remainingMs/1000)+' 秒'}
+}
+window.startQuiz=(first,seed=1)=>{
+ stop('switch');trial={status:'preparing',records:[],cancel:null};hud();
+ let seed0=seed>>>0;const rng=()=>{seed0=(Math.imul(1664525,seed0)+1013904223)>>>0;return seed0/4294967296};
+ const all=bank.map(q=>projectQuestion(q,rng));const ordered=first?[all.find(q=>q.id===first),...all.filter(q=>q.id!==first)]:all; // deterministic test-only first item; formal sampling random.
+ session=createSession({prototype:withQuestionReadiness(createQuizPrototype(ordered,first?()=>.999999:rng)),onChange:change});
+ window.addEventListener('blur',background);document.addEventListener('visibilitychange',background);window.addEventListener('resize',resizing);session.start();
+};
+window.qRead=()=>({trial:structuredClone(trial),state:session?.getState()??null,geometry:geometry(),hidden:document.querySelector('.core')?.dataset.loading,opts:[...document.querySelectorAll('.options button')].map(x=>({text:x.textContent,disabled:x.disabled})),rules:QUIZ_RULES});
+window.tryAnswer=(s,i=0)=>session?.dispatch({type:'answer',index:i,sessionId:s.sessionId,expectedIndex:s.index})??false;
+window.stopQuiz=()=>stop('explicit stop');
+window.abortQuiz=()=>fail('explicit exit');
+window.backgroundQuiz=()=>background(new Event('blur')); // explicit policy-event harness, not real OS tab switch.
+window.startStory=async(cross=false)=>{
+ stop('switch');trial={status:'story',records:[],completions:0};const cat=await loadStoryCatalog({repoBase:location.origin+'/'});
+ const program=storyProgram(STORY_FIXTURES[0].levels[0].steps);if(cross){const old=STORY_FIXTURES[0].levels[3].steps[1];program.beats.push({id:"beat5",sceneId:old.sceneId,npcIds:old.npcIds,speakerId:old.speakerId,text:old.text});}validateProgram(program,cat,validateStoryStep);
+ mount.innerHTML='<div class="immersive-frame"><div class="imm-stage"><section class="explore-activity"><section class="exploration-activity" data-activity="task-narrative" data-phase="active"><main class="exploration-activity-main"><div class="exploration-story" id="host"></div></main></section></section></div></div>';
+ const host=document.querySelector('#host');
+ async function draw(){
+  const s=session.getState();if(s.status==='complete'){trial.completions++;trial.result=s.result;story.dispose();story=null;return;}
+  const b=s.beat,token=++ticket;const prior=new Set(story.getStats().npcIds);
+  host.dataset.cue=b.cue??'none';
+  if(await story.show(b,{phase:'narrative',nextLabel:s.index===program.beats.length-1?'完成':'繼續'})){
+   if(token!==ticket||!story)return;
+   const actors=[...host.querySelectorAll('.story-view-npc')];for(const actor of actors)if(!prior.has(actor.dataset.npcId)&&!matchMedia('(prefers-reduced-motion: reduce)').matches)actor.animate([{opacity:0,translate:'0 6px'},{opacity:1,translate:'0 0'}],{duration:180,easing:'ease-out'});
+   trial.records.push({id:b.id,index:s.index,scene:b.sceneId,text:b.text,actors:b.npcIds,stats:story.getStats(),stage:rect(host.querySelector('.story-view-stage')),dialog:rect(host.querySelector('.story-view-dialog'))});
+  }
+ }
+ let showError=[];window.storyErrors=showError;
+ story=await createStorySceneView({container:host,catalog:cat,repoBase:location.origin+'/',formal:true,onError:e=>showError.push(e.message),onExit:()=>{const keep=trial;stop('story exit');mount.textContent='已離開；沒有完成回執。';keep.status='cancelled'},onAdvance:async step=>{const s=session.getState();if(session.dispatch({type:'next',expectedIndex:s.index,sessionId:s.sessionId,beatId:step.id}))await draw()},onChoice:async (id,step)=>{const s=session.getState();if(session.dispatch({type:'choice',choiceId:id,expectedIndex:s.index,sessionId:s.sessionId,beatId:step.id}))await draw()}});
+ session=createSession({prototype:narrativePrototypeFromProgram(program)});session.start();await draw();
+};
+window.storyRead=()=>({trial:structuredClone(trial),state:session?.getState()??null,stats:story?.getStats()??null,errors:window.storyErrors});
+window.forceStoryNext=(beatId)=>session?.dispatch({type:'next',beatId,expectedIndex:session.getState().index,sessionId:session.getState().sessionId});
+window.stopStory=()=>stop('story explicit stop');
+window.initDone=true;
+</script>
