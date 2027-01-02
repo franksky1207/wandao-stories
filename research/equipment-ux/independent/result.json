@@ -1,0 +1,2325 @@
+{
+  "browser": "151.0.7922.34",
+  "primaryAndInitialOtherKinds": {
+    "checks": [
+      {
+        "label": "standard-first-no-current",
+        "reference": null,
+        "values": [
+          {
+            "id": "def42890-3064-4d69-a8fa-541f558b8717",
+            "tier": 1,
+            "quality": 0.9869841227508822,
+            "actual": {
+              "dmg": 0.09396403032402574,
+              "boss": 0.09308951480353563
+            },
+            "delta": {
+              "dmg": {
+                "before": 0,
+                "after": 0.09396403032402574,
+                "delta": 0.09396403032402574,
+                "added": true,
+                "removed": false
+              },
+              "boss": {
+                "before": 0,
+                "after": 0.09308951480353563,
+                "delta": 0.09308951480353563,
+                "added": true,
+                "removed": false
+              }
+            }
+          }
+        ]
+      },
+      {
+        "label": "standard-two-columns",
+        "reference": "def42890-3064-4d69-a8fa-541f558b8717",
+        "values": [
+          {
+            "id": "b0d4de7f-5de1-40a3-9974-c96ed39c52b4",
+            "tier": 1,
+            "quality": 1.0726967672676766,
+            "actual": {
+              "crit": 0.05523273319789645,
+              "dmg": 0.05203694352887123
+            },
+            "delta": {
+              "dmg": {
+                "before": 0.09396403032402574,
+                "after": 0.05203694352887123,
+                "delta": -0.041927086795154514,
+                "added": false,
+                "removed": false
+              },
+              "boss": {
+                "before": 0.09308951480353563,
+                "after": 0,
+                "delta": -0.09308951480353563,
+                "added": false,
+                "removed": true
+              },
+              "crit": {
+                "before": 0,
+                "after": 0.05523273319789645,
+                "delta": 0.05523273319789645,
+                "added": true,
+                "removed": false
+              }
+            }
+          }
+        ]
+      },
+      {
+        "label": "standard-wash-two",
+        "reference": "b0d4de7f-5de1-40a3-9974-c96ed39c52b4",
+        "values": [
+          {
+            "id": "b0d4de7f-5de1-40a3-9974-c96ed39c52b4",
+            "tier": 1,
+            "quality": 0.9719486191706472,
+            "actual": {
+              "crit": 0.053129440844211964,
+              "dmg": 0.044065421072852766
+            },
+            "delta": {
+              "crit": {
+                "before": 0.05523273319789645,
+                "after": 0.053129440844211964,
+                "delta": -0.002103292353684484,
+                "added": false,
+                "removed": false
+              },
+              "dmg": {
+                "before": 0.05203694352887123,
+                "after": 0.044065421072852766,
+                "delta": -0.00797152245601846,
+                "added": false,
+                "removed": false
+              }
+            }
+          }
+        ]
+      },
+      {
+        "label": "inventory-direct-two",
+        "reference": "def42890-3064-4d69-a8fa-541f558b8717",
+        "values": [
+          {
+            "id": "b0d4de7f-5de1-40a3-9974-c96ed39c52b4",
+            "tier": 1,
+            "quality": 0.9719486191706472,
+            "actual": {
+              "crit": 0.053129440844211964,
+              "dmg": 0.044065421072852766
+            },
+            "delta": {
+              "dmg": {
+                "before": 0.09396403032402574,
+                "after": 0.044065421072852766,
+                "delta": -0.049898609251172975,
+                "added": false,
+                "removed": false
+              },
+              "boss": {
+                "before": 0.09308951480353563,
+                "after": 0,
+                "delta": -0.09308951480353563,
+                "added": false,
+                "removed": true
+              },
+              "crit": {
+                "before": 0,
+                "after": 0.053129440844211964,
+                "delta": 0.053129440844211964,
+                "added": true,
+                "removed": false
+              }
+            }
+          }
+        ]
+      },
+      {
+        "label": "standard direct acquisition, wear, same settings, direct wash, two columns, New per piece",
+        "gear": {
+          "inventory": {
+            "def42890-3064-4d69-a8fa-541f558b8717": {
+              "id": "def42890-3064-4d69-a8fa-541f558b8717",
+              "baseId": "weapon-dmg-1",
+              "kind": "weapon",
+              "tier": 1,
+              "main": "dmg",
+              "lines": [
+                {
+                  "lineId": "fabe2cf5-3b07-49c1-b66c-f61344ebf557",
+                  "id": "dmg",
+                  "main": true,
+                  "value": 0.09396403032402574
+                },
+                {
+                  "lineId": "805c6105-c74a-4a5b-b313-7f0504bcbeaa",
+                  "id": "boss",
+                  "main": false,
+                  "value": 0.09308951480353563
+                }
+              ],
+              "locked": false,
+              "createdAt": 1798865969526,
+              "revision": 1,
+              "newUnread": true
+            },
+            "b0d4de7f-5de1-40a3-9974-c96ed39c52b4": {
+              "id": "b0d4de7f-5de1-40a3-9974-c96ed39c52b4",
+              "baseId": "weapon-crit-1",
+              "kind": "weapon",
+              "tier": 1,
+              "main": "crit",
+              "lines": [
+                {
+                  "lineId": "bc5f7e07-a297-468e-8803-3cc978c904d2",
+                  "id": "crit",
+                  "main": true,
+                  "value": 0.053129440844211964
+                },
+                {
+                  "lineId": "546acf46-2257-4aaa-b4fa-a0d4b51af7fc",
+                  "id": "dmg",
+                  "main": false,
+                  "value": 0.044065421072852766
+                }
+              ],
+              "locked": false,
+              "createdAt": 1798865970604,
+              "revision": 1,
+              "newUnread": false
+            }
+          },
+          "equipped": {
+            "weapon": "def42890-3064-4d69-a8fa-541f558b8717",
+            "armor": null,
+            "accessory": null
+          },
+          "pending": null
+        }
+      },
+      {
+        "label": "advanced-two-no-current-0",
+        "reference": null,
+        "values": [
+          {
+            "id": "9634f52f-83c0-48e4-9c2c-f80e49eed0f7",
+            "tier": 4,
+            "quality": 1.0320813690892712,
+            "actual": {
+              "crit": 0.19521611017289706,
+              "dmg": 0.1260894602076104,
+              "critd": 0.16601099626955568,
+              "mob": 0.20793600317814165
+            },
+            "delta": {
+              "crit": {
+                "before": 0,
+                "after": 0.19521611017289706,
+                "delta": 0.19521611017289706,
+                "added": true,
+                "removed": false
+              },
+              "dmg": {
+                "before": 0,
+                "after": 0.1260894602076104,
+                "delta": 0.1260894602076104,
+                "added": true,
+                "removed": false
+              },
+              "critd": {
+                "before": 0,
+                "after": 0.16601099626955568,
+                "delta": 0.16601099626955568,
+                "added": true,
+                "removed": false
+              },
+              "mob": {
+                "before": 0,
+                "after": 0.20793600317814165,
+                "delta": 0.20793600317814165,
+                "added": true,
+                "removed": false
+              }
+            }
+          },
+          {
+            "id": "fb7ca505-34fe-4bda-a197-c87af248f5e1",
+            "tier": 4,
+            "quality": 1.0527833626108603,
+            "actual": {
+              "crit": 0.1906439238357099,
+              "critd": 0.17470223458941372,
+              "boss": 0.238661309421454,
+              "typ": 0.20519647340273367
+            },
+            "delta": {
+              "crit": {
+                "before": 0,
+                "after": 0.1906439238357099,
+                "delta": 0.1906439238357099,
+                "added": true,
+                "removed": false
+              },
+              "critd": {
+                "before": 0,
+                "after": 0.17470223458941372,
+                "delta": 0.17470223458941372,
+                "added": true,
+                "removed": false
+              },
+              "boss": {
+                "before": 0,
+                "after": 0.238661309421454,
+                "delta": 0.238661309421454,
+                "added": true,
+                "removed": false
+              },
+              "typ": {
+                "before": 0,
+                "after": 0.20519647340273367,
+                "delta": 0.20519647340273367,
+                "added": true,
+                "removed": false
+              }
+            }
+          }
+        ]
+      },
+      {
+        "label": "advanced-three-columns",
+        "reference": "9634f52f-83c0-48e4-9c2c-f80e49eed0f7",
+        "values": [
+          {
+            "id": "3ba9b6d5-9af1-4059-b202-4db8764b4f3b",
+            "tier": 1,
+            "quality": 0.9266398542069001,
+            "actual": {
+              "dmg": 0.13916717644953397
+            },
+            "delta": {
+              "crit": {
+                "before": 0.19521611017289706,
+                "after": 0,
+                "delta": -0.19521611017289706,
+                "added": false,
+                "removed": true
+              },
+              "dmg": {
+                "before": 0.1260894602076104,
+                "after": 0.13916717644953397,
+                "delta": 0.013077716241923582,
+                "added": false,
+                "removed": false
+              },
+              "critd": {
+                "before": 0.16601099626955568,
+                "after": 0,
+                "delta": -0.16601099626955568,
+                "added": false,
+                "removed": true
+              },
+              "mob": {
+                "before": 0.20793600317814165,
+                "after": 0,
+                "delta": -0.20793600317814165,
+                "added": false,
+                "removed": true
+              }
+            }
+          },
+          {
+            "id": "c279b1ba-00a1-43c3-a4cb-2e21d3894452",
+            "tier": 1,
+            "quality": 0.9758718678897804,
+            "actual": {
+              "dmg": 0.09151271359487208,
+              "crit": 0.025915414995771005
+            },
+            "delta": {
+              "crit": {
+                "before": 0.19521611017289706,
+                "after": 0.025915414995771005,
+                "delta": -0.16930069517712604,
+                "added": false,
+                "removed": false
+              },
+              "dmg": {
+                "before": 0.1260894602076104,
+                "after": 0.09151271359487208,
+                "delta": -0.03457674661273831,
+                "added": false,
+                "removed": false
+              },
+              "critd": {
+                "before": 0.16601099626955568,
+                "after": 0,
+                "delta": -0.16601099626955568,
+                "added": false,
+                "removed": true
+              },
+              "mob": {
+                "before": 0.20793600317814165,
+                "after": 0,
+                "delta": -0.20793600317814165,
+                "added": false,
+                "removed": true
+              }
+            }
+          }
+        ]
+      },
+      {
+        "label": "advanced-three-wash",
+        "reference": "9634f52f-83c0-48e4-9c2c-f80e49eed0f7",
+        "values": [
+          {
+            "id": "9634f52f-83c0-48e4-9c2c-f80e49eed0f7",
+            "tier": 4,
+            "quality": 1.0059500166809525,
+            "actual": {
+              "crit": 0.1970446949557772,
+              "dmg": 0.1267550432910796,
+              "critd": 0.18480515794100422,
+              "mob": 0.1568171295306611
+            },
+            "delta": {
+              "crit": {
+                "before": 0.19521611017289706,
+                "after": 0.1970446949557772,
+                "delta": 0.0018285847828801438,
+                "added": false,
+                "removed": false
+              },
+              "dmg": {
+                "before": 0.1260894602076104,
+                "after": 0.1267550432910796,
+                "delta": 0.0006655830834692011,
+                "added": false,
+                "removed": false
+              },
+              "critd": {
+                "before": 0.16601099626955568,
+                "after": 0.18480515794100422,
+                "delta": 0.01879416167144854,
+                "added": false,
+                "removed": false
+              },
+              "mob": {
+                "before": 0.20793600317814165,
+                "after": 0.1568171295306611,
+                "delta": -0.05111887364748055,
+                "added": false,
+                "removed": false
+              }
+            }
+          },
+          {
+            "id": "9634f52f-83c0-48e4-9c2c-f80e49eed0f7",
+            "tier": 4,
+            "quality": 1.0191667843886838,
+            "actual": {
+              "crit": 0.19593440954934965,
+              "dmg": 0.1061164710240045,
+              "critd": 0.18708567027492368,
+              "mob": 0.20105315780449795
+            },
+            "delta": {
+              "crit": {
+                "before": 0.19521611017289706,
+                "after": 0.19593440954934965,
+                "delta": 0.0007182993764525969,
+                "added": false,
+                "removed": false
+              },
+              "dmg": {
+                "before": 0.1260894602076104,
+                "after": 0.1061164710240045,
+                "delta": -0.01997298918360589,
+                "added": false,
+                "removed": false
+              },
+              "critd": {
+                "before": 0.16601099626955568,
+                "after": 0.18708567027492368,
+                "delta": 0.021074674005368,
+                "added": false,
+                "removed": false
+              },
+              "mob": {
+                "before": 0.20793600317814165,
+                "after": 0.20105315780449795,
+                "delta": -0.006882845373643698,
+                "added": false,
+                "removed": false
+              }
+            }
+          }
+        ]
+      },
+      {
+        "label": "advanced genuine choices, high tier held, low tier compares, locked wash, New sort/filter/read/return",
+        "attemptsMade": [
+          {
+            "id": "9634f52f-83c0-48e4-9c2c-f80e49eed0f7",
+            "duplicate": true
+          }
+        ],
+        "changes": [
+          {
+            "crit": {
+              "before": 0.19521611017289706,
+              "after": 0,
+              "delta": -0.19521611017289706,
+              "added": false,
+              "removed": true
+            },
+            "dmg": {
+              "before": 0.1260894602076104,
+              "after": 0.13916717644953397,
+              "delta": 0.013077716241923582,
+              "added": false,
+              "removed": false
+            },
+            "critd": {
+              "before": 0.16601099626955568,
+              "after": 0,
+              "delta": -0.16601099626955568,
+              "added": false,
+              "removed": true
+            },
+            "mob": {
+              "before": 0.20793600317814165,
+              "after": 0,
+              "delta": -0.20793600317814165,
+              "added": false,
+              "removed": true
+            }
+          },
+          {
+            "crit": {
+              "before": 0.19521611017289706,
+              "after": 0.025915414995771005,
+              "delta": -0.16930069517712604,
+              "added": false,
+              "removed": false
+            },
+            "dmg": {
+              "before": 0.1260894602076104,
+              "after": 0.09151271359487208,
+              "delta": -0.03457674661273831,
+              "added": false,
+              "removed": false
+            },
+            "critd": {
+              "before": 0.16601099626955568,
+              "after": 0,
+              "delta": -0.16601099626955568,
+              "added": false,
+              "removed": true
+            },
+            "mob": {
+              "before": 0.20793600317814165,
+              "after": 0,
+              "delta": -0.20793600317814165,
+              "added": false,
+              "removed": true
+            }
+          }
+        ],
+        "firstId": "9634f52f-83c0-48e4-9c2c-f80e49eed0f7",
+        "lowId": "c279b1ba-00a1-43c3-a4cb-2e21d3894452",
+        "badgeStyle": {
+          "color": "rgb(255, 223, 134)",
+          "animation": "eq-new-glow",
+          "parentAnimation": "none"
+        },
+        "gear": {
+          "inventory": {
+            "9634f52f-83c0-48e4-9c2c-f80e49eed0f7": {
+              "id": "9634f52f-83c0-48e4-9c2c-f80e49eed0f7",
+              "baseId": "weapon-crit-4",
+              "kind": "weapon",
+              "tier": 4,
+              "main": "crit",
+              "lines": [
+                {
+                  "lineId": "b6eaf8af-1c2c-45a3-916c-81e5a1a1cc77",
+                  "id": "crit",
+                  "main": true,
+                  "value": 0.12867411004105386
+                },
+                {
+                  "lineId": "308bdc59-f712-4493-bc7c-a853a1c565c5",
+                  "id": "dmg",
+                  "main": false,
+                  "value": 0.1061164710240045
+                },
+                {
+                  "lineId": "1b593088-f7f4-411b-94d9-8bbe11800d07",
+                  "id": "critd",
+                  "main": false,
+                  "value": 0.18708567027492368
+                },
+                {
+                  "lineId": "dc7263f9-94b2-4665-bace-b730fe7b420f",
+                  "id": "crit",
+                  "main": false,
+                  "value": 0.06726029950829579
+                },
+                {
+                  "lineId": "bc9ecde8-cb67-4629-89b4-3459feb80815",
+                  "id": "mob",
+                  "main": false,
+                  "value": 0.20105315780449795
+                }
+              ],
+              "locked": false,
+              "createdAt": 1798865977819,
+              "revision": 2,
+              "newUnread": true
+            },
+            "c279b1ba-00a1-43c3-a4cb-2e21d3894452": {
+              "id": "c279b1ba-00a1-43c3-a4cb-2e21d3894452",
+              "baseId": "weapon-dmg-1",
+              "kind": "weapon",
+              "tier": 1,
+              "main": "dmg",
+              "lines": [
+                {
+                  "lineId": "50f06e25-d1d1-4396-8e76-84f4f552c013",
+                  "id": "dmg",
+                  "main": true,
+                  "value": 0.09151271359487208
+                },
+                {
+                  "lineId": "49bb2ae4-e24a-467a-abb8-25dd399131ed",
+                  "id": "crit",
+                  "main": false,
+                  "value": 0.025915414995771005
+                }
+              ],
+              "locked": false,
+              "createdAt": 1798865979893,
+              "revision": 0,
+              "newUnread": false
+            }
+          },
+          "equipped": {
+            "weapon": "9634f52f-83c0-48e4-9c2c-f80e49eed0f7",
+            "armor": null,
+            "accessory": null
+          },
+          "pending": null
+        }
+      },
+      {
+        "label": "advanced-armor-actual-units",
+        "reference": "157485b4-a34d-472e-859a-e56133cf949a",
+        "values": [
+          {
+            "id": "60ee014f-8e0c-440a-93a6-612f899d600d",
+            "tier": 2,
+            "quality": 0.9869250063089909,
+            "actual": {
+              "hp": 276.77875429173974,
+              "onkill": 0.010452711983715515,
+              "regen": 0.0029944328863854455
+            },
+            "delta": {
+              "hp": {
+                "before": 547.4494015283436,
+                "after": 276.77875429173974,
+                "delta": -270.6706472366039,
+                "added": false,
+                "removed": false
+              },
+              "dodge": {
+                "before": 0.05746337529781341,
+                "after": 0,
+                "delta": -0.05746337529781341,
+                "added": false,
+                "removed": true
+              },
+              "hpp": {
+                "before": 0.13527118822526737,
+                "after": 0,
+                "delta": -0.13527118822526737,
+                "added": false,
+                "removed": true
+              },
+              "onkill": {
+                "before": 0.021826272282312317,
+                "after": 0.010452711983715515,
+                "delta": -0.011373560298596801,
+                "added": false,
+                "removed": false
+              },
+              "regen": {
+                "before": 0.004417053558662356,
+                "after": 0.0029944328863854455,
+                "delta": -0.0014226206722769102,
+                "added": false,
+                "removed": false
+              }
+            }
+          },
+          {
+            "id": "201e19ab-d774-4f01-a89e-c4354998b530",
+            "tier": 2,
+            "quality": 0.9868622402751575,
+            "actual": {
+              "hp": 310.6492907150864,
+              "dodge": 0.043748520736151174,
+              "regen": 0.0020478470367901137
+            },
+            "delta": {
+              "hp": {
+                "before": 547.4494015283436,
+                "after": 310.6492907150864,
+                "delta": -236.80011081325722,
+                "added": false,
+                "removed": false
+              },
+              "dodge": {
+                "before": 0.05746337529781341,
+                "after": 0.043748520736151174,
+                "delta": -0.013714854561662236,
+                "added": false,
+                "removed": false
+              },
+              "hpp": {
+                "before": 0.13527118822526737,
+                "after": 0,
+                "delta": -0.13527118822526737,
+                "added": false,
+                "removed": true
+              },
+              "onkill": {
+                "before": 0.021826272282312317,
+                "after": 0,
+                "delta": -0.021826272282312317,
+                "added": false,
+                "removed": true
+              },
+              "regen": {
+                "before": 0.004417053558662356,
+                "after": 0.0020478470367901137,
+                "delta": -0.002369206521872242,
+                "added": false,
+                "removed": false
+              }
+            }
+          }
+        ]
+      },
+      {
+        "label": "advanced-accessory-actual-units",
+        "reference": "88c43a11-ca06-4e73-8ddd-bf98ec25961f",
+        "values": [
+          {
+            "id": "02ef25e8-1504-44d6-a7fe-083ce2c2570e",
+            "tier": 4,
+            "quality": 0.9589277284795352,
+            "actual": {
+              "cd": 0.41669731531796206,
+              "qty": 0.554635123478615,
+              "reach": 0.16593728134075325,
+              "summonrate": 0.19340623060298545
+            },
+            "delta": {
+              "qty": {
+                "before": 1.6096079031664754,
+                "after": 0.554635123478615,
+                "delta": -1.0549727796878603,
+                "added": false,
+                "removed": false
+              },
+              "cd": {
+                "before": 0.13254786068481889,
+                "after": 0.41669731531796206,
+                "delta": 0.2841494546331432,
+                "added": false,
+                "removed": false
+              },
+              "reach": {
+                "before": 0.1748516424814515,
+                "after": 0.16593728134075325,
+                "delta": -0.00891436114069824,
+                "added": false,
+                "removed": false
+              },
+              "speed": {
+                "before": 0.3059105793648106,
+                "after": 0,
+                "delta": -0.3059105793648106,
+                "added": false,
+                "removed": true
+              },
+              "summonrate": {
+                "before": 0,
+                "after": 0.19340623060298545,
+                "delta": 0.19340623060298545,
+                "added": true,
+                "removed": false
+              }
+            }
+          },
+          {
+            "id": "2fbd3100-d287-4ad4-819f-c195dade5f11",
+            "tier": 4,
+            "quality": 1.0093909416194493,
+            "actual": {
+              "cd": 0.4339773873482257,
+              "area": 0.1655437831496313,
+              "qty": 0.5611763040394209,
+              "reach": 0.16916237631842523
+            },
+            "delta": {
+              "qty": {
+                "before": 1.6096079031664754,
+                "after": 0.5611763040394209,
+                "delta": -1.0484315991270545,
+                "added": false,
+                "removed": false
+              },
+              "cd": {
+                "before": 0.13254786068481889,
+                "after": 0.4339773873482257,
+                "delta": 0.30142952666340683,
+                "added": false,
+                "removed": false
+              },
+              "reach": {
+                "before": 0.1748516424814515,
+                "after": 0.16916237631842523,
+                "delta": -0.0056892661630262575,
+                "added": false,
+                "removed": false
+              },
+              "speed": {
+                "before": 0.3059105793648106,
+                "after": 0,
+                "delta": -0.3059105793648106,
+                "added": false,
+                "removed": true
+              },
+              "area": {
+                "before": 0,
+                "after": 0.1655437831496313,
+                "delta": 0.1655437831496313,
+                "added": true,
+                "removed": false
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "geometry": [
+      {
+        "key": "standard-first-no-current",
+        "columns": [
+          "新裝備"
+        ],
+        "w": 390,
+        "h": 844,
+        "x": 12,
+        "width": 366,
+        "scrollWidth": 366,
+        "clientWidth": 366,
+        "dialogScrollWidth": 388,
+        "dialogClientWidth": 388,
+        "headers": [
+          {
+            "label": "新裝備\n傷害武器\nI 階\n整體品質\n98.7%",
+            "x": 93.078125,
+            "w": 283.921875,
+            "font": "11.62px"
+          }
+        ],
+        "cellOverflow": []
+      },
+      {
+        "key": "standard-two-columns",
+        "columns": [
+          "目前穿戴",
+          "新裝備"
+        ],
+        "w": 1280,
+        "h": 900,
+        "x": 207,
+        "width": 866,
+        "scrollWidth": 866,
+        "clientWidth": 866,
+        "dialogScrollWidth": 898,
+        "dialogClientWidth": 898,
+        "headers": [
+          {
+            "label": "目前穿戴\n傷害武器\nI 階\n整體品質\n98.7%",
+            "x": 389.4375,
+            "w": 341.28125,
+            "font": "11.34px"
+          },
+          {
+            "label": "新裝備\n暴擊率武器\nI 階\n整體品質\n107.3%",
+            "x": 730.71875,
+            "w": 341.28125,
+            "font": "11.34px"
+          }
+        ],
+        "cellOverflow": []
+      },
+      {
+        "key": "standard-two-columns",
+        "columns": [
+          "目前穿戴",
+          "新裝備"
+        ],
+        "w": 1440,
+        "h": 900,
+        "x": 287,
+        "width": 866,
+        "scrollWidth": 866,
+        "clientWidth": 866,
+        "dialogScrollWidth": 898,
+        "dialogClientWidth": 898,
+        "headers": [
+          {
+            "label": "目前穿戴\n傷害武器\nI 階\n整體品質\n98.7%",
+            "x": 469.4375,
+            "w": 341.28125,
+            "font": "11.34px"
+          },
+          {
+            "label": "新裝備\n暴擊率武器\nI 階\n整體品質\n107.3%",
+            "x": 810.71875,
+            "w": 341.28125,
+            "font": "11.34px"
+          }
+        ],
+        "cellOverflow": []
+      },
+      {
+        "key": "standard-two-columns",
+        "columns": [
+          "目前穿戴",
+          "新裝備"
+        ],
+        "w": 390,
+        "h": 844,
+        "x": 12,
+        "width": 366,
+        "scrollWidth": 366,
+        "clientWidth": 366,
+        "dialogScrollWidth": 388,
+        "dialogClientWidth": 388,
+        "headers": [
+          {
+            "label": "目前穿戴\n傷害武器\nI 階\n整體品質\n98.7%",
+            "x": 93.078125,
+            "w": 141.953125,
+            "font": "11.62px"
+          },
+          {
+            "label": "新裝備\n暴擊率武器\nI 階\n整體品質\n107.3%",
+            "x": 235.03125,
+            "w": 141.96875,
+            "font": "11.62px"
+          }
+        ],
+        "cellOverflow": []
+      },
+      {
+        "key": "standard-two-columns",
+        "columns": [
+          "目前穿戴",
+          "新裝備"
+        ],
+        "w": 320,
+        "h": 720,
+        "x": 12,
+        "width": 296,
+        "scrollWidth": 296,
+        "clientWidth": 296,
+        "dialogScrollWidth": 318,
+        "dialogClientWidth": 318,
+        "headers": [
+          {
+            "label": "目前穿戴\n傷害武器\nI 階\n整體品質\n98.7%",
+            "x": 77.671875,
+            "w": 114.65625,
+            "font": "11.62px"
+          },
+          {
+            "label": "新裝備\n暴擊率武器\nI 階\n整體品質\n107.3%",
+            "x": 192.328125,
+            "w": 114.671875,
+            "font": "11.62px"
+          }
+        ],
+        "cellOverflow": []
+      },
+      {
+        "key": "standard-two-columns",
+        "columns": [
+          "目前穿戴",
+          "新裝備"
+        ],
+        "w": 844,
+        "h": 390,
+        "x": 19,
+        "width": 806,
+        "scrollWidth": 806,
+        "clientWidth": 806,
+        "dialogScrollWidth": 826,
+        "dialogClientWidth": 826,
+        "headers": [
+          {
+            "label": "目前穿戴\n傷害武器\nI 階\n整體品質\n98.7%",
+            "x": 188.828125,
+            "w": 317.578125,
+            "font": "11.34px"
+          },
+          {
+            "label": "新裝備\n暴擊率武器\nI 階\n整體品質\n107.3%",
+            "x": 506.40625,
+            "w": 317.59375,
+            "font": "11.34px"
+          }
+        ],
+        "cellOverflow": []
+      },
+      {
+        "key": "standard-two-columns",
+        "columns": [
+          "目前穿戴",
+          "新裝備"
+        ],
+        "w": 1024,
+        "h": 360,
+        "x": 19,
+        "width": 986,
+        "scrollWidth": 986,
+        "clientWidth": 986,
+        "dialogScrollWidth": 1006,
+        "dialogClientWidth": 1006,
+        "headers": [
+          {
+            "label": "目前穿戴\n傷害武器\nI 階\n整體品質\n98.7%",
+            "x": 226.625,
+            "w": 388.6875,
+            "font": "11.34px"
+          },
+          {
+            "label": "新裝備\n暴擊率武器\nI 階\n整體品質\n107.3%",
+            "x": 615.3125,
+            "w": 388.6875,
+            "font": "11.34px"
+          }
+        ],
+        "cellOverflow": []
+      },
+      {
+        "key": "standard-wash-two",
+        "columns": [
+          "原裝備",
+          "洗煉結果"
+        ],
+        "w": 390,
+        "h": 844,
+        "x": 12,
+        "width": 366,
+        "scrollWidth": 366,
+        "clientWidth": 366,
+        "dialogScrollWidth": 388,
+        "dialogClientWidth": 388,
+        "headers": [
+          {
+            "label": "原裝備\n暴擊率武器\nI 階\n整體品質\n107.3%",
+            "x": 93.078125,
+            "w": 141.953125,
+            "font": "11.62px"
+          },
+          {
+            "label": "洗煉結果\n暴擊率武器\nI 階\n整體品質\n97.2%",
+            "x": 235.03125,
+            "w": 141.96875,
+            "font": "11.62px"
+          }
+        ],
+        "cellOverflow": [],
+        "actions": [
+          {
+            "text": "保留原裝備",
+            "top": 508.25,
+            "bottom": 552.25,
+            "width": 130.953125,
+            "height": 44,
+            "parentTop": 62,
+            "parentBottom": 843
+          },
+          {
+            "text": "採用結果",
+            "top": 508.25,
+            "bottom": 552.25,
+            "width": 131.96875,
+            "height": 44,
+            "parentTop": 62,
+            "parentBottom": 843
+          }
+        ]
+      },
+      {
+        "key": "inventory-direct-two",
+        "columns": [
+          "目前穿戴",
+          "所選裝備"
+        ],
+        "w": 390,
+        "h": 844,
+        "x": 19,
+        "width": 352,
+        "scrollWidth": 352,
+        "clientWidth": 352,
+        "dialogScrollWidth": 388,
+        "dialogClientWidth": 388,
+        "headers": [
+          {
+            "label": "目前穿戴\n傷害武器\nI 階\n整體品質\n98.7%",
+            "x": 97,
+            "w": 136.5,
+            "font": "11.62px"
+          },
+          {
+            "label": "所選裝備\n暴擊率武器\nI 階\n整體品質\n97.2%",
+            "x": 233.5,
+            "w": 136.5,
+            "font": "11.62px"
+          }
+        ],
+        "cellOverflow": []
+      },
+      {
+        "key": "advanced-two-no-current-0",
+        "columns": [
+          "新裝備 1",
+          "新裝備 2"
+        ],
+        "w": 390,
+        "h": 844,
+        "x": 12,
+        "width": 366,
+        "scrollWidth": 366,
+        "clientWidth": 366,
+        "dialogScrollWidth": 388,
+        "dialogClientWidth": 388,
+        "headers": [
+          {
+            "label": "新裝備 1\n暴擊率武器\nIV 階\n整體品質\n103.2%",
+            "x": 93.078125,
+            "w": 141.953125,
+            "font": "11.62px"
+          },
+          {
+            "label": "新裝備 2\n暴擊率武器\nIV 階\n整體品質\n105.3%",
+            "x": 235.03125,
+            "w": 141.96875,
+            "font": "11.62px"
+          }
+        ],
+        "cellOverflow": [],
+        "actions": [
+          {
+            "text": "取得裝備 1",
+            "top": 799.234375,
+            "bottom": 843.234375,
+            "width": 130.953125,
+            "height": 44,
+            "parentTop": 62,
+            "parentBottom": 843
+          },
+          {
+            "text": "取得裝備 2",
+            "top": 799.234375,
+            "bottom": 843.234375,
+            "width": 131.96875,
+            "height": 44,
+            "parentTop": 62,
+            "parentBottom": 843
+          }
+        ]
+      },
+      {
+        "key": "advanced-three-columns",
+        "columns": [
+          "目前穿戴",
+          "新裝備 1",
+          "新裝備 2"
+        ],
+        "w": 1280,
+        "h": 900,
+        "x": 207,
+        "width": 866,
+        "scrollWidth": 866,
+        "clientWidth": 866,
+        "dialogScrollWidth": 898,
+        "dialogClientWidth": 898,
+        "headers": [
+          {
+            "label": "目前穿戴\n暴擊率武器\nIV 階\n整體品質\n103.2%",
+            "x": 389.4375,
+            "w": 227.515625,
+            "font": "11.34px"
+          },
+          {
+            "label": "新裝備 1\n傷害武器\nI 階\n整體品質\n92.7%",
+            "x": 616.953125,
+            "w": 227.515625,
+            "font": "11.34px"
+          },
+          {
+            "label": "新裝備 2\n傷害武器\nI 階\n整體品質\n97.6%",
+            "x": 844.46875,
+            "w": 227.53125,
+            "font": "11.34px"
+          }
+        ],
+        "cellOverflow": [],
+        "actions": [
+          {
+            "text": "取得裝備 1",
+            "top": 736.0625,
+            "bottom": 780.0625,
+            "width": 216.515625,
+            "height": 44,
+            "parentTop": 136,
+            "parentBottom": 829
+          },
+          {
+            "text": "取得裝備 2",
+            "top": 736.0625,
+            "bottom": 780.0625,
+            "width": 217.53125,
+            "height": 44,
+            "parentTop": 136,
+            "parentBottom": 829
+          }
+        ]
+      },
+      {
+        "key": "advanced-three-columns",
+        "columns": [
+          "目前穿戴",
+          "新裝備 1",
+          "新裝備 2"
+        ],
+        "w": 1440,
+        "h": 900,
+        "x": 287,
+        "width": 866,
+        "scrollWidth": 866,
+        "clientWidth": 866,
+        "dialogScrollWidth": 898,
+        "dialogClientWidth": 898,
+        "headers": [
+          {
+            "label": "目前穿戴\n暴擊率武器\nIV 階\n整體品質\n103.2%",
+            "x": 469.4375,
+            "w": 227.515625,
+            "font": "11.34px"
+          },
+          {
+            "label": "新裝備 1\n傷害武器\nI 階\n整體品質\n92.7%",
+            "x": 696.953125,
+            "w": 227.515625,
+            "font": "11.34px"
+          },
+          {
+            "label": "新裝備 2\n傷害武器\nI 階\n整體品質\n97.6%",
+            "x": 924.46875,
+            "w": 227.53125,
+            "font": "11.34px"
+          }
+        ],
+        "cellOverflow": [],
+        "actions": [
+          {
+            "text": "取得裝備 1",
+            "top": 736.0625,
+            "bottom": 780.0625,
+            "width": 216.515625,
+            "height": 44,
+            "parentTop": 136,
+            "parentBottom": 829
+          },
+          {
+            "text": "取得裝備 2",
+            "top": 736.0625,
+            "bottom": 780.0625,
+            "width": 217.53125,
+            "height": 44,
+            "parentTop": 136,
+            "parentBottom": 829
+          }
+        ]
+      },
+      {
+        "key": "advanced-three-columns",
+        "columns": [
+          "目前穿戴",
+          "新裝備 1",
+          "新裝備 2"
+        ],
+        "w": 390,
+        "h": 844,
+        "x": 12,
+        "width": 366,
+        "scrollWidth": 366,
+        "clientWidth": 366,
+        "dialogScrollWidth": 388,
+        "dialogClientWidth": 388,
+        "headers": [
+          {
+            "label": "目前穿戴\n暴擊率武器\nIV 階\n整體品質\n103.2%",
+            "x": 13,
+            "w": 121.328125,
+            "font": "11.62px"
+          },
+          {
+            "label": "新裝備 1\n傷害武器\nI 階\n整體品質\n92.7%",
+            "x": 134.328125,
+            "w": 121.328125,
+            "font": "11.62px"
+          },
+          {
+            "label": "新裝備 2\n傷害武器\nI 階\n整體品質\n97.6%",
+            "x": 255.65625,
+            "w": 121.34375,
+            "font": "11.62px"
+          }
+        ],
+        "cellOverflow": [],
+        "actions": [
+          {
+            "text": "取得裝備 1",
+            "top": 798.671875,
+            "bottom": 842.671875,
+            "width": 112.328125,
+            "height": 44,
+            "parentTop": 62,
+            "parentBottom": 843
+          },
+          {
+            "text": "取得裝備 2",
+            "top": 798.671875,
+            "bottom": 842.671875,
+            "width": 113.34375,
+            "height": 44,
+            "parentTop": 62,
+            "parentBottom": 843
+          }
+        ]
+      },
+      {
+        "key": "advanced-three-columns",
+        "columns": [
+          "目前穿戴",
+          "新裝備 1",
+          "新裝備 2"
+        ],
+        "w": 320,
+        "h": 720,
+        "x": 12,
+        "width": 296,
+        "scrollWidth": 296,
+        "clientWidth": 296,
+        "dialogScrollWidth": 318,
+        "dialogClientWidth": 318,
+        "headers": [
+          {
+            "label": "目前穿戴\n暴擊率武器\nIV 階\n整體品質\n103.2%",
+            "x": 13,
+            "w": 98,
+            "font": "11.62px"
+          },
+          {
+            "label": "新裝備 1\n傷害武器\nI 階\n整體品質\n92.7%",
+            "x": 111,
+            "w": 98,
+            "font": "11.62px"
+          },
+          {
+            "label": "新裝備 2\n傷害武器\nI 階\n整體品質\n97.6%",
+            "x": 209,
+            "w": 98,
+            "font": "11.62px"
+          }
+        ],
+        "cellOverflow": [],
+        "actions": [
+          {
+            "text": "取得裝備 1",
+            "top": 674.84375,
+            "bottom": 718.84375,
+            "width": 89,
+            "height": 44,
+            "parentTop": 62,
+            "parentBottom": 719
+          },
+          {
+            "text": "取得裝備 2",
+            "top": 674.84375,
+            "bottom": 718.84375,
+            "width": 90,
+            "height": 44,
+            "parentTop": 62,
+            "parentBottom": 719
+          }
+        ]
+      },
+      {
+        "key": "advanced-three-columns",
+        "columns": [
+          "目前穿戴",
+          "新裝備 1",
+          "新裝備 2"
+        ],
+        "w": 844,
+        "h": 390,
+        "x": 19,
+        "width": 806,
+        "scrollWidth": 806,
+        "clientWidth": 806,
+        "dialogScrollWidth": 826,
+        "dialogClientWidth": 826,
+        "headers": [
+          {
+            "label": "目前穿戴\n暴擊率武器\nIV 階\n整體品質\n103.2%",
+            "x": 188.828125,
+            "w": 211.71875,
+            "font": "11.34px"
+          },
+          {
+            "label": "新裝備 1\n傷害武器\nI 階\n整體品質\n92.7%",
+            "x": 400.546875,
+            "w": 211.71875,
+            "font": "11.34px"
+          },
+          {
+            "label": "新裝備 2\n傷害武器\nI 階\n整體品質\n97.6%",
+            "x": 612.265625,
+            "w": 211.734375,
+            "font": "11.34px"
+          }
+        ],
+        "cellOverflow": [],
+        "actions": [
+          {
+            "text": "取得裝備 1",
+            "top": 343.0625,
+            "bottom": 381.0625,
+            "width": 202.71875,
+            "height": 38,
+            "parentTop": 64,
+            "parentBottom": 381
+          },
+          {
+            "text": "取得裝備 2",
+            "top": 343.0625,
+            "bottom": 381.0625,
+            "width": 203.734375,
+            "height": 38,
+            "parentTop": 64,
+            "parentBottom": 381
+          }
+        ]
+      },
+      {
+        "key": "advanced-three-columns",
+        "columns": [
+          "目前穿戴",
+          "新裝備 1",
+          "新裝備 2"
+        ],
+        "w": 1024,
+        "h": 360,
+        "x": 19,
+        "width": 986,
+        "scrollWidth": 986,
+        "clientWidth": 986,
+        "dialogScrollWidth": 1006,
+        "dialogClientWidth": 1006,
+        "headers": [
+          {
+            "label": "目前穿戴\n暴擊率武器\nIV 階\n整體品質\n103.2%",
+            "x": 226.625,
+            "w": 259.125,
+            "font": "11.34px"
+          },
+          {
+            "label": "新裝備 1\n傷害武器\nI 階\n整體品質\n92.7%",
+            "x": 485.75,
+            "w": 259.125,
+            "font": "11.34px"
+          },
+          {
+            "label": "新裝備 2\n傷害武器\nI 階\n整體品質\n97.6%",
+            "x": 744.875,
+            "w": 259.125,
+            "font": "11.34px"
+          }
+        ],
+        "cellOverflow": [],
+        "actions": [
+          {
+            "text": "取得裝備 1",
+            "top": 313.0625,
+            "bottom": 351.0625,
+            "width": 250.125,
+            "height": 38,
+            "parentTop": 64,
+            "parentBottom": 351
+          },
+          {
+            "text": "取得裝備 2",
+            "top": 313.0625,
+            "bottom": 351.0625,
+            "width": 251.125,
+            "height": 38,
+            "parentTop": 64,
+            "parentBottom": 351
+          }
+        ]
+      },
+      {
+        "key": "advanced-three-wash",
+        "columns": [
+          "原裝備",
+          "洗煉結果 1",
+          "洗煉結果 2"
+        ],
+        "w": 1280,
+        "h": 900,
+        "x": 207,
+        "width": 866,
+        "scrollWidth": 866,
+        "clientWidth": 866,
+        "dialogScrollWidth": 898,
+        "dialogClientWidth": 898,
+        "headers": [
+          {
+            "label": "原裝備\n暴擊率武器\nIV 階\n整體品質\n103.2%",
+            "x": 389.4375,
+            "w": 227.515625,
+            "font": "11.34px"
+          },
+          {
+            "label": "洗煉結果 1\n暴擊率武器\nIV 階\n整體品質\n100.6%",
+            "x": 616.953125,
+            "w": 227.515625,
+            "font": "11.34px"
+          },
+          {
+            "label": "洗煉結果 2\n暴擊率武器\nIV 階\n整體品質\n101.9%",
+            "x": 844.46875,
+            "w": 227.53125,
+            "font": "11.34px"
+          }
+        ],
+        "cellOverflow": [],
+        "actions": [
+          {
+            "text": "保留原裝備",
+            "top": 737.9375,
+            "bottom": 781.9375,
+            "width": 216.515625,
+            "height": 44,
+            "parentTop": 136,
+            "parentBottom": 829
+          },
+          {
+            "text": "採用結果 1",
+            "top": 737.9375,
+            "bottom": 781.9375,
+            "width": 216.515625,
+            "height": 44,
+            "parentTop": 136,
+            "parentBottom": 829
+          },
+          {
+            "text": "採用結果 2",
+            "top": 737.9375,
+            "bottom": 781.9375,
+            "width": 217.53125,
+            "height": 44,
+            "parentTop": 136,
+            "parentBottom": 829
+          }
+        ]
+      },
+      {
+        "key": "advanced-three-wash",
+        "columns": [
+          "原裝備",
+          "洗煉結果 1",
+          "洗煉結果 2"
+        ],
+        "w": 1440,
+        "h": 900,
+        "x": 287,
+        "width": 866,
+        "scrollWidth": 866,
+        "clientWidth": 866,
+        "dialogScrollWidth": 898,
+        "dialogClientWidth": 898,
+        "headers": [
+          {
+            "label": "原裝備\n暴擊率武器\nIV 階\n整體品質\n103.2%",
+            "x": 469.4375,
+            "w": 227.515625,
+            "font": "11.34px"
+          },
+          {
+            "label": "洗煉結果 1\n暴擊率武器\nIV 階\n整體品質\n100.6%",
+            "x": 696.953125,
+            "w": 227.515625,
+            "font": "11.34px"
+          },
+          {
+            "label": "洗煉結果 2\n暴擊率武器\nIV 階\n整體品質\n101.9%",
+            "x": 924.46875,
+            "w": 227.53125,
+            "font": "11.34px"
+          }
+        ],
+        "cellOverflow": [],
+        "actions": [
+          {
+            "text": "保留原裝備",
+            "top": 737.9375,
+            "bottom": 781.9375,
+            "width": 216.515625,
+            "height": 44,
+            "parentTop": 136,
+            "parentBottom": 829
+          },
+          {
+            "text": "採用結果 1",
+            "top": 737.9375,
+            "bottom": 781.9375,
+            "width": 216.515625,
+            "height": 44,
+            "parentTop": 136,
+            "parentBottom": 829
+          },
+          {
+            "text": "採用結果 2",
+            "top": 737.9375,
+            "bottom": 781.9375,
+            "width": 217.53125,
+            "height": 44,
+            "parentTop": 136,
+            "parentBottom": 829
+          }
+        ]
+      },
+      {
+        "key": "advanced-three-wash",
+        "columns": [
+          "原裝備",
+          "洗煉結果 1",
+          "洗煉結果 2"
+        ],
+        "w": 390,
+        "h": 844,
+        "x": 12,
+        "width": 366,
+        "scrollWidth": 366,
+        "clientWidth": 366,
+        "dialogScrollWidth": 388,
+        "dialogClientWidth": 388,
+        "headers": [
+          {
+            "label": "原裝備\n暴擊率武器\nIV 階\n整體品質\n103.2%",
+            "x": 13,
+            "w": 121.328125,
+            "font": "11.62px"
+          },
+          {
+            "label": "洗煉結果 1\n暴擊率武器\nIV 階\n整體品質\n100.6%",
+            "x": 134.328125,
+            "w": 121.328125,
+            "font": "11.62px"
+          },
+          {
+            "label": "洗煉結果 2\n暴擊率武器\nIV 階\n整體品質\n101.9%",
+            "x": 255.65625,
+            "w": 121.34375,
+            "font": "11.62px"
+          }
+        ],
+        "cellOverflow": [],
+        "actions": [
+          {
+            "text": "保留原裝備",
+            "top": 799.421875,
+            "bottom": 843.421875,
+            "width": 112.328125,
+            "height": 44,
+            "parentTop": 62,
+            "parentBottom": 843
+          },
+          {
+            "text": "採用結果 1",
+            "top": 799.421875,
+            "bottom": 843.421875,
+            "width": 112.328125,
+            "height": 44,
+            "parentTop": 62,
+            "parentBottom": 843
+          },
+          {
+            "text": "採用結果 2",
+            "top": 799.421875,
+            "bottom": 843.421875,
+            "width": 113.34375,
+            "height": 44,
+            "parentTop": 62,
+            "parentBottom": 843
+          }
+        ]
+      },
+      {
+        "key": "advanced-three-wash",
+        "columns": [
+          "原裝備",
+          "洗煉結果 1",
+          "洗煉結果 2"
+        ],
+        "w": 320,
+        "h": 720,
+        "x": 12,
+        "width": 296,
+        "scrollWidth": 296,
+        "clientWidth": 296,
+        "dialogScrollWidth": 318,
+        "dialogClientWidth": 318,
+        "headers": [
+          {
+            "label": "原裝備\n暴擊率武器\nIV 階\n整體品質\n103.2%",
+            "x": 13,
+            "w": 98,
+            "font": "11.62px"
+          },
+          {
+            "label": "洗煉結果 1\n暴擊率武器\nIV 階\n整體品質\n100.6%",
+            "x": 111,
+            "w": 98,
+            "font": "11.62px"
+          },
+          {
+            "label": "洗煉結果 2\n暴擊率武器\nIV 階\n整體品質\n101.9%",
+            "x": 209,
+            "w": 98,
+            "font": "11.62px"
+          }
+        ],
+        "cellOverflow": [],
+        "actions": [
+          {
+            "text": "保留原裝備",
+            "top": 674.59375,
+            "bottom": 718.59375,
+            "width": 89,
+            "height": 44,
+            "parentTop": 62,
+            "parentBottom": 719
+          },
+          {
+            "text": "採用結果 1",
+            "top": 674.59375,
+            "bottom": 718.59375,
+            "width": 89,
+            "height": 44,
+            "parentTop": 62,
+            "parentBottom": 719
+          },
+          {
+            "text": "採用結果 2",
+            "top": 674.59375,
+            "bottom": 718.59375,
+            "width": 90,
+            "height": 44,
+            "parentTop": 62,
+            "parentBottom": 719
+          }
+        ]
+      },
+      {
+        "key": "advanced-three-wash",
+        "columns": [
+          "原裝備",
+          "洗煉結果 1",
+          "洗煉結果 2"
+        ],
+        "w": 844,
+        "h": 390,
+        "x": 19,
+        "width": 806,
+        "scrollWidth": 806,
+        "clientWidth": 806,
+        "dialogScrollWidth": 826,
+        "dialogClientWidth": 826,
+        "headers": [
+          {
+            "label": "原裝備\n暴擊率武器\nIV 階\n整體品質\n103.2%",
+            "x": 188.828125,
+            "w": 211.71875,
+            "font": "11.34px"
+          },
+          {
+            "label": "洗煉結果 1\n暴擊率武器\nIV 階\n整體品質\n100.6%",
+            "x": 400.546875,
+            "w": 211.71875,
+            "font": "11.34px"
+          },
+          {
+            "label": "洗煉結果 2\n暴擊率武器\nIV 階\n整體品質\n101.9%",
+            "x": 612.265625,
+            "w": 211.734375,
+            "font": "11.34px"
+          }
+        ],
+        "cellOverflow": [],
+        "actions": [
+          {
+            "text": "保留原裝備",
+            "top": 342.9375,
+            "bottom": 380.9375,
+            "width": 202.71875,
+            "height": 38,
+            "parentTop": 64,
+            "parentBottom": 381
+          },
+          {
+            "text": "採用結果 1",
+            "top": 342.9375,
+            "bottom": 380.9375,
+            "width": 202.71875,
+            "height": 38,
+            "parentTop": 64,
+            "parentBottom": 381
+          },
+          {
+            "text": "採用結果 2",
+            "top": 342.9375,
+            "bottom": 380.9375,
+            "width": 203.734375,
+            "height": 38,
+            "parentTop": 64,
+            "parentBottom": 381
+          }
+        ]
+      },
+      {
+        "key": "advanced-three-wash",
+        "columns": [
+          "原裝備",
+          "洗煉結果 1",
+          "洗煉結果 2"
+        ],
+        "w": 1024,
+        "h": 360,
+        "x": 19,
+        "width": 986,
+        "scrollWidth": 986,
+        "clientWidth": 986,
+        "dialogScrollWidth": 1006,
+        "dialogClientWidth": 1006,
+        "headers": [
+          {
+            "label": "原裝備\n暴擊率武器\nIV 階\n整體品質\n103.2%",
+            "x": 226.625,
+            "w": 259.125,
+            "font": "11.34px"
+          },
+          {
+            "label": "洗煉結果 1\n暴擊率武器\nIV 階\n整體品質\n100.6%",
+            "x": 485.75,
+            "w": 259.125,
+            "font": "11.34px"
+          },
+          {
+            "label": "洗煉結果 2\n暴擊率武器\nIV 階\n整體品質\n101.9%",
+            "x": 744.875,
+            "w": 259.125,
+            "font": "11.34px"
+          }
+        ],
+        "cellOverflow": [],
+        "actions": [
+          {
+            "text": "保留原裝備",
+            "top": 312.9375,
+            "bottom": 350.9375,
+            "width": 250.125,
+            "height": 38,
+            "parentTop": 64,
+            "parentBottom": 351
+          },
+          {
+            "text": "採用結果 1",
+            "top": 312.9375,
+            "bottom": 350.9375,
+            "width": 250.125,
+            "height": 38,
+            "parentTop": 64,
+            "parentBottom": 351
+          },
+          {
+            "text": "採用結果 2",
+            "top": 312.9375,
+            "bottom": 350.9375,
+            "width": 251.125,
+            "height": 38,
+            "parentTop": 64,
+            "parentBottom": 351
+          }
+        ]
+      },
+      {
+        "key": "advanced-armor-actual-units",
+        "columns": [
+          "目前穿戴",
+          "新裝備 1",
+          "新裝備 2"
+        ],
+        "w": 390,
+        "h": 844,
+        "x": 12,
+        "width": 366,
+        "scrollWidth": 366,
+        "clientWidth": 366,
+        "dialogScrollWidth": 388,
+        "dialogClientWidth": 388,
+        "headers": [
+          {
+            "label": "目前穿戴\n基礎生命上限防具\nIV 階\n整體品質\n101.2%",
+            "x": 13,
+            "w": 121.328125,
+            "font": "11.62px"
+          },
+          {
+            "label": "新裝備 1\n基礎生命上限防具\nII 階\n整體品質\n98.7%",
+            "x": 134.328125,
+            "w": 121.328125,
+            "font": "11.62px"
+          },
+          {
+            "label": "新裝備 2\n基礎生命上限防具\nII 階\n整體品質\n98.7%",
+            "x": 255.65625,
+            "w": 121.34375,
+            "font": "11.62px"
+          }
+        ],
+        "cellOverflow": [],
+        "actions": [
+          {
+            "text": "取得裝備 1",
+            "top": 798.671875,
+            "bottom": 842.671875,
+            "width": 112.328125,
+            "height": 44,
+            "parentTop": 62,
+            "parentBottom": 843
+          },
+          {
+            "text": "取得裝備 2",
+            "top": 798.671875,
+            "bottom": 842.671875,
+            "width": 113.34375,
+            "height": 44,
+            "parentTop": 62,
+            "parentBottom": 843
+          }
+        ]
+      }
+    ],
+    "errors": [],
+    "http": [],
+    "browser": "151.0.7922.34",
+    "failure": "AssertionError [ERR_ASSERTION]: advanced-accessory-actual-units actual cap cd",
+    "failureReason": "測試器以 0.55*100 的未捨入浮點字串核對 UI 正確 55%，停止在飾品上限欄；主驗收在此之前已通過。已修正測試器，僅複測防具／飾品及重載。",
+    "scope": "primary plus first other-kind attempt"
+  },
+  "targetedOtherKinds": {
+    "scope": "other-kinds",
+    "checks": [
+      {
+        "label": "advanced-armor-actual-units",
+        "reference": "64aa0fc1-fa23-400f-89a9-6c3ae6995762",
+        "values": [
+          {
+            "id": "e8aa5b5c-46b4-497c-ae94-ffdf1671fe22",
+            "tier": 2,
+            "quality": 0.9081940406840006,
+            "actual": {
+              "hp": 290.04583271445915,
+              "dodge": 0.03332601770780496,
+              "regen": 0.002346485960148315
+            },
+            "delta": {
+              "hp": {
+                "before": 560.574711348542,
+                "after": 290.04583271445915,
+                "delta": -270.52887863408284,
+                "added": false,
+                "removed": false
+              },
+              "hpp": {
+                "before": 0.13835248649515494,
+                "after": 0,
+                "delta": -0.13835248649515494,
+                "added": false,
+                "removed": true
+              },
+              "onkill": {
+                "before": 0.02003210666935325,
+                "after": 0,
+                "delta": -0.02003210666935325,
+                "added": false,
+                "removed": true
+              },
+              "regen": {
+                "before": 0.004739874711790613,
+                "after": 0.002346485960148315,
+                "delta": -0.002393388751642298,
+                "added": false,
+                "removed": false
+              },
+              "dodge": {
+                "before": 0.06189790402680196,
+                "after": 0.03332601770780496,
+                "delta": -0.028571886318997,
+                "added": false,
+                "removed": false
+              }
+            }
+          },
+          {
+            "id": "ab5bdebb-1d59-48ae-b1ae-e3512baa5bd7",
+            "tier": 2,
+            "quality": 0.9070022530086398,
+            "actual": {
+              "hp": 321.0394241291256,
+              "hpp": 0.06769623478236714,
+              "regen": 0.002426476388736837
+            },
+            "delta": {
+              "hp": {
+                "before": 560.574711348542,
+                "after": 321.0394241291256,
+                "delta": -239.53528721941638,
+                "added": false,
+                "removed": false
+              },
+              "hpp": {
+                "before": 0.13835248649515494,
+                "after": 0.06769623478236714,
+                "delta": -0.0706562517127878,
+                "added": false,
+                "removed": false
+              },
+              "onkill": {
+                "before": 0.02003210666935325,
+                "after": 0,
+                "delta": -0.02003210666935325,
+                "added": false,
+                "removed": true
+              },
+              "regen": {
+                "before": 0.004739874711790613,
+                "after": 0.002426476388736837,
+                "delta": -0.0023133983230537764,
+                "added": false,
+                "removed": false
+              },
+              "dodge": {
+                "before": 0.06189790402680196,
+                "after": 0,
+                "delta": -0.06189790402680196,
+                "added": false,
+                "removed": true
+              }
+            }
+          }
+        ]
+      },
+      {
+        "label": "advanced-accessory-actual-units",
+        "reference": "55973a72-d1ed-4ea0-a569-fd6aa16151a7",
+        "values": [
+          {
+            "id": "76845afe-8061-4ac7-886a-5331d980ece2",
+            "tier": 4,
+            "quality": 0.9912045905956365,
+            "actual": {
+              "cd": 0.26763523713439735,
+              "area": 0.18031154743180128,
+              "summonrate": 0.20407917131222678,
+              "reach": 0.1808235938521761,
+              "dotrate": 0.18690312893389444
+            },
+            "delta": {
+              "qty": {
+                "before": 1.8312984263530918,
+                "after": 0,
+                "delta": -1.8312984263530918,
+                "added": false,
+                "removed": true
+              },
+              "dotrate": {
+                "before": 0.2330648724371059,
+                "after": 0.18690312893389444,
+                "delta": -0.04616174350321148,
+                "added": false,
+                "removed": false
+              },
+              "cd": {
+                "before": 0.16398076426004918,
+                "after": 0.26763523713439735,
+                "delta": 0.10365447287434817,
+                "added": false,
+                "removed": false
+              },
+              "reach": {
+                "before": 0.17002272288700626,
+                "after": 0.1808235938521761,
+                "delta": 0.010800870965169851,
+                "added": false,
+                "removed": false
+              },
+              "area": {
+                "before": 0,
+                "after": 0.18031154743180128,
+                "delta": 0.18031154743180128,
+                "added": true,
+                "removed": false
+              },
+              "summonrate": {
+                "before": 0,
+                "after": 0.20407917131222678,
+                "delta": 0.20407917131222678,
+                "added": true,
+                "removed": false
+              }
+            }
+          },
+          {
+            "id": "5492bc5c-a94a-4345-a9a6-5dd48e9d084a",
+            "tier": 4,
+            "quality": 1.0198581471043486,
+            "actual": {
+              "cd": 0.4326845685433092,
+              "area": 0.15521339582168148,
+              "summonrate": 0.20659635802221374,
+              "speed": 0.3320728135409814
+            },
+            "delta": {
+              "qty": {
+                "before": 1.8312984263530918,
+                "after": 0,
+                "delta": -1.8312984263530918,
+                "added": false,
+                "removed": true
+              },
+              "dotrate": {
+                "before": 0.2330648724371059,
+                "after": 0,
+                "delta": -0.2330648724371059,
+                "added": false,
+                "removed": true
+              },
+              "cd": {
+                "before": 0.16398076426004918,
+                "after": 0.4326845685433092,
+                "delta": 0.26870380428326,
+                "added": false,
+                "removed": false
+              },
+              "reach": {
+                "before": 0.17002272288700626,
+                "after": 0,
+                "delta": -0.17002272288700626,
+                "added": false,
+                "removed": true
+              },
+              "area": {
+                "before": 0,
+                "after": 0.15521339582168148,
+                "delta": 0.15521339582168148,
+                "added": true,
+                "removed": false
+              },
+              "summonrate": {
+                "before": 0,
+                "after": 0.20659635802221374,
+                "delta": 0.20659635802221374,
+                "added": true,
+                "removed": false
+              },
+              "speed": {
+                "before": 0,
+                "after": 0.3320728135409814,
+                "delta": 0.3320728135409814,
+                "added": true,
+                "removed": false
+              }
+            }
+          }
+        ]
+      },
+      {
+        "label": "ordinary reload preserves advanced initial settings only",
+        "gear": {
+          "inventory": {},
+          "equipped": {
+            "weapon": null,
+            "armor": null,
+            "accessory": null
+          },
+          "pending": null
+        }
+      }
+    ],
+    "geometry": [
+      {
+        "key": "advanced-armor-actual-units",
+        "columns": [
+          "目前穿戴",
+          "新裝備 1",
+          "新裝備 2"
+        ],
+        "w": 390,
+        "h": 844,
+        "x": 12,
+        "width": 366,
+        "scrollWidth": 366,
+        "clientWidth": 366,
+        "dialogScrollWidth": 388,
+        "dialogClientWidth": 388,
+        "headers": [
+          {
+            "label": "目前穿戴\n基礎生命上限防具\nIV 階\n整體品質\n103.1%",
+            "x": 13,
+            "w": 121.328125,
+            "font": "11.62px"
+          },
+          {
+            "label": "新裝備 1\n基礎生命上限防具\nII 階\n整體品質\n90.8%",
+            "x": 134.328125,
+            "w": 121.328125,
+            "font": "11.62px"
+          },
+          {
+            "label": "新裝備 2\n基礎生命上限防具\nII 階\n整體品質\n90.7%",
+            "x": 255.65625,
+            "w": 121.34375,
+            "font": "11.62px"
+          }
+        ],
+        "cellOverflow": [],
+        "actions": [
+          {
+            "text": "取得裝備 1",
+            "top": 798.671875,
+            "bottom": 842.671875,
+            "width": 112.328125,
+            "height": 44,
+            "parentTop": 62,
+            "parentBottom": 843
+          },
+          {
+            "text": "取得裝備 2",
+            "top": 798.671875,
+            "bottom": 842.671875,
+            "width": 113.34375,
+            "height": 44,
+            "parentTop": 62,
+            "parentBottom": 843
+          }
+        ]
+      },
+      {
+        "key": "advanced-accessory-actual-units",
+        "columns": [
+          "目前穿戴",
+          "新裝備 1",
+          "新裝備 2"
+        ],
+        "w": 390,
+        "h": 844,
+        "x": 12,
+        "width": 366,
+        "scrollWidth": 366,
+        "clientWidth": 366,
+        "dialogScrollWidth": 388,
+        "dialogClientWidth": 388,
+        "headers": [
+          {
+            "label": "目前穿戴\n數量飾品\nIV 階\n整體品質\n106.5%",
+            "x": 13,
+            "w": 121.328125,
+            "font": "11.62px"
+          },
+          {
+            "label": "新裝備 1\n冷卻飾品\nIV 階\n整體品質\n99.1%",
+            "x": 134.328125,
+            "w": 121.328125,
+            "font": "11.62px"
+          },
+          {
+            "label": "新裝備 2\n冷卻飾品\nIV 階\n整體品質\n102.0%",
+            "x": 255.65625,
+            "w": 121.34375,
+            "font": "11.62px"
+          }
+        ],
+        "cellOverflow": [],
+        "actions": [
+          {
+            "text": "取得裝備 1",
+            "top": 798.84375,
+            "bottom": 842.84375,
+            "width": 112.328125,
+            "height": 44,
+            "parentTop": 62,
+            "parentBottom": 843
+          },
+          {
+            "text": "取得裝備 2",
+            "top": 798.84375,
+            "bottom": 842.84375,
+            "width": 113.34375,
+            "height": 44,
+            "parentTop": 62,
+            "parentBottom": 843
+          }
+        ]
+      }
+    ],
+    "errors": [],
+    "http": [],
+    "browser": "151.0.7922.34",
+    "success": true
+  },
+  "conclusion": "primary workflow, all six viewports, all selection controls, and targeted armor/accessory/reload verified; numeric display rounding issue in harness corrected; no page errors or HTTP errors",
+  "distinctGeometryContexts": 24,
+  "observedGeometryContexts": 25
+}
