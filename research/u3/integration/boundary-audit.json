@@ -1,0 +1,347 @@
+{
+  "source": "e392cd96de043f801d12268c4b0cd412b7be86cf",
+  "actualHead": "a0d5fb4f9f430d6b6bfee65e4e95c275958d24de",
+  "scope": "Literal code graph only, builder also explicit metadata & data/asset projections; not a release or runtime trace",
+  "builderHasGate": true,
+  "size": 267,
+  "edgeCount": 572,
+  "groups": {
+    "web/development-center": 40,
+    "src/exploration": 11,
+    "src/interaction": 56,
+    "src/audio": 5,
+    "src/main-city": 17,
+    "src/immersive": 9,
+    "src/battle": 40,
+    "src/progression": 21,
+    "src/player-state": 5,
+    "src/shared": 1,
+    "src/academies": 42,
+    "src/panorama": 4,
+    "src/study": 5,
+    "src/contest": 7,
+    "src/tasks": 2,
+    "src/story": 2
+  },
+  "missing": [],
+  "blocked": [],
+  "researchEntries": [],
+  "probe": [
+    {
+      "path": "research/u3/c/prototype.mjs",
+      "allowedCode": false
+    },
+    {
+      "path": "src/interaction/quiz/research/example.mjs",
+      "allowedCode": true
+    },
+    {
+      "path": "src/interaction/quiz/tests/example.mjs",
+      "allowedCode": false
+    },
+    {
+      "path": "src/interaction/quiz/formal-quiz.mjs",
+      "allowedCode": true
+    },
+    {
+      "path": "src/interaction/quiz/formal-quiz.css",
+      "allowedCode": true
+    }
+  ],
+  "details": [
+    {
+      "file": "src/exploration/workshop.mjs",
+      "reachable": true,
+      "bytes": 82214,
+      "directIncoming": [
+        "web/development-center/app.mjs"
+      ],
+      "directOutgoing": [
+        "src/immersive/player-copy.mjs",
+        "src/immersive/frame.mjs",
+        "src/immersive/quota.mjs",
+        "src/immersive/formal-save-panel.mjs",
+        "src/main-city/prototype.mjs",
+        "src/main-city/environment.mjs",
+        "src/exploration/scene-surface.mjs",
+        "src/exploration/world-selector.mjs",
+        "src/progression/study-planner.mjs",
+        "src/progression/study-itinerary.mjs",
+        "src/player-state/repository.mjs",
+        "src/player-state/service.mjs",
+        "src/exploration/world.mjs",
+        "src/exploration/activities.mjs",
+        "src/exploration/activity-view.mjs",
+        "src/exploration/fixtures.mjs",
+        "src/tasks/domain.mjs",
+        "src/tasks/sample.mjs",
+        "src/progression/economy.mjs",
+        "src/progression/acquisition.mjs",
+        "src/contest/authority.mjs",
+        "src/contest/live-authority.mjs",
+        "src/progression/panel.mjs",
+        "src/progression/immersive-role.mjs",
+        "src/progression/ability-view.mjs",
+        "src/progression/equipment-ui.mjs",
+        "src/main-city/formal-appearance.mjs",
+        "src/exploration/task-guidance.mjs"
+      ]
+    },
+    {
+      "file": "src/exploration/activity-view.mjs",
+      "reachable": true,
+      "bytes": 43426,
+      "directIncoming": [
+        "src/exploration/workshop.mjs"
+      ],
+      "directOutgoing": [
+        "src/study/workshop.mjs",
+        "src/progression/study-itinerary.mjs",
+        "src/contest/authority.mjs",
+        "src/contest/live-authority.mjs",
+        "src/contest/presentation.mjs",
+        "src/contest/scene.mjs",
+        "src/contest/race.mjs",
+        "src/contest/music.mjs",
+        "src/audio/audio-engine.mjs",
+        "src/audio/preferences.mjs",
+        "src/interaction/quiz/batch1-quiz.mjs",
+        "src/story/scene-view.mjs",
+        "src/battle/presentation/renderer.mjs",
+        "src/battle/presentation/fixtures.mjs",
+        "src/battle/runtime/presentation-bridge.mjs",
+        "src/battle/presentation/live-hud.mjs",
+        "src/exploration/fixtures.mjs",
+        "src/tasks/sample.mjs",
+        "src/story/level-adapter.mjs",
+        "src/immersive/quota.mjs",
+        "src/progression/acquisition.mjs",
+        "src/exploration/world.mjs",
+        "src/main-city/appearance-authority.mjs",
+        "src/main-city/chronicle-reader.mjs",
+        "src/immersive/player-copy.mjs",
+        "src/progression/ability-view.mjs",
+        "src/immersive/activity.css"
+      ]
+    },
+    {
+      "file": "src/player-state/model.mjs",
+      "reachable": true,
+      "bytes": 16521,
+      "directIncoming": [
+        "src/progression/economy.mjs",
+        "src/exploration/world.mjs",
+        "src/contest/live-authority.mjs",
+        "src/progression/study-itinerary.mjs",
+        "src/progression/study-authority.mjs",
+        "src/progression/acquisition.mjs",
+        "src/progression/equipment.mjs",
+        "src/player-state/activities.mjs",
+        "src/progression/study-planner.mjs",
+        "src/player-state/repository.mjs",
+        "src/player-state/time.mjs",
+        "src/player-state/service.mjs",
+        "src/exploration/activities.mjs",
+        "src/tasks/domain.mjs",
+        "src/progression/panel.mjs",
+        "src/progression/immersive-role.mjs",
+        "src/immersive/test-session.mjs"
+      ],
+      "directOutgoing": [
+        "src/shared/ab-contract.mjs"
+      ]
+    },
+    {
+      "file": "src/player-state/service.mjs",
+      "reachable": true,
+      "bytes": 11770,
+      "directIncoming": [
+        "src/exploration/workshop.mjs",
+        "src/immersive/test-session.mjs"
+      ],
+      "directOutgoing": [
+        "src/player-state/time.mjs",
+        "src/player-state/repository.mjs",
+        "src/player-state/activities.mjs",
+        "src/player-state/model.mjs"
+      ]
+    },
+    {
+      "file": "src/player-state/repository.mjs",
+      "reachable": true,
+      "bytes": 18915,
+      "directIncoming": [
+        "src/exploration/workshop.mjs",
+        "src/player-state/service.mjs",
+        "src/exploration/activities.mjs",
+        "src/immersive/test-session.mjs"
+      ],
+      "directOutgoing": [
+        "src/shared/ab-contract.mjs",
+        "src/progression/economy.mjs",
+        "src/player-state/model.mjs",
+        "src/progression/acquisition.mjs",
+        "src/progression/equipment.mjs",
+        "src/main-city/appearance-authority.mjs"
+      ]
+    },
+    {
+      "file": "src/main-city/prototype.mjs",
+      "reachable": true,
+      "bytes": 34023,
+      "directIncoming": [
+        "web/development-center/art-studio.mjs",
+        "web/development-center/ab01-a.mjs",
+        "src/exploration/workshop.mjs"
+      ],
+      "directOutgoing": [
+        "src/main-city/visual-world.mjs",
+        "src/main-city/maps.mjs",
+        "src/academies/maps.mjs",
+        "src/main-city/characters.mjs",
+        "src/main-city/movement.mjs",
+        "src/academies/points.mjs",
+        "src/main-city/environment.mjs",
+        "src/main-city/sprite-bank.mjs",
+        "src/main-city/ui.mjs",
+        "src/audio/preferences.mjs",
+        "src/exploration/task-guidance.mjs"
+      ]
+    },
+    {
+      "file": "src/tasks/domain.mjs",
+      "reachable": true,
+      "bytes": 29704,
+      "directIncoming": [
+        "src/exploration/activities.mjs",
+        "src/exploration/workshop.mjs",
+        "src/immersive/test-session.mjs"
+      ],
+      "directOutgoing": [
+        "src/progression/acquisition.mjs",
+        "src/player-state/model.mjs",
+        "src/player-state/activities.mjs",
+        "src/interaction/shared/prototypes.mjs",
+        "src/interaction/shared/external-config.mjs",
+        "src/interaction/registry.mjs",
+        "src/battle/engine/catalog.mjs",
+        "src/battle/engine/formal-stages.mjs",
+        "src/main-city/movement.mjs",
+        "src/exploration/world.mjs",
+        "src/academies/points.mjs"
+      ]
+    },
+    {
+      "file": "src/immersive/frame.mjs",
+      "reachable": true,
+      "bytes": 14216,
+      "directIncoming": [
+        "web/development-center/app.mjs",
+        "src/exploration/workshop.mjs"
+      ],
+      "directOutgoing": [
+        "src/immersive/quota.mjs",
+        "src/immersive/fullscreen.mjs",
+        "src/audio/preferences.mjs",
+        "src/immersive/frame.css"
+      ]
+    },
+    {
+      "file": "src/interaction/quiz/batch1-quiz.mjs",
+      "reachable": true,
+      "bytes": 7397,
+      "directIncoming": [
+        "web/development-center/interaction-workshop.mjs",
+        "src/interaction/registry.mjs",
+        "src/exploration/activities.mjs",
+        "src/exploration/activity-view.mjs",
+        "src/tasks/sample.mjs",
+        "src/story/level-adapter.mjs"
+      ],
+      "directOutgoing": [
+        "src/interaction/shared/prototypes.mjs"
+      ]
+    },
+    {
+      "file": "src/story/scene-view.mjs",
+      "reachable": true,
+      "bytes": 26265,
+      "directIncoming": [
+        "src/exploration/activity-view.mjs"
+      ],
+      "directOutgoing": [
+        "src/panorama/sphere.mjs",
+        "src/panorama/warp-renderer.mjs"
+      ]
+    },
+    {
+      "file": "src/progression/equipment-ui.mjs",
+      "reachable": true,
+      "bytes": 26602,
+      "directIncoming": [
+        "src/progression/immersive-role.mjs",
+        "src/exploration/workshop.mjs"
+      ],
+      "directOutgoing": [
+        "src/progression/ability-view.mjs",
+        "src/progression/ability-presentation.mjs",
+        "src/progression/equipment.mjs",
+        "src/progression/equipment-comparison.mjs",
+        "src/progression/equipment-ui.css"
+      ]
+    },
+    {
+      "file": "src/main-city/formal-appearance.mjs",
+      "reachable": true,
+      "bytes": 16355,
+      "directIncoming": [
+        "src/exploration/workshop.mjs"
+      ],
+      "directOutgoing": [
+        "src/exploration/world.mjs",
+        "src/main-city/appearance.mjs",
+        "src/main-city/appearance-authority.mjs",
+        "src/main-city/formal-appearance.css"
+      ]
+    },
+    {
+      "file": "src/audio/audio-engine.mjs",
+      "reachable": true,
+      "bytes": 20896,
+      "directIncoming": [
+        "web/development-center/interaction-workshop.mjs",
+        "web/development-center/battle-workshop.mjs",
+        "src/main-city/environment.mjs",
+        "web/development-center/contest-workshop.mjs",
+        "web/development-center/effect-workshop.mjs",
+        "web/development-center/audio-workshop.mjs",
+        "src/study/workshop.mjs",
+        "src/exploration/activity-view.mjs"
+      ],
+      "directOutgoing": [
+        "src/audio/formal-event-audio.mjs",
+        "src/audio/shared-audio-manager.mjs"
+      ]
+    },
+    {
+      "file": "src/battle/presentation/renderer.mjs",
+      "reachable": true,
+      "bytes": 65841,
+      "directIncoming": [
+        "web/development-center/battle-workshop.mjs",
+        "web/development-center/effect-workshop.mjs",
+        "src/exploration/activity-view.mjs"
+      ],
+      "directOutgoing": [
+        "src/battle/presentation/motifs.mjs",
+        "src/battle/presentation/actor-motion.mjs",
+        "src/battle/presentation/impact-feedback.mjs",
+        "src/battle/presentation/sprite-renderer.mjs",
+        "src/battle/presentation/atlas-runtime.mjs",
+        "src/battle/visual-procedural.mjs",
+        "src/battle/visual-policy.generated.mjs",
+        "src/battle/presentation/formal-mappings.generated.mjs"
+      ]
+    }
+  ]
+}
