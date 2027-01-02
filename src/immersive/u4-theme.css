@@ -1,0 +1,71 @@
+/* U4 common semantic surfaces. No remote fonts or geometry changes. */
+:where(:root,.immersive-frame,.wd-resource-panel){
+ --wd-font:system-ui,-apple-system,"Noto Sans TC","Microsoft JhengHei",sans-serif;
+ --wd-serif:"Noto Serif TC","Noto Serif CJK TC","PMingLiU",serif;
+ --wd-surface:#18232f;--wd-raised:#253341;--wd-ink:#f6eee0;--wd-muted:#c4ced7;--wd-title:#f4d9a2;--wd-edge:#9d8b6b;--wd-rule:#78889a;--wd-action:#2b3a49;--wd-primary:#dfbf85;--wd-primary-ink:#29231e;--wd-focus:#ffe4a8;--wd-ok:#bde7bd;--wd-warn:#ffd1a6;--wd-danger:#ffded4;--wd-danger-fill:#693b37;
+ --wd-space-xs:4px;--wd-space-sm:8px;--wd-space-md:12px;--wd-space-lg:16px;--wd-radius:6px;
+}
+/* U4 common semantic view surface.
+   Semantic roles, not global element types; never change stage geometry or result authority. */
+.immersive-frame{
+ --wd-surface:#18232f;--wd-raised:#253341;--wd-ink:#f6eee0;--wd-muted:#c4ced7;--wd-title:#f4d9a2;--wd-edge:#9d8b6b;--wd-rule:#78889a;--wd-control-edge:#78889a;
+ --wd-action:#2b3a49;--wd-action-ink:#f6eee0;--wd-primary:#dfbf85;--wd-primary-ink:#29231e;--wd-focus:#ffe4a8;
+ --wd-ok:#bde7bd;--wd-warn:#ffd1a6;--wd-danger:#ffded4;--wd-danger-fill:#693b37;
+ --imm-control:#19232ef2;--imm-line:#a39778;--imm-gold:#eed7a8;--explore-gold:#f4d9a2;
+ color:var(--wd-ink);
+}
+/* Material scopes: reading/tasks trial warm paper; safety stays neutral ink. Forge/halls use their own material.
+   Approved context-specific materials; activities retain their own art. */
+.immersive-frame .imm-dialog:is([data-panel=tasks],[data-panel=task]){
+ --wd-surface:#f0e6d2;--wd-raised:#e5dac3;--wd-ink:#302e29;--wd-muted:#514b43;--wd-title:#66472d;--wd-edge:#a48965;--wd-rule:#8d7f6b;--wd-control-edge:#786b58;
+ --wd-action:#e4d6bd;--wd-action-ink:#302e29;--wd-primary:#6d4a2e;--wd-primary-ink:#fff4df;--wd-focus:#62492d;
+ --wd-ok:#285935;--wd-warn:#824421;--wd-danger:#fff5ee;--wd-danger-fill:#843b35;
+}
+.immersive-frame .imm-dialog:is([data-panel=equipment-workshop],[data-panel=appearance-hall]),
+.immersive-frame .imm-dialog[data-panel=role]:has([data-role-panel=gear]:not([hidden])){
+ --wd-surface:#292722;--wd-raised:#39332b;--wd-ink:#f7edde;--wd-muted:#dbcfbc;--wd-title:#f3d098;--wd-edge:#b99d79;--wd-rule:#827665;--wd-control-edge:#a2937e;
+ --wd-action:#443c32;--wd-action-ink:#fff0d7;--wd-primary:#e4c18b;--wd-primary-ink:#2e2418;--wd-focus:#f9dd9e;
+}
+.immersive-frame .imm-dialog{background:var(--wd-surface);color:var(--wd-ink);border:1px solid var(--wd-edge);border-radius:10px;box-shadow:0 16px 52px #09121d99}
+.immersive-frame .imm-dialog-head{background:var(--wd-raised);border-bottom:1px solid var(--wd-edge);position:relative}
+.immersive-frame .imm-dialog-head h2{font-family:"Noto Serif TC","Noto Serif CJK TC","PMingLiU",serif;color:var(--wd-title);font-size:20px;font-weight:700;letter-spacing:.035em;padding-left:11px;border-left:3px solid var(--wd-edge)}
+.immersive-frame .imm-dialog :is(.imm-btn,.eq-button,.imm-role-nav button,.imm-role-tools button,.imm-role-go,.ability-view-ranks>button,.study-planner button,.formal-appearance button,.explore-btn,.p3-file input){background:var(--wd-action);color:var(--wd-action-ink);border:1px solid var(--wd-control-edge);border-radius:5px}
+.immersive-frame .imm-dialog :is(.imm-role-tools select,.explore-task-tools select,.eq-field select,.study-planner input,.formal-appearance select,.formal-appearance input){background:var(--wd-action);color:var(--wd-action-ink);border-color:var(--wd-control-edge)}
+.immersive-frame .imm-dialog :is(.imm-panel-switcher,.imm-role-nav){background:var(--wd-surface);border:0;border-bottom:1px solid var(--wd-rule);border-radius:0;box-shadow:none}
+.immersive-frame .imm-dialog :is(.imm-role-nav,.imm-panel-switcher) button{background:transparent;color:var(--wd-ink);border:1px solid transparent;border-bottom:2px solid transparent}
+.immersive-frame .imm-dialog :is(.imm-role-nav button[aria-selected=true],.imm-panel-switcher button[aria-pressed=true],.ability-view-ranks>button[aria-pressed=true],.eq-button[aria-pressed=true],.eq-primary,.study-choice-active,.study-plan-confirm,.imm-role-primary,.explore-primary,.explore-task-row .explore-btn,.formal-appearance button[aria-pressed=true],.formal-appearance button[data-appearance-action]:not(:disabled)){background:var(--wd-primary);color:var(--wd-primary-ink);border:1px solid var(--wd-primary);font-weight:700}
+.immersive-frame .imm-dialog :is(.imm-role-nav button[aria-selected=true],.imm-panel-switcher button[aria-pressed=true],.study-choice-active){opacity:1;border-bottom-color:var(--wd-primary-ink)}
+.immersive-frame .imm-dialog :is(.imm-btn.p3-danger,.eq-button.eq-danger){background:var(--wd-danger-fill)!important;color:var(--wd-danger)!important;border-color:var(--wd-danger-fill)}
+.immersive-frame .imm-dialog :is(button,summary,a,select,input):focus-visible{outline:2px solid var(--wd-focus);outline-offset:-2px}
+.immersive-frame .imm-dialog :is(.imm-role,.ability-view,.ability-view-disclosure,.ability-view-title,.explore-task-route,.explore-task-progress,.explore-task-row,.equipment-ui,.study-planner,.formal-appearance){color:var(--wd-ink)}
+.immersive-frame .imm-dialog :is(.imm-role-card,.imm-role-row,.imm-role-target,.explore-task-route,.explore-task-row,.eq-card,.eq-slot,.study-planner-option,.study-axis-grid>span){background:transparent;border:0;border-bottom:1px solid var(--wd-rule);border-radius:0;box-shadow:none}
+.immersive-frame .imm-dialog :is(.imm-role-card[open],.explore-task-route[open],.study-draft-pane,.eq-materials,.eq-message,.eq-confirm,.imm-reward-card){background:var(--wd-raised);border:1px solid var(--wd-edge);border-radius:5px}
+.immersive-frame .imm-dialog :is(.ability-view,.ability-view-disclosure){background:transparent;border:0;border-left:1px solid var(--wd-rule);border-radius:0}
+.immersive-frame .imm-dialog :is(.explore-task-progress,.explore-task-tools,.explore-task-items){background:transparent;color:var(--wd-ink);border-color:var(--wd-rule)}
+.immersive-frame .imm-dialog :is(.imm-role-card .ability-view-title strong,.explore-task-route .ability-view-title strong,.ability-view-title strong,.p3-save-panel h3){color:var(--wd-ink)}
+.immersive-frame .imm-dialog :is(.imm-role-panel h3,.imm-role-panel h4,.ability-view-detail-title,.imm-role-row strong,.ability-view-metrics dd,.ability-view-extra>summary,.ability-view-disclosure>summary,.ability-view-affixes strong,.imm-role-card>summary .imm-role-card-state,.eq-number,.eq-materials dd,.eq-materials dd small,.eq-owned-quality,.eq-owned-name strong,.eq-card h3,.eq-card h4,.study-axis-value,.study-planned-goals,.formal-appearance-header strong,.p3-save-panel h3){color:var(--wd-title)}
+.immersive-frame .imm-dialog :is(.imm-role-hint,.imm-role-count,.imm-role-resource small,.ability-view-basis,.ability-view-title small,.ability-view-metrics dt,.ability-view-metrics small,.ability-view-affixes,.ability-view-rules,.explore-route-kind,.explore-route-count,.explore-task-status,.explore-task-fragment-note,.explore-task-tools label,.eq-muted,.eq-table-note,.eq-field,.eq-eyebrow,.eq-tier,.eq-owned-state,.eq-cap-note,.study-axis-name,.study-planner p,.study-empty,.formal-appearance-status,.formal-appearance-desc,.formal-appearance-reason,.p3-file){color:var(--wd-muted)}
+.immersive-frame .imm-dialog :is(.explore-condition-met,.study-axis-gain){color:var(--wd-ok)}
+.immersive-frame .imm-dialog :is(.explore-condition-missing,.ability-view-mixed-note,.eq-materials dd[data-insufficient=true],.eq-message[data-error=true],.eq-reason,.study-plan-error,.p3-error){color:var(--wd-warn)}
+.immersive-frame .imm-dialog:is([data-panel=tasks],[data-panel=task]) :is(.ability-view-type,.ability-view-basis){background:var(--wd-raised);border-color:var(--wd-rule);color:var(--wd-ink)}
+.immersive-frame .imm-dialog[data-panel=world] .imm-world-selector button[aria-current=true]{background:var(--wd-primary);color:var(--wd-primary-ink);border-color:var(--wd-edge);opacity:1}
+.immersive-frame .imm-dialog .imm-role-card[data-owned=false]>summary .imm-role-card-state{color:var(--wd-muted)}
+/* Scene chrome: no art tint, no hidden labels, no new HUD. */
+.immersive-frame[data-screen=map] :is(.imm-identity,.imm-meters,.imm-track,.imm-shortcuts .imm-btn,.imm-controls .imm-btn){background:#19232ef2;border-color:#c2ab7db8;border-radius:5px;box-shadow:none}
+.immersive-frame .imm-location{font-family:"Noto Serif TC","Noto Serif CJK TC","PMingLiU",serif;letter-spacing:.035em}
+.immersive-frame .imm-meter span{color:#e2dfd8}.immersive-frame .imm-meter strong{color:#f8e8bd}
+/* Correct actual first comparison: task list summary inherited old pale gold; preserve high contrast. */
+.immersive-frame .imm-dialog:is([data-panel=tasks],[data-panel=task]) :is(.explore-task-progress summary,.explore-task-route>summary,.explore-task-route>summary::after,.ability-view-disclosure summary,.ability-view-disclosure>summary::after){color:var(--wd-title)}
+.immersive-frame .imm-dialog:is([data-panel=tasks],[data-panel=task]) .explore-task-route>summary::after,.immersive-frame .imm-dialog:is([data-panel=tasks],[data-panel=task]) .ability-view-disclosure>summary::after{color:var(--wd-title)}
+.immersive-frame .imm-dialog:is([data-panel=tasks],[data-panel=task]) .explore-task-progress summary .ability-view-title small{color:var(--wd-muted)}
+/* Equipment R2: scoped compare table maps all text and base surfaces to same forge/ink palette.
+   No change to values, raw/delta rows, logical columns, or candidate choice. */
+.immersive-frame .imm-dialog .eq-compare-table{background:var(--wd-surface);color:var(--wd-ink);border-color:var(--wd-edge)}
+.immersive-frame .imm-dialog .eq-compare-table :is(th,td){border-color:var(--wd-rule)}
+.immersive-frame .imm-dialog .eq-compare-table :is(thead th,tr>th:first-child,.eq-table-affix-info td,.eq-table-cap-note td){background:var(--wd-raised);color:var(--wd-ink)}
+.immersive-frame .imm-dialog .eq-table-cap-heading th{background:var(--wd-raised)!important;color:var(--wd-title)!important}
+.immersive-frame .imm-dialog :is(.eq-table-label,.eq-table-affix-name,.eq-table-arrow,.eq-table-total,.eq-table-quality,.eq-table-cap-limit){color:var(--wd-title)}
+.immersive-frame .imm-dialog :is(.eq-table-item-name,.eq-table-tier,.eq-table-quality-label,.eq-table-raw,.eq-table-delta){color:var(--wd-muted)}
+.immersive-frame .imm-dialog :is(.eq-table-delta[data-eq-delta=up],.eq-table-delta[data-eq-delta=new]){color:var(--wd-ok)}
+.immersive-frame .imm-dialog :is(.eq-table-delta[data-eq-delta=down],.eq-table-delta[data-eq-delta=lost],.eq-table-cap-over){color:var(--wd-warn)}
+

@@ -1,0 +1,574 @@
+{
+  "phase": "U4-1 production audio D03 player flow; observation only; isolated author bundle",
+  "mode": "candidate-refined",
+  "checks": [
+    {
+      "label": "cold",
+      "readyMs": 1564.1000000089407,
+      "resources": 223,
+      "transferBytes": 8374610,
+      "activityModule": [],
+      "audio": {
+        "selection": "auto",
+        "cityVisible": false,
+        "externalMusicActive": false,
+        "muted": false,
+        "mode": "ambient",
+        "paused": false,
+        "disposed": false,
+        "unlocked": false,
+        "contextState": "not-created",
+        "needsUnlock": true,
+        "error": "",
+        "ambient": false,
+        "track": {
+          "activeBufferBytes": 0,
+          "trackId": null,
+          "playing": false,
+          "paused": true,
+          "muted": false,
+          "musicVolume": 0.45499999999999996,
+          "sfxVolume": 0,
+          "position": 0,
+          "duration": 0,
+          "unlocked": false,
+          "activeVoices": 0,
+          "musicSources": 0,
+          "speed": 1,
+          "loop": true,
+          "lastError": null,
+          "audioRuntime": {
+            "state": "not-created",
+            "contextCreates": 0,
+            "unlockAttempts": 0,
+            "activeOwners": 2,
+            "owners": [
+              "city-ambience",
+              "city-bgm"
+            ],
+            "cacheBytes": 0,
+            "cacheEntries": 0,
+            "pendingDecodes": 0,
+            "lastError": null
+          },
+          "metrics": {
+            "requested": 0,
+            "played": 0,
+            "merged": 0,
+            "dropped": 0,
+            "failed": 0,
+            "peakVoices": 0,
+            "ducks": 0,
+            "passiveHealsSilent": 0,
+            "zoneRefreshSilent": 0,
+            "scheduledVoiceSeconds": 0,
+            "scheduledGainSquaredSeconds": 0,
+            "cacheBytes": 0,
+            "errors": 0,
+            "musicCache": 0,
+            "sfxCache": 0,
+            "routeCache": {
+              "hits": 0,
+              "misses": 0,
+              "size": 0,
+              "limit": 8192
+            },
+            "ducking": false
+          }
+        },
+        "metrics": {
+          "steps": 0,
+          "noiseStarts": 0,
+          "trackStarts": 0,
+          "rotations": 0,
+          "engineCreates": 1
+        }
+      },
+      "decodedMap": {
+        "position": {
+          "mapId": "academy-02",
+          "sceneId": null,
+          "x": 1599,
+          "y": 1846,
+          "direction": "up"
+        },
+        "direction": "up",
+        "moving": false,
+        "path": [],
+        "near": null,
+        "feature": null,
+        "config": {
+          "mapId": "academy-02",
+          "gender": "male",
+          "size": 80,
+          "density": "rich",
+          "time": "day",
+          "weather": "clear",
+          "autoDay": true,
+          "autoWeather": true,
+          "bgmMode": "auto",
+          "audio": "ambient",
+          "shortcut": "route",
+          "mapMode": "route",
+          "returnMode": "door",
+          "immersive": false
+        },
+        "mapId": "academy-02",
+        "resources": {
+          "tiles": {
+            "total": 6,
+            "loaded": 6,
+            "pending": 0,
+            "decodedBytes": 6291456,
+            "errors": []
+          },
+          "sprites": {
+            "total": 16,
+            "loaded": 16,
+            "pending": 0,
+            "decodedBytes": 1048576,
+            "errors": [],
+            "active": "male",
+            "fallbacks": 0
+          },
+          "npcs": {
+            "total": 1,
+            "loaded": 1,
+            "pending": 0,
+            "decodedBytes": 65536,
+            "errors": []
+          }
+        },
+        "frames": {
+          "samples": 2,
+          "p50": 66.70000000000005,
+          "p95": 66.70000000000005,
+          "long": 0.5,
+          "travel": 0,
+          "distance": 0,
+          "elapsed": 0,
+          "fps": 23.990307915602084,
+          "tiles": 6
+        },
+        "visual": {
+          "ms": 0.20000000298023224,
+          "masks": 0,
+          "effects": 0,
+          "potential": [],
+          "samples": 6,
+          "p50": 0.19999998807907104,
+          "p95": 0.29999999701976776
+        },
+        "audio": {
+          "selection": "auto",
+          "cityVisible": false,
+          "externalMusicActive": false,
+          "muted": false,
+          "mode": "ambient",
+          "paused": false,
+          "disposed": false,
+          "unlocked": false,
+          "contextState": "not-created",
+          "needsUnlock": true,
+          "error": "",
+          "ambient": false,
+          "track": {
+            "activeBufferBytes": 0,
+            "trackId": null,
+            "playing": false,
+            "paused": true,
+            "muted": false,
+            "musicVolume": 0.45499999999999996,
+            "sfxVolume": 0,
+            "position": 0,
+            "duration": 0,
+            "unlocked": false,
+            "activeVoices": 0,
+            "musicSources": 0,
+            "speed": 1,
+            "loop": true,
+            "lastError": null,
+            "audioRuntime": {
+              "state": "not-created",
+              "contextCreates": 0,
+              "unlockAttempts": 0,
+              "activeOwners": 2,
+              "owners": [
+                "city-ambience",
+                "city-bgm"
+              ],
+              "cacheBytes": 0,
+              "cacheEntries": 0,
+              "pendingDecodes": 0,
+              "lastError": null
+            },
+            "metrics": {
+              "requested": 0,
+              "played": 0,
+              "merged": 0,
+              "dropped": 0,
+              "failed": 0,
+              "peakVoices": 0,
+              "ducks": 0,
+              "passiveHealsSilent": 0,
+              "zoneRefreshSilent": 0,
+              "scheduledVoiceSeconds": 0,
+              "scheduledGainSquaredSeconds": 0,
+              "cacheBytes": 0,
+              "errors": 0,
+              "musicCache": 0,
+              "sfxCache": 0,
+              "routeCache": {
+                "hits": 0,
+                "misses": 0,
+                "size": 0,
+                "limit": 8192
+              },
+              "ducking": false
+            }
+          },
+          "metrics": {
+            "steps": 0,
+            "noiseStarts": 0,
+            "trackStarts": 0,
+            "rotations": 0,
+            "engineCreates": 1
+          }
+        },
+        "paused": true,
+        "viewport": {
+          "width": 390,
+          "height": 844,
+          "dpr": 1
+        },
+        "camera": {
+          "x": 1349,
+          "y": 965.948717948718,
+          "scale": 0.78,
+          "width": 500,
+          "height": 1082.051282051282
+        },
+        "doors": [
+          {
+            "id": "academy-02-01",
+            "label": "白環之下",
+            "icon": "◯",
+            "x": 438.28,
+            "y": 507.9,
+            "scenePath": "assets/backgrounds/02/02-01.webp",
+            "kind": "scene"
+          },
+          {
+            "id": "academy-02-02",
+            "label": "早餐兩次街",
+            "icon": "⌂",
+            "x": 1646.6,
+            "y": 501.76,
+            "scenePath": "assets/backgrounds/02/02-02.webp",
+            "kind": "scene"
+          },
+          {
+            "id": "academy-02-03",
+            "label": "倒星垂崖",
+            "icon": "◆",
+            "x": 428.04,
+            "y": 1722.36,
+            "scenePath": "assets/backgrounds/02/02-03.webp",
+            "kind": "scene"
+          },
+          {
+            "id": "academy-exit",
+            "label": "學院對外出入口",
+            "icon": "↪",
+            "x": 1632.26,
+            "y": 1888.26,
+            "kind": "exit"
+          }
+        ],
+        "entryCount": 0,
+        "returnCount": 0,
+        "appearance": {
+          "loaded": false,
+          "residences": 0,
+          "paidResidences": 0,
+          "outfits": {
+            "male": 0,
+            "female": 0
+          },
+          "active": {
+            "residence": "residence-00",
+            "outfit": "initial"
+          },
+          "gender": "male",
+          "images": {
+            "entries": 0,
+            "pending": 0,
+            "decodedBytes": 0,
+            "errors": 0
+          },
+          "hall": null,
+          "page": "hall",
+          "panorama": null
+        },
+        "ready": true,
+        "spriteReady": true,
+        "pendingGender": null,
+        "spriteDraws": 1,
+        "spriteFallbacks": 0,
+        "speed": 180,
+        "worldNpcs": [
+          {
+            "id": "cdv-npc-astro-guide",
+            "x": 1728,
+            "y": 1856,
+            "direction": "down",
+            "marker": "available"
+          }
+        ],
+        "taskMarkers": [],
+        "externalSuspended": true,
+        "externalMusic": false
+      }
+    },
+    {
+      "label": "reload",
+      "readyMs": 926.5,
+      "resources": 199,
+      "transferBytes": 7832638,
+      "activityModule": [],
+      "audio": {
+        "selection": "auto",
+        "cityVisible": false,
+        "externalMusicActive": true,
+        "muted": false,
+        "mode": "ambient",
+        "paused": false,
+        "disposed": false,
+        "unlocked": false,
+        "contextState": "not-created",
+        "needsUnlock": true,
+        "error": "",
+        "ambient": false,
+        "track": {
+          "activeBufferBytes": 0,
+          "trackId": null,
+          "playing": false,
+          "paused": true,
+          "muted": false,
+          "musicVolume": 0.45499999999999996,
+          "sfxVolume": 0,
+          "position": 0,
+          "duration": 0,
+          "unlocked": false,
+          "activeVoices": 0,
+          "musicSources": 0,
+          "speed": 1,
+          "loop": true,
+          "lastError": null,
+          "audioRuntime": {
+            "state": "not-created",
+            "contextCreates": 0,
+            "unlockAttempts": 0,
+            "activeOwners": 2,
+            "owners": [
+              "city-ambience",
+              "city-bgm"
+            ],
+            "cacheBytes": 0,
+            "cacheEntries": 0,
+            "pendingDecodes": 0,
+            "lastError": null
+          },
+          "metrics": {
+            "requested": 0,
+            "played": 0,
+            "merged": 0,
+            "dropped": 0,
+            "failed": 0,
+            "peakVoices": 0,
+            "ducks": 0,
+            "passiveHealsSilent": 0,
+            "zoneRefreshSilent": 0,
+            "scheduledVoiceSeconds": 0,
+            "scheduledGainSquaredSeconds": 0,
+            "cacheBytes": 0,
+            "errors": 0,
+            "musicCache": 0,
+            "sfxCache": 0,
+            "routeCache": {
+              "hits": 0,
+              "misses": 0,
+              "size": 0,
+              "limit": 8192
+            },
+            "ducking": false
+          }
+        },
+        "metrics": {
+          "steps": 0,
+          "noiseStarts": 0,
+          "trackStarts": 0,
+          "rotations": 0,
+          "engineCreates": 1
+        }
+      },
+      "decodedMap": null
+    }
+  ],
+  "errors": [],
+  "http": [],
+  "authorDryRun": {
+    "mode": "cdv",
+    "bundleSha256": "32ee0042403f7684c7ee111b9efa15c5ccf6a8927970207c024d6c1fe517ebaa",
+    "domainStructure": "valid",
+    "definedTargets": 3,
+    "fixedNpcs": 3,
+    "exactAuthorSites": 3,
+    "quizBanks": 1,
+    "challengeConfigs": 1,
+    "challengeVersions": 1,
+    "acquisition": {
+      "routes": 120,
+      "targets": 480,
+      "routeKinds": {
+        "combat": 64,
+        "production": 16,
+        "fragment": 40
+      },
+      "dependencyEdges": 440,
+      "acyclic": true,
+      "topologicalLayers": [
+        120,
+        120,
+        120,
+        120
+      ],
+      "forbidden": 112,
+      "positive": 368,
+      "exactBoundaryOpen": 480,
+      "individualMissingDenied": 884
+    },
+    "connectedProjection": 3,
+    "summary": [
+      {
+        "taskId": "cdv-task-01A-1",
+        "targetId": "01A-1",
+        "revision": 1,
+        "points": 3,
+        "kinds": {
+          "challenge": 1,
+          "narrative": 1,
+          "quiz": 1
+        },
+        "hosts": [
+          "academy-01"
+        ],
+        "scenes": [
+          "bg-01-01"
+        ],
+        "npcs": [
+          "cdv-npc-math-guide"
+        ],
+        "ownershipRequirements": []
+      },
+      {
+        "taskId": "cdv-task-01D-1",
+        "targetId": "01D-1",
+        "revision": 1,
+        "points": 1,
+        "kinds": {
+          "battle": 1
+        },
+        "hosts": [
+          "academy-01"
+        ],
+        "scenes": [
+          "bg-01-01"
+        ],
+        "npcs": [
+          "cdv-npc-math-contact"
+        ],
+        "ownershipRequirements": []
+      },
+      {
+        "taskId": "cdv-task-02D-1",
+        "targetId": "02D-1",
+        "revision": 1,
+        "points": 1,
+        "kinds": {
+          "battle": 1
+        },
+        "hosts": [
+          "academy-01",
+          "academy-02"
+        ],
+        "scenes": [
+          "bg-01-01"
+        ],
+        "npcs": [
+          "cdv-npc-astro-guide",
+          "cdv-npc-math-contact"
+        ],
+        "ownershipRequirements": []
+      }
+    ],
+    "warnings": [
+      {
+        "task": "cdv-task-01A-1",
+        "kind": "reference-length-review",
+        "actual": 3,
+        "reference": [
+          6,
+          10
+        ]
+      },
+      {
+        "task": "cdv-task-01D-1",
+        "kind": "reference-length-review",
+        "actual": 1,
+        "reference": [
+          6,
+          10
+        ]
+      },
+      {
+        "task": "cdv-task-01D-1",
+        "kind": "narrative-motivation-review",
+        "reason": "免費開場／回報可含劇情；不能只憑N數量判斷"
+      },
+      {
+        "task": "cdv-task-02D-1",
+        "kind": "reference-length-review",
+        "actual": 1,
+        "reference": [
+          6,
+          10
+        ]
+      },
+      {
+        "task": "cdv-task-02D-1",
+        "kind": "narrative-motivation-review",
+        "reason": "免費開場／回報可含劇情；不能只憑N數量判斷"
+      }
+    ],
+    "blockers": [],
+    "delta": null,
+    "structureOnly": true,
+    "gameplayWitness": "required independently; no claim of solved, equivalent difficulty, factually reviewed, or publication-ready content",
+    "authorCandidate": false,
+    "publicationAuthorized": false
+  },
+  "browser": "151.0.7922.34",
+  "disposed": {
+    "state": "not-created",
+    "contextCreates": 0,
+    "unlockAttempts": 0,
+    "activeOwners": 0,
+    "owners": [],
+    "cacheBytes": 0,
+    "cacheEntries": 0,
+    "pendingDecodes": 0,
+    "lastError": null
+  },
+  "success": true
+}

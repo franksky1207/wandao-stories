@@ -91,3 +91,11 @@ test('owner disposal rejects in-flight effects, no stale source or error, reacqu
  await b.unlock();assert.equal(await b.playEffect('S'),true);assert.equal(sources.length,1);await b.dispose();assert.equal(ctx.closes,0);
  await manager.dispose();
 });
+test('pause aborts pending transient effects without aborting peer music or replaying after resume',async()=>{
+ const {ctx,sources}=mock(),manager=createSharedAudioManager({contextFactory:()=>ctx,gestureTarget:null});
+ let signal,finish;
+ const old=createAudioEngine({manager,ownerId:'challenge',musicIndex,soundIndex,fetcher:(_,opts)=>{signal=opts.signal;return new Promise(resolve=>{finish=resolve})}});
+ await old.unlock();const effect=old.playEffect('S');old.pause();assert.equal(signal.aborted,true);assert.equal(await effect,false);
+ finish({ok:true,arrayBuffer:async()=>({})});await old.resume();await flush();
+ assert.equal(sources.length,0);assert.equal(manager.getStatus().pendingDecodes,0);await old.dispose();await manager.dispose();
+});

@@ -135,7 +135,7 @@ test('version4 migration: prior inventory is read, interrupted craft first is ne
  const s=setup(['20D','21D']),r=roll(115),a=beginCraft(s,'armor-hp-1',r).equipmentId;equipEquipment(s,'armor',a);
  beginCraft(s,'weapon-dmg-1',r);const first=s.gear.pending.candidates[0].id;
  const legacy=x=>{const old=copy(x);old.version=4;for(const g of Object.values(old.gear.inventory))delete g.newUnread;for(const g of old.gear.pending?.candidates??[])delete g.newUnread;return old};
- const old=legacy(s),m=migrateState(old);assert.equal(m.version,SCHEMA_VERSION);assert.equal(SCHEMA_VERSION,5);validateEquipmentState(m);
+ const old=legacy(s),m=migrateState(old);assert.equal(m.version,SCHEMA_VERSION);assert.equal(SCHEMA_VERSION,6);validateEquipmentState(m);
  assert(!m.gear.inventory[a].newUnread);assert(m.gear.pending.candidates.every(g=>g.newUnread));assert.equal(m.gear.pending.candidates[0].id,first);
  const stripped=copy(m);stripped.version=4;for(const g of Object.values(stripped.gear.inventory))delete g.newUnread;for(const g of stripped.gear.pending.candidates)delete g.newUnread;
  assert.deepEqual(stripped,old);

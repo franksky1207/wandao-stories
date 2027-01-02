@@ -14,7 +14,18 @@ import {openPlayerRepository,AB02_NAMESPACE,CDV_NAMESPACE,FORMAL_NAMESPACE,isCDV
 import {createPlayerService} from '../player-state/service.mjs';
 import {createWorldNavigation,getWorldMap,assertWorldLocation} from './world.mjs';
 import {createExplorationActivities,createExplorationInitialState,validateExplorationSave,migrateExplorationFixture} from './activities.mjs';
-import {mountActivityView} from './activity-view.mjs';
+// Decode/render only for the current activity. ESM modules retain their session
+// cache but a cancelled transition must never mount a stale activity.
+let activityModule;
+function loadActivityModule(){
+ if(!activityModule)activityModule=import('./activity-view.mjs').catch(error=>{activityModule=null;throw error});
+ return activityModule;
+}
+async function mountActivityView(options){
+ const module=await loadActivityModule();
+ if(options.signal?.aborted)throw new DOMException('已取消活動載入','AbortError');
+ return module.mountActivityView(options);
+}
 import {FIXTURE_TASKS} from './fixtures.mjs';
 import {loadTaskDomain,taskActionKey} from '../tasks/domain.mjs';
 import {CDV_TASKS,CDV_NPCS} from '../tasks/sample.mjs';
@@ -168,11 +179,11 @@ export async function createExplorationWorkshop({container,repoBase,assetBase,re
  function mapId(){return currentLocation()?.mapId??'radial'}
  function equipmentLocked(){return Boolean(state()?.gear?.pending||equipmentView?.isLocked?.()||progressionPanel?.isLocked?.());}
  function canInteract(){return initialized&&!disposed&&!pending&&!document.hidden&&writable()&&!state()?.time?.sleepNotice&&!state()?.activity&&!equipmentLocked();}
- function screenShow(type){
+ function screenShow(type,{music=type==='notice'}={}){
   screen=type;hasPresentedScreen=true;mapShell.hidden=type!=='map';transfer.hidden=type!=='map';sceneHost.hidden=type!=='scene';activityHost.hidden=type!=='activity';noticeHost.hidden=type!=='notice';
-  // Activities own their own soundtrack; notices remain quiet. Rooms retain
-  // the exploration music, but only an active outdoor map plays weather.
-  worldMusicSuppressed=type==='activity'||type==='notice';
+  // Only specialized activities claim the soundtrack. Q/C/N and rooms
+  // retain exploration music; only an active outdoor map plays weather.
+  worldMusicSuppressed=music;
   worldAudio.setExternalMusicActive(worldMusicSuppressed);
   worldAudio.setCityVisible(type==='map');
   root.dataset.explorationScreen=type;frame?.setScreen(type);
@@ -374,7 +385,7 @@ export async function createExplorationWorkshop({container,repoBase,assetBase,re
   if(!frame||!studyPlanner)return false;
   if(frame.getState().panel)frame.closePanel({resume:false});
   studyPlanner.view?.dispose?.();studyPlanner.host.replaceChildren();
-  studyPlanner.view=mountStudyPlanner(studyPlanner.host,{getState:state,onDue:()=>service.checkpoint(),initialTarget:typeof target==='object'?target:null,onConfirm:async segments=>{const id=crypto.randomUUID();const out=await run(()=>service.command('study-plan-confirm',{id,segments},s=>confirmStudyPlan(s,{id,segments})));if(out&&state()?.collections.studyPlan?.id===id){frame.closePanel({resume:false});if(document.hidden){deferredStudyPause=id;return;}await continueStudy(id);}},onCancelPlan:async id=>{pauseAction();await run(()=>service.command('study-plan-cancel',{id},s=>cancelStudyPlan(s,id)));frame.closePanel();showStudySummary();},onResumePlan:async id=>{frame.closePanel({resume:false});await continueStudy(id);}});
+  studyPlanner.view=mountStudyPlanner(studyPlanner.host,{getState:state,onDue:()=>service.checkpoint(),initialTarget:typeof target==='object'?target:null,onConfirm:async segments=>{const id=crypto.randomUUID();const out=await run(()=>service.command('study-plan-confirm',{id,segments},s=>confirmStudyPlan(s,{id,segments})));if(out&&state()?.collections.studyPlan?.id===id){if(!document.hidden&&!navigator.connection?.saveData&&!['2g','slow-2g'].includes(navigator.connection?.effectiveType))void loadActivityModule().catch(()=>{});frame.closePanel({resume:false});if(document.hidden){deferredStudyPause=id;return;}await continueStudy(id);}},onCancelPlan:async id=>{pauseAction();await run(()=>service.command('study-plan-cancel',{id},s=>cancelStudyPlan(s,id)));frame.closePanel();showStudySummary();},onResumePlan:async id=>{frame.closePanel({resume:false});await continueStudy(id);}});
   studyPlanner.signature=JSON.stringify([state().quotas.study.points,state().abilities,state().skills,state().contest.q,state().contest.used,state().collections.studyPlan,state().collections.studySummary]);return frame.openPanel('study-plan');
  }
  async function continueStudy(id){
@@ -488,16 +499,13 @@ export async function createExplorationWorkshop({container,repoBase,assetBase,re
  async function requestNpc(npc,pose){
   guideWalkKey=null;if(!canInteract()||dialogueOpen||saveOpen)return;
   await run(async()=>{
-   const intent=runtimeIntent;const result=await nav.interactNpc(npc.id,pose);if(!result)return;guideNotice=null;
-   if(intent?.gen===guideGeneration&&intent.mapId===pose.mapId&&intent.npcId===npc.id){
-    runtimeIntent=null;
-    if(intent.kind==='temporary')tempIntent=null;
-    else if(intent.kind==='task'){const a=result.actions.find(x=>taskActionKey(x)===intent.key);if(a){if(a.type==='task-accept'){openTaskOpening(a,result);return;}if(['task-item','task-report'].includes(a.type)){openDialogue({...result,actions:[a]});return;}activityRequest={type:a.type,context:activityContext(a,result.dialogue,npc)};return;}}
-   }
-   if(result.mode==='direct'&&result.actions?.length===1&&!['task-accept','task-item','task-report'].includes(result.actions[0].type)){
-    const a=result.actions[0];activityRequest={type:a.type,context:activityContext(a,result.dialogue,npc)};return;
-   }
-   openDialogue(result);
+   const intent=runtimeIntent,matched=intent?.gen===guideGeneration&&intent.mapId===pose.mapId&&intent.npcId===npc.id;
+   const result=await nav.interactNpc(npc.id,pose,{requestedActionKey:matched&&intent.kind==='task'?intent.key:null});if(!result)return;guideNotice=null;
+   if(matched){runtimeIntent=null;if(intent.kind==='temporary')tempIntent=null;}
+   const presentation=result.presentation,a=presentation.action;
+   if(presentation.kind==='task-opening'&&a){openTaskOpening(a,result);return;}
+   if(presentation.kind==='activity'&&a){activityRequest={type:a.type,context:activityContext(a,result.dialogue,npc)};return;}
+   openDialogue(a?{...result,actions:[a]}:result);
   });
  }
  // A fixed conversation may open beside a camera-clamped entrance. Choose
@@ -616,7 +624,7 @@ export async function createExplorationWorkshop({container,repoBase,assetBase,re
  }
  function openActivity(type,context){
   if(activityView||activityMounting)return;
-  screenShow('activity');setMapSuspended(true,{music:true});dismissScene();activityMounting=true;const epoch=++activityEpoch;const priorRewards=new Set(pendingRewards);transitionJob=frame?.beginTransition('activity',{fast:studyRunning})??null;const job=transitionJob;
+  screenShow('activity',{music:type==='study'||Boolean(state()?.activity&&['contest','off-campus','task-battle','offcampus','taskBattle'].includes(type))});setMapSuspended(true,{music:worldMusicSuppressed});dismissScene();activityMounting=true;const epoch=++activityEpoch;const priorRewards=new Set(pendingRewards);transitionJob=frame?.beginTransition('activity',{fast:studyRunning})??null;const job=transitionJob;
   activityHost.replaceChildren(...(frame?[]:[el('p','explore-muted','載入 '+(activityNames[type]??'代表性活動')+'…')]));
   void Promise.resolve(mountActivityView({container:activityHost,service,controller,repoBase,assetBase,releaseInfo,activityType:activityViewType(type),context,sharedControls:Boolean(frame),formalScope:formalEntry,signal:job?.signal,
    actionKey:runtimeIntent?.key,
@@ -720,7 +728,7 @@ export async function createExplorationWorkshop({container,repoBase,assetBase,re
   repo=await (session?.openRepository??openPlayerRepository)(repositoryOptions);
   if(!(liveFormal?repo.namespace===FORMAL_NAMESPACE:formalTasks?isCDVNamespace(repo.namespace):repo.namespace===AB02_NAMESPACE))throw Error('會話資料與活動權威範圍不符');
   service=(session?.createService??createPlayerService)({repo,owner,onChange,onError:e=>{if(!disposed)fail(e)},validateSave:s=>formalTasks?(assertWorldLocation(s.location),s.activity&&assertWorldLocation(s.activity.returnPoint),validateProgressionState(s),taskDomain.validate(s)):validateExplorationSave(s,assertWorldLocation),resetState:liveFormal?undefined:(session?.resetState??initialFactory),...(formalTasks?{}:{recoverState:migrateExplorationFixture})});
-  nav=createWorldNavigation(service,{fixtureNpcs:!formalTasks,taskDomain,repoBase,signal:abort.signal});
+  nav=createWorldNavigation(service,{fixtureNpcs:!formalTasks,taskDomain,repoBase,signal:abort.signal,actionKey:taskActionKey});
   controller=createExplorationActivities({service,taskDomain});
   for(const d of nav.travelDestinations()){const o=el("option","",d.label);o.value=d.mapId;selector.append(o)}
   if(frame){worldSelector=createWorldSelector({maps:nav.travelDestinations().map(d=>({id:d.mapId,name:d.label})),onSelect:id=>void requestTravel(id)});transfer.replaceChildren(worldSelector.root);}

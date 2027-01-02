@@ -52,3 +52,9 @@ test('all four appearance views and filters retain literal formal index order',a
  const reversed=store.rows('residence','male','private').slice().reverse();
  assert.deepEqual(filterAppearanceRows(reversed).map(x=>x.id),reversed.map(x=>x.id));
 });
+
+test('closing appearance cancels every pending image, including evicted requests, with no stale completion',async()=>{
+ const images=[];const cache=createDisplayImageCache({assetURL:x=>x,limit:1,imageFactory:()=>{const i={removed:false,removeAttribute(){this.removed=true}};images.push(i);return i}});
+ const a=cache.load('a'),b=cache.load('b'),all=Promise.allSettled([a,b]);cache.dispose();
+ const results=await all;assert(results.every(r=>r.status==='rejected'&&r.reason.name==='AbortError'));assert(images.every(i=>i.removed&&!i.onload&&!i.onerror));assert.equal(cache.stats().entries,0);assert.equal(cache.stats().errors,0);
+});

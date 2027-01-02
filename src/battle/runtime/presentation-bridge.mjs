@@ -224,8 +224,8 @@ export function createPresentationBridge({renderer,audio,actorVisualResolver=()=
  function pause(){if(!active||paused)return;paused=true;renderer.stop?.();guard(()=>audio?.pause?.());lastReal=now()}
  function resume(){if(!active||finished||!paused)return;paused=false;renderer.paused=false;guard(()=>audio?.resume?.());lastReal=now()}
  function setSpeed(v){if(!finite(v)||v<1||v>4)throw new RangeError('speed 1..4');speed=v;renderer.setSpeed?.(1);guard(()=>audio?.setSpeed?.(v))}
- function stop(){epoch++;active=false;paused=true;visualObservation=false;renderer.stop?.();renderer.clear?.();guard(()=>renderer.setScene?.({background:null,actors:[]}));roots.clear();actors.clear();seen.clear();visuals.clear();movementSnapshot.clear();displacedInBatch.clear();guard(()=>audio?.stop?.())}
- function dispose({destroyRenderer=true,destroyAudio=false}={}){stop();if(destroyRenderer)guard(()=>renderer.destroy?.());if(destroyAudio)guard(()=>audio?.dispose?.())}
+ function stop({preserveTerminalAudio=false}={}){epoch++;active=false;paused=true;visualObservation=false;renderer.stop?.();renderer.clear?.();guard(()=>renderer.setScene?.({background:null,actors:[]}));roots.clear();actors.clear();seen.clear();visuals.clear();movementSnapshot.clear();displacedInBatch.clear();if(!preserveTerminalAudio||!finished)guard(()=>audio?.stop?.())}
+ function dispose({destroyRenderer=true,destroyAudio=false,preserveTerminalAudio=false}={}){stop({preserveTerminalAudio});if(destroyRenderer)guard(()=>renderer.destroy?.());if(destroyAudio)guard(()=>audio?.dispose?.())}
  function getStatus(){return {active,paused,finished,category,time:logicalTime,speed,stats:{...stats},renderer:renderer.getStats?.(),audio:audio?.getStatus?.()}}
  return {beginBattle,consume,pause,resume,setSpeed,stop,dispose,getStatus,unlockAudio:()=>audio?.unlock?.()??Promise.resolve(false)}
 }

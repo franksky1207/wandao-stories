@@ -40,7 +40,7 @@ test('all 41 maps and 40 academy gateway arrivals are exact, legal and outside a
  }
 });
 test('all 120 academy scenes and eight halls resolve real assets and return exact original pose/direction',async()=>{
- const {world}=harness();
+ const h=harness(),world=h.world;
  let n=0,halls=0,study=0;
  const seen=new Set();
  for(const map of WORLD_MAPS){
@@ -64,7 +64,7 @@ test('all 120 academy scenes and eight halls resolve real assets and return exac
    await world.exitScene();assert.deepEqual(world.getLocation(),original);assert.equal(getScene(original),null);
   }
  }
- assert.equal(n,120);assert.equal(study,40);assert.equal(halls,8);
+ assert.equal(n,120);assert.equal(study,40);assert.equal(halls,8);assert.equal(h.state.collections.discovered.scenes.length,120);assert.deepEqual(h.state.collections.discovered.characters,[]);
 });
 test('exact world and scene authority rejects illegal positions, wrong IDs, distant doors and activity lock',async()=>{
  const h=harness(),world=h.world;

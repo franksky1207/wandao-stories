@@ -14,7 +14,7 @@ export function createAudioEngine({musicIndex,soundIndex,assetBase='',assetURL,c
  const families=new Map();for(const t of sounds.values()){if(!families.has(t.family))families.set(t.family,[]);families.get(t.family).push(t)}
  const routeResolver=createFormalAudioResolver();
  const metrics={requested:0,played:0,merged:0,dropped:0,failed:0,peakVoices:0,ducks:0,passiveHealsSilent:0,zoneRefreshSilent:0,scheduledVoiceSeconds:0,scheduledGainSquaredSeconds:0,cacheBytes:0,errors:0};
- let battleSuspended=false,battleActive=false; const movementLast=new Map(),zoneCueRoots=new Set();
+ let battleSuspended=false,battleActive=false,voiceAbort=new AbortController(); const movementLast=new Map(),zoneCueRoots=new Set();
  let ctx=null,master=null,musicGain=null,duckGain=null,sfxGain=null,settlementGain=null,limiter=null,settled=false,locked=true,disposed=false,muted=Boolean(settings.muted),musicVolume=volume(settings.musicVolume??.7),sfxVolume=volume(settings.sfxVolume??.35),speed=1,track=null,parts=null,nodes=[],fading=[],paused=true,elapsed=0,started=0,loop=true,epoch=0,voiceEpoch=0,duckUntil=0,lastDuckAt=-Infinity,lastError=null,recent=new Map(),seen=new Map(),voices=new Set(),subscribers=new Set(),currentLoader=null,recovery=null;
  // Explicit contextFactory is retained for isolated offline/mocked engine tests.
  // Production and injected shared managers are page-owned, never engine-closed.
@@ -80,7 +80,7 @@ export function createAudioEngine({musicIndex,soundIndex,assetBase='',assetURL,c
   else {const offset=loop?(e-a)%b:Math.min(e-a,b);mk(parts.loop,when,parts.loop.start+Math.max(0,offset),loop,b-offset)}
  }
  function detachMusic(remember=true){if(remember)elapsed=activeElapsed();for(const n of nodes)stopNode(n);nodes=[]}
- function clearVoices(){voiceEpoch++;for(const v of [...voices])killVoice(v);recent.clear();zoneCueRoots.clear();duckUntil=0;lastDuckAt=-Infinity;if(duckGain&&ctx){duckGain.gain.cancelScheduledValues(ctx.currentTime);duckGain.gain.value=1}}
+ function clearVoices(){voiceEpoch++;voiceAbort.abort();voiceAbort=new AbortController();for(const v of [...voices])killVoice(v);recent.clear();zoneCueRoots.clear();duckUntil=0;lastDuckAt=-Infinity;if(duckGain&&ctx){duckGain.gain.cancelScheduledValues(ctx.currentTime);duckGain.gain.value=1}}
  function terminateFading(){for(const n of fading)stopNode(n);fading=[]}
  function stop(){settled=false;battleActive=false;battleSuspended=false;movementLast.clear();epoch++;currentLoader?.abort();terminateFading();currentLoader=null;detachMusic(false);elapsed=0;paused=true;track=null;parts=null;clearVoices();seen.clear();routeResolver.clear();emit()}
  async function playTrack(id,options={}){
@@ -117,11 +117,11 @@ export function createAudioEngine({musicIndex,soundIndex,assetBase='',assetURL,c
   return true
  }
  async function playEffect(id,opts={}){
-  metrics.requested++;if(disposed||muted||locked||!ctx||ctx.state!=='running'||sfxVolume<=0||(battleSuspended&&!opts.audition)){metrics.dropped++;return false}
+  metrics.requested++;if(disposed||muted||locked||!ctx||ctx.state!=='running'||sfxVolume<=0||(globalThis.document?.hidden&&!opts.audition)||(battleSuspended&&!opts.audition)){metrics.dropped++;return false}
   const choices=families.get(id);const baseSound=sounds.get(id)??choices?.[Math.min(choices.length-1,Math.floor(clamp(random(),0,.999999)*choices.length))];const sound=baseSound;if(!sound){metrics.failed++;return false}
   const terminalCue=!!terminalKind(sound);const priority=terminalCue?0:clamp(opts.priority??sound.priority??2,0,3),tok=voiceEpoch,t0=now(),bucket=opts.mergeKey;
   if(bucket){const prev=recent.get(bucket);if(prev!==undefined&&t0-prev<(opts.windowMs??mergeWindowMs)&&!terminalCue){metrics.merged++;return false}recent.set(bucket,t0);if(recent.size>1024)recent.delete(recent.keys().next().value)}
-  try{const b=await decode(sound.path,'sfx');if(tok!==voiceEpoch||disposed||muted||locked||ctx?.state!=='running'||sfxVolume<=0||(battleSuspended&&!opts.audition)||(now()-t0>180&&priority>1)){metrics.dropped++;return false}
+  try{const b=await decode(sound.path,'sfx',voiceAbort.signal);if(tok!==voiceEpoch||disposed||muted||locked||ctx?.state!=='running'||sfxVolume<=0||(globalThis.document?.hidden&&!opts.audition)||(battleSuspended&&!opts.audition)||(now()-t0>180&&priority>1)){metrics.dropped++;return false}
    if(terminalCue){sweepVoices();for(const v of [...voices])if(v.terminalCue||v.family==='G04'||v.family==='G05')killVoice(v);if(voices.size>=voiceLimit){const victim=[...voices].sort((a,b)=>b.priority-a.priority||a.end-b.end)[0];if(victim)killVoice(victim)}}else if(!chooseVoice(sound.family,priority,opts.background)){metrics.dropped++;return false}
    const source=ctx.createBufferSource(),gain=ctx.createGain(),rate=terminalCue||opts.audition?1:2**((clamp(opts.tier??1,1,4)-1)*.39/12)*(opts.side==='enemy'?.97:1);source.buffer=b;source.playbackRate.value=rate;gain.gain.value=opts.audition?clamp(opts.auditionGain??sound.auditionGain??1,0,2.5):terminalCue?1:(priority===0?.85:priority===1?.69:priority===2?.43:.25)*(opts.side==='enemy'?.92:1)*(opts.trim??1);
    source.connect(gain);gain.connect(terminalCue?settlementGain:sfxGain);const v={source,gain,family:sound.family,priority,terminalCue,end:ctx.currentTime+b.duration/rate};voices.add(v);source.onended=()=>{voices.delete(v);try{source.disconnect();gain.disconnect()}catch{};emit()};source.start();metrics.played++;metrics.peakVoices=Math.max(metrics.peakVoices,voices.size);const duration=b.duration/rate;metrics.scheduledVoiceSeconds+=duration;metrics.scheduledGainSquaredSeconds+=duration*(gain.gain.value*sfxVolume*(terminalCue?.92:.40))**2;
@@ -132,8 +132,9 @@ export function createAudioEngine({musicIndex,soundIndex,assetBase='',assetURL,c
   const key=category==='boss'||category==='battle-boss'?'battle-boss':'battle-general',pool=musicIndex?.pools?.[key]??[];
   battleActive=true;battleSuspended=false;movementLast.clear();if(!pool.length)return false;seen.clear();
   // Warm just the two terminal UI cues at an unlocked battle entry; regular voice assets remain lazy.
-  if(ctx&&!locked&&!muted){for(const id of ['G04','G05']){const cue=sounds.get(id);if(cue)void decode(cue.path,'sfx').catch(()=>{});}}
-  return playTrack(pool[Math.floor(clamp(random(),0,.999999)*pool.length)],{loop:true})
+  const task=playTrack(pool[Math.floor(clamp(random(),0,.999999)*pool.length)],{loop:true});
+  if(ctx&&!locked&&!muted){for(const id of ['G04','G05']){const cue=sounds.get(id);if(cue)void decode(cue.path,'sfx',voiceAbort.signal).catch(()=>{});}}
+  return task
  }
  function dispatchCues(cues,e,key){
   if(!cues.length)return false;
@@ -192,7 +193,10 @@ export function createAudioEngine({musicIndex,soundIndex,assetBase='',assetURL,c
   const isWin=['win','victory'].includes(result),isLoss=['lose','loss','defeat'].includes(result);if(!isWin&&!isLoss||settled)return Promise.resolve(false);settled=true;battleActive=false;battleSuspended=false;movementLast.clear();epoch++;currentLoader?.abort();currentLoader=null;terminateFading();clearVoices();const fade=.12;if(ctx&&nodes.length){const t=ctx.currentTime;musicGain.gain.cancelScheduledValues(t);musicGain.gain.setTargetAtTime(0,t,.022);for(const n of nodes){fading.push(n);n.onended=()=>{fading=fading.filter(x=>x!==n);try{n.disconnect()}catch{}};try{n.stop(t+fade)}catch{}}nodes=[]}
   track=null;parts=null;elapsed=0;paused=true;seen.clear();const finished=playEffect(isWin?'G04':'G05',{priority:0});emit();return finished;
  }
- function getStatus(){return {trackId:track?.id??null,playing:!paused&&!!track,paused,muted,musicVolume,sfxVolume,position:position(),duration:track?.durationSeconds??0,unlocked:!locked&&ctx?.state==='running',activeVoices:voices.size,musicSources:nodes.length,speed,loop,lastError,audioRuntime:runtime.getStatus(),metrics:{...metrics,...lease.getStatus(),routeCache:routeResolver.getStats(),ducking:!!ctx&&ctx.currentTime<duckUntil}}}
+ // Count retained decoded buffers separately from the shared LRU. A buffer may
+ // occur in both readings; neither measures browser/GPU resident memory.
+ function activeBufferBytes(){const refs=new Set([parts?.intro?.buffer,parts?.loop?.buffer,...nodes.map(n=>n.buffer),...fading.map(n=>n.buffer),...[...voices].map(v=>v.source.buffer)]);let bytes=0;for(const b of refs)if(b&&Number.isFinite(b.length*b.numberOfChannels*4))bytes+=b.length*b.numberOfChannels*4;return bytes;}
+ function getStatus(){return {activeBufferBytes:activeBufferBytes(),trackId:track?.id??null,playing:!paused&&!!track,paused,muted,musicVolume,sfxVolume,position:position(),duration:track?.durationSeconds??0,unlocked:!locked&&ctx?.state==='running',activeVoices:voices.size,musicSources:nodes.length,speed,loop,lastError,audioRuntime:runtime.getStatus(),metrics:{...metrics,...lease.getStatus(),routeCache:routeResolver.getStats(),ducking:!!ctx&&ctx.currentTime<duckUntil}}}
  function subscribe(cb){subscribers.add(cb);return()=>subscribers.delete(cb)}
  function clearCache(){lease.clearCache();metrics.cacheBytes=0}
  let disposeTask=null;

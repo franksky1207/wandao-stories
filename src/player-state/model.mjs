@@ -1,7 +1,8 @@
 import {ACTIVITY_TYPES, DIRECTIONS, stableId, locationRef} from '../shared/ab-contract.mjs';
 export {ACTIVITY_TYPES};
 /** AB-01B: isolated-capable, versioned on-device player state. No gameplay adapter is wired here. */
-export const SCHEMA_VERSION=5;
+import {newDiscoveries,validateDiscoveries,migrateMuseum,newHelpSeen,validateHelpSeen} from './discovery.mjs';
+export const SCHEMA_VERSION=6;
 export const QUOTA_MAX=100;
 export const QUOTA_MS=600000;
 export const AXES=['推理','感知','操控','構造','轉化','生命','精神','時序','協調','策略'];
@@ -45,9 +46,9 @@ export function freshPlayerState(now=Date.now(),location=makeLocation()){
  return {version:SCHEMA_VERSION,location:copy(location),abilities:record(AXES,0),skills:{},fragments:{},items:[],
  resources:record(RESOURCE_KEYS,0),production:{rates:record(RESOURCE_KEYS,0),remainder:record(RESOURCE_KEYS,0)},
  gear:{inventory:{},equipped:{weapon:null,armor:null,accessory:null},pending:null},appearance:{residences:['residence-00'],outfits:['initial'],residenceId:'residence-00',outfitId:'initial'},
- collections:{actions:{version:1,ordered:[],selected:null},trackedTask:null,studyPlan:null,studySummary:null},tasks:{},contest:{q:record(CONTEST_KEYS,24),used:[],trophies:{}},battle:{cleared:0,successesToday:0},
+ collections:{discovered:newDiscoveries(),actions:{version:1,ordered:[],selected:null},trackedTask:null,studyPlan:null,studySummary:null},tasks:{},contest:{q:record(CONTEST_KEYS,24),used:[],trophies:{}},battle:{cleared:0,successesToday:0},
  quotas:{story:{points:100,remainingMs:QUOTA_MS},study:{points:100,remainingMs:QUOTA_MS}},
- time:{wallMs:now,day:dayKey(now),lastResetDay:dayKey(now),covered:[],untrusted:[],dayLedger:[[dayKey(now),dayKey(now)+1]],sleepNotice:null,anomaly:null},activity:null,activityIds:{},settings:{}};
+ time:{wallMs:now,day:dayKey(now),lastResetDay:dayKey(now),covered:[],untrusted:[],dayLedger:[[dayKey(now),dayKey(now)+1]],sleepNotice:null,anomaly:null},activity:null,activityIds:{},settings:{helpSeen:newHelpSeen()}};
 }
 export function validateActivity(a){
  invariant(sameKeys(a,['id','type','startDay','payload','returnPoint'])&&id(a.id)&&ACTIVITY_TYPES.includes(a.type)&&integer(a.startDay),'invalid activity');
@@ -118,7 +119,7 @@ export function validateState(s){
  }
  invariant(plain(s.activityIds)&&Object.values(s.activityIds).every(v=>v===true),'invalid activity ID ledger');
  if(s.activity!==null){validateActivity(s.activity);invariant(Object.hasOwn(s.activityIds,s.activity.id),'active ID not reserved');}
- validateActionCollections(s);
+ validateActionCollections(s);validateDiscoveries(s.collections.discovered);validateHelpSeen(s.settings.helpSeen);
  return s;
 }
 export function spendQuota(q,n,{saturate=false}={}){
@@ -145,12 +146,13 @@ function migrateEquipmentUnread(s){
  return s;
 }
 /** No silent fallback: invoke an explicit migration on supported versions only. */
-export function migrateState(raw){
+export function migrateState(raw,receipts={}){
  invariant(plain(raw),'invalid save');
  if(raw.version===SCHEMA_VERSION)return validateState(copy(raw));
- if(raw.version===4){const migrated=copy(raw);migrated.version=SCHEMA_VERSION;return validateState(migrateEquipmentUnread(migrated));}
- if(raw.version===3){const migrated=copy(raw);migrated.version=SCHEMA_VERSION;return validateState(migrateEquipmentUnread(migrateEquipment(migrated)));}
- if(raw.version===2){const migrated=copy(raw);migrated.version=SCHEMA_VERSION;return validateState(migrateEquipmentUnread(migrateEquipment(migrateActions(migrated))));}
+ if(raw.version===5){const migrated=copy(raw);migrated.version=SCHEMA_VERSION;return validateState(migrateMuseum(migrated,receipts));}
+ if(raw.version===4){const migrated=copy(raw);migrated.version=SCHEMA_VERSION;return validateState(migrateMuseum(migrateEquipmentUnread(migrated),receipts));}
+ if(raw.version===3){const migrated=copy(raw);migrated.version=SCHEMA_VERSION;return validateState(migrateMuseum(migrateEquipmentUnread(migrateEquipment(migrated)),receipts));}
+ if(raw.version===2){const migrated=copy(raw);migrated.version=SCHEMA_VERSION;return validateState(migrateMuseum(migrateEquipmentUnread(migrateEquipment(migrateActions(migrated))),receipts));}
  // Explicit synthetic predecessor contract for migration testing, not an import of any legacy workshop.
  // v0 lacked elapsed coverage/day ledger and activity-ID history; preserve all existing fields,
  // resume from its committed time anchor, and conservatively mark the old processed day range.
@@ -173,7 +175,7 @@ export function migrateState(raw){
    migrated.resources[key]=Number(ticks)/Number(scale);
    migrated.production.remainder[key]=Number(n%3600000n);
   }
-  return validateState(migrateEquipmentUnread(migrateEquipment(migrateActions(migrated))));
+  return validateState(migrateMuseum(migrateEquipmentUnread(migrateEquipment(migrateActions(migrated))),receipts));
  }
  throw new Error('unsupported save version');
 }

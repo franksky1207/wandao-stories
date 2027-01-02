@@ -1,0 +1,168 @@
+{
+  "browser": "151.0.7922.34",
+  "checks": [
+    {
+      "label": "locked ordinary contest result",
+      "contestId": "0",
+      "place": 5,
+      "rounds": 3,
+      "qualified": true,
+      "activity": "244c2ec6-c0ce-421e-88fa-44583b92a3bd"
+    },
+    {
+      "label": "settlement and real audio",
+      "used": [
+        "0"
+      ],
+      "rewards": {
+        "gold": 25600,
+        "定相砂": 800,
+        "映靈露": 800
+      },
+      "resourceDelta": {
+        "gold": 25600,
+        "定相砂": 800,
+        "映靈露": 800
+      },
+      "calibratedQ": 72.66990291262135,
+      "audio": {
+        "track": "bgm-contest-light-02",
+        "positionA": 0,
+        "positionB": 0.17995464852607723
+      }
+    },
+    {
+      "label": "used contest hides impossible action; other contest remains available without leaving hall",
+      "location": {
+        "mapId": "radial",
+        "sceneId": "city-hall-contest",
+        "x": 1330,
+        "y": 414,
+        "direction": "down"
+      },
+      "used": [
+        "0"
+      ]
+    },
+    {
+      "label": "insufficient competition blocks starting, exact planner target",
+      "used": [],
+      "planner": "已為「學術辯論大賽」預排最少 24 次，確認前可調整。",
+      "segments": 3
+    }
+  ],
+  "js": [],
+  "http": [],
+  "resultAudio": {
+    "activeBufferBytes": 282240,
+    "trackId": null,
+    "playing": false,
+    "paused": true,
+    "muted": false,
+    "musicVolume": 0.7,
+    "sfxVolume": 0.35,
+    "position": 0,
+    "duration": 0,
+    "unlocked": true,
+    "activeVoices": 1,
+    "musicSources": 0,
+    "speed": 1,
+    "loop": true,
+    "lastError": null,
+    "audioRuntime": {
+      "state": "running",
+      "contextCreates": 1,
+      "unlockAttempts": 0,
+      "activeOwners": 3,
+      "owners": [
+        "city-ambience",
+        "city-bgm",
+        "exploration-contest"
+      ],
+      "cacheBytes": 51979788,
+      "cacheEntries": 4,
+      "pendingDecodes": 0,
+      "lastError": null
+    },
+    "metrics": {
+      "requested": 4,
+      "played": 4,
+      "merged": 0,
+      "dropped": 0,
+      "failed": 0,
+      "peakVoices": 1,
+      "ducks": 1,
+      "passiveHealsSilent": 0,
+      "zoneRefreshSilent": 0,
+      "scheduledVoiceSeconds": 2.040748299319728,
+      "scheduledGainSquaredSeconds": 0.1700072691715773,
+      "cacheBytes": 23755788,
+      "errors": 0,
+      "musicCache": 1,
+      "sfxCache": 2,
+      "routeCache": {
+        "hits": 0,
+        "misses": 0,
+        "size": 0,
+        "limit": 8192
+      },
+      "ducking": true
+    }
+  },
+  "resultAfter": {
+    "activeBufferBytes": 0,
+    "trackId": null,
+    "playing": false,
+    "paused": true,
+    "muted": false,
+    "musicVolume": 0.7,
+    "sfxVolume": 0.35,
+    "position": 0,
+    "duration": 0,
+    "unlocked": true,
+    "activeVoices": 0,
+    "musicSources": 0,
+    "speed": 1,
+    "loop": true,
+    "lastError": null,
+    "audioRuntime": {
+      "state": "running",
+      "contextCreates": 1,
+      "unlockAttempts": 0,
+      "activeOwners": 3,
+      "owners": [
+        "city-ambience",
+        "city-bgm",
+        "exploration-contest"
+      ],
+      "cacheBytes": 51979788,
+      "cacheEntries": 4,
+      "pendingDecodes": 0,
+      "lastError": null
+    },
+    "metrics": {
+      "requested": 4,
+      "played": 4,
+      "merged": 0,
+      "dropped": 0,
+      "failed": 0,
+      "peakVoices": 1,
+      "ducks": 1,
+      "passiveHealsSilent": 0,
+      "zoneRefreshSilent": 0,
+      "scheduledVoiceSeconds": 2.040748299319728,
+      "scheduledGainSquaredSeconds": 0.1700072691715773,
+      "cacheBytes": 23755788,
+      "errors": 0,
+      "musicCache": 1,
+      "sfxCache": 2,
+      "routeCache": {
+        "hits": 0,
+        "misses": 0,
+        "size": 0,
+        "limit": 8192
+      },
+      "ducking": false
+    }
+  }
+}

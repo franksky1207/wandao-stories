@@ -7,33 +7,37 @@
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="apple-touch-icon" href="./pwa-icon-192.png">
   <meta name="color-scheme" content="dark">
+  <link rel="stylesheet" href="../../src/resources/download.css">
+  <style>#game-shell:not([hidden]){display:contents}#game-shell[hidden],#resource-gate[hidden]{display:none!important}</style>
   <meta name="description" content="萬道學園永久開發測試中心：全校美術、校內競賽、音訊與正式權威校外對戰的隔離測試。">
   <title>萬道學園｜開發測試中心</title>
-  <link rel="stylesheet" href="./studio.css">
-  <link rel="stylesheet" href="./story-view.css">
-  <link rel="stylesheet" href="./study.css">
-  <link rel="stylesheet" href="./battle-workshop.css">
-  <link rel="stylesheet" href="./effect-workshop.css">
-  <link rel="stylesheet" href="./audio-workshop.css">
-  <link rel="stylesheet" href="./gallery.css">
-  <link rel="stylesheet" href="./contest-workshop.css">
-  <link rel="stylesheet" href="./interaction-workshop.css">
-  <link rel="stylesheet" href="./interaction-grid.css">
-  <link rel="stylesheet" href="./interaction-realtime.css">
-  <link rel="stylesheet" href="./interaction-assembly.css">
-  <link rel="stylesheet" href="./interaction-spatial.css">
-  <link rel="stylesheet" href="./interaction-flow.css">
-  <link rel="stylesheet" href="./interaction-stealth.css">
-  <link rel="stylesheet" href="./interaction-stack.css">
-  <link rel="stylesheet" href="./interaction-probe.css">
-  <link rel="stylesheet" href="./main-city.css">
-  <link rel="stylesheet" href="./panorama-workshop.css">
-  <link rel="stylesheet" href="../../src/exploration/workshop.css">
-  <link rel="stylesheet" href="../../src/exploration/activity-view.css">
-  <link rel="stylesheet" href="./test-center.css">
-  <link rel="stylesheet" href="./chronicle-reader.css">
+  <link data-wandao-style href="./studio.css">
+  <link data-wandao-style href="./story-view.css">
+  <link data-wandao-style href="./study.css">
+  <link data-wandao-style href="./battle-workshop.css">
+  <link data-wandao-style href="./effect-workshop.css">
+  <link data-wandao-style href="./audio-workshop.css">
+  <link data-wandao-style href="./gallery.css">
+  <link data-wandao-style href="./contest-workshop.css">
+  <link data-wandao-style href="./interaction-workshop.css">
+  <link data-wandao-style href="./interaction-grid.css">
+  <link data-wandao-style href="./interaction-realtime.css">
+  <link data-wandao-style href="./interaction-assembly.css">
+  <link data-wandao-style href="./interaction-spatial.css">
+  <link data-wandao-style href="./interaction-flow.css">
+  <link data-wandao-style href="./interaction-stealth.css">
+  <link data-wandao-style href="./interaction-stack.css">
+  <link data-wandao-style href="./interaction-probe.css">
+  <link data-wandao-style href="./main-city.css">
+  <link data-wandao-style href="./panorama-workshop.css">
+  <link data-wandao-style href="../../src/exploration/workshop.css">
+  <link data-wandao-style href="../../src/exploration/activity-view.css">
+  <link data-wandao-style href="./test-center.css">
+  <link data-wandao-style href="./chronicle-reader.css">
 </head>
-<body class="p4-test-center">
+<body class="p4-test-center" style="margin:0;background:#111a25;color:#e8eef7;font-family:system-ui,sans-serif">
+  <div id="resource-gate" role="region" aria-label="遊戲資源"><p role="status" style="padding:1rem">正在檢查遊戲資源…</p></div>
+  <div id="game-shell" hidden>
   <header class="appbar">
     <a class="brand" href="#home" aria-label="返回開發測試中心首頁">
       <span class="brand-sigil" aria-hidden="true">萬</span>
@@ -42,7 +46,8 @@
     <div class="appbar-end"><a href="#home" class="p4-home-link" data-nav="home">測試中心</a><span class="version-label" id="version-label">開發測試版</span></div>
   </header>
   <main id="main-content"><section id="home-view" class="view home-view"></section></main>
+  </div>
   <noscript>此測試中心需要 JavaScript 才能操作。</noscript>
-  <script type="module" src="./app.mjs"></script>
+  <script type="module" src="./bootstrap.mjs"></script>
 </body>
 </html>

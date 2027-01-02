@@ -65,19 +65,19 @@ const save=()=>fs.writeFileSync(path.join(dir,'results.json'),JSON.stringify(rep
    await t.actions.equip('armor',a);const p=(await t.actions.craft('weapon-dmg-1')).state.gear.pending;
    const doc=await t.repo.exportSave();const v4=window.v4doc(doc),first=p.candidates[0].id;
    const migrated=t.repoModule.parseExport(v4,{expectedScope:'isolated-test'});
-   d(migrated.state.version===5&&!migrated.state.gear.inventory[a].newUnread&&migrated.state.gear.pending.candidates.every(g=>g.newUnread),'legacy import migration bad');
+   d(migrated.state.version===t.SCHEMA_VERSION&&!migrated.state.gear.inventory[a].newUnread&&migrated.state.gear.pending.candidates.every(g=>g.newUnread),'legacy import migration bad');
    const before=get();await toOldDB();return {a,first,v4,paid:before.resources};
   });await c.close();
   const d=await page(legacy,'writer-legacy-reopen',false,true);
   demand('actual old v4 IndexedDB migration + interrupted paid craft',await d.evaluate(async({a,first,paid})=>{
-   const s=get();d(s.version===5&&!s.gear.pending,'legacy reopened pending or wrong schema');d(!s.gear.inventory[a].newUnread&&s.gear.inventory[first].newUnread,'old/new flags wrong after migration/recovery');
+   const s=get();d(s.version===t.SCHEMA_VERSION&&!s.gear.pending,'legacy reopened pending or wrong schema');d(!s.gear.inventory[a].newUnread&&s.gear.inventory[first].newUnread,'old/new flags wrong after migration/recovery');
    eq(s.resources,paid,'legacy paid resources changed');d(s.gear.equipped.armor===a,'legacy slot changed');return {version:s.version,oldRead:true,firstNew:true,preservedCost:true,slotPreserved:true};
   },old));
   const e=await page(fresh,'writer-import',true);
   const transfer=await e.evaluate(async({a,first,v4})=>{
    await t.service.importSave(v4);d(!get().gear.inventory[a].newUnread&&get().gear.inventory[first].newUnread&&!get().gear.pending,'import fallback new wrong');
    await t.actions.markViewed(first);const doc=JSON.parse(await t.service.exportSave());
-   d(doc.version===5&&!doc.payload.state.gear.inventory[first].newUnread,'new export lost the flag');
+   d(doc.version===t.SCHEMA_VERSION&&!doc.payload.state.gear.inventory[first].newUnread,'new export lost the flag');
    const w=await t.actions.wash(first,[]);const paid=w.state.resources;const oldWash=window.v4doc(await t.repo.exportSave());
    return {oldWash,paid,first,readExported:true};
   },old);

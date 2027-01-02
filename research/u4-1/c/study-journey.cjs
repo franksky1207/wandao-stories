@@ -1,0 +1,31 @@
+const fs=require('fs'),http=require('http'),path=require('path'),assert=require('assert/strict');
+const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'/opt/codex/runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright');
+const root=path.resolve(process.argv[2]||'/tmp/wandao-skill'),out=path.resolve(process.argv[3]||path.join(__dirname,'evidence'));fs.mkdirSync(out,{recursive:true});
+const privateEntry=require('node:child_process').execFileSync('git',['-C',root,'show','6e381c2:web/game/index.html']);const refined=false;const original=fs.readFileSync(root+'/src/exploration/workshop.mjs','utf8');
+let variant='lazy';
+const mime={'.html':'text/html','.mjs':'text/javascript','.js':'text/javascript','.css':'text/css','.json':'application/json','.webp':'image/webp','.png':'image/png','.jpg':'image/jpeg','.m4a':'audio/mp4','.ogg':'audio/ogg','.wav':'audio/wav','.svg':'image/svg+xml'};
+const serve=http.createServer((req,res)=>{try{let f=path.resolve(root,'.'+decodeURIComponent(new URL(req.url,'http://local').pathname));if(!f.startsWith(root+'/'))return res.writeHead(403).end();if(fs.statSync(f).isDirectory())f=path.join(f,'index.html');if(f===root+'/web/game/index.html'){res.setHeader('Content-Type','text/html');return res.end(privateEntry)}res.setHeader('Content-Type',mime[path.extname(f)]||'application/octet-stream');res.setHeader('Cache-Control','max-age=3600');const text=f===root+'/src/exploration/workshop.mjs'?(original):null;if(text!==null){let b=Buffer.from(text);res.setHeader('Content-Length',b.length);return res.end(b)}res.setHeader('Content-Length',fs.statSync(f).size);
+ // One deliberate 350ms wait for the entry module to reveal whether travel
+ // overlaps cold fetch. This is controlled local latency, NOT phone/network data.
+ fs.createReadStream(f).pipe(res)}catch{res.writeHead(404).end()}});
+const report={scope:'U4-1 real isolated new-player journey; actual production module lazy entry and study prefetch; localhost, no artificial delay, no phone performance claim.',runs:[]};const save=()=>fs.writeFileSync(path.join(out,refined?'journey-refinement.json':'journey-prefetch.json'),JSON.stringify(report,null,2));
+(async()=>{await new Promise(r=>serve.listen(0,'127.0.0.1',r));const base='http://127.0.0.1:'+serve.address().port,browser=await chromium.launch({executablePath:process.env.CHROMIUM_EXECUTABLE||'/tmp/p5chrome/chrome-headless-shell-linux64/chrome-headless-shell',args:['--no-sandbox','--disable-dev-shm-usage']});report.browser=browser.version();
+ for(const [runNo,mode] of ['prefetch'].entries()){
+ variant=mode;const r={mode,checks:[],errors:[],http:[]};report.runs.push(r);const ctx=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,deviceScaleFactor:1});const p=await ctx.newPage();await ctx.addInitScript(()=>{performance.setResourceTimingBufferSize(4000);window.__u3Long=[];try{new PerformanceObserver(list=>window.__u3Long.push(...list.getEntries().map(e=>({start:e.startTime,duration:e.duration})))).observe({type:'longtask',buffered:true})}catch{}});p.on('pageerror',e=>r.errors.push(e.message));p.on('response',x=>{if(x.status()>=400&&!/favicon|release-info/.test(x.url()))r.http.push([x.status(),x.url().replace(base,'')])});const btn=s=>p.getByRole('button',{name:s,exact:true});
+ const state=()=>p.evaluate(async()=>{const m=await import('/src/player-state/repository.mjs');const {state}=await m.peekPlayerRepository(m.FORMAL_NAMESPACE);return {location:state.location,abilities:state.abilities,quota:state.quotas.study.points,plan:state.collections.studyPlan??null,hintSeen:state.settings.u3ResourceHintSeen??false,skills:state.skills,rates:state.production.rates,activity:state.activity?.type??null}});
+ const mark=async(name,t0)=>{let e=await p.evaluate(()=>{let z=performance.getEntriesByType('resource');return {count:z.length,bytes:z.reduce((a,x)=>a+x.transferSize,0),activityEntry:z.filter(x=>x.name.endsWith('/src/exploration/activity-view.mjs')).map(x=>({start:x.startTime,end:x.responseEnd,transfer:x.transferSize})),load:window.__u3Loads??[],longtasks:window.__u3Long??[],elapsed:performance.now()}});r.checks.push({name,elapsedMs:Date.now()-t0,...e});save();console.log(runNo,mode,name,e.count,e.load)};
+ const shot=async(n)=>p.screenshot({path:path.join(out,(refined?'refined-':'')+n+'.jpg'),type:'jpeg',quality:75});
+ const planner=async()=>{await p.locator('[data-imm-shortcut=menu]').click();await btn('前往研習').click();await p.locator('.study-planner').waitFor({timeout:45000})};const close=()=>p.locator('.imm-dialog').getByRole('button',{name:'關閉',exact:true}).click();
+ try{
+  let t=Date.now();await p.goto(base+'/web/game/',{waitUntil:'domcontentloaded'});await btn('開始新遊戲').waitFor({timeout:90000});await mark('title',t);
+  t=Date.now();await btn('開始新遊戲').click();await btn('女主角').click();await p.locator('[data-screen="map"] canvas').first().waitFor({state:'visible',timeout:90000});await mark('map',t);r.before=await state();
+  await planner();await close();await p.waitForTimeout(200);await mark('abandoned-plan',Date.now());assert.equal(r.checks.at(-1).activityEntry.length,0);
+  // Confirm a real one-study itinerary; neither intro nor preview grants any skill.
+  t=Date.now();await planner();await btn('依能力研習').click();await p.locator('.study-planner-option').filter({hasText:'數學學院'}).getByRole('button',{name:'加入 1 次',exact:true}).click();await mark('plan-selected',t);
+  t=Date.now();await btn('確認並開始研習（1 次）').click();await p.locator('.study-stage').waitFor({state:'visible',timeout:120000});await mark('stage-visible',t);
+  await p.locator('.imm-dialog[data-panel=study-result]').waitFor({state:'visible',timeout:120000});r.after=await state();assert.equal(r.after.quota,99);assert.equal(Object.keys(r.after.skills).length,0);await mark('settled',t);
+  await p.reload({waitUntil:'domcontentloaded'});await p.locator('[data-exploration-scene-view]').waitFor({timeout:90000});r.afterReload=await state();assert.equal(r.afterReload.quota,99);
+  r.success=true;
+ }catch(e){r.failure=String(e);console.error(runNo,r.failure);await p.screenshot({path:path.join(out,'journey-failure-'+runNo+'.jpg'),type:'jpeg',quality:70}).catch(()=>{});save()}finally{await ctx.close();save()}}
+ await browser.close();serve.close();
+})().catch(e=>{console.error(e);serve.close();process.exitCode=1;save()});
