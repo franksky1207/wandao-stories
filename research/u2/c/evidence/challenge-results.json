@@ -1,0 +1,350 @@
+{
+  "note": "isolated real existing mountLevel, no story authority",
+  "browser": "151.0.7922.34",
+  "cases": [
+    {
+      "case": "C63 loss",
+      "kind": "challenge",
+      "terminal": {
+        "success": false,
+        "gameId": "C63",
+        "versionId": "C63-1",
+        "academyId": "01",
+        "moves": 2
+      },
+      "state": {
+        "piles": [
+          0
+        ],
+        "selected": 0,
+        "moves": 2,
+        "history": [
+          {
+            "side": "you",
+            "pile": 0,
+            "amount": 2,
+            "after": [
+              5
+            ]
+          },
+          {
+            "side": "enemy",
+            "pile": 0,
+            "amount": 2,
+            "after": [
+              3
+            ]
+          },
+          {
+            "side": "you",
+            "pile": 0,
+            "amount": 1,
+            "after": [
+              2
+            ]
+          },
+          {
+            "side": "enemy",
+            "pile": 0,
+            "amount": 2,
+            "after": [
+              0
+            ]
+          }
+        ],
+        "events": [
+          {
+            "side": "you",
+            "pile": 0,
+            "amount": 1,
+            "after": [
+              2
+            ]
+          },
+          {
+            "side": "enemy",
+            "pile": 0,
+            "amount": 2,
+            "after": [
+              0
+            ]
+          }
+        ],
+        "status": "complete",
+        "type": "error",
+        "feedback": "你從第 1 堆取 1 珠。 對手從第 1 堆取 2 珠。 失敗：對手拿走了最後的珠子。可以免費重試同一盤。",
+        "kind": "challenge",
+        "paused": false,
+        "context": {
+          "gameplayId": "C63",
+          "versionId": "C63-1",
+          "academyId": "01",
+          "fixtureId": "C63-1:01"
+        },
+        "sessionId": 1,
+        "result": {
+          "success": false
+        },
+        "elapsedMs": 2077.7999999970198
+      },
+      "disposed": false,
+      "feedback": [
+        "○ 未通關",
+        "你從第 1 堆取 1 珠。 對手從第 1 堆取 2 珠。 失敗：對手拿走了最後的珠子。可以免費重試同一盤。"
+      ]
+    },
+    {
+      "case": "C63 retry success",
+      "kind": "challenge",
+      "terminal": {
+        "success": true,
+        "gameId": "C63",
+        "versionId": "C63-1",
+        "academyId": "01",
+        "moves": 3
+      },
+      "state": {
+        "piles": [
+          0
+        ],
+        "selected": 0,
+        "moves": 3,
+        "history": [
+          {
+            "side": "you",
+            "pile": 0,
+            "amount": 1,
+            "after": [
+              6
+            ]
+          },
+          {
+            "side": "enemy",
+            "pile": 0,
+            "amount": 1,
+            "after": [
+              5
+            ]
+          },
+          {
+            "side": "you",
+            "pile": 0,
+            "amount": 2,
+            "after": [
+              3
+            ]
+          },
+          {
+            "side": "enemy",
+            "pile": 0,
+            "amount": 1,
+            "after": [
+              2
+            ]
+          },
+          {
+            "side": "you",
+            "pile": 0,
+            "amount": 2,
+            "after": [
+              0
+            ]
+          }
+        ],
+        "events": [
+          {
+            "side": "you",
+            "pile": 0,
+            "amount": 2,
+            "after": [
+              0
+            ]
+          }
+        ],
+        "status": "complete",
+        "type": "ok",
+        "feedback": "成功！你取走最後 2 珠，所有堆都空了。",
+        "kind": "challenge",
+        "paused": false,
+        "context": {
+          "gameplayId": "C63",
+          "versionId": "C63-1",
+          "academyId": "01",
+          "fixtureId": "C63-1:01"
+        },
+        "sessionId": 2,
+        "result": {
+          "success": true
+        },
+        "elapsedMs": 1281.9000000059605
+      },
+      "disposed": false,
+      "outcomes": [
+        {
+          "success": false,
+          "gameId": "C63",
+          "versionId": "C63-1",
+          "academyId": "01",
+          "moves": 2
+        },
+        {
+          "success": true,
+          "gameId": "C63",
+          "versionId": "C63-1",
+          "academyId": "01",
+          "moves": 3
+        }
+      ]
+    },
+    {
+      "case": "C04 non-adjacent",
+      "state": {
+        "status": "active",
+        "current": "B",
+        "used": [],
+        "trail": [
+          "B"
+        ],
+        "last": {
+          "accepted": false,
+          "text": "你在 B，EF 不接在這個站點上。只能走從目前站點出發的路。",
+          "where": "EF"
+        },
+        "result": null,
+        "kind": "challenge",
+        "paused": false,
+        "context": {
+          "gameplayId": "C04",
+          "versionId": "C04-1",
+          "academyId": "02",
+          "fixtureId": "C04-1:02"
+        },
+        "sessionId": 3,
+        "elapsedMs": 537
+      }
+    },
+    {
+      "case": "C04 bridge-first failure",
+      "kind": "challenge",
+      "terminal": {
+        "success": false,
+        "gameId": "C04",
+        "versionId": "C04-1",
+        "academyId": "02",
+        "moves": 4
+      },
+      "state": {
+        "status": "complete",
+        "current": "E",
+        "used": [
+          "BE",
+          "EF",
+          "FG",
+          "GE"
+        ],
+        "trail": [
+          "B",
+          "E",
+          "F",
+          "G",
+          "E"
+        ],
+        "last": {
+          "accepted": true,
+          "text": "沿 GE 從 G 到 E。",
+          "where": "GE"
+        },
+        "result": {
+          "success": false,
+          "reason": "停在 E，沒有未走過的路可離開，還有 4 條路沒走；這次無法再續畫。"
+        },
+        "kind": "challenge",
+        "paused": false,
+        "context": {
+          "gameplayId": "C04",
+          "versionId": "C04-1",
+          "academyId": "02",
+          "fixtureId": "C04-1:02"
+        },
+        "sessionId": 3,
+        "elapsedMs": 1274.4000000059605
+      },
+      "disposed": false
+    },
+    {
+      "case": "C04 same board retry success",
+      "kind": "challenge",
+      "terminal": {
+        "success": true,
+        "gameId": "C04",
+        "versionId": "C04-1",
+        "academyId": "02",
+        "moves": 8
+      },
+      "state": {
+        "status": "complete",
+        "current": "E",
+        "used": [
+          "AB",
+          "DA",
+          "CD",
+          "BC",
+          "BE",
+          "EF",
+          "FG",
+          "GE"
+        ],
+        "trail": [
+          "B",
+          "A",
+          "D",
+          "C",
+          "B",
+          "E",
+          "F",
+          "G",
+          "E"
+        ],
+        "last": {
+          "accepted": true,
+          "text": "沿 GE 從 G 到 E。",
+          "where": "GE"
+        },
+        "result": {
+          "success": true,
+          "reason": "所有 8 條具名路線都恰好走一次，並抵達終點 E。"
+        },
+        "kind": "challenge",
+        "paused": false,
+        "context": {
+          "gameplayId": "C04",
+          "versionId": "C04-1",
+          "academyId": "02",
+          "fixtureId": "C04-1:02"
+        },
+        "sessionId": 4,
+        "elapsedMs": 1810.0999999940395
+      },
+      "disposed": false,
+      "outcomes": [
+        {
+          "success": false,
+          "gameId": "C04",
+          "versionId": "C04-1",
+          "academyId": "02",
+          "moves": 4
+        },
+        {
+          "success": true,
+          "gameId": "C04",
+          "versionId": "C04-1",
+          "academyId": "02",
+          "moves": 8
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "http": [],
+  "success": true
+}

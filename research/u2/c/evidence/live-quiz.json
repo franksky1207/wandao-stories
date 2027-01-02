@@ -1,0 +1,970 @@
+{
+  "phase": "U2 C targeted actual D03 input-only test: quiz/narrative only; no formal content or publication",
+  "checks": [
+    {
+      "label": "01-author-start",
+      "geom": {
+        "viewport": [
+          390,
+          844
+        ],
+        "doc": [
+          390,
+          844
+        ],
+        "frame": 1
+      },
+      "location": {
+        "mapId": "academy-02",
+        "sceneId": null,
+        "x": 1599,
+        "y": 1846,
+        "direction": "up"
+      },
+      "story": 100,
+      "study": 100,
+      "skill": 0,
+      "fragments": {},
+      "tasks": {}
+    },
+    {
+      "label": "02-before-autoaccept",
+      "geom": {
+        "viewport": [
+          390,
+          844
+        ],
+        "doc": [
+          390,
+          844
+        ],
+        "frame": 1
+      },
+      "location": {
+        "mapId": "academy-01",
+        "sceneId": null,
+        "x": 1064,
+        "y": 1880,
+        "direction": "right"
+      },
+      "story": 100,
+      "study": 100,
+      "skill": 0,
+      "fragments": {},
+      "tasks": {}
+    },
+    {
+      "label": "03-accepted",
+      "geom": {
+        "viewport": [
+          390,
+          844
+        ],
+        "doc": [
+          390,
+          844
+        ],
+        "frame": 1
+      },
+      "location": {
+        "mapId": "academy-01",
+        "sceneId": null,
+        "x": 1064,
+        "y": 1880,
+        "direction": "right"
+      },
+      "story": 100,
+      "study": 100,
+      "skill": 0,
+      "fragments": {},
+      "tasks": {
+        "cdv-task-01A-1": {
+          "targetId": "01A-1",
+          "definitionRevision": 1,
+          "accepted": true,
+          "points": {
+            "q": {
+              "kind": "quiz",
+              "status": "available"
+            },
+            "n": {
+              "kind": "narrative",
+              "status": "available"
+            },
+            "c": {
+              "kind": "challenge",
+              "status": "available"
+            }
+          },
+          "items": {
+            "observation-sheet": {
+              "quantity": 1,
+              "acquired": 0,
+              "held": 0,
+              "delivered": 0
+            }
+          },
+          "completed": false,
+          "reported": false
+        }
+      }
+    },
+    {
+      "label": "live-question",
+      "qId": "cdv-fixture-q-01-03",
+      "geometry": {
+        "viewport": [
+          320,
+          720
+        ],
+        "clip": [
+          16,
+          138,
+          288,
+          506,
+          true
+        ],
+        "scroll": [
+          532,
+          504
+        ],
+        "question": [
+          27,
+          254,
+          266,
+          78,
+          true
+        ],
+        "diagram": [
+          27,
+          345,
+          266,
+          93,
+          true
+        ],
+        "options": [
+          [
+            27,
+            451,
+            266,
+            48,
+            true
+          ],
+          [
+            27,
+            505,
+            266,
+            48,
+            true
+          ],
+          [
+            27,
+            559,
+            266,
+            48,
+            true
+          ],
+          [
+            27,
+            613,
+            266,
+            48,
+            false
+          ]
+        ],
+        "timer": "10 秒"
+      },
+      "timeout": false,
+      "review": "答對了。 用畢氏定理，6²＋8²＝100，開根號就是10。",
+      "elapsedWaitTimeout": null
+    },
+    {
+      "label": "live-question",
+      "qId": "cdv-fixture-q-01-04",
+      "geometry": {
+        "viewport": [
+          844,
+          390
+        ],
+        "clip": [
+          18,
+          77,
+          808,
+          127,
+          true
+        ],
+        "scroll": [
+          125,
+          125
+        ],
+        "question": [
+          29,
+          170,
+          344,
+          21,
+          true
+        ],
+        "diagram": null,
+        "options": [
+          [
+            385,
+            86,
+            211,
+            36,
+            true
+          ],
+          [
+            604,
+            86,
+            211,
+            36,
+            true
+          ],
+          [
+            385,
+            130,
+            211,
+            36,
+            true
+          ],
+          [
+            604,
+            130,
+            211,
+            36,
+            true
+          ]
+        ],
+        "timer": "10 秒"
+      },
+      "timeout": false,
+      "review": "答對了。 每次增加4。",
+      "elapsedWaitTimeout": null
+    },
+    {
+      "label": "live-question",
+      "qId": "cdv-fixture-q-01-07",
+      "geometry": {
+        "viewport": [
+          1024,
+          360
+        ],
+        "clip": [
+          57,
+          77,
+          910,
+          127,
+          true
+        ],
+        "scroll": [
+          125,
+          125
+        ],
+        "question": [
+          68,
+          170,
+          389,
+          21,
+          true
+        ],
+        "diagram": null,
+        "options": [
+          [
+            469,
+            86,
+            239,
+            36,
+            true
+          ],
+          [
+            717,
+            86,
+            239,
+            36,
+            true
+          ],
+          [
+            469,
+            130,
+            239,
+            36,
+            true
+          ],
+          [
+            717,
+            130,
+            239,
+            36,
+            true
+          ]
+        ],
+        "timer": "10 秒"
+      },
+      "timeout": false,
+      "review": "答對了。 直徑是半徑的兩倍。",
+      "elapsedWaitTimeout": null
+    },
+    {
+      "label": "live-question",
+      "qId": "cdv-fixture-q-01-02",
+      "geometry": {
+        "viewport": [
+          390,
+          844
+        ],
+        "clip": [
+          16,
+          262,
+          358,
+          382,
+          true
+        ],
+        "scroll": [
+          380,
+          380
+        ],
+        "question": [
+          27,
+          383,
+          336,
+          26,
+          true
+        ],
+        "diagram": null,
+        "options": [
+          [
+            27,
+            423,
+            336,
+            48,
+            true
+          ],
+          [
+            27,
+            477,
+            336,
+            48,
+            true
+          ],
+          [
+            27,
+            531,
+            336,
+            48,
+            true
+          ],
+          [
+            27,
+            585,
+            336,
+            48,
+            true
+          ]
+        ],
+        "timer": "10 秒"
+      },
+      "timeout": false,
+      "review": "答對了。 3 ÷ 4＝0.75。",
+      "elapsedWaitTimeout": null
+    },
+    {
+      "label": "live-question",
+      "qId": "cdv-fixture-q-01-09",
+      "geometry": {
+        "viewport": [
+          1280,
+          900
+        ],
+        "clip": [
+          218,
+          313,
+          844,
+          337,
+          true
+        ],
+        "scroll": [
+          335,
+          335
+        ],
+        "question": [
+          241,
+          453,
+          798,
+          35,
+          true
+        ],
+        "diagram": null,
+        "options": [
+          [
+            241,
+            503,
+            395,
+            58,
+            true
+          ],
+          [
+            644,
+            503,
+            395,
+            58,
+            true
+          ],
+          [
+            241,
+            569,
+            395,
+            58,
+            true
+          ],
+          [
+            644,
+            569,
+            395,
+            58,
+            true
+          ]
+        ],
+        "timer": "10 秒"
+      },
+      "timeout": false,
+      "review": "答對了。 2×2×2×2＝16。",
+      "elapsedWaitTimeout": null
+    },
+    {
+      "label": "live-question",
+      "qId": "cdv-fixture-q-01-05",
+      "geometry": {
+        "viewport": [
+          1440,
+          900
+        ],
+        "clip": [
+          298,
+          313,
+          844,
+          337,
+          true
+        ],
+        "scroll": [
+          335,
+          335
+        ],
+        "question": [
+          321,
+          453,
+          798,
+          35,
+          true
+        ],
+        "diagram": null,
+        "options": [
+          [
+            321,
+            503,
+            395,
+            58,
+            true
+          ],
+          [
+            724,
+            503,
+            395,
+            58,
+            true
+          ],
+          [
+            321,
+            569,
+            395,
+            58,
+            true
+          ],
+          [
+            724,
+            569,
+            395,
+            58,
+            true
+          ]
+        ],
+        "timer": "10 秒"
+      },
+      "timeout": false,
+      "review": "答對了。 2x＝12，所以x＝6。",
+      "elapsedWaitTimeout": null
+    },
+    {
+      "label": "live-question",
+      "qId": "cdv-fixture-q-01-08",
+      "geometry": {
+        "viewport": [
+          320,
+          720
+        ],
+        "clip": [
+          16,
+          164,
+          288,
+          454,
+          true
+        ],
+        "scroll": [
+          452,
+          452
+        ],
+        "question": [
+          27,
+          280,
+          266,
+          104,
+          true
+        ],
+        "diagram": null,
+        "options": [
+          [
+            27,
+            397,
+            266,
+            48,
+            true
+          ],
+          [
+            27,
+            451,
+            266,
+            48,
+            true
+          ],
+          [
+            27,
+            505,
+            266,
+            48,
+            true
+          ],
+          [
+            27,
+            559,
+            266,
+            48,
+            true
+          ]
+        ],
+        "timer": "10 秒"
+      },
+      "timeout": false,
+      "review": "答對了。 全部5顆，藍球有2顆，機率2/5。",
+      "elapsedWaitTimeout": null
+    },
+    {
+      "label": "live-question",
+      "qId": "cdv-fixture-q-01-11",
+      "geometry": {
+        "viewport": [
+          844,
+          390
+        ],
+        "clip": [
+          18,
+          77,
+          808,
+          127,
+          true
+        ],
+        "scroll": [
+          125,
+          125
+        ],
+        "question": [
+          29,
+          170,
+          344,
+          21,
+          true
+        ],
+        "diagram": null,
+        "options": [
+          [
+            385,
+            86,
+            211,
+            36,
+            true
+          ],
+          [
+            604,
+            86,
+            211,
+            36,
+            true
+          ],
+          [
+            385,
+            130,
+            211,
+            36,
+            true
+          ],
+          [
+            604,
+            130,
+            211,
+            36,
+            true
+          ]
+        ],
+        "timer": "10 秒"
+      },
+      "timeout": false,
+      "review": "答對了。 總和60除以3得20。",
+      "elapsedWaitTimeout": null
+    },
+    {
+      "label": "live-question",
+      "qId": "cdv-fixture-q-01-10",
+      "geometry": {
+        "viewport": [
+          1024,
+          360
+        ],
+        "clip": [
+          57,
+          77,
+          910,
+          127,
+          true
+        ],
+        "scroll": [
+          125,
+          125
+        ],
+        "question": [
+          68,
+          170,
+          389,
+          21,
+          true
+        ],
+        "diagram": null,
+        "options": [
+          [
+            469,
+            86,
+            239,
+            36,
+            true
+          ],
+          [
+            717,
+            86,
+            239,
+            36,
+            true
+          ],
+          [
+            469,
+            130,
+            239,
+            36,
+            true
+          ],
+          [
+            717,
+            130,
+            239,
+            36,
+            true
+          ]
+        ],
+        "timer": "10 秒"
+      },
+      "timeout": true,
+      "review": "逾時。 從−3往正方向移動7，得到4。",
+      "elapsedWaitTimeout": 10044.325729000004
+    },
+    {
+      "label": "live-question",
+      "qId": "cdv-fixture-q-01-06",
+      "geometry": {
+        "viewport": [
+          390,
+          844
+        ],
+        "clip": [
+          16,
+          262,
+          358,
+          382,
+          true
+        ],
+        "scroll": [
+          380,
+          380
+        ],
+        "question": [
+          27,
+          383,
+          336,
+          26,
+          true
+        ],
+        "diagram": null,
+        "options": [
+          [
+            27,
+            423,
+            336,
+            48,
+            true
+          ],
+          [
+            27,
+            477,
+            336,
+            48,
+            true
+          ],
+          [
+            27,
+            531,
+            336,
+            48,
+            true
+          ],
+          [
+            27,
+            585,
+            336,
+            48,
+            true
+          ]
+        ],
+        "timer": "10 秒"
+      },
+      "timeout": false,
+      "review": "答對了。 29只能被1與29整除。",
+      "elapsedWaitTimeout": null
+    },
+    {
+      "label": "quiz-author-success",
+      "geom": {
+        "viewport": [
+          390,
+          844
+        ],
+        "doc": [
+          390,
+          844
+        ],
+        "frame": 1
+      },
+      "location": {
+        "mapId": "academy-01",
+        "sceneId": null,
+        "x": 1064,
+        "y": 1880,
+        "direction": "right"
+      },
+      "story": 99,
+      "study": 100,
+      "skill": 0,
+      "fragments": {},
+      "tasks": {
+        "cdv-task-01A-1": {
+          "targetId": "01A-1",
+          "definitionRevision": 1,
+          "accepted": true,
+          "points": {
+            "q": {
+              "kind": "quiz",
+              "status": "completed"
+            },
+            "n": {
+              "kind": "narrative",
+              "status": "available"
+            },
+            "c": {
+              "kind": "challenge",
+              "status": "available"
+            }
+          },
+          "items": {
+            "observation-sheet": {
+              "quantity": 1,
+              "acquired": 0,
+              "held": 0,
+              "delivered": 0
+            }
+          },
+          "completed": false,
+          "reported": false
+        }
+      }
+    },
+    {
+      "label": "live-narrative",
+      "step": 0,
+      "actors": 0,
+      "caption": "廣場邊的刻度在凌晨留下了兩條截然不同的測量記錄。你接過這份代表性巡訪紀錄。"
+    },
+    {
+      "label": "live-narrative",
+      "step": 1,
+      "actors": 1,
+      "caption": "觀測同一個點，可以有不同途徑。先讓記錄自己說話吧。"
+    },
+    {
+      "label": "live-narrative",
+      "step": 2,
+      "actors": 2,
+      "caption": "另一份紀錄在天文學院，完成燈陣後再回來吧。"
+    }
+  ],
+  "errors": [],
+  "http": [],
+  "authorDryRun": {
+    "mode": "cdv",
+    "bundleSha256": "496fe0365203c63c1caeaf0b50f680689ad790dc782edfdbce4f5a72b7d18416",
+    "domainStructure": "valid",
+    "definedTargets": 3,
+    "fixedNpcs": 3,
+    "exactAuthorSites": 3,
+    "quizBanks": 1,
+    "challengeConfigs": 1,
+    "challengeVersions": 1,
+    "acquisition": {
+      "routes": 120,
+      "targets": 480,
+      "routeKinds": {
+        "combat": 64,
+        "production": 16,
+        "fragment": 40
+      },
+      "dependencyEdges": 440,
+      "acyclic": true,
+      "topologicalLayers": [
+        120,
+        120,
+        120,
+        120
+      ],
+      "forbidden": 112,
+      "positive": 368,
+      "exactBoundaryOpen": 480,
+      "individualMissingDenied": 884
+    },
+    "connectedProjection": 3,
+    "summary": [
+      {
+        "taskId": "cdv-task-01A-1",
+        "targetId": "01A-1",
+        "revision": 1,
+        "points": 3,
+        "kinds": {
+          "challenge": 1,
+          "narrative": 1,
+          "quiz": 1
+        },
+        "hosts": [
+          "academy-01",
+          "academy-02"
+        ],
+        "scenes": [
+          "bg-01-01"
+        ],
+        "npcs": [
+          "cdv-npc-astro-guide",
+          "cdv-npc-math-guide"
+        ],
+        "ownershipRequirements": []
+      },
+      {
+        "taskId": "cdv-task-01D-1",
+        "targetId": "01D-1",
+        "revision": 1,
+        "points": 1,
+        "kinds": {
+          "battle": 1
+        },
+        "hosts": [
+          "academy-01"
+        ],
+        "scenes": [
+          "bg-01-01"
+        ],
+        "npcs": [
+          "cdv-npc-math-contact"
+        ],
+        "ownershipRequirements": []
+      },
+      {
+        "taskId": "cdv-task-02D-1",
+        "targetId": "02D-1",
+        "revision": 1,
+        "points": 1,
+        "kinds": {
+          "battle": 1
+        },
+        "hosts": [
+          "academy-01",
+          "academy-02"
+        ],
+        "scenes": [
+          "bg-01-01"
+        ],
+        "npcs": [
+          "cdv-npc-astro-guide",
+          "cdv-npc-math-contact"
+        ],
+        "ownershipRequirements": []
+      }
+    ],
+    "warnings": [
+      {
+        "task": "cdv-task-01A-1",
+        "kind": "reference-length-review",
+        "actual": 3,
+        "reference": [
+          6,
+          10
+        ]
+      },
+      {
+        "task": "cdv-task-01D-1",
+        "kind": "reference-length-review",
+        "actual": 1,
+        "reference": [
+          6,
+          10
+        ]
+      },
+      {
+        "task": "cdv-task-01D-1",
+        "kind": "narrative-motivation-review",
+        "reason": "免費開場／回報可含劇情；不能只憑N數量判斷"
+      },
+      {
+        "task": "cdv-task-02D-1",
+        "kind": "reference-length-review",
+        "actual": 1,
+        "reference": [
+          6,
+          10
+        ]
+      },
+      {
+        "task": "cdv-task-02D-1",
+        "kind": "narrative-motivation-review",
+        "reason": "免費開場／回報可含劇情；不能只憑N數量判斷"
+      }
+    ],
+    "blockers": [],
+    "delta": null,
+    "structureOnly": true,
+    "gameplayWitness": "required independently; no claim of solved, equivalent difficulty, factually reviewed, or publication-ready content",
+    "authorCandidate": false,
+    "publicationAuthorized": false
+  },
+  "browser": "151.0.7922.34",
+  "success": true
+}

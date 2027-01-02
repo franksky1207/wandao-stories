@@ -1,0 +1,94 @@
+{
+  "note": "geometry ratio only; actual renderer fixed schematic vs self-authored proportional drawing; no questions",
+  "browser": "151.0.7922.34",
+  "cases": [
+    {
+      "mode": "existing",
+      "parameters": {
+        "type": "rect",
+        "w": 12,
+        "h": 5
+      },
+      "expectedRatio": 2.4,
+      "actualRatio": 2.6136363636363638,
+      "geometryRatioAbsoluteError": 0.21363636363636385
+    },
+    {
+      "mode": "proportional-probe",
+      "parameters": {
+        "type": "rect",
+        "w": 12,
+        "h": 5
+      },
+      "expectedRatio": 2.4,
+      "actualRatio": 2.4,
+      "geometryRatioAbsoluteError": 0
+    },
+    {
+      "mode": "existing",
+      "parameters": {
+        "type": "rect",
+        "w": 3,
+        "h": 9
+      },
+      "expectedRatio": 0.3333333333333333,
+      "actualRatio": 2.6136363636363638,
+      "geometryRatioAbsoluteError": 2.2803030303030303
+    },
+    {
+      "mode": "proportional-probe",
+      "parameters": {
+        "type": "rect",
+        "w": 3,
+        "h": 9
+      },
+      "expectedRatio": 0.3333333333333333,
+      "actualRatio": 0.3333333253860474,
+      "geometryRatioAbsoluteError": 7.947285940446136e-9
+    },
+    {
+      "mode": "existing",
+      "parameters": {
+        "type": "triangle",
+        "a": 6,
+        "b": 8
+      },
+      "expectedRatio": 1.3333333333333333,
+      "actualRatio": 1.3333333333333333,
+      "geometryRatioAbsoluteError": 0
+    },
+    {
+      "mode": "proportional-probe",
+      "parameters": {
+        "type": "triangle",
+        "a": 6,
+        "b": 8
+      },
+      "expectedRatio": 1.3333333333333333,
+      "actualRatio": 1.3333333015441895,
+      "geometryRatioAbsoluteError": 3.1789143761784544e-8
+    },
+    {
+      "mode": "existing",
+      "parameters": {
+        "type": "triangle",
+        "a": 8,
+        "b": 2
+      },
+      "expectedRatio": 0.25,
+      "actualRatio": 1.3333333333333333,
+      "geometryRatioAbsoluteError": 1.0833333333333333
+    },
+    {
+      "mode": "proportional-probe",
+      "parameters": {
+        "type": "triangle",
+        "a": 8,
+        "b": 2
+      },
+      "expectedRatio": 0.25,
+      "actualRatio": 0.25,
+      "geometryRatioAbsoluteError": 0
+    }
+  ]
+}

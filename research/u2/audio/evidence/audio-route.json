@@ -1,0 +1,114 @@
+{
+  "scope": "Actual audio engine and actual local official indexes and buffers, isolated local browser. Not formal gameplay, not listener perception. No audio recording or generated assets.",
+  "mapping": {
+    "success": "sfx-shared-success-01",
+    "failure": "sfx-shared-failure-01",
+    "interaction": "sfx-ui-click-01",
+    "error": "sfx-ui-error-01"
+  },
+  "referenceMapping": {
+    "success": "G04",
+    "failure": "G05",
+    "interaction": "AV-WOOD-CLICK",
+    "error": "P-S14-a"
+  },
+  "checks": [
+    {
+      "route": "formal challenge mapping",
+      "kind": "success",
+      "id": "sfx-shared-success-01",
+      "returned": false,
+      "failed": 1,
+      "played": 0
+    },
+    {
+      "route": "formal challenge mapping",
+      "kind": "failure",
+      "id": "sfx-shared-failure-01",
+      "returned": false,
+      "failed": 1,
+      "played": 0
+    },
+    {
+      "route": "formal challenge mapping",
+      "kind": "interaction",
+      "id": "sfx-ui-click-01",
+      "returned": false,
+      "failed": 1,
+      "played": 0
+    },
+    {
+      "route": "formal challenge mapping",
+      "kind": "error",
+      "id": "sfx-ui-error-01",
+      "returned": false,
+      "failed": 1,
+      "played": 0
+    },
+    {
+      "route": "existing workshop mapping",
+      "kind": "success",
+      "id": "G04",
+      "returned": true,
+      "failed": 0,
+      "played": 1
+    },
+    {
+      "route": "existing workshop mapping",
+      "kind": "failure",
+      "id": "G05",
+      "returned": true,
+      "failed": 0,
+      "played": 1
+    },
+    {
+      "route": "existing workshop mapping",
+      "kind": "interaction",
+      "id": "AV-WOOD-CLICK",
+      "returned": true,
+      "failed": 0,
+      "played": 1
+    },
+    {
+      "route": "existing workshop mapping",
+      "kind": "error",
+      "id": "P-S14-a",
+      "returned": true,
+      "failed": 0,
+      "played": 1
+    },
+    {
+      "route": "mute",
+      "returned": false,
+      "activeVoices": 0,
+      "before": 3
+    },
+    {
+      "route": "dispose",
+      "activeOwners": 0,
+      "pendingDecodes": 0,
+      "state": "running",
+      "cacheBytes": 583912
+    }
+  ],
+  "errors": [],
+  "assetRequests": [
+    [
+      "/assets/sound-effects/battle/g04.wav",
+      200
+    ],
+    [
+      "/assets/sound-effects/battle/g05.wav",
+      200
+    ],
+    [
+      "/assets/sound-effects/rebuild/wood-click.wav",
+      200
+    ],
+    [
+      "/assets/sound-effects/prototype/p-s14-a.wav",
+      200
+    ]
+  ],
+  "browser": "151.0.7922.34"
+}

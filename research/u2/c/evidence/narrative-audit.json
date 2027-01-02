@@ -1,0 +1,63 @@
+{
+  "label": "read-only source contract plus isolated graph validator; no formal expansion",
+  "tests": [
+    {
+      "name": "existing formal-contract isolated N",
+      "result": "accept"
+    },
+    {
+      "name": "paragraph sceneId added (isolated mutation)",
+      "result": "reject",
+      "reason": "invalid narrative step"
+    },
+    {
+      "name": "paragraph choices added (isolated mutation)",
+      "result": "reject",
+      "reason": "invalid narrative step"
+    },
+    {
+      "name": "speaker inconsistency text vs indexed NPC accepted structurally",
+      "result": "accept"
+    },
+    {
+      "name": "shared stage alternate scene and choices from existing fixture",
+      "result": "accept"
+    }
+  ],
+  "scenarios": [
+    {
+      "name": "bounded rejoin",
+      "result": "accept"
+    },
+    {
+      "name": "dead branch",
+      "result": "reject",
+      "reason": "dead end"
+    },
+    {
+      "name": "cycle",
+      "result": "reject",
+      "reason": "cycle"
+    },
+    {
+      "name": "unreachable",
+      "result": "reject",
+      "reason": "unreachable scene"
+    },
+    {
+      "name": "hidden mutation",
+      "result": "reject",
+      "reason": "local visual branch cannot mutate authority"
+    },
+    {
+      "name": "two terminals",
+      "result": "reject",
+      "reason": "unique terminal"
+    },
+    {
+      "name": "missing target",
+      "result": "reject",
+      "reason": "target missing"
+    }
+  ]
+}

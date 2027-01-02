@@ -1,0 +1,66 @@
+<!doctype html><html lang="zh-Hant-TW"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>U2 C 非正式演出與問答研究</title>
+<link rel="stylesheet" href="/web/development-center/story-view.css">
+<link rel="stylesheet" href="/src/exploration/activity-view.css">
+<link rel="stylesheet" href="/src/immersive/frame.css">
+<link rel="stylesheet" href="/src/immersive/activity.css">
+<style>
+html,body{margin:0;width:100%;height:100%;overflow:hidden;font-family:system-ui,sans-serif;background:#10242e;color:#f3ead5}*{box-sizing:border-box}
+#candidate{height:calc(100dvh - 46px);max-width:1020px;margin:auto;display:grid;gap:8px;padding:12px;grid-template-rows:auto minmax(0,1fr) auto;background:#11252eeb}
+#candidate .top{flex-wrap:wrap;display:flex;align-items:center;gap:9px;justify-content:space-between;white-space:nowrap;font-size:15px;color:#e8d6ad;border-bottom:1px solid #aa916c;padding:5px 0}
+#candidate .timing{display:flex;align-items:center;gap:6px}#candidate progress{width:min(21vw,150px);height:12px;accent-color:#daac5c}
+#candidate .core{display:grid;gap:8px;align-content:start;overflow:auto;min-height:0;grid-template-columns:1fr}
+#candidate .stem{display:grid;gap:7px;align-content:start;min-width:0;overflow:auto}
+#candidate .stem p{font-size:clamp(16px,1.8vw,23px);line-height:1.43;margin:0;overflow-wrap:anywhere;color:#fff5d9}
+#candidate .diagram{border:1px solid #8e795855;background:#17323e;border-radius:8px;display:grid;place-items:center}
+#candidate .diagram svg{width:100%;height:auto;max-height:150px}
+#candidate .options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;align-content:start;min-width:0}
+#candidate button{border:1px solid #b69d6c;background:#213d47;color:#fff5d9;border-radius:8px;font:500 clamp(14px,1.4vw,19px)/1.35 system-ui,sans-serif;padding:7px 10px;min-height:44px;text-align:left;min-width:0;overflow-wrap:anywhere;cursor:pointer}
+#candidate .options button{display:flex;align-items:center;gap:7px}
+#candidate .options button span{border-radius:50%;border:1px solid #b69d6c;width:23px;height:23px;flex:none;display:grid;place-items:center;font-size:13px}
+#candidate .options button[data-review="correct"]{background:#236247}
+#candidate .options button[data-review="wrong"]{background:#7e363b}
+#candidate footer{display:flex;gap:8px;justify-content:space-between;align-items:center}#candidate footer button{min-height:38px}
+#candidate .answer{font-size:14px;line-height:1.4;overflow:auto;max-height:11dvh;margin:0}
+#candidate .explain[hidden]{display:none}
+@media (max-width:720px) and (orientation:portrait){#candidate{padding:9px}#candidate .options{grid-template-columns:1fr}}
+@media (orientation:landscape) and (max-height:570px){#candidate{padding:5px 10px;gap:4px}#candidate .core{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-content:start;gap:9px}#candidate .options{grid-template-columns:1fr;gap:4px}#candidate .stem p{font-size:16px}#candidate .diagram svg{max-height:82px}#candidate footer button{min-height:30px}}
+#host .story-view-stage:after{content:'';position:absolute;inset:0;z-index:3;pointer-events:none;opacity:0;transition:opacity .2s ease;background:radial-gradient(ellipse at 50% 40%,transparent 31%,#0d132b78 100%)}
+#host[data-cue="quiet"] .story-view-stage:after,#host[data-cue="close"] .story-view-stage:after{opacity:1}
+#host[data-cue="close"] .story-view-npc-speaking{transform:scale(1.32);transform-origin:center 90%}
+#host[data-cue="quiet"] .story-view-npc-listening{filter:brightness(.68) saturate(.85)}
+#host[data-cue="memory"] .story-view-original,#host[data-cue="memory"] .story-view-canvas{filter:saturate(.6) sepia(.25)}
+@media(prefers-reduced-motion:reduce){#host *{animation:none!important;transition:none!important}}
+#chromeReserve{height:46px;display:flex;align-items:center;justify-content:flex-end;gap:6px;padding:4px 10px;background:#10242e;color:#f5ead3}.mockTool{font-size:14px;border:1px solid #9e855c;border-radius:7px;padding:7px 10px}.compare-quota{font-size:12px;line-height:1.25;white-space:nowrap;color:#e8d6ad;border:1px solid #74867c;border-radius:5px;padding:5px}.compare-root{height:calc(100dvh - 46px)!important;top:46px!important;}
+</style><div id="mount"></div>
+<script type="module">
+import {createStorySceneView} from '/src/story/scene-view.mjs';
+import {STORY_FIXTURES} from '/src/story/fixtures.mjs';
+import {quizThemes,quizDiagram} from '/src/interaction/quiz/batch1-quiz.mjs';
+const mount=document.querySelector('#mount');
+const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;return e}
+const fixture=(id)=>quizThemes.flatMap(t=>t.bank).find(q=>q.id===id);
+const box=x=>{const r=x.getBoundingClientRect();return {x:Math.round(r.x),y:Math.round(r.y),w:Math.round(r.width),h:Math.round(r.height),bottom:Math.round(r.bottom),right:Math.round(r.right)}};
+function getGeom(sel,clipSel){const c=document.querySelector(clipSel),r=c.getBoundingClientRect();return [...document.querySelectorAll(sel)].map(x=>{const b=x.getBoundingClientRect();return {...box(x),fullyVisible:b.top>=r.top-1&&b.bottom<=r.bottom+1&&b.left>=r.left-1&&b.right<=r.right+1&&b.top>=0&&b.bottom<=innerHeight+1&&b.left>=0&&b.right<=innerWidth+1};});}
+window.geom=()=>{const candidate=document.querySelector('#candidate'),q=candidate??document.querySelector('.exploration-activity-main');return {viewport:[innerWidth,innerHeight],main:box(q),scroll:candidate?[candidate.querySelector('.core').scrollHeight,candidate.querySelector('.core').clientHeight]:[q.scrollHeight,q.clientHeight],allOptions:getGeom(candidate?'.options button':'.exploration-quiz-options button',candidate?'#candidate .core':'.exploration-activity-main'),prompt:getGeom(candidate?'.stem p':'.exploration-quiz-prompt',candidate?'#candidate .core':'.exploration-activity-main'),diagram:getGeom(candidate?'.diagram svg':'.exploration-quiz-diagram svg',candidate?'#candidate .core':'.exploration-activity-main')}}
+let timer=0;
+function runTimer(progress,secs,onTimeout){clearInterval(timer);const start=performance.now();timer=setInterval(()=>{const n=Math.max(0,10000-(performance.now()-start));progress.value=n;secs.textContent=Math.ceil(n/1000)+' 秒';if(n===0){clearInterval(timer);onTimeout()}},100)}
+window.showQuiz=(mode,id,stress=false)=>{clearInterval(timer);const q=structuredClone(fixture(id));if(stress){q.prompt=q.prompt+'　'+q.prompt+'　'+q.prompt;q.options=q.options.map(x=>x+'（'+x+'）');}
+let opts,review,p,seconds,onAnswer;const base=mode==='baseline';const reserve='<div id="chromeReserve" aria-label="共用正式控制佔位，僅版面研究"><span class="mockTool">音量</span><span class="mockTool">全螢幕</span></div>';
+ if(base){mount.innerHTML=reserve+'<div class="immersive-frame compare-root" data-screen="activity"><div class="imm-stage"><section class="explore-activity"><section class="exploration-activity" data-activity="task-quiz" data-phase="active"><header class="exploration-activity-head"><h2>問答</h2><p class="exploration-activity-note">試玩</p><span class="compare-quota">故事額度 100/100</span></header><main class="exploration-activity-main"><h3>第 1／10 題</h3><p class="exploration-activity-note">數學學院代表性測試題庫</p><div class="exploration-quiz-time"><progress class="exploration-time"></progress><span class="exploration-quiz-seconds"></span></div><p class="exploration-quiz-prompt"></p><div class="exploration-quiz-diagram"></div><div class="exploration-quiz-options"></div></main><footer class="exploration-activity-actions"><button>中止本次問答</button></footer></section></section></div></div>';
+ document.querySelector('.exploration-quiz-prompt').textContent=q.prompt;opts=document.querySelector('.exploration-quiz-options');if(q.diagram)document.querySelector('.exploration-quiz-diagram').append(quizDiagram(q.diagram));else document.querySelector('.exploration-quiz-diagram').remove();p=document.querySelector('progress');seconds=document.querySelector('.exploration-quiz-seconds');review=el('p','exploration-review');
+ }else{mount.innerHTML=reserve+'<section id="candidate"><header class="top"><strong>問答　1／10</strong><span class="compare-quota">故事 100/100</span><div class="timing"><progress></progress><span></span></div></header><main class="core"><section class="stem"><p></p><div class="diagram"></div></section><section class="options"></section></main><footer><p class="answer" hidden></p><button>中止本次問答</button></footer></section>';
+ document.querySelector('.stem p').textContent=q.prompt;opts=document.querySelector('.options');if(q.diagram)document.querySelector('.diagram').append(quizDiagram(q.diagram));else document.querySelector('.diagram').remove();p=document.querySelector('progress');seconds=document.querySelector('.timing span');review=document.querySelector('.answer');}
+ const finish=(i)=>{clearInterval(timer);const correct=i===q.correctIndex;review.textContent=(i===null?'逾時':correct?'答對':'答錯')+'。'+q.explanation;review.hidden=false;if(base)opts.after(review);
+ [...opts.children].forEach((e,j)=>{e.disabled=true;if(j===q.correctIndex)e.classList.add('correct'),e.dataset.review='correct';if(j===i&&!correct)e.classList.add('wrong'),e.dataset.review='wrong';});window.lastAnswer={correct,selected:i,id:q.id};}
+ q.options.forEach((o,i)=>{const b=el('button','',base?o:null);if(!base)b.append(el('span','',String.fromCharCode(65+i)),document.createTextNode(o));b.onclick=()=>finish(i);opts.append(b);});
+ p.max=10000;p.value=10000;seconds.textContent='10 秒';window.lastAnswer=null;runTimer(p,seconds,()=>finish(null));return q.correctIndex;};
+window.showStory=async mode=>{clearInterval(timer);mount.innerHTML='<div class="immersive-frame"><div class="imm-stage"><section class="explore-activity"><section class="exploration-activity" data-activity="task-narrative" data-phase="active"><main class="exploration-activity-main"><div class="exploration-story" id="host"></div></main></section></section></div></div>';
+const host=document.querySelector('#host'),steps=STORY_FIXTURES[0].levels[0].steps;let i=0;const result=[];
+const update=async idx=>{i=idx;const step=steps[i];let cue=mode==='baseline'?'':i===2?(mode==='close'?'close':'quiet'):i===4?'memory':'';
+ host.dataset.cue=cue;let t=performance.now();await view.show(step,{storyName:'原有隔離示範・演出比較',levelType:'N',phase:'narrative'});
+ if(mode!=='baseline'&&i===2&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const speaker=host.querySelector('.story-view-npc-speaking');speaker?.animate([{translate:'0 5px'},{translate:'0 0'}],{duration:220,easing:'ease-out'});}
+ const elapsed=performance.now()-t;result.push({i,scene:step.sceneId,actors:step.npcIds,elapsed,stats:view.getStats()});}
+const view=await createStorySceneView({container:host,repoBase:location.origin+'/',formal:true,onAdvance:()=>update(Math.min(i+1,steps.length-1)),onChoice:()=>update(Math.min(i+1,steps.length-1))});window.storyResults=result;window.disposeStory=()=>view.dispose();window.storyGeom=()=>({stage:box(document.querySelector('.story-view-stage')),dialog:box(document.querySelector('.story-view-dialog')),actors:[...document.querySelectorAll('.story-view-npc')].map(x=>({id:x.dataset.npcId,rect:box(x),visibleHeight:x.dataset.visibleHeight,transform:getComputedStyle(x).transform})),stats:view.getStats()});
+await update(0);
+};
+</script></html>

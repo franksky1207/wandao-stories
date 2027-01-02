@@ -1,0 +1,417 @@
+{
+  "label": "read-only existing fixtures (not formal question quality)",
+  "rules": {
+    "questionCount": 10,
+    "questionMs": 10000,
+    "passCorrect": 6
+  },
+  "reports": [
+    {
+      "academy": "01",
+      "count": 12,
+      "optionPositionCounts": [
+        0,
+        4,
+        7,
+        1
+      ],
+      "constantAnswerPassProbability": [
+        0,
+        0,
+        0.6818181818181818,
+        0
+      ],
+      "strictLongestCorrect": 1,
+      "lengths": [
+        {
+          "id": "fixture-q-01-01",
+          "prompt": 46,
+          "options": [
+            9,
+            14,
+            11,
+            13
+          ],
+          "diagram": "rect"
+        },
+        {
+          "id": "fixture-q-01-02",
+          "prompt": 12,
+          "options": [
+            3,
+            3,
+            3,
+            3
+          ],
+          "diagram": null
+        },
+        {
+          "id": "fixture-q-01-03",
+          "prompt": 30,
+          "options": [
+            1,
+            2,
+            2,
+            2
+          ],
+          "diagram": "triangle"
+        },
+        {
+          "id": "fixture-q-01-04",
+          "prompt": 20,
+          "options": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "diagram": null
+        },
+        {
+          "id": "fixture-q-01-05",
+          "prompt": 13,
+          "options": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "diagram": null
+        },
+        {
+          "id": "fixture-q-01-06",
+          "prompt": 8,
+          "options": [
+            1,
+            2,
+            2,
+            2
+          ],
+          "diagram": null
+        },
+        {
+          "id": "fixture-q-01-07",
+          "prompt": 15,
+          "options": [
+            1,
+            2,
+            2,
+            2
+          ],
+          "diagram": null
+        },
+        {
+          "id": "fixture-q-01-08",
+          "prompt": 46,
+          "options": [
+            3,
+            3,
+            3,
+            3
+          ],
+          "diagram": null
+        },
+        {
+          "id": "fixture-q-01-09",
+          "prompt": 7,
+          "options": [
+            1,
+            2,
+            2,
+            2
+          ],
+          "diagram": null
+        },
+        {
+          "id": "fixture-q-01-10",
+          "prompt": 9,
+          "options": [
+            3,
+            2,
+            1,
+            2
+          ],
+          "diagram": null
+        },
+        {
+          "id": "fixture-q-01-11",
+          "prompt": 13,
+          "options": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "diagram": null
+        },
+        {
+          "id": "fixture-q-01-12",
+          "prompt": 11,
+          "options": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "diagram": null
+        }
+      ],
+      "diagramCount": 2
+    },
+    {
+      "academy": "02",
+      "count": 12,
+      "optionPositionCounts": [
+        2,
+        4,
+        5,
+        1
+      ],
+      "constantAnswerPassProbability": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "strictLongestCorrect": 2,
+      "lengths": [
+        {
+          "id": "fixture-q-02-01",
+          "prompt": 45,
+          "options": [
+            4,
+            3,
+            2,
+            2
+          ],
+          "diagram": "orbit"
+        },
+        {
+          "id": "fixture-q-02-02",
+          "prompt": 10,
+          "options": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "diagram": null
+        },
+        {
+          "id": "fixture-q-02-03",
+          "prompt": 12,
+          "options": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "diagram": null
+        },
+        {
+          "id": "fixture-q-02-04",
+          "prompt": 14,
+          "options": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "diagram": null
+        },
+        {
+          "id": "fixture-q-02-05",
+          "prompt": 29,
+          "options": [
+            14,
+            15,
+            10,
+            11
+          ],
+          "diagram": "moon"
+        },
+        {
+          "id": "fixture-q-02-06",
+          "prompt": 9,
+          "options": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "diagram": null
+        },
+        {
+          "id": "fixture-q-02-07",
+          "prompt": 15,
+          "options": [
+            3,
+            4,
+            4,
+            4
+          ],
+          "diagram": null
+        },
+        {
+          "id": "fixture-q-02-08",
+          "prompt": 16,
+          "options": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "diagram": null
+        },
+        {
+          "id": "fixture-q-02-09",
+          "prompt": 9,
+          "options": [
+            2,
+            2,
+            3,
+            2
+          ],
+          "diagram": null
+        },
+        {
+          "id": "fixture-q-02-10",
+          "prompt": 17,
+          "options": [
+            10,
+            15,
+            9,
+            7
+          ],
+          "diagram": null
+        },
+        {
+          "id": "fixture-q-02-11",
+          "prompt": 27,
+          "options": [
+            4,
+            2,
+            5,
+            5
+          ],
+          "diagram": null
+        },
+        {
+          "id": "fixture-q-02-12",
+          "prompt": 19,
+          "options": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "diagram": null
+        }
+      ],
+      "diagramCount": 2
+    }
+  ],
+  "trialInterpretation": "acceptance proves schema structure only, not factual uniqueness or correctness",
+  "trials": [
+    {
+      "label": "原樣例 bank",
+      "result": "accepted"
+    },
+    {
+      "label": "相同選項字串",
+      "result": "rejected",
+      "error": "問答測資至少10個唯一題目、四個不同選項及唯一正解"
+    },
+    {
+      "label": "NFKC等價數字選項（僅突變探針）",
+      "result": "accepted"
+    },
+    {
+      "label": "分數等價選項（僅突變探針）",
+      "result": "accepted"
+    },
+    {
+      "label": "生命週期重複題ID",
+      "result": "rejected",
+      "error": "問答測資至少10個唯一題目、四個不同選項及唯一正解"
+    },
+    {
+      "label": "同內容改選項順序、題ID另設",
+      "result": "rejected",
+      "error": "duplicate question"
+    },
+    {
+      "label": "同內容只改標點（既有題衍伸突變）",
+      "result": "accepted"
+    },
+    {
+      "label": "圖示不支援類型",
+      "result": "rejected",
+      "error": "unsupported diagram"
+    }
+  ],
+  "logic": {
+    "same-order": {
+      "ids": [
+        "fixture-q-01-01",
+        "fixture-q-01-02",
+        "fixture-q-01-03",
+        "fixture-q-01-04",
+        "fixture-q-01-05",
+        "fixture-q-01-06",
+        "fixture-q-01-07",
+        "fixture-q-01-08",
+        "fixture-q-01-09",
+        "fixture-q-01-10"
+      ],
+      "firstOptionsUnchanged": true
+    },
+    "other-order": {
+      "ids": [
+        "fixture-q-01-02",
+        "fixture-q-01-03",
+        "fixture-q-01-04",
+        "fixture-q-01-05",
+        "fixture-q-01-06",
+        "fixture-q-01-07",
+        "fixture-q-01-08",
+        "fixture-q-01-09",
+        "fixture-q-01-10",
+        "fixture-q-01-11"
+      ],
+      "firstOptionsUnchanged": true
+    }
+  },
+  "model": [
+    {
+      "perIndependentQuestionSuccess": 0.25,
+      "pass": 0.019727706909179688,
+      "threeRetriesUntilPass": 0.07660629236125138
+    },
+    {
+      "perIndependentQuestionSuccess": 0.4,
+      "pass": 0.16623861760000005,
+      "threeRetriesUntilPass": 0.5167552955561122
+    },
+    {
+      "perIndependentQuestionSuccess": 0.5,
+      "pass": 0.376953125,
+      "threeRetriesUntilPass": 0.8493105359229958
+    },
+    {
+      "perIndependentQuestionSuccess": 0.6,
+      "pass": 0.6331032576,
+      "threeRetriesUntilPass": 0.9818792811133019
+    },
+    {
+      "perIndependentQuestionSuccess": 0.7,
+      "pass": 0.8497316673999998,
+      "threeRetriesUntilPass": 0.9994901177779806
+    },
+    {
+      "perIndependentQuestionSuccess": 0.8,
+      "pass": 0.9672065024000001,
+      "threeRetriesUntilPass": 0.9999988434858367
+    }
+  ]
+}
