@@ -1,0 +1,79 @@
+{
+  "engine": "local Chromium headless-shell (simulated viewport only)",
+  "basis": "f0ab6d65, research prototype",
+  "viewports": {
+    "desktop1280": {
+      "width": 1280,
+      "height": 900,
+      "checks": 106,
+      "maxScrollDelta": 0,
+      "maxAnchorDelta": 0,
+      "screens": [
+        "desktop1280-math-basic.webp",
+        "desktop1280-math-detail.webp",
+        "desktop1280-affix.webp"
+      ],
+      "screensNotRetained": 3
+    },
+    "desktop1440": {
+      "width": 1440,
+      "height": 900,
+      "checks": 106,
+      "maxScrollDelta": 0,
+      "maxAnchorDelta": 0,
+      "screens": [
+        "desktop1440-collapsed.webp"
+      ],
+      "screensNotRetained": 5
+    },
+    "portrait390": {
+      "width": 390,
+      "height": 844,
+      "checks": 106,
+      "maxScrollDelta": 0,
+      "maxAnchorDelta": 0,
+      "screens": [
+        "portrait390-collapsed.webp",
+        "portrait390-math-basic.webp",
+        "portrait390-item-detail.webp",
+        "portrait390-summon-detail.webp"
+      ],
+      "screensNotRetained": 2
+    },
+    "portrait320": {
+      "width": 320,
+      "height": 720,
+      "checks": 106,
+      "maxScrollDelta": 0,
+      "maxAnchorDelta": 0,
+      "screens": [
+        "portrait320-math-basic.webp"
+      ],
+      "screensNotRetained": 5
+    },
+    "landscape844": {
+      "width": 844,
+      "height": 390,
+      "checks": 106,
+      "maxScrollDelta": 0,
+      "maxAnchorDelta": 0,
+      "screens": [
+        "landscape844-collapsed.webp",
+        "landscape844-summon-detail.webp"
+      ],
+      "screensNotRetained": 4
+    },
+    "short1024": {
+      "width": 1024,
+      "height": 360,
+      "checks": 106,
+      "maxScrollDelta": 0,
+      "maxAnchorDelta": 0,
+      "screens": [
+        "short1024-math-detail.webp"
+      ],
+      "screensNotRetained": 5
+    }
+  },
+  "evidenceRetention": "Every viewport executed six screenshots; representative screenshots retained here as WebP Q95, the rest only verified in run. Independent review screenshots are separately indexed."
+}

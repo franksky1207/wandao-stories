@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>萬道學園｜能力資訊研究</title><link rel="stylesheet" href="preview.css"></head>
+<body>
+<main class="dialog" aria-labelledby="title">
+  <header class="dialog-head">
+    <div><p class="eyebrow">萬道學園</p><h1 id="title">能力資訊</h1></div>
+    <span class="research-badge">研究原型</span>
+  </header>
+  <p class="research-note">不讀存檔，持有狀態為示例；非樣本沿用現行摘要。查詢僅供研究。</p>
+  <nav class="context" aria-label="呈現位置">
+    <button type="button" data-context="role" aria-pressed="true">角色資訊</button>
+    <button type="button" data-context="task" aria-pressed="false">任務取得</button>
+    <button type="button" data-context="battle" aria-pressed="false">戰力預覽</button>
+    <button type="button" data-context="gear" aria-pressed="false">裝備詞綴</button>
+  </nav>
+  <div class="tools">
+    <label class="query">查詢 <input id="query" type="search" placeholder="能力或學院名稱" autocomplete="off"></label>
+    <label class="category-wrap">篩選 <select id="category" aria-label="能力分類或學院"></select></label>
+    <label class="sample-filter"><input id="samples" type="checkbox" checked> 只看代表樣本</label>
+  </div>
+  <div class="list-meta"><span id="count" aria-live="polite"></span><span id="context-note"></span></div>
+  <section id="cards" class="cards" aria-label="能力列表"></section>
+  <p id="empty" hidden>查不到符合條件的能力，試試其他名稱或分類。</p>
+  <footer class="legend">距離為戰場單位，並非地圖格數或公尺。</footer>
+</main>
+<script src="preview-data.js"></script><script src="preview.js"></script>
+</body></html>
