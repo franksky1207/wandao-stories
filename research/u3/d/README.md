@@ -84,7 +84,7 @@ U2找到正式 `src/exploration/activity-view.mjs` 無skip且玩家文本含 `ro
 
 ### 研習達門檻：查看/前往由玩家主動操作
 
-[只改本機HTTP回應的patch](prototypes/study-patch.cjs)使用既有 `showStudySummary`、`showTaskOverview(academyId,targetId)`、`contestEligibility`及`guideCompetition`，沒有建立新狀態或自動接任務，沒有自動傳送。 
+[只改本機HTTP回應的patch](prototypes/study-patch.cjs)使用既有 `showStudySummary`、`showTaskOverview(academyId,targetId)`、`contestEligibility`及`guideCompetition`，沒有建立新狀態或自動接任務，沒有自動傳送。
 1. 合法試玩初始十項38，一次數學真5秒（含導航及準備實際12.456s），額度20→19，推理+3感知+1時序+1，真新達01A-1、07A-1。按「查看任務詳情」同地開啟既有任務總覽、焦點01A-1，技能與任務仍空，位置完全未變。[真摘要](evidence/study-skill-summary.jpg)、[既有任務介面](evidence/study-skill-detail.jpg)、[狀態](evidence/study-browser.json)。
 2. 合法試玩初始十項23，數學+大地各實際一次（兩次共10秒原播放，含跨院25.679s），額度20→18，新達料理競賽4能力各24。先點「查看參賽條件」顯示四真值/真門檻；位置仍大地研習場，未用當日機會；**另由玩家點前往競賽館**才透過既有導航到主城競賽館，未開啟活動、未消耗日次。[摘要](evidence/study-contest-summary.jpg)、[實際資格](evidence/study-contest-detail.jpg)、[主動前往後](evidence/study-contest-return.jpg)、[狀態](evidence/study-contest.json)。首次此輪額度19≠測試假設18，原因可能跨自然回補（未保留當輪時間不能斷言），故重測時記剩餘ms與真時鐘、容許法定自然回補；第二輪耗26.417s、剩餘36,808→10,391ms，無自然回補、實扣2。不要把真時間恢復當重複入帳/扣額失敗。
 

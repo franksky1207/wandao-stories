@@ -139,7 +139,7 @@ U2已證 `workshop.mjs` 靜態掛載入口使標題即下載29個活動模組、
 |依法點大圖|39|累計0.727MB|8.32MiB|
 |關閉大圖／卸載列表|38→0|無額外傳輸|2.32→0MiB|
 
-同24原圖實際源檔 11,659,796B，derived130,228B；全120原圖58,881,682B、縮圖635,152B。窗口回收測量的是DOM移除src及附著實際decoded的像素估計，**不是實際瀏覽器/GPU resident memory被完全釋放**；cache、decoder中間峰值及OS由各裝置量。測量Chrome localhost並行時取decode完成個別記錄，不宣稱網路實效；所有實驗真正解碼成功無JS errors。 
+同24原圖實際源檔 11,659,796B，derived130,228B；全120原圖58,881,682B、縮圖635,152B。窗口回收測量的是DOM移除src及附著實際decoded的像素估計，**不是實際瀏覽器/GPU resident memory被完全釋放**；cache、decoder中間峰值及OS由各裝置量。測量Chrome localhost並行時取decode完成個別記錄，不宣稱網路實效；所有實驗真正解碼成功無JS errors。
 - [連續滑動與查看原圖](evidence/thumbnail-window.jpg)、[完整大圖](evidence/thumbnail-full-preview.jpg)
 - [ResourceTiming及實際解碼數](evidence/thumbnail-cost.json)・[腳本](thumbnail-cost.cjs)。重現先執行B的 `prototype/prepare-thumbnails.py` 生成純研究縮圖，不提交重複原圖。
 

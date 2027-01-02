@@ -30,7 +30,7 @@
 |跨院背景及其他人物仍同一N演出，非傳送|[390跨景](evidence/N-390-cross.jpg)|
 
 ## 重現
- 
+
 在任一可讀完整正式工作樹的隔離環境，設定 `WANDAO_ROOT=/path/to/wandao-stories`；使用本庫正式素材及源碼，無外部下載、安裝或寫正式程式。Node直接執行：
 
 ```sh
