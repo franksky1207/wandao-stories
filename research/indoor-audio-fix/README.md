@@ -19,3 +19,7 @@
 - 額外手機模擬正常探索真觸控啟動、經合法地圖入口到工坊、返地圖並傳送數學學院，實際同軌位置遞增，釋放正常。直接室內主流程的首輪手機使用 Chromium 模擬視口上的滑鼠點擊；另公開手機測試改用實際觸控tap。這些不等同原生 Safari 或實體 iPhone 音訊驗收。
 
 結果：[`browser.json`](browser.json)、[`normal-map.json`](normal-map.json)、[`node-tests.txt`](node-tests.txt)。不重開已結案工程或自行宣告CD結案。
+
+## 發布及公開讀回
+
+乾淨遠端main建置來源 `b572458fbada77fe330ea874c46380d05f691fb8`；gh-pages `efade7a43bd9878659ab66db749f57cbf81f92d7`；Pages run 53253462423 completed/success。1080/1080遠端發布檔雜湊一致、6變更路徑（3程式、3建置索引，零資產異動），10/10公開HTTP及SHA一致。公開實際桌機/手機模擬 Chromium（手機真tap）重驗工坊、返回地圖、商店、外觀窗、靜音／恢復、釋放共14項，零JS/HTTP錯誤。[`public.json`](public.json)、[`public-http.json`](public-http.json)。[工坊試玩](https://franksky1207.github.io/wandao-stories/test/?v=b572458f#role?scenario=workshop)。

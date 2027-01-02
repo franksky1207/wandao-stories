@@ -1,0 +1,95 @@
+{
+  "sourceCommit": "b572458fbada77fe330ea874c46380d05f691fb8",
+  "changedLocalPaths": [
+    "test/deployment-manifest.json",
+    "test/release-info.json",
+    "test/src/main-city/prototype.mjs",
+    "test/src/exploration/activity-view.mjs",
+    "test/src/exploration/workshop.mjs",
+    "test/web/development-center/release-info.json"
+  ],
+  "verified": 10,
+  "passed": 10,
+  "checks": [
+    {
+      "path": "test/assets/academies/01/maps/math-formal-0-0.webp",
+      "http": 200,
+      "bytes": 114820,
+      "sha256": "a4adf465ca34c34e3de29ce9273f71e6e79fe7d328173f88abfd0d2c8f392206",
+      "expected": "a4adf465ca34c34e3de29ce9273f71e6e79fe7d328173f88abfd0d2c8f392206",
+      "pass": true
+    },
+    {
+      "path": "test/deployment-manifest.json",
+      "http": 200,
+      "bytes": 222318,
+      "sha256": "2746e377f0241cbf9c04c5a2a30f75601a21cf44be45dacd0d6cd25e0ae39c15",
+      "expected": "2746e377f0241cbf9c04c5a2a30f75601a21cf44be45dacd0d6cd25e0ae39c15",
+      "pass": true
+    },
+    {
+      "path": "test/index.html",
+      "http": 200,
+      "bytes": 612,
+      "sha256": "580d9c7d57a5a7440de84e1dbef745d14a369dc96a7dbc0926fd127616e7a8a0",
+      "expected": "580d9c7d57a5a7440de84e1dbef745d14a369dc96a7dbc0926fd127616e7a8a0",
+      "pass": true
+    },
+    {
+      "path": "test/release-info.json",
+      "http": 200,
+      "bytes": 25643,
+      "sha256": "77673a0d486603359319c6fb5b08a444f1b34b4c22d986a56ca32dc532a18a96",
+      "expected": "77673a0d486603359319c6fb5b08a444f1b34b4c22d986a56ca32dc532a18a96",
+      "pass": true
+    },
+    {
+      "path": "test/src/exploration/activity-view.mjs",
+      "http": 200,
+      "bytes": 43426,
+      "sha256": "f4066bc9b4b6b60df0ba4b78dd33efd10449d4cc8e62f6c837ddfcc34fdce7a5",
+      "expected": "f4066bc9b4b6b60df0ba4b78dd33efd10449d4cc8e62f6c837ddfcc34fdce7a5",
+      "pass": true
+    },
+    {
+      "path": "test/src/exploration/workshop.mjs",
+      "http": 200,
+      "bytes": 82214,
+      "sha256": "ef7bfc6cc2729a5ce4cc9b948571b28d924f1cc4a49235569e8e972a0d07429d",
+      "expected": "ef7bfc6cc2729a5ce4cc9b948571b28d924f1cc4a49235569e8e972a0d07429d",
+      "pass": true
+    },
+    {
+      "path": "test/src/immersive/frame.css",
+      "http": 200,
+      "bytes": 23205,
+      "sha256": "00805c4c375fc29a9466fd43bad6fcf6b6f1a4ad66183cdefb017423d8489cde",
+      "expected": "00805c4c375fc29a9466fd43bad6fcf6b6f1a4ad66183cdefb017423d8489cde",
+      "pass": true
+    },
+    {
+      "path": "test/src/main-city/prototype.mjs",
+      "http": 200,
+      "bytes": 34023,
+      "sha256": "af7e128d46de06f0a580421637b19765710e27faf04757fba920f702a0cdd49e",
+      "expected": "af7e128d46de06f0a580421637b19765710e27faf04757fba920f702a0cdd49e",
+      "pass": true
+    },
+    {
+      "path": "test/src/progression/study-planner-worker.mjs",
+      "http": 200,
+      "bytes": 262,
+      "sha256": "c5738c5a90809fd96c80a30a4799fde6585254fe572ba8ed4cd8eb59e57e00e2",
+      "expected": "c5738c5a90809fd96c80a30a4799fde6585254fe572ba8ed4cd8eb59e57e00e2",
+      "pass": true
+    },
+    {
+      "path": "test/web/development-center/release-info.json",
+      "http": 200,
+      "bytes": 25643,
+      "sha256": "77673a0d486603359319c6fb5b08a444f1b34b4c22d986a56ca32dc532a18a96",
+      "expected": "77673a0d486603359319c6fb5b08a444f1b34b4c22d986a56ca32dc532a18a96",
+      "pass": true
+    }
+  ]
+}
