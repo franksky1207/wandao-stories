@@ -1,0 +1,56 @@
+{
+  "browser": "151.0.7922.34",
+  "checks": [
+    {
+      "case": "actual formal entry -> hall -> battle requires owned damage skill; no spend",
+      "skills": {},
+      "battle": {
+        "cleared": 0,
+        "successesToday": 0
+      },
+      "location": {
+        "mapId": "radial",
+        "sceneId": "city-hall-battle",
+        "x": 174,
+        "y": 552,
+        "direction": "left"
+      }
+    },
+    {
+      "case": "formal preflight catches checksum-valid but invalid semantic states",
+      "result": [
+        {
+          "type": "unknown equipped ID",
+          "genericAccepted": false,
+          "kind": "corrupt",
+          "error": "invalid gear references"
+        },
+        {
+          "type": "unknown active residence",
+          "genericAccepted": false,
+          "kind": "corrupt",
+          "error": "invalid appearance"
+        },
+        {
+          "type": "structurally valid invalid gear inventory",
+          "genericAccepted": true,
+          "kind": "corrupt",
+          "error": "invalid equipment identity"
+        },
+        {
+          "type": "structurally valid unknown owned outfit",
+          "genericAccepted": true,
+          "kind": "corrupt",
+          "error": "查無造型"
+        },
+        {
+          "type": "isolated fixture flag",
+          "genericAccepted": true,
+          "kind": "corrupt",
+          "error": "隔離試玩不可進入正式存檔"
+        }
+      ]
+    }
+  ],
+  "errors": []
+}

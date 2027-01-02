@@ -1,0 +1,948 @@
+{
+  "checks": [
+    {
+      "label": "01-zero",
+      "state": {
+        "location": {
+          "mapId": "radial",
+          "sceneId": null,
+          "x": 768,
+          "y": 490,
+          "direction": "down"
+        },
+        "abilities": {
+          "推理": 0,
+          "感知": 0,
+          "操控": 0,
+          "構造": 0,
+          "轉化": 0,
+          "生命": 0,
+          "精神": 0,
+          "時序": 0,
+          "協調": 0,
+          "策略": 0
+        },
+        "skills": {},
+        "fragments": {},
+        "tasks": {},
+        "resources": {
+          "gold": 0,
+          "岩芯鋼": 0,
+          "韌藤絲": 0,
+          "隕晶砂": 0,
+          "幻獸鱗": 0,
+          "護苔絮": 0,
+          "耐蝕鹽": 0,
+          "偏光片": 0,
+          "定彩粉": 0,
+          "承紋坯": 0,
+          "定相砂": 0,
+          "映靈露": 0
+        },
+        "gear": {
+          "inventory": {},
+          "equipped": {
+            "weapon": null,
+            "armor": null,
+            "accessory": null
+          },
+          "pending": null
+        },
+        "appearance": {
+          "residences": [
+            "residence-00"
+          ],
+          "outfits": [
+            "initial"
+          ],
+          "residenceId": "residence-00",
+          "outfitId": "initial"
+        },
+        "quotas": {
+          "story": {
+            "points": 100,
+            "remainingMs": 600000
+          },
+          "study": {
+            "points": 100,
+            "remainingMs": 600000
+          }
+        },
+        "contest": {
+          "q": {
+            "0": 24,
+            "1": 24,
+            "2": 24,
+            "3": 24,
+            "4": 24,
+            "5": 24,
+            "6": 24,
+            "7": 24,
+            "8": 24,
+            "9": 24,
+            "10": 24,
+            "11": 24,
+            "12": 24
+          },
+          "used": [],
+          "trophies": {}
+        },
+        "battle": {
+          "cleared": 0,
+          "successesToday": 0
+        },
+        "time": {
+          "wallMs": 1799622334741,
+          "day": 20829,
+          "lastResetDay": 20829,
+          "covered": [
+            [
+              1799622334336,
+              1799622334741
+            ]
+          ],
+          "untrusted": [],
+          "dayLedger": [
+            [
+              20829,
+              20830
+            ]
+          ],
+          "sleepNotice": null,
+          "anomaly": null
+        }
+      }
+    },
+    {
+      "label": "02-import-genuine-isolated-backup",
+      "source": "/tmp/cd2-export-owned.json",
+      "state": {
+        "location": {
+          "mapId": "radial",
+          "sceneId": "city-hall-residence",
+          "x": 1226,
+          "y": 826,
+          "direction": "right"
+        },
+        "abilities": {
+          "推理": 66,
+          "感知": 26,
+          "操控": 24,
+          "構造": 45,
+          "轉化": 45,
+          "生命": 15,
+          "精神": 0,
+          "時序": 16,
+          "協調": 0,
+          "策略": 8
+        },
+        "skills": {
+          "01A": 1,
+          "20N": 1,
+          "21N": 1,
+          "05N": 1
+        },
+        "fragments": {},
+        "tasks": {
+          "cdv-task-01A-1": {
+            "targetId": "01A-1",
+            "definitionRevision": 1,
+            "accepted": true,
+            "points": {
+              "q": {
+                "kind": "quiz",
+                "status": "completed"
+              },
+              "n": {
+                "kind": "narrative",
+                "status": "completed"
+              },
+              "c": {
+                "kind": "challenge",
+                "status": "completed"
+              }
+            },
+            "items": {
+              "observation-sheet": {
+                "quantity": 1,
+                "acquired": 1,
+                "held": 0,
+                "delivered": 1
+              }
+            },
+            "completed": true,
+            "reported": true,
+            "completionReceipt": {
+              "taskId": "cdv-task-01A-1",
+              "targetId": "01A-1",
+              "completedPointIds": [
+                "q",
+                "n",
+                "c"
+              ]
+            }
+          },
+          "cd2-flow-20N-1": {
+            "targetId": "20N-1",
+            "definitionRevision": 1,
+            "accepted": true,
+            "points": {
+              "c": {
+                "kind": "challenge",
+                "status": "completed"
+              }
+            },
+            "items": {},
+            "completed": true,
+            "reported": false,
+            "completionReceipt": {
+              "taskId": "cd2-flow-20N-1",
+              "targetId": "20N-1",
+              "completedPointIds": [
+                "c"
+              ]
+            }
+          },
+          "cd2-flow-21N-1": {
+            "targetId": "21N-1",
+            "definitionRevision": 1,
+            "accepted": true,
+            "points": {
+              "c": {
+                "kind": "challenge",
+                "status": "completed"
+              }
+            },
+            "items": {},
+            "completed": true,
+            "reported": false,
+            "completionReceipt": {
+              "taskId": "cd2-flow-21N-1",
+              "targetId": "21N-1",
+              "completedPointIds": [
+                "c"
+              ]
+            }
+          },
+          "cd2-flow-05N-1": {
+            "targetId": "05N-1",
+            "definitionRevision": 1,
+            "accepted": true,
+            "points": {
+              "c": {
+                "kind": "challenge",
+                "status": "completed"
+              }
+            },
+            "items": {},
+            "completed": true,
+            "reported": false,
+            "completionReceipt": {
+              "taskId": "cd2-flow-05N-1",
+              "targetId": "05N-1",
+              "completedPointIds": [
+                "c"
+              ]
+            }
+          }
+        },
+        "resources": {
+          "gold": 26409,
+          "岩芯鋼": 7120.5,
+          "韌藤絲": 3700.25,
+          "隕晶砂": 3700.25,
+          "幻獸鱗": 1140.25,
+          "護苔絮": 1140.25,
+          "耐蝕鹽": 1140.25,
+          "偏光片": 1140.25,
+          "定彩粉": 1140.25,
+          "承紋坯": 1140.25,
+          "定相砂": 1130.25,
+          "映靈露": 1130.25
+        },
+        "gear": {
+          "inventory": {
+            "64ff21a8-a630-411b-a8ae-294eb12de1b1": {
+              "id": "64ff21a8-a630-411b-a8ae-294eb12de1b1",
+              "baseId": "weapon-dmg-1",
+              "kind": "weapon",
+              "tier": 1,
+              "main": "dmg",
+              "lines": [
+                {
+                  "lineId": "45c4e660-f809-46b7-98ad-bb77f9f0f300",
+                  "id": "dmg",
+                  "main": true,
+                  "value": 0.09264853978751969
+                },
+                {
+                  "lineId": "7983c30c-1d74-477b-84e0-fcb6338e1428",
+                  "id": "mob",
+                  "main": false,
+                  "value": 0.07690972919058855
+                }
+              ],
+              "locked": false,
+              "createdAt": 1799622318819,
+              "revision": 2
+            }
+          },
+          "equipped": {
+            "weapon": "64ff21a8-a630-411b-a8ae-294eb12de1b1",
+            "armor": null,
+            "accessory": null
+          },
+          "pending": null
+        },
+        "appearance": {
+          "residences": [
+            "residence-00",
+            "residence-01"
+          ],
+          "outfits": [
+            "initial",
+            "outfit-01-01"
+          ],
+          "residenceId": "residence-01",
+          "outfitId": "outfit-01-01"
+        },
+        "quotas": {
+          "story": {
+            "points": 100,
+            "remainingMs": 600000
+          },
+          "study": {
+            "points": 100,
+            "remainingMs": 600000
+          }
+        },
+        "contest": {
+          "q": {
+            "0": 74,
+            "1": 74,
+            "2": 74,
+            "3": 74,
+            "4": 74,
+            "5": 74,
+            "6": 74,
+            "7": 74,
+            "8": 74,
+            "9": 74,
+            "10": 74,
+            "11": 74,
+            "12": 74
+          },
+          "used": [],
+          "trophies": {
+            "8": {
+              "counts": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "last": {
+                "place": 5,
+                "day": 20819
+              }
+            }
+          }
+        },
+        "battle": {
+          "cleared": 0,
+          "successesToday": 0
+        },
+        "time": {
+          "wallMs": 1799622335731,
+          "day": 20829,
+          "lastResetDay": 20829,
+          "covered": [
+            [
+              1798761600000,
+              1799622335731
+            ]
+          ],
+          "untrusted": [],
+          "dayLedger": [
+            [
+              20819,
+              20830
+            ]
+          ],
+          "sleepNotice": null,
+          "anomaly": null
+        }
+      }
+    },
+    {
+      "label": "12-owned-task-fight",
+      "state": {
+        "location": {
+          "mapId": "academy-01",
+          "sceneId": null,
+          "x": 856,
+          "y": 1880,
+          "direction": "left"
+        },
+        "abilities": {
+          "推理": 66,
+          "感知": 26,
+          "操控": 24,
+          "構造": 45,
+          "轉化": 45,
+          "生命": 15,
+          "精神": 0,
+          "時序": 16,
+          "協調": 0,
+          "策略": 8
+        },
+        "skills": {
+          "01A": 1,
+          "20N": 1,
+          "21N": 1,
+          "05N": 1
+        },
+        "fragments": {},
+        "tasks": {
+          "cdv-task-01A-1": {
+            "targetId": "01A-1",
+            "definitionRevision": 1,
+            "accepted": true,
+            "points": {
+              "q": {
+                "kind": "quiz",
+                "status": "completed"
+              },
+              "n": {
+                "kind": "narrative",
+                "status": "completed"
+              },
+              "c": {
+                "kind": "challenge",
+                "status": "completed"
+              }
+            },
+            "items": {
+              "observation-sheet": {
+                "quantity": 1,
+                "acquired": 1,
+                "held": 0,
+                "delivered": 1
+              }
+            },
+            "completed": true,
+            "reported": true,
+            "completionReceipt": {
+              "taskId": "cdv-task-01A-1",
+              "targetId": "01A-1",
+              "completedPointIds": [
+                "q",
+                "n",
+                "c"
+              ]
+            }
+          },
+          "cd2-flow-20N-1": {
+            "targetId": "20N-1",
+            "definitionRevision": 1,
+            "accepted": true,
+            "points": {
+              "c": {
+                "kind": "challenge",
+                "status": "completed"
+              }
+            },
+            "items": {},
+            "completed": true,
+            "reported": false,
+            "completionReceipt": {
+              "taskId": "cd2-flow-20N-1",
+              "targetId": "20N-1",
+              "completedPointIds": [
+                "c"
+              ]
+            }
+          },
+          "cd2-flow-21N-1": {
+            "targetId": "21N-1",
+            "definitionRevision": 1,
+            "accepted": true,
+            "points": {
+              "c": {
+                "kind": "challenge",
+                "status": "completed"
+              }
+            },
+            "items": {},
+            "completed": true,
+            "reported": false,
+            "completionReceipt": {
+              "taskId": "cd2-flow-21N-1",
+              "targetId": "21N-1",
+              "completedPointIds": [
+                "c"
+              ]
+            }
+          },
+          "cd2-flow-05N-1": {
+            "targetId": "05N-1",
+            "definitionRevision": 1,
+            "accepted": true,
+            "points": {
+              "c": {
+                "kind": "challenge",
+                "status": "completed"
+              }
+            },
+            "items": {},
+            "completed": true,
+            "reported": false,
+            "completionReceipt": {
+              "taskId": "cd2-flow-05N-1",
+              "targetId": "05N-1",
+              "completedPointIds": [
+                "c"
+              ]
+            }
+          },
+          "cdv-task-01D-1": {
+            "targetId": "01D-1",
+            "definitionRevision": 1,
+            "accepted": true,
+            "points": {
+              "battle": {
+                "kind": "battle",
+                "status": "entered",
+                "sceneId": "academy-01:outdoor",
+                "enemyId": "battle-enemy-05",
+                "target": 1,
+                "kills": 0
+              }
+            },
+            "items": {},
+            "completed": false,
+            "reported": false
+          }
+        },
+        "resources": {
+          "gold": 26409,
+          "岩芯鋼": 7120.5,
+          "韌藤絲": 3700.25,
+          "隕晶砂": 3700.25,
+          "幻獸鱗": 1140.25,
+          "護苔絮": 1140.25,
+          "耐蝕鹽": 1140.25,
+          "偏光片": 1140.25,
+          "定彩粉": 1140.25,
+          "承紋坯": 1140.25,
+          "定相砂": 1130.25,
+          "映靈露": 1130.25
+        },
+        "gear": {
+          "inventory": {
+            "64ff21a8-a630-411b-a8ae-294eb12de1b1": {
+              "id": "64ff21a8-a630-411b-a8ae-294eb12de1b1",
+              "baseId": "weapon-dmg-1",
+              "kind": "weapon",
+              "tier": 1,
+              "main": "dmg",
+              "lines": [
+                {
+                  "lineId": "45c4e660-f809-46b7-98ad-bb77f9f0f300",
+                  "id": "dmg",
+                  "main": true,
+                  "value": 0.09264853978751969
+                },
+                {
+                  "lineId": "7983c30c-1d74-477b-84e0-fcb6338e1428",
+                  "id": "mob",
+                  "main": false,
+                  "value": 0.07690972919058855
+                }
+              ],
+              "locked": false,
+              "createdAt": 1799622318819,
+              "revision": 2
+            }
+          },
+          "equipped": {
+            "weapon": "64ff21a8-a630-411b-a8ae-294eb12de1b1",
+            "armor": null,
+            "accessory": null
+          },
+          "pending": null
+        },
+        "appearance": {
+          "residences": [
+            "residence-00",
+            "residence-01"
+          ],
+          "outfits": [
+            "initial",
+            "outfit-01-01"
+          ],
+          "residenceId": "residence-01",
+          "outfitId": "outfit-01-01"
+        },
+        "quotas": {
+          "story": {
+            "points": 100,
+            "remainingMs": 600000
+          },
+          "study": {
+            "points": 100,
+            "remainingMs": 600000
+          }
+        },
+        "contest": {
+          "q": {
+            "0": 74,
+            "1": 74,
+            "2": 74,
+            "3": 74,
+            "4": 74,
+            "5": 74,
+            "6": 74,
+            "7": 74,
+            "8": 74,
+            "9": 74,
+            "10": 74,
+            "11": 74,
+            "12": 74
+          },
+          "used": [],
+          "trophies": {
+            "8": {
+              "counts": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "last": {
+                "place": 5,
+                "day": 20819
+              }
+            }
+          }
+        },
+        "battle": {
+          "cleared": 0,
+          "successesToday": 0
+        },
+        "time": {
+          "wallMs": 1799622338585,
+          "day": 20829,
+          "lastResetDay": 20829,
+          "covered": [
+            [
+              1798761600000,
+              1799622338585
+            ]
+          ],
+          "untrusted": [],
+          "dayLedger": [
+            [
+              20819,
+              20830
+            ]
+          ],
+          "sleepNotice": null,
+          "anomaly": null
+        }
+      }
+    },
+    {
+      "label": "13-task-result",
+      "state": {
+        "location": {
+          "mapId": "academy-01",
+          "sceneId": null,
+          "x": 856,
+          "y": 1880,
+          "direction": "left"
+        },
+        "abilities": {
+          "推理": 66,
+          "感知": 26,
+          "操控": 24,
+          "構造": 45,
+          "轉化": 45,
+          "生命": 15,
+          "精神": 0,
+          "時序": 16,
+          "協調": 0,
+          "策略": 8
+        },
+        "skills": {
+          "01A": 1,
+          "20N": 1,
+          "21N": 1,
+          "05N": 1
+        },
+        "fragments": {
+          "01D": 1
+        },
+        "tasks": {
+          "cdv-task-01A-1": {
+            "targetId": "01A-1",
+            "definitionRevision": 1,
+            "accepted": true,
+            "points": {
+              "q": {
+                "kind": "quiz",
+                "status": "completed"
+              },
+              "n": {
+                "kind": "narrative",
+                "status": "completed"
+              },
+              "c": {
+                "kind": "challenge",
+                "status": "completed"
+              }
+            },
+            "items": {
+              "observation-sheet": {
+                "quantity": 1,
+                "acquired": 1,
+                "held": 0,
+                "delivered": 1
+              }
+            },
+            "completed": true,
+            "reported": true,
+            "completionReceipt": {
+              "taskId": "cdv-task-01A-1",
+              "targetId": "01A-1",
+              "completedPointIds": [
+                "q",
+                "n",
+                "c"
+              ]
+            }
+          },
+          "cd2-flow-20N-1": {
+            "targetId": "20N-1",
+            "definitionRevision": 1,
+            "accepted": true,
+            "points": {
+              "c": {
+                "kind": "challenge",
+                "status": "completed"
+              }
+            },
+            "items": {},
+            "completed": true,
+            "reported": false,
+            "completionReceipt": {
+              "taskId": "cd2-flow-20N-1",
+              "targetId": "20N-1",
+              "completedPointIds": [
+                "c"
+              ]
+            }
+          },
+          "cd2-flow-21N-1": {
+            "targetId": "21N-1",
+            "definitionRevision": 1,
+            "accepted": true,
+            "points": {
+              "c": {
+                "kind": "challenge",
+                "status": "completed"
+              }
+            },
+            "items": {},
+            "completed": true,
+            "reported": false,
+            "completionReceipt": {
+              "taskId": "cd2-flow-21N-1",
+              "targetId": "21N-1",
+              "completedPointIds": [
+                "c"
+              ]
+            }
+          },
+          "cd2-flow-05N-1": {
+            "targetId": "05N-1",
+            "definitionRevision": 1,
+            "accepted": true,
+            "points": {
+              "c": {
+                "kind": "challenge",
+                "status": "completed"
+              }
+            },
+            "items": {},
+            "completed": true,
+            "reported": false,
+            "completionReceipt": {
+              "taskId": "cd2-flow-05N-1",
+              "targetId": "05N-1",
+              "completedPointIds": [
+                "c"
+              ]
+            }
+          },
+          "cdv-task-01D-1": {
+            "targetId": "01D-1",
+            "definitionRevision": 1,
+            "accepted": true,
+            "points": {
+              "battle": {
+                "kind": "battle",
+                "status": "completed",
+                "sceneId": "academy-01:outdoor",
+                "enemyId": "battle-enemy-05",
+                "target": 1,
+                "kills": 1
+              }
+            },
+            "items": {},
+            "completed": true,
+            "reported": false,
+            "completionReceipt": {
+              "taskId": "cdv-task-01D-1",
+              "targetId": "01D-1",
+              "completedPointIds": [
+                "battle"
+              ]
+            }
+          }
+        },
+        "resources": {
+          "gold": 26409,
+          "岩芯鋼": 7120.5,
+          "韌藤絲": 3700.25,
+          "隕晶砂": 3700.25,
+          "幻獸鱗": 1140.25,
+          "護苔絮": 1140.25,
+          "耐蝕鹽": 1140.25,
+          "偏光片": 1140.25,
+          "定彩粉": 1140.25,
+          "承紋坯": 1140.25,
+          "定相砂": 1130.25,
+          "映靈露": 1130.25
+        },
+        "gear": {
+          "inventory": {
+            "64ff21a8-a630-411b-a8ae-294eb12de1b1": {
+              "id": "64ff21a8-a630-411b-a8ae-294eb12de1b1",
+              "baseId": "weapon-dmg-1",
+              "kind": "weapon",
+              "tier": 1,
+              "main": "dmg",
+              "lines": [
+                {
+                  "lineId": "45c4e660-f809-46b7-98ad-bb77f9f0f300",
+                  "id": "dmg",
+                  "main": true,
+                  "value": 0.09264853978751969
+                },
+                {
+                  "lineId": "7983c30c-1d74-477b-84e0-fcb6338e1428",
+                  "id": "mob",
+                  "main": false,
+                  "value": 0.07690972919058855
+                }
+              ],
+              "locked": false,
+              "createdAt": 1799622318819,
+              "revision": 2
+            }
+          },
+          "equipped": {
+            "weapon": "64ff21a8-a630-411b-a8ae-294eb12de1b1",
+            "armor": null,
+            "accessory": null
+          },
+          "pending": null
+        },
+        "appearance": {
+          "residences": [
+            "residence-00",
+            "residence-01"
+          ],
+          "outfits": [
+            "initial",
+            "outfit-01-01"
+          ],
+          "residenceId": "residence-01",
+          "outfitId": "outfit-01-01"
+        },
+        "quotas": {
+          "story": {
+            "points": 99,
+            "remainingMs": 600000
+          },
+          "study": {
+            "points": 100,
+            "remainingMs": 600000
+          }
+        },
+        "contest": {
+          "q": {
+            "0": 74,
+            "1": 74,
+            "2": 74,
+            "3": 74,
+            "4": 74,
+            "5": 74,
+            "6": 74,
+            "7": 74,
+            "8": 74,
+            "9": 74,
+            "10": 74,
+            "11": 74,
+            "12": 74
+          },
+          "used": [],
+          "trophies": {
+            "8": {
+              "counts": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "last": {
+                "place": 5,
+                "day": 20819
+              }
+            }
+          }
+        },
+        "battle": {
+          "cleared": 0,
+          "successesToday": 0
+        },
+        "time": {
+          "wallMs": 1799622342219,
+          "day": 20829,
+          "lastResetDay": 20829,
+          "covered": [
+            [
+              1798761600000,
+              1799622342219
+            ]
+          ],
+          "untrusted": [],
+          "dayLedger": [
+            [
+              20819,
+              20830
+            ]
+          ],
+          "sleepNotice": null,
+          "anomaly": null
+        }
+      }
+    }
+  ],
+  "errors": [],
+  "http": [],
+  "browser": "151.0.7922.34",
+  "next": "battle integration",
+  "success": true
+}

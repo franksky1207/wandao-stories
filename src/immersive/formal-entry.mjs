@@ -8,6 +8,8 @@ import {FORMAL_NAMESPACE,openPlayerRepository,peekPlayerRepository,parseExport} 
 import {createPlayerService} from '../player-state/service.mjs';
 import {createProgressionInitialState} from '../progression/economy.mjs';
 import {validateProgressionState} from '../progression/acquisition.mjs';
+import {validateEquipmentState} from '../progression/equipment.mjs';
+import {validateAppearanceState} from '../main-city/appearance-authority.mjs';
 import {assertWorldLocation} from '../exploration/world.mjs';
 import {loadTaskDomain} from '../tasks/domain.mjs';
 const css=new URL('./activity.css',import.meta.url).href;
@@ -15,7 +17,7 @@ const make=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.classNa
 const btn=(text,fn)=>{const b=make('button','imm-btn',text);b.type='button';b.onclick=fn;return b;};
 const fmt=n=>new Intl.NumberFormat('zh-TW',{maximumFractionDigits:4}).format(n);
 function style(){if(!document.querySelector('link[data-p3-style]')){const n=make('link');n.rel='stylesheet';n.href=css;n.dataset.p3Style='';document.head.append(n);}}
-function validateFormal(s,domain){validateProgressionState(s);assertWorldLocation(s.location);if(s.activity)assertWorldLocation(s.activity.returnPoint);if(s.settings.exploreGender!=null&&!['male','female'].includes(s.settings.exploreGender))throw Error('非法角色外觀');domain?.validate(s);return s;}
+function validateFormal(s,domain){if(s.settings.explorationFixture||s.settings.progressionFixture)throw Error('隔離試玩不可進入正式存檔');validateProgressionState(s);validateEquipmentState(s);validateAppearanceState(s);assertWorldLocation(s.location);if(s.activity)assertWorldLocation(s.activity.returnPoint);if(s.settings.exploreGender!=null&&!['male','female'].includes(s.settings.exploreGender))throw Error('非法角色外觀');domain?.validate(s);return s;}
 /** Non-creating probe; an unavailable store is not an absent save. */
 export async function inspectFormalEntry({indexedDB=globalThis.indexedDB,domain}={}){
  if(!indexedDB?.open)return {kind:'unavailable',error:'本瀏覽器無法使用本機存檔。'};

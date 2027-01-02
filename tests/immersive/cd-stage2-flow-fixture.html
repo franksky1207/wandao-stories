@@ -1,0 +1,31 @@
+<!doctype html><html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>CD第二階段真實流程（獨立驗收，不公開）</title>
+<link rel="stylesheet" href="../../web/development-center/studio.css"><link rel="stylesheet" href="../../web/development-center/main-city.css"><link rel="stylesheet" href="../../web/development-center/study.css"><link rel="stylesheet" href="../../web/development-center/panorama-workshop.css"><link rel="stylesheet" href="../../src/exploration/workshop.css"><link rel="stylesheet" href="../../src/exploration/activity-view.css"></head><body><div id="app"></div><script type="module">
+import {createFormalTaskWorkshop} from '../../src/exploration/workshop.mjs';
+import {createPlayerService} from '../../src/player-state/service.mjs';
+import {openPlayerRepository,CDV_NAMESPACE} from '../../src/player-state/repository.mjs';
+import {createCDVInitialState} from '../../src/progression/economy.mjs';
+import {loadTaskDomain} from '../../src/tasks/domain.mjs';
+import {cdStage2AuthorSample} from './cd-stage2-author-sample.mjs';
+const params=new URLSearchParams(location.search), suffix=params.get('ns');
+if(!/^[0-9a-f-]{36}$/.test(suffix??''))throw Error('explicit isolated namespace required');
+const namespace=CDV_NAMESPACE+'.session.'+suffix,base=new URL('../../',location.href);
+const ownerKey='cd-stage2-flow.owner',owner=sessionStorage.getItem(ownerKey)||crypto.randomUUID();sessionStorage.setItem(ownerKey,owner);
+// The *only* engineering input is an observation clock; no resource, ability,
+// ownership, task, gear, outcome or position is injected. Start from zero.
+const at=Number(params.get('at'));if(!Number.isSafeInteger(at)||at<0)throw Error('explicit safe observation time required');
+const realStart=performance.now(),wallNow=()=>at+Math.floor(performance.now()-realStart);
+const initialState=createCDVInitialState(wallNow(),{representative:false});
+const domain=await loadTaskDomain({repoBase:base,...cdStage2AuthorSample(),mode:'cdv'});
+let service,repository,controller,frame;
+const handle=await createFormalTaskWorkshop({container:document.querySelector('#app'),repoBase:base,assetBase:base,immersive:true,
+ session:{owner,initialState,loadTaskDomain:()=>domain,openRepository:opts=>openPlayerRepository({...opts,namespace,initialState}),createService:opts=>createPlayerService({...opts,wallNow,checkpointMs:10000}),onReady:ctx=>({service,repository,controller,frame}=ctx)}});
+window.stage2={state:()=>service.getSnapshot().state,stats:()=>handle.getStats(),frame:()=>frame.getState(),namespace,wallNow,dispose:()=>handle.dispose(),checkpoint:()=>service.checkpoint(),
+ // Read authority only (no result helpers). Space all time samples through
+ // legitimate boot/open/close observations at caller-chosen offline gaps.
+ async offlineSeries(gaps){await handle.dispose();const entries=[];for(const ms of gaps){const r=await openPlayerRepository({namespace});const before=(await r.read()).state;const observation=before.time.wallMs+ms;
+  const svc=createPlayerService({repo:r,owner,wallNow:()=>observation,monoNow:()=>0,autoSample:false,documentRef:null,windowRef:null,validateSave:s=>domain.validate(s)});
+  const opened=await svc.open();domain.validate(opened.state);entries.push({gap:ms,before:{resources:before.resources,quotas:before.quotas,day:before.time.day,contest:before.contest,battle:before.battle},timing:opened.result.timing,after:{resources:opened.state.resources,quotas:opened.state.quotas,day:opened.state.time.day,contest:opened.state.contest,battle:opened.state.battle,wallMs:opened.state.time.wallMs}});await svc.dispose();
+ }return entries;},
+ async probeStaleWriter(){const before=service.getSnapshot().revision;try{await service.command('cd2-probe-stale-writer',null,()=>({probe:true}));return {rejected:false,before};}catch(e){return {rejected:true,error:e.message,before};}}
+};
+</script></body></html>
