@@ -86,7 +86,9 @@ A線獨立視覺補查第一輪手機header有一字一行風險，改成標題/
 
 18張舊館舍入口圖（1,444,612 bytes）不需強塞回功能：目前 `src/main-city/ui.mjs` 舊工作室仍可動態讀取部分 `ui/entry/`，`web/development-center/manifest.webmanifest` 的512 PWA圖示引用 `academies.webp`。保留其合法引用，已無價值的舊式週制和層層大圖選單不復活，若U4要退役，須先確認活引用/資產清單；不本輪刪除圖片、不為用光資產硬造用途。
 
-## 5｜28件裝備：母題、自然品名與共用比較
+## 5｜28件裝備：母題、自然品名與共用比較（歷史候選已否決）
+
+> 21:30使用者正式否決本節七個原母題及28候選名，參考價值限既有CD比較元件及圖示縮尺的技術研究，不得視為現行設計。新研究見[補充C](../supplement/c/README.md)。
 
 逐讀 `EQUIPMENT_BASES` 28個唯一baseId、`describeEquipment`、`equipmentDisplayName`、CD品質、`build/renderEquipmentComparison`；**主詞綴不是技能特效，不藉品名賦予新效果**。第二母圖第三列為 `accessory-area`＝範圍（不是`reach`＝有效距離）。真正正式屬性維持原ID、抽取、機率、品質、交易、主副與有效上限、不加綜合戰力。專屬品名、圖示由同一baseId display catalog集中投影，不入每件item存檔也不變更戰鬥; `equipmentDisplayName` 現行移除羅馬後綴，正式名稱資料應為不含階別的獨立短名，I–IV由tier字段呈現。相同裝備baseId在工坊、裝備列表、穿戴摘要、通知、洗煉、比較及戰鬥配置對照皆取同源。研究名字是以下候選，U4正式美術及命名驗收之前不可稱成品：
 
