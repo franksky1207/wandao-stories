@@ -193,8 +193,8 @@ export async function mountActivityView({container,service,controller,onExit=()=
    const au=await sound('exploration-challenge');if(disposed){await au.dispose();return;}formalChallengeAudio=au;await au.audio.unlock();if(disposed)return;
    const sessionId=v.activity.id;
    formalChallengeView=mountLevel({container:mount,level:{...formalLevel,roster,formal:true},assetURL:asset,
-    playSound:cue=>{const id={success:'sfx-shared-success-01',failure:'sfx-shared-failure-01',interaction:'sfx-ui-click-01',error:'sfx-ui-error-01'}[cue];if(id)void au.audio.playEffect(id);},
-    onResult:result=>void run(async()=>{await controller.finishAuthorityChallenge(sessionId,result);if(disposed)return;formalChallengeView?.dispose();formalChallengeView=null;formalChallengeId=null;const release=formalChallengeAudio;formalChallengeAudio=null;await release?.dispose();showResult(controller.getView());}),
+    playSound:cue=>{const id={interaction:'AV-WOOD-CLICK',click:'AV-WOOD-CLICK',hit:'P-S04-a',error:'P-S14-a',miss:'P-S14-a'}[cue];if(id)void au.audio.playEffect(id);},
+    onResult:result=>void run(async()=>{const settled=await controller.finishAuthorityChallenge(sessionId,result);if(disposed||settled.activity?.id===sessionId||settled.lastResult?.activity?.id!==sessionId)return;formalChallengeView?.dispose();formalChallengeView=null;formalChallengeId=null;if(!document.hidden)void au.audio.playEffect(result.success?'G04':'G05');showResult(controller.getView());}),
     onRetry:()=>true});
    button('暫時離開',cancel,foot,false);return;
   }
@@ -258,7 +258,7 @@ export async function mountActivityView({container,service,controller,onExit=()=
    const seed=Array.from(id).reduce((n,c)=>(n*31+c.charCodeAt(0))>>>0,1);
    const player=makeAppearance({index,event,sex:ctx.gender==='female'?'F':'M',player:true,seed}),used=[];
    const track=chooseContestTrack(au.musicIndex,event.artId);
-   await contestAudio.unlock();if(track&&!disposed)void contestAudio.playTrack(track,{loop:true});
+   await contestAudio.unlock();if(disposed)return;if(track){void contestAudio.playTrack(track,{loop:true});if(document.hidden)contestAudio.pause();}
    for(const [i,round] of (r.rounds??[]).entries()){
     if(disposed)return;
     line.textContent=round.label??['八強賽','四強賽','冠亞賽'][i];
@@ -274,9 +274,8 @@ export async function mountActivityView({container,service,controller,onExit=()=
     contestScene.render(1,round.won?0:1);line.textContent=(round.label??'本輪')+(round.won?'・勝出':'・落敗')+`　${fmt(round.playerScore)}：${fmt(round.opponentScore)}`;
     if(!await waitVisible(900))return;
    }
-   void contestAudio.finishBattle(r.place===5?'win':'lose');
   }
-  if(disposed)return;await controller.finishLocked(id);
+  if(disposed)return;await controller.finishLocked(id);if(disposed)return;if(contestAudio)void contestAudio.finishBattle(r.place===5?'win':'lose');
   root.dataset.phase='result';line.textContent='本次競賽已結算。';
   const summary=mk('section','exploration-contest-result');summary.dataset.contestResult='';
   const resultHead=mk('div','exploration-contest-result-head');
@@ -326,13 +325,13 @@ export async function mountActivityView({container,service,controller,onExit=()=
   const rosterImages=(v.battleEnemyIds??[]).map(id=>{const path=byId.get(id)?.path;if(!path)throw Error('戰場敵人缺少正式圖片：'+id);return path;});
   const required=[background,playerArt.path,...rosterImages,...(initialSnap?.actors??[]).map(a=>visual(a).image)].filter(Boolean);
   await battleRenderer.preloadSceneAssets([...new Set(required)]);if(disposed)return;
-  battleBridge.beginBattle(initialSnap?.kind==='boss'?'boss':'general',{background,snapshot:initialSnap});
+  battleBridge.beginBattle(initialSnap?.kind==='boss'?'boss':'general',{background,snapshot:initialSnap});if(document.hidden)battleAudio.pause();
   const draw=(next,dt)=>{const batch=next.battleBatch??next.batch;const s=batch?.snapshot??next.presentation;if(!s)return;battleBridge.consume(batch?.events??[],s,{realDeltaSeconds:dt/1000});hp.max=s.playerMaxHp??s.actors?.find(a=>a.kind==='player')?.maxHp??Math.max(1,s.playerHp);hp.value=Math.max(0,s.playerHp);liveStatus.project(s);};
   draw(v,0);
   let last=null,stopped=false,epoch=visibilitySerial;
   if(type==='task-battle')button('暫時離開任務戰鬥',async()=>{stopped=true;cancelAnimationFrame(raf);await controller.interrupt();exit();},layout?rail:foot,false);
   const loop=async t=>{if(disposed||stopped)return;if(epoch!==visibilitySerial){last=null;epoch=visibilitySerial;}if(document.hidden){last=null;raf=requestAnimationFrame(loop);return;}if(last===null){last=t;raf=requestAnimationFrame(loop);return;}const dt=Math.min(100,t-last);last=t;
-   try{const next=await controller.tickBattle(dt);if(disposed||stopped)return;const live=next?.activity??controller.getView()?.activity;draw(next??controller.getView(),dt);if(!live){localResult=result(next);await waitVisible(600);battleBridge?.dispose();const release=battleCleanup;battleBridge=null;battleCleanup=null;battleAudio=null;await release?.();if(!disposed)showResult(next);return;}}catch(e){if(disposed||stopped)return;if(e?.message==='foreground command unavailable'&&(document.hidden||epoch!==visibilitySerial)){last=null;raf=requestAnimationFrame(loop);return;}announce(playerMessage(e));return;}raf=requestAnimationFrame(loop);};raf=requestAnimationFrame(loop);
+   try{const next=await controller.tickBattle(dt);if(disposed||stopped)return;const live=next?.activity??controller.getView()?.activity;draw(next??controller.getView(),dt);if(!live){localResult=result(next);await waitVisible(600);battleBridge?.dispose({preserveTerminalAudio:true});battleBridge=null;if(!disposed)showResult(next);return;}}catch(e){if(disposed||stopped)return;if(e?.message==='foreground command unavailable'&&(document.hidden||epoch!==visibilitySerial)){last=null;raf=requestAnimationFrame(loop);return;}announce(playerMessage(e));return;}raf=requestAnimationFrame(loop);};raf=requestAnimationFrame(loop);
  }
  async function draw(v=controller.getView()){
   if(type==='task-quiz')return renderQuiz(v);
@@ -342,7 +341,7 @@ export async function mountActivityView({container,service,controller,onExit=()=
   if(['offcampus','off-campus','taskBattle','task-battle'].includes(type)&&v.activity)return playBattle(v);
   entry();
  }
- async function startAndDraw(params=ctx){localResult=null;seenActive=false;qKey='';await start(params);if(!disposed)onWorldMusicSuppressed(true);await draw();}
+ async function startAndDraw(params=ctx){const prev=formalChallengeAudio,prevBattle=battleCleanup;formalChallengeAudio=null;battleCleanup=null;battleAudio=null;await Promise.allSettled([prev?.dispose(),prevBattle?.()]);if(disposed)return;localResult=null;seenActive=false;qKey='';await start(params);if(!disposed)onWorldMusicSuppressed(['contest','off-campus','task-battle'].includes(type));await draw();}
  function entry(){
   reset();root.dataset.phase='entry';let params=ctx;
   // Hall selection is an ordinary indoor function. Only actual specialized
@@ -399,11 +398,11 @@ export async function mountActivityView({container,service,controller,onExit=()=
   }
   back();
  }
- const visibility=()=>{visibilitySerial++;for(const audio of [contestAudio,battleAudio]){if(!audio)continue;if(document.hidden)void audio.pause();else void audio.resume();}};
+ const visibility=()=>{visibilitySerial++;for(const audio of [contestAudio,battleAudio,formalChallengeAudio?.audio]){if(!audio)continue;if(document.hidden)void audio.pause();else void audio.resume();}};
  document.addEventListener('visibilitychange',visibility);
  cleanup=async()=>{formalChallengeView?.dispose();const challengeRelease=formalChallengeAudio?.dispose();formalChallengeAudio=null;document.removeEventListener('visibilitychange',visibility);for(const finish of [...visibilityWaiters])finish(false);storyView?.dispose();contestScene?.dispose();battleBridge?.dispose();await Promise.allSettled([contestPrefsUnsub?.(),battleCleanup?.(),challengeRelease]);};
  if(type==='task-quiz')poll=setInterval(()=>{if(!disposed&&!busy&&seenActive)void renderQuiz(controller.getView()).catch(e=>announce(playerMessage(e)));},150);
  if(initial?.activity){void run(()=>draw(initial));}else if(type==='task-narrative'&&ctx.taskId&&(ctx.taskPointId||ctx.pointId)&&!ctx.opening){void run(async()=>{try{await startAndDraw()}catch(e){entry();throw e}});}else entry();
  const disposeView=()=>{if(disposed)return;disposed=true;signal?.removeEventListener('abort',externalAbort);abort.abort();clearInterval(poll);cancelAnimationFrame(raf);quotaMeter?.dispose();quotaBlock?.dispose();const released=cleanup();root.remove();return released;};retire=disposeView;if(signal?.aborted){await disposeView();throw new DOMException('已取消活動載入','AbortError');}
- return {projectState:s=>{quotaMeter?.project(s);quotaBlock?.project(s);refreshEntry?.()},applyAudio(){const p=presentationPreferences().get();for(const a of [contestAudio,battleAudio]){a?.setMusicVolume(p.music/100);a?.setSfxVolume(p.sfx/100);a?.setMuted(p.muted)}},canLeave:()=>!busy,getStats:()=>({type,activity:controller.getView()?.activity?.id,seenActive,children:storyView?.getStats()??null,audio:(contestAudio??battleAudio)?.getStatus()??null,battle:battleBridge?.getStatus()??null}),dispose:disposeView};
+ return {projectState:s=>{quotaMeter?.project(s);quotaBlock?.project(s);refreshEntry?.()},applyAudio(){const p=presentationPreferences().get();for(const a of [contestAudio,battleAudio,formalChallengeAudio?.audio]){a?.setMusicVolume(p.music/100);a?.setSfxVolume(p.sfx/100);a?.setMuted(p.muted)}},canLeave:()=>!busy,getStats:()=>({type,activity:controller.getView()?.activity?.id,seenActive,children:storyView?.getStats()??null,audio:(contestAudio??battleAudio)?.getStatus()??null,battle:battleBridge?.getStatus()??null}),dispose:disposeView};
 }

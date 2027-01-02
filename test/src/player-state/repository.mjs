@@ -35,7 +35,7 @@ function validateReceipts(receipts){
 function openSeal(sealed,{migrate=false}={}){
  invariant(sameKeys(sealed,['body','checksum'])&&sameKeys(sealed.body,['state','receipts'])&&sealed.checksum===checksum(sealed.body),'corrupt snapshot checksum');
  validateReceipts(sealed.body.receipts);
- const state=migrate?migrateState(sealed.body.state):validateState(copy(sealed.body.state));
+ const state=migrate?migrateState(sealed.body.state,sealed.body.receipts):validateState(copy(sealed.body.state));
  return {state,receipts:copy(sealed.body.receipts)};
 }
 function makeRecord(state,receipts={}){return {revision:0,fence:0,owner:null,current:seal(state,receipts),backup:null};}
@@ -46,8 +46,8 @@ function updateRecord(r,state,receipts){const current=seal(state,receipts);retur
 function createExport(current,scope){const payload=openSeal(current),body={format:EXPORT_FORMAT,version:SCHEMA_VERSION,scope,payload};return {...body,checksum:checksum(body)};}
 export function parseExport(serialized,{expectedScope}={}){
  const e=typeof serialized==='string'?JSON.parse(serialized):copy(serialized);
- invariant(sameKeys(e,['format','version','scope','payload','checksum'])&&e.format===EXPORT_FORMAT&&[0,1,2,3,4,SCHEMA_VERSION].includes(e.version)&&['formal','isolated-test'].includes(e.scope)&&(!expectedScope||e.scope===expectedScope)&&sameKeys(e.payload,['state','receipts'])&&e.payload.state.version===e.version&&e.checksum===checksum({format:e.format,version:e.version,scope:e.scope,payload:e.payload}),'invalid export, checksum or namespace scope');
- validateReceipts(e.payload.receipts);return {state:migrateState(e.payload.state),receipts:copy(e.payload.receipts)};
+ invariant(sameKeys(e,['format','version','scope','payload','checksum'])&&e.format===EXPORT_FORMAT&&[0,1,2,3,4,5,SCHEMA_VERSION].includes(e.version)&&['formal','isolated-test'].includes(e.scope)&&(!expectedScope||e.scope===expectedScope)&&sameKeys(e.payload,['state','receipts'])&&e.payload.state.version===e.version&&e.checksum===checksum({format:e.format,version:e.version,scope:e.scope,payload:e.payload}),'invalid export, checksum or namespace scope');
+ validateReceipts(e.payload.receipts);return {state:migrateState(e.payload.state,e.payload.receipts),receipts:copy(e.payload.receipts)};
 }
 /** Pure atomic record transition, reusable by IDB and deterministic tests. */
 export function commitRecord(r,request,mutator){
@@ -119,7 +119,7 @@ export async function openPlayerRepository({namespace,indexedDB=globalThis.index
   if(r!==null){
    invariant(!imported&&!requireMissing,'existing formal save; initial creation cannot overwrite it');
    // Version migration is atomic and preserves the verified previous snapshot.
-   if([0,1,2,3,4].includes(r.current?.body?.state?.version)){
+   if([0,1,2,3,4,5].includes(r.current?.body?.state?.version)){
     try{checkMeta(r);const migrated=openSeal(r.current,{migrate:true});const next={...updateRecord(r,identity(migrated.state),migrated.receipts),fence:r.fence+1,owner:null};return {write:true,record:next,result:true};}catch{/* retain corrupted/unsupported source for explicit recovery */}
    }
    return {write:false,result:true};

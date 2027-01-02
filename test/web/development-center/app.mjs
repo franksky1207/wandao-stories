@@ -21,6 +21,9 @@ function getReleaseInfo(){
 }
 const pickerStyle=el('link');pickerStyle.rel='stylesheet';pickerStyle.href=new URL('./scenario-picker.css',import.meta.url).href;document.head.append(pickerStyle);
 renderCatalogue($('home-view'));
+const resourceSettings=el('button','secondary-button','遊戲資源');
+resourceSettings.type='button';resourceSettings.onclick=()=>window.WandaoOpenResourceManager?.();
+document.querySelector('.appbar-end')?.prepend(resourceSettings);
 const pages=new Map();
 const oldMountIds={audio:'bgm-library',battle:'live-battle-workshop',art:'art-studio-workshop',contest:'contest-workshop',interaction:'interaction-workshop',study:'study-workshop',exploration:'exploration-workshop',progression:'progression-workshop'};
 for(const spec of scenarios){
@@ -48,7 +51,7 @@ function readInitial(route){try{return legalInitialOptions(route,JSON.parse(sess
 function rememberInitial(route,chosen){try{sessionStorage.setItem(INPUTS+route,JSON.stringify(legalInitialOptions(route,chosen)))}catch{}}
 
 function show(route){
- const view=route.id;selected=view;selectedRoute={...route};document.body.dataset.view=view;
+ const view=route.id;selected=view;selectedRoute={...route};document.body.dataset.view=view;resourceSettings.hidden=view!=='home';
  $('home-view').hidden=view!=='home';
  for(const [id,{page}] of pages)page.hidden=view!==id;
  window.scrollTo(0,0);

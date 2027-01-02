@@ -1,11 +1,11 @@
 {
   "name": "萬道學園｜開發測試中心",
   "sourceRepo": "franksky1207/wandao-stories",
-  "sourceCommit": "b572458fbada77fe330ea874c46380d05f691fb8",
+  "sourceCommit": "953ad37af3cb31ab547993a142b7623ab9972075",
   "stage": "CONTEST",
   "publicBase": "/wandao-stories/test/",
-  "assetBase": "https://raw.githubusercontent.com/franksky1207/wandao-stories/b572458fbada77fe330ea874c46380d05f691fb8/",
-  "generatedAt": "2027-01-02T05:19:49.000Z",
+  "assetBase": "https://raw.githubusercontent.com/franksky1207/wandao-stories/953ad37af3cb31ab547993a142b7623ab9972075/",
+  "generatedAt": "2027-01-02T16:39:38.000Z",
   "scope": "僅開發測試中心，非正式玩家版",
   "formalBattle": {
     "formalVersion": "off-campus-200-horde-20261228",
@@ -1192,8 +1192,8 @@
       "manifest": "web/development-center/manifest.webmanifest",
       "display": "standalone",
       "scope": "test-center only",
-      "offline": false,
-      "storageSharing": "not guaranteed"
+      "offline": "complete verified package required; same storage partition only",
+      "storageSharing": "not guaranteed across browser/PWA storage partitions"
     }
   }
 }

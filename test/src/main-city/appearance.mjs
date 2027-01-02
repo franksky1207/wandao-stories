@@ -50,20 +50,24 @@ export function createAppearanceStore({assetURL,fetcher=fetch}={}){
 // native transport cache may also retain current resources. Never preload a
 // complete catalogue. Failed requests are evicted so a retry can recover.
 export function createDisplayImageCache({assetURL,imageFactory=()=>new Image(),limit=6}={}){
- const entries=new Map();let errors=0,disposed=false;
+ const entries=new Map(),pending=new Set();let errors=0,disposed=false;
  function trim(){while(entries.size>limit)entries.delete(entries.keys().next().value)}
  function load(path){
   if(!path||disposed)return Promise.reject(Error('圖片已離開展示'));
   if(entries.has(path)){const old=entries.get(path);entries.delete(path);entries.set(path,old);return old.promise}
-  const image=imageFactory(),row={image,ready:false,promise:null};
+  const image=imageFactory(),row={image,ready:false,promise:null,cancel:null};
   row.promise=new Promise((resolve,reject)=>{
-   image.onload=async()=>{try{if(typeof image.decode==='function')await image.decode();row.ready=true;resolve(image)}catch(e){errors++;if(entries.get(path)===row)entries.delete(path);reject(e)}};
-   image.onerror=()=>{errors++;if(entries.get(path)===row)entries.delete(path);reject(Error('圖片載入失敗：'+path))};
+   let ended=false;
+   const finish=(error,aborted=false)=>{if(ended)return;ended=true;pending.delete(row);image.onload=image.onerror=null;if(error){if(!aborted)errors++;if(entries.get(path)===row)entries.delete(path);reject(error)}else{row.ready=true;resolve(image)}};
+   row.cancel=()=>{finish(new DOMException('已離開圖片展示','AbortError'),true);if(image.removeAttribute)image.removeAttribute('src')};
+   pending.add(row);
+   image.onload=async()=>{try{if(typeof image.decode==='function')await image.decode();finish(null)}catch(e){finish(e)}};
+   image.onerror=()=>finish(Error('圖片載入失敗：'+path));
    if(path.endsWith("-pano.webp"))image.crossOrigin="anonymous";
   image.src=assetURL(path);
   });
   entries.set(path,row);trim();return row.promise;
  }
  const stats=()=>({entries:entries.size,pending:[...entries.values()].filter(x=>!x.ready).length,decodedBytes:[...entries.values()].reduce((s,x)=>s+(x.ready?x.image.naturalWidth*x.image.naturalHeight*4:0),0),errors});
- return {load,stats,dispose(){disposed=true;entries.clear()}};
+ return {load,stats,dispose(){disposed=true;for(const row of [...pending])row.cancel();entries.clear()}};
 }

@@ -1,3 +1,4 @@
+import {observeScene,observeDialogue,npcPresentation} from '../player-state/discovery.mjs';
 // Shared formal exploration navigation. Reuses the approved maps, collision
 // authority, scene assets, semantic points and owning player-state service.
 import {MAPS} from '../main-city/maps.mjs';
@@ -104,7 +105,7 @@ function presentNpc(fixed,state){
 }
 /** Navigation and persisted exact location use the single player service.
  * Fixture definitions are opt-in, in the isolated exploration workshop only. */
-export function createWorldNavigation(service,{fixtureNpcs=false,taskDomain=null,repoBase,fetchImpl,signal}={}){
+export function createWorldNavigation(service,{fixtureNpcs=false,taskDomain=null,repoBase,fetchImpl,signal,actionKey=null}={}){
  invariant(service&&typeof service.command==='function','player service required');
  function state(){const s=service.getSnapshot()?.state;invariant(s,'player service not open');return s;}
  function getLocation(){return copy(assertWorldLocation(state().location));}
@@ -142,7 +143,7 @@ export function createWorldNavigation(service,{fixtureNpcs=false,taskDomain=null
     const map=getWorldMap(p.mapId),door=map.doors.find(d=>d.id===doorId);
     const scene=scenesByMap.get(map.id).find(d=>d.doorId===doorId);
     invariant(door&&scene&&near(map,p,door),'not at valid scene entrance');
-    return movePlayer(s,assertWorldLocation({...p,sceneId:scene.id}));
+    const location=movePlayer(s,assertWorldLocation({...p,sceneId:scene.id}));observeScene(s,scene);return location;
    });
   },
   exitScene(){
@@ -158,15 +159,15 @@ export function createWorldNavigation(service,{fixtureNpcs=false,taskDomain=null
    const list=await fixedNpcs(getWorldMap(location.mapId));
    return list.map(n=>taskDomain?{...n,actions:taskDomain.actions(n,state()),marker:taskDomain.actions(n,state()).some(a=>!a.hiddenMark)?'available':null}:presentNpc(n,state()));
   },
-  async interactNpc(npcId,currentPose){
+  async interactNpc(npcId,currentPose,{requestedActionKey=null}={}){
    const from=getLocation(),list=await fixedNpcs(getWorldMap(from.mapId));
    const npc=list.find(n=>n.id===npcId);invariant(npc,'unknown fixed NPC');
-   const result=await service.command('world-interact-npc',{npcId,pose:currentPose??null},s=>{
+   const result=await service.command('world-interact-npc',{npcId,pose:currentPose??null,requestedActionKey},s=>{
     ensureFree(s);const p=currentPose?exactOutdoorPose(s.location,currentPose):assertWorldLocation(s.location);
     invariant(p.sceneId===null&&p.mapId===npc.mapId&&near(getWorldMap(p.mapId),p,npc),'NPC interaction out of reach');
     movePlayer(s,p);
     const view=taskDomain?{...npc,actions:taskDomain.actions(npc,s)}:presentNpc(npc,s);
-    return {npc:view,mode:view.actions.length===0?'dialogue':view.actions.length===1?'direct':'select',actions:view.actions,dialogue:view.dialogue};
+    const mode=view.actions.length===0?'dialogue':view.actions.length===1?'direct':'select',presentation=npcPresentation(view.actions,requestedActionKey,actionKey),text=presentation.kind==='task-opening'?(presentation.action?.opening??view.dialogue):view.dialogue;observeDialogue(s,npc,presentation.kind,text);return {npc:view,mode,actions:view.actions,dialogue:view.dialogue,presentation};
    });
    invariant(result.result?.result?.status!=='blocked-by-sleep','interaction blocked by sleep');
    return result.result?.result;

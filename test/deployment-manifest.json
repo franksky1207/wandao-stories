@@ -1,11 +1,11 @@
 {
   "name": "萬道學園｜開發測試中心",
   "sourceRepo": "franksky1207/wandao-stories",
-  "sourceCommit": "b572458fbada77fe330ea874c46380d05f691fb8",
+  "sourceCommit": "953ad37af3cb31ab547993a142b7623ab9972075",
   "stage": "CONTEST",
   "publicBase": "/wandao-stories/test/",
-  "assetBase": "https://raw.githubusercontent.com/franksky1207/wandao-stories/b572458fbada77fe330ea874c46380d05f691fb8/",
-  "generatedAt": "2027-01-02T05:19:49.000Z",
+  "assetBase": "https://raw.githubusercontent.com/franksky1207/wandao-stories/953ad37af3cb31ab547993a142b7623ab9972075/",
+  "generatedAt": "2027-01-02T16:39:38.000Z",
   "scope": "僅開發測試中心，非正式玩家版",
   "formalBattle": {
     "formalVersion": "off-campus-200-horde-20261228",
@@ -1192,8 +1192,8 @@
       "manifest": "web/development-center/manifest.webmanifest",
       "display": "standalone",
       "scope": "test-center only",
-      "offline": false,
-      "storageSharing": "not guaranteed"
+      "offline": "complete verified package required; same storage partition only",
+      "storageSharing": "not guaranteed across browser/PWA storage partitions"
     }
   },
   "files": [
@@ -5024,8 +5024,8 @@
     },
     {
       "path": "release-info.json",
-      "bytes": 25643,
-      "sha256": "77673a0d486603359319c6fb5b08a444f1b34b4c22d986a56ca32dc532a18a96"
+      "bytes": 25741,
+      "sha256": "8419af7d2871413da18ca3a4e910454af5f0a5f8b3d5a4b6e548afe512f4c143"
     },
     {
       "path": "src/academies/entrance-poses.mjs",
@@ -5439,8 +5439,8 @@
     },
     {
       "path": "src/audio/audio-engine.mjs",
-      "bytes": 20896,
-      "sha256": "948f1d71ffe8290088145eb6bc68c0a8d13a743b7515b943f27a3990a3b9d84f"
+      "bytes": 21644,
+      "sha256": "0da5ad15d221847a88bfc701da8557be111610f983f893e02bccfe907f9e8194"
     },
     {
       "path": "src/audio/formal-audio-map.generated.mjs",
@@ -5644,8 +5644,8 @@
     },
     {
       "path": "src/battle/runtime/presentation-bridge.mjs",
-      "bytes": 18681,
-      "sha256": "13c16861323b6f780555d7d3dc6100303fc520fd00a9902984eab9373fecbdea"
+      "bytes": 18801,
+      "sha256": "93c40eb32e1883a3ec96802449d2b39d57daf4bbd277e14ab73b205bef9666fb"
     },
     {
       "path": "src/battle/runtime/session-worker.mjs",
@@ -5709,8 +5709,8 @@
     },
     {
       "path": "src/exploration/activity-view.mjs",
-      "bytes": 43426,
-      "sha256": "f4066bc9b4b6b60df0ba4b78dd33efd10449d4cc8e62f6c837ddfcc34fdce7a5"
+      "bytes": 43852,
+      "sha256": "61c7f8f72f3241870255c0da0c425bceb253c4ee7dd8d985fdfe5c5ff87a42f8"
     },
     {
       "path": "src/exploration/fixtures.mjs",
@@ -5739,8 +5739,8 @@
     },
     {
       "path": "src/exploration/workshop.mjs",
-      "bytes": 82214,
-      "sha256": "ef7bfc6cc2729a5ce4cc9b948571b28d924f1cc4a49235569e8e972a0d07429d"
+      "bytes": 82812,
+      "sha256": "4bff7076fdaaf6139fce93abac8b846c71f121541d0bd778855b09933e83d4f8"
     },
     {
       "path": "src/exploration/world-selector.mjs",
@@ -5749,8 +5749,8 @@
     },
     {
       "path": "src/exploration/world.mjs",
-      "bytes": 9118,
-      "sha256": "c4f62960d283b4b6a9e14bde01792984d7be74602c62b3bbadcb304e47528e87"
+      "bytes": 9561,
+      "sha256": "4bbe74533ec236886b7a8c0811a1467ac92eb93f0d25260cb749915f74b6f0fb"
     },
     {
       "path": "src/immersive/activity.css",
@@ -5764,8 +5764,8 @@
     },
     {
       "path": "src/immersive/frame.css",
-      "bytes": 23205,
-      "sha256": "00805c4c375fc29a9466fd43bad6fcf6b6f1a4ad66183cdefb017423d8489cde"
+      "bytes": 23231,
+      "sha256": "ed47e78b17d89c2e71283224cc6c6674a5cc41133d2cefbcc908fea6bb579380"
     },
     {
       "path": "src/immersive/frame.mjs",
@@ -5796,6 +5796,11 @@
       "path": "src/immersive/test-session.mjs",
       "bytes": 12770,
       "sha256": "4c1c643fda74496b2ff88e89182231f9b1aadc1324ea968bacac132bdfb1aa18"
+    },
+    {
+      "path": "src/immersive/u4-theme.css",
+      "bytes": 10546,
+      "sha256": "0686a8b160d1f128e03ca7c9106153de4cdd61ce623412488db274a2c05c4da7"
     },
     {
       "path": "src/interaction/catalogue.json",
@@ -6089,8 +6094,8 @@
     },
     {
       "path": "src/main-city/appearance.mjs",
-      "bytes": 5361,
-      "sha256": "b79a4b3330dafc28206c0fa2bce2eaf66407f4a8811b3c223748cc7d76bd84ea"
+      "bytes": 5735,
+      "sha256": "09de1ca3f0b0237654fbcae4420d644315cefe3343e8f99c6dbf9119ba655f4a"
     },
     {
       "path": "src/main-city/characters.mjs",
@@ -6193,14 +6198,19 @@
       "sha256": "cfe3689384ceff206076990273ec94de80fbe52ea19627a6803a2a90d7f83259"
     },
     {
+      "path": "src/player-state/discovery.mjs",
+      "bytes": 5332,
+      "sha256": "f20c268b6948147f059ba5fcbf17b9ede5768f69d99ad2873c9239fcaf02a382"
+    },
+    {
       "path": "src/player-state/model.mjs",
-      "bytes": 16521,
-      "sha256": "5ddf726750ed3451fc00e12b911e11efd8bc6bbb9bc62b2fdee341609575a158"
+      "bytes": 17009,
+      "sha256": "6945e33d3c1bd0f19ed01c2a9d7eb618eea597a338945c5d6d045495f75d766b"
     },
     {
       "path": "src/player-state/repository.mjs",
-      "bytes": 18915,
-      "sha256": "6ee0b00f954c135922d9b168de0a509b5337cfdd86076df60704503d05f4ff54"
+      "bytes": 18959,
+      "sha256": "51a50ff0512581ce92c291a5a446673200ba9bb6c2aa622254dc03b9171995ad"
     },
     {
       "path": "src/player-state/service.mjs",
@@ -6318,6 +6328,31 @@
       "sha256": "ea8545766a014c9c0040dff72eca23861e62d08785784504b9865ca740ff8b6a"
     },
     {
+      "path": "src/resources/contract.mjs",
+      "bytes": 1728,
+      "sha256": "5f1d78bcdf83cfa7e49515d190fd17705468725f05e73caf5f86201691d36f47"
+    },
+    {
+      "path": "src/resources/download-view.mjs",
+      "bytes": 5710,
+      "sha256": "82ad9d60d7f4553e2aa9a22762eb196805f9e04c6ad29787d7c06b1f449c4916"
+    },
+    {
+      "path": "src/resources/download.css",
+      "bytes": 2936,
+      "sha256": "5cfcc0ea8d0135021d618ec128ddafc0e9ad3c7751ba5cc60fd93ff23f3d61e0"
+    },
+    {
+      "path": "src/resources/gate.mjs",
+      "bytes": 6677,
+      "sha256": "d827a8afb7cb36724a5a9bead81eb94359b860fda8f04f87435dc9e851c94810"
+    },
+    {
+      "path": "src/resources/store.mjs",
+      "bytes": 5137,
+      "sha256": "ce9e4e193e14515004342e8137049c1e80ac945343bbf4e1529851878275277e"
+    },
+    {
       "path": "src/shared/ab-contract.mjs",
       "bytes": 3085,
       "sha256": "82ff97f7c8abc4d214d884aa14375de584e0b4b61d28352e384fa0f520d19e9a"
@@ -6374,8 +6409,8 @@
     },
     {
       "path": "web/development-center/app.mjs",
-      "bytes": 12500,
-      "sha256": "43f43b008cca40255e74b9aa38b6e465f8e36e129d9a4baabcfe047d3166090f"
+      "bytes": 12773,
+      "sha256": "ba8fa8e5e37246d29d124583eaca655978dacb82b0d2632fedf147291832dd39"
     },
     {
       "path": "web/development-center/art-studio.css",
@@ -6406,6 +6441,11 @@
       "path": "web/development-center/battle-workshop.mjs",
       "bytes": 92500,
       "sha256": "f2e8adf2905748cecafbc966be9cda4fd0f35c5f5daa041d2dbfb3a7740b433a"
+    },
+    {
+      "path": "web/development-center/bootstrap.mjs",
+      "bytes": 2061,
+      "sha256": "b6a35d3b35da06bbde44c2de8d2b1bc42caa2d48c883c6d9c581ce3d873d580a"
     },
     {
       "path": "web/development-center/chronicle-reader.css",
@@ -6459,8 +6499,8 @@
     },
     {
       "path": "web/development-center/index.html",
-      "bytes": 2571,
-      "sha256": "45d35a56cf2ead6e9d3b8b56fd8eae7ec66ab956e46aef787e720bd0cfdb58ab"
+      "bytes": 3058,
+      "sha256": "7762e90b474ee0abf204a61fea9556321d39c8ed77aa626483dead594177e139"
     },
     {
       "path": "web/development-center/interaction-assembly.css",
@@ -6544,8 +6584,8 @@
     },
     {
       "path": "web/development-center/release-info.json",
-      "bytes": 25643,
-      "sha256": "77673a0d486603359319c6fb5b08a444f1b34b4c22d986a56ca32dc532a18a96"
+      "bytes": 25741,
+      "sha256": "8419af7d2871413da18ca3a4e910454af5f0a5f8b3d5a4b6e548afe512f4c143"
     },
     {
       "path": "web/development-center/residence-panorama-workshop.mjs",
@@ -6589,7 +6629,7 @@
     }
   ],
   "assetSummary": {
-    "policy": "Only runtime modules and public index projections are copied; all binary source assets including runtime atlas pages are fetched on demand from full main SHA. Total reachable bytes is NOT initial download.",
+    "policy": "The publication overlay contains runtime code and public projections; the separate project-root player-resources.json defines the complete verified initial download including exact-SHA source assets. Runtime decoding remains on demand.",
     "pinnedResourceCount": 2822,
     "pinnedResourceBytes": 203077194,
     "byRole": {
