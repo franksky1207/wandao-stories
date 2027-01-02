@@ -1,0 +1,100 @@
+[
+  {
+    "policy": "base",
+    "cast": true,
+    "enemy": {
+      "id": "battle-enemy-31",
+      "hp": 3012,
+      "attack": 21.7472,
+      "controlledLocation": true
+    },
+    "initial": {
+      "x": 0.5,
+      "y": 0.51,
+      "hp": 172.5
+    },
+    "induce": true,
+    "actualDecoyDamage": 172.5,
+    "hits": 8,
+    "decoyKilled": 1,
+    "endedBeforeExpiry": 1,
+    "lateDamageEvents": 0,
+    "playerHp": 1150,
+    "recast": true,
+    "released": null,
+    "aliveDecoys": 1,
+    "trace": [
+      {
+        "t": 0,
+        "type": "control",
+        "accepted": true,
+        "kind": "taunt",
+        "actorId": "player",
+        "targetId": "controlled-stage198-enemy"
+      },
+      {
+        "t": 0,
+        "type": "summon-end",
+        "normalEnd": false,
+        "actorId": "player|summon|0"
+      },
+      {
+        "t": 10,
+        "type": "control",
+        "accepted": true,
+        "kind": "taunt",
+        "actorId": "player",
+        "targetId": "controlled-stage198-enemy"
+      }
+    ]
+  },
+  {
+    "policy": "forward-pulse-dynamic-near14",
+    "cast": true,
+    "enemy": {
+      "id": "battle-enemy-31",
+      "hp": 3012,
+      "attack": 21.7472,
+      "controlledLocation": true
+    },
+    "initial": {
+      "x": 0.5,
+      "y": 0.51,
+      "hp": 172.5
+    },
+    "induce": true,
+    "actualDecoyDamage": 172.5,
+    "hits": 8,
+    "decoyKilled": 1,
+    "endedBeforeExpiry": 1,
+    "lateDamageEvents": 0,
+    "playerHp": 1150,
+    "recast": true,
+    "released": 1,
+    "aliveDecoys": 1,
+    "trace": [
+      {
+        "t": 0,
+        "type": "control",
+        "accepted": true,
+        "kind": "taunt",
+        "actorId": "player",
+        "targetId": "controlled-stage198-enemy"
+      },
+      {
+        "t": 0,
+        "type": "summon-end",
+        "normalEnd": false,
+        "actorId": "player|summon|0"
+      },
+      {
+        "t": 10,
+        "type": "control",
+        "accepted": true,
+        "kind": "taunt",
+        "actorId": "player",
+        "targetId": "controlled-stage198-enemy"
+      }
+    ]
+  }
+]

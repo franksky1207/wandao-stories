@@ -1,0 +1,87 @@
+[
+  {
+    "source": "src/battle/engine/formal-stages.mjs",
+    "line": 54,
+    "excerpt": "meta.push({stage:s,kind:isBoss?'boss':'regular',timeout:r.timeout,bossId:configuredBoss?.id??null,bossName:configuredBoss?.name??null,plannedEnemies:planned,waveCount:r.waves.length,backgroundId,backgroundPath:'assets/battle/backgrounds/'+backgroundId+'.webp'});"
+  },
+  {
+    "source": "src/exploration/activities.mjs",
+    "line": 123,
+    "excerpt": "const battleActivity=a??lastResult?.activity;const taskBackground=cdv&&battleActivity?.type==='task-battle'?taskDomain.point(battleActivity.payload.taskId,battleActivity.payload.taskPointId).config.background:null;const scene=battleActivity?.returnPoint?.sceneId?.match(/^bg-(\\d{2})-(\\d{2})$/);const battleBackground=battleBatch?(taskBackground??(battleActivity?.type==='task-battle'&&scene?'assets/backgrounds/'+scene[1]+'/'+scene[1]+'-'+scene[2]+'.webp':stageInfo(battleBatch.snapshot.stage).backgroundPath)):null;"
+  },
+  {
+    "source": "src/exploration/activity-view.mjs",
+    "line": 283,
+    "excerpt": "if(r.place>1){const trophy=mk('img','exploration-trophy');trophy.alt=PLACE_LABELS[r.place];trophy.src=asset('assets/ui/icons/trophies/'+['top8','top4','runnerup','champion'][r.place-2]+'.webp');resultHead.append(trophy);}"
+  },
+  {
+    "source": "src/exploration/world.mjs",
+    "line": 56,
+    "excerpt": "const scenePath=door.id==='residence'?'assets/residences/00.webp':'assets/main-city/halls/'+door.id+'.webp';"
+  },
+  {
+    "source": "src/interaction/challenge/batch1-assembly.mjs",
+    "line": 435,
+    "excerpt": "const path=\"assets/backgrounds/\"+scene.slice(0,2)+\"/\"+scene+\".webp\";"
+  },
+  {
+    "source": "src/interaction/challenge/batch1-spatial.mjs",
+    "line": 263,
+    "excerpt": "function asset(t,assetURL){let p='assets/backgrounds/'+scene[t.kind]+'.webp';return esc(assetURL?assetURL(p):new URL('../../../'+p,import.meta.url).href);}"
+  },
+  {
+    "source": "src/interaction/challenge/batch1r-stealth.mjs",
+    "line": 68,
+    "excerpt": "const root=document.createElement('section');root.className='ig-stealth '+b.motif;root.tabIndex=0;root.style.setProperty('--stealth-bg','url(\"'+assetURL('assets/backgrounds/'+b.scene)+'\")');"
+  },
+  {
+    "source": "src/main-city/appearance-authority.mjs",
+    "line": 106,
+    "excerpt": "const path='assets/residences/'+id.slice(-2);"
+  },
+  {
+    "source": "src/main-city/appearance-authority.mjs",
+    "line": 115,
+    "excerpt": "return id==='initial'?'assets/outfits/00/'+gender+'-front.webp':'assets/outfits/'+id.slice(7,9)+'/'+id.slice(10,12)+'/'+gender+'-front.webp';"
+  },
+  {
+    "source": "src/main-city/fixture-pages.mjs",
+    "line": 35,
+    "excerpt": "const g=el('div','city-fixture-cards');for(const [i,n] of ['八強','四強','亞軍','冠軍'].entries()){const c=el('article','city-fixture-block'),im=el('img','city-fixture-trophy');im.alt=n;im.src=assetURL('assets/ui/icons/trophies/'+['top8','top4','runnerup','champion'][i]+'.webp');c.append(im,el('strong','',n));g.append(c)}content.append(g);break}"
+  },
+  {
+    "source": "src/main-city/maps.mjs",
+    "line": 6,
+    "excerpt": "const tiles=Array.from({length:6},(_,i)=>({path:`assets/main-city/maps/radial-formal-${i%3}-${Math.floor(i/3)}.webp`,x:(i%3)*512,y:Math.floor(i/3)*512,w:512,h:512}));"
+  },
+  {
+    "source": "src/main-city/ui.mjs",
+    "line": 198,
+    "excerpt": "displayHall('assets/main-city/halls/'+currentFeature+'.webp',group().title);"
+  },
+  {
+    "source": "src/main-city/ui.mjs",
+    "line": 274,
+    "excerpt": "g.items.forEach(([label,status,description,asset],j)=>{const title=label;const b=button('',()=>{renderPage(j);backHallBtn.focus({preventScroll:true})});b.classList.add('city-feature-entry');b.dataset.entryId=asset;const im=el('img','city-entry-art');im.alt='';im.decoding='async';im.src=resolveAsset('assets/main-city/ui/entry/'+asset+'.webp');b.append(im,el('span','city-entry-label',title));tabs.append(b)});"
+  },
+  {
+    "source": "src/progression/ability-presentation.mjs",
+    "line": 49,
+    "excerpt": "function iconFor(id,t){return 'assets/ui/icons/'+id.slice(0,2)+'/'+(id.endsWith('D')?'item':(id.endsWith('A')?'a':'b')+'-0'+t)+'.webp'}"
+  },
+  {
+    "source": "src/study/workshop.mjs",
+    "line": 60,
+    "excerpt": "function framePath(g,a,i){return 'assets/study/'+g+'/'+a+'/'+String(i).padStart(2,'0')+'.webp'}"
+  },
+  {
+    "source": "src/tasks/domain.mjs",
+    "line": 81,
+    "excerpt": "if(p.kind==='battle'){compileTaskEncounter(p.config,t.targetId);invariant(p.config.sceneId===(site.sceneId??site.mapId+':outdoor'),'battle scene trigger mismatch');invariant(p.config.background.startsWith('assets/backgrounds/'+academyId+'/'),'battle background academy mismatch');if(site.sceneId)invariant(getScene({mapId:site.mapId,sceneId:site.sceneId}).scenePath===p.config.background,'indoor battle background/scene mismatch');invariant(storyCatalog&&[...storyCatalog.scenes.values()].some(x=>x.path===p.config.background),'battle background missing');}"
+  },
+  {
+    "source": "web/development-center/contest-workshop.mjs",
+    "line": 219,
+    "excerpt": "if(grade){const trophy=mk('img','contest-trophy');trophy.loading='lazy';trophy.alt=PLACE_LABELS[v.place]+'獎盃';trophy.src=assetURL('assets/ui/icons/trophies/'+TROPHY[grade-1]+'.webp');heading.append(trophy);}"
+  }
+]

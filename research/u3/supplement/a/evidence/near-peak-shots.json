@@ -1,0 +1,425 @@
+[
+  {
+    "case": "boss-high-5",
+    "policy": "forward-pulse-dynamic-near14",
+    "snapshot": {
+      "time": 8.109375,
+      "stage": 5,
+      "limit": 203,
+      "kind": "boss",
+      "done": false,
+      "outcome": null,
+      "reason": null,
+      "actors": [
+        {
+          "id": "player",
+          "kind": "player",
+          "team": "player",
+          "sizeClass": "player",
+          "x": 0.5,
+          "y": 0.85,
+          "r": 0.032,
+          "hp": 1140.1280972999998,
+          "maxHp": 1150,
+          "alive": true,
+          "ownerId": null,
+          "planned": false,
+          "state": {
+            "slows": [],
+            "due": {
+              "10A": 14.575,
+              "14B": 15.2375,
+              "18B": 12.421875,
+              "20A": 13.25,
+              "09A": 13.2625,
+              "14A": 11.090625,
+              "18A": 13.90625,
+              "35A": 15.89375
+            }
+          },
+          "basicDue": 0
+        },
+        {
+          "id": "player|summon|14",
+          "kind": "summon",
+          "team": "player",
+          "sizeClass": "medium",
+          "x": 0.3049304037719945,
+          "y": 0.85058260396522,
+          "r": 0.0126,
+          "hp": null,
+          "maxHp": null,
+          "alive": true,
+          "ownerId": "player",
+          "skillId": "20A",
+          "tier": 4,
+          "expires": 11.125,
+          "planned": false,
+          "state": {
+            "slows": [],
+            "due": {}
+          },
+          "basicDue": 0
+        },
+        {
+          "id": "player|summon|15",
+          "kind": "summon",
+          "team": "player",
+          "sizeClass": "medium",
+          "x": 0.7049304037719948,
+          "y": 0.85058260396522,
+          "r": 0.0126,
+          "hp": null,
+          "maxHp": null,
+          "alive": true,
+          "ownerId": "player",
+          "skillId": "20A",
+          "tier": 4,
+          "expires": 11.125,
+          "planned": false,
+          "state": {
+            "slows": [],
+            "due": {}
+          },
+          "basicDue": 0
+        },
+        {
+          "id": "player|summon|16",
+          "kind": "summon",
+          "team": "player",
+          "sizeClass": "medium",
+          "x": 0.8799304037719949,
+          "y": 0.85058260396522,
+          "r": 0.0126,
+          "hp": null,
+          "maxHp": null,
+          "alive": true,
+          "ownerId": "player",
+          "skillId": "20A",
+          "tier": 4,
+          "expires": 11.125,
+          "planned": false,
+          "state": {
+            "slows": [],
+            "due": {}
+          },
+          "basicDue": 0
+        },
+        {
+          "id": "player|summon|17",
+          "kind": "summon",
+          "team": "player",
+          "sizeClass": "medium",
+          "x": 0.9200695962280055,
+          "y": 0.5505826039652197,
+          "r": 0.0126,
+          "hp": null,
+          "maxHp": null,
+          "alive": true,
+          "ownerId": "player",
+          "skillId": "20A",
+          "tier": 4,
+          "expires": 11.125,
+          "planned": false,
+          "state": {
+            "slows": [],
+            "due": {}
+          },
+          "basicDue": 0
+        },
+        {
+          "id": "player|summon|18",
+          "kind": "summon",
+          "team": "player",
+          "sizeClass": "medium",
+          "x": 0.28168827735618407,
+          "y": 0.5857279146943276,
+          "r": 0.0126,
+          "hp": null,
+          "maxHp": null,
+          "alive": true,
+          "ownerId": "player",
+          "skillId": "18A",
+          "tier": 4,
+          "expires": 12.115625,
+          "planned": false,
+          "state": {
+            "slows": [],
+            "due": {}
+          },
+          "basicDue": 0
+        },
+        {
+          "id": "player|summon|19",
+          "kind": "summon",
+          "team": "player",
+          "sizeClass": "medium",
+          "x": 0.17364615518737708,
+          "y": 0.609718677844381,
+          "r": 0.0126,
+          "hp": null,
+          "maxHp": null,
+          "alive": true,
+          "ownerId": "player",
+          "skillId": "18A",
+          "tier": 4,
+          "expires": 12.115625,
+          "planned": false,
+          "state": {
+            "slows": [],
+            "due": {}
+          },
+          "basicDue": 0
+        },
+        {
+          "id": "player|summon|20",
+          "kind": "summon",
+          "team": "player",
+          "sizeClass": "medium",
+          "x": 0.27364615518737706,
+          "y": 0.43471867784438095,
+          "r": 0.0126,
+          "hp": null,
+          "maxHp": null,
+          "alive": true,
+          "ownerId": "player",
+          "skillId": "18A",
+          "tier": 4,
+          "expires": 12.115625,
+          "planned": false,
+          "state": {
+            "slows": [],
+            "due": {}
+          },
+          "basicDue": 0
+        },
+        {
+          "id": "player|summon|21",
+          "kind": "summon",
+          "team": "player",
+          "sizeClass": "medium",
+          "x": 0.88,
+          "y": 0.14,
+          "r": 0.0126,
+          "hp": null,
+          "maxHp": null,
+          "alive": true,
+          "ownerId": "player",
+          "skillId": "18A",
+          "tier": 4,
+          "expires": 12.115625,
+          "planned": false,
+          "state": {
+            "slows": [],
+            "due": {}
+          },
+          "basicDue": 0
+        },
+        {
+          "id": "player|summon|22",
+          "kind": "summon",
+          "team": "player",
+          "sizeClass": "medium",
+          "x": 0.48799143873159917,
+          "y": 0.6399154712721693,
+          "r": 0.0126,
+          "hp": null,
+          "maxHp": null,
+          "alive": true,
+          "ownerId": "player",
+          "skillId": "10A",
+          "tier": 4,
+          "expires": 12.2875,
+          "planned": false,
+          "state": {
+            "slows": [],
+            "due": {}
+          },
+          "basicDue": 0
+        },
+        {
+          "id": "player|summon|23",
+          "kind": "summon",
+          "team": "player",
+          "sizeClass": "medium",
+          "x": 0.7033959671145287,
+          "y": 0.619965760842235,
+          "r": 0.0126,
+          "hp": null,
+          "maxHp": null,
+          "alive": true,
+          "ownerId": "player",
+          "skillId": "10A",
+          "tier": 4,
+          "expires": 12.2875,
+          "planned": false,
+          "state": {
+            "slows": [],
+            "due": {}
+          },
+          "basicDue": 0
+        },
+        {
+          "id": "player|summon|24",
+          "kind": "summon",
+          "team": "player",
+          "sizeClass": "medium",
+          "x": 0.44089122236365,
+          "y": 0.47919384822919764,
+          "r": 0.0126,
+          "hp": null,
+          "maxHp": null,
+          "alive": true,
+          "ownerId": "player",
+          "skillId": "10A",
+          "tier": 4,
+          "expires": 12.2875,
+          "planned": false,
+          "state": {
+            "slows": [],
+            "due": {}
+          },
+          "basicDue": 0
+        },
+        {
+          "id": "player|summon|25",
+          "kind": "summon",
+          "team": "player",
+          "sizeClass": "medium",
+          "x": 0.4005612385593855,
+          "y": 0.31614196372068054,
+          "r": 0.0126,
+          "hp": null,
+          "maxHp": null,
+          "alive": true,
+          "ownerId": "player",
+          "skillId": "14B",
+          "tier": 4,
+          "expires": 12.93125,
+          "planned": false,
+          "state": {
+            "slows": [],
+            "due": {}
+          },
+          "basicDue": 0
+        },
+        {
+          "id": "player|summon|26",
+          "kind": "decoy",
+          "team": "player",
+          "sizeClass": "medium",
+          "x": 0.11054239173857222,
+          "y": 0.7882823180789559,
+          "r": 0.0126,
+          "hp": 172.5,
+          "maxHp": 172.5,
+          "alive": true,
+          "ownerId": "player",
+          "skillId": "35A",
+          "tier": 4,
+          "expires": 12.109375,
+          "planned": false,
+          "state": {
+            "slows": [],
+            "due": {}
+          },
+          "basicDue": 0
+        },
+        {
+          "id": "player|summon|27",
+          "kind": "decoy",
+          "team": "player",
+          "sizeClass": "medium",
+          "x": 0.6355423917385725,
+          "y": 0.3632823180789555,
+          "r": 0.0126,
+          "hp": 172.5,
+          "maxHp": 172.5,
+          "alive": true,
+          "ownerId": "player",
+          "skillId": "35A",
+          "tier": 4,
+          "expires": 12.109375,
+          "planned": false,
+          "state": {
+            "slows": [],
+            "due": {}
+          },
+          "basicDue": 0
+        },
+        {
+          "id": "player|summon|28",
+          "kind": "decoy",
+          "team": "player",
+          "sizeClass": "medium",
+          "x": 0.8355423917385727,
+          "y": 0.3632823180789555,
+          "r": 0.0126,
+          "hp": 172.5,
+          "maxHp": 172.5,
+          "alive": true,
+          "ownerId": "player",
+          "skillId": "35A",
+          "tier": 4,
+          "expires": 12.109375,
+          "planned": false,
+          "state": {
+            "slows": [],
+            "due": {}
+          },
+          "basicDue": 0
+        }
+      ],
+      "playerHp": 1140.1280972999998,
+      "playerMaxHp": 1150,
+      "cooldowns": [
+        {
+          "skillId": "09A",
+          "tier": 3,
+          "dueSeconds": 13.2625
+        },
+        {
+          "skillId": "10A",
+          "tier": 4,
+          "dueSeconds": 14.575
+        },
+        {
+          "skillId": "14A",
+          "tier": 3,
+          "dueSeconds": 11.090625
+        },
+        {
+          "skillId": "14B",
+          "tier": 4,
+          "dueSeconds": 15.2375
+        },
+        {
+          "skillId": "18A",
+          "tier": 4,
+          "dueSeconds": 13.90625
+        },
+        {
+          "skillId": "18B",
+          "tier": 3,
+          "dueSeconds": 12.421875
+        },
+        {
+          "skillId": "20A",
+          "tier": 4,
+          "dueSeconds": 13.25
+        },
+        {
+          "skillId": "35A",
+          "tier": 4,
+          "dueSeconds": 15.89375
+        }
+      ],
+      "counts": {
+        "planned": 240,
+        "spawned": 39,
+        "killed": 36,
+        "spawnedWaves": 6
+      }
+    }
+  }
+]

@@ -1,0 +1,31 @@
+✔ publish pack members use the original deterministic bytes and bounded immutable paths (55.371195ms)
+✔ publisher rejects a stale member rather than sealing altered source bytes (17.594322ms)
+✔ partial download persists; closed tab or network loss resumes whole files without re-fetch (55.115611ms)
+✔ pause and cancel do not discard validated files or publish incomplete pointers (30.149585ms)
+✔ changed and added files fetched; bad hash prevents activation; old release and removals stay available (26.08659ms)
+✔ deep validation catches damage despite the expected local header and repairs only that file (15.566305ms)
+✔ catalog hash and release index commitments must both match (8.95313ms)
+✔ resource management counts each stored byte once and removes only its own regenerable files (8.171646ms)
+✔ download and clear share a root-specific mutation lock (0.508524ms)
+✔ before activation freshness failure keeps prior release and the verified staged file (12.814363ms)
+✔ quota failure preserves the previously active release and does not loop retries (24.515089ms)
+✔ aliases, rename and changed dependencies reuse one verified blob across releases (20.150823ms)
+✔ verified transport writes individual digest entries once and never caches the container (21.594563ms)
+✔ missing or damaged pack falls back without accepting bytes under the wrong digest (42.926048ms)
+✔ pause within a pack persists only its verified members; resume fetches only the missing member (13.013019ms)
+✔ pack validation rejects duplicate, non-content-addressed and malformed members (1.412652ms)
+✔ record disappearing before activation is not falsely marked complete (9.102185ms)
+✔ hash-valid container with a wrong member still falls back to verified individual bytes (11.326557ms)
+✔ identical, first run, additions and deferred removals (12.041451ms)
+✔ same size changed content, damaged local bytes and absent files (6.274236ms)
+✔ dependency changes are independent from bytes, incomplete targets are reported (0.751639ms)
+✔ reject malformed headers, paths, duplicate files, dependencies and invalid metadata (2.744543ms)
+✔ same device contract for all slots and directions, diff across profiles (5.594204ms)
+ℹ tests 23
+ℹ suites 0
+ℹ pass 23
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1009.40839

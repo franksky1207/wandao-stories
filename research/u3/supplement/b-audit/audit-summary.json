@@ -1,0 +1,717 @@
+{
+  "sourceCommit": "80f524a5990f8f9733301ae57bda6a835c1c14d2",
+  "buildSource": "288cafacb2840e61bd18d05b2b1807ce2e9f7721",
+  "trackedMainFileCount": 8538,
+  "trackedMainTreeByRoot": {
+    ".github": {
+      "files": 4,
+      "bytes": 2581
+    },
+    "(root)": {
+      "files": 19,
+      "bytes": 1167539
+    },
+    "assets": {
+      "files": 5122,
+      "bytes": 623514654
+    },
+    "chronicles": {
+      "files": 11,
+      "bytes": 7974
+    },
+    "docs": {
+      "files": 21,
+      "bytes": 364230
+    },
+    "research": {
+      "files": 2420,
+      "bytes": 211426861
+    },
+    "scripts": {
+      "files": 1,
+      "bytes": 738
+    },
+    "src": {
+      "files": 313,
+      "bytes": 10791551
+    },
+    "stories": {
+      "files": 5,
+      "bytes": 2776
+    },
+    "templates": {
+      "files": 25,
+      "bytes": 20566
+    },
+    "tests": {
+      "files": 332,
+      "bytes": 2635118
+    },
+    "tools": {
+      "files": 119,
+      "bytes": 614432
+    },
+    "web": {
+      "files": 55,
+      "bytes": 706626
+    },
+    "world": {
+      "files": 91,
+      "bytes": 3884062
+    }
+  },
+  "formalClosureCount": 236,
+  "formalClosureMissing": [],
+  "testManifestCount": 1078,
+  "runtimeIndexMissingReferences": [],
+  "rawLiveIndexAliases": {
+    "assets/contest/index.json": "contest-workshop.mjs fetchJSON(assetURL)",
+    "assets/sound-effects/sound-index.json": "contest-workshop.mjs fetchJSON(assetURL)",
+    "assets/battle/effects/index.json": "contest-workshop.mjs fetchJSON(assetURL)",
+    "assets/music/music-index.json": "contest-workshop.mjs fetchJSON(assetURL)",
+    "assets/characters/npc-index.json": "panorama-workshop.mjs json(default raw)",
+    "assets/backgrounds/scene-index.json": "fixture-pages.mjs official() legacy raw (reachability conditional)",
+    "assets/ui/icons/icon-index.json": "fixture-pages.mjs trophy legacy raw (reachability conditional)"
+  },
+  "scopes": {
+    "mainAssets": {
+      "files": 5122,
+      "bytes": 623514654,
+      "distinctHashes": 5122,
+      "uniqueBytes": 623514654,
+      "duplicates": 0
+    },
+    "mainAssetMedia": {
+      "files": 4960,
+      "bytes": 608814051,
+      "distinctHashes": 4960,
+      "uniqueBytes": 608814051,
+      "duplicates": 0
+    },
+    "excludedResearchMedia": {
+      "files": 977,
+      "bytes": 157510861,
+      "distinctHashes": 975,
+      "uniqueBytes": 157374500,
+      "duplicates": 2
+    },
+    "actualBuildFiles": {
+      "files": 1078,
+      "bytes": 149976755,
+      "distinctHashes": 1077,
+      "uniqueBytes": 149951112,
+      "duplicates": 1
+    },
+    "shared": {
+      "files": 5231,
+      "bytes": 620906053,
+      "distinctHashes": 5231,
+      "uniqueBytes": 620906053,
+      "duplicates": 0
+    },
+    "formalCurrent": {
+      "files": 5233,
+      "bytes": 620919654,
+      "distinctHashes": 5233,
+      "uniqueBytes": 620919654,
+      "duplicates": 0
+    },
+    "testComplete": {
+      "files": 5288,
+      "bytes": 623960496,
+      "distinctHashes": 5287,
+      "uniqueBytes": 623934853,
+      "duplicates": 1
+    },
+    "unionComplete": {
+      "files": 5290,
+      "bytes": 623974097,
+      "distinctHashes": 5289,
+      "uniqueBytes": 623948454,
+      "duplicates": 1
+    },
+    "testExtraBeyondFormal": {
+      "files": 57,
+      "bytes": 3054443,
+      "distinctHashes": 56,
+      "uniqueBytes": 3028800,
+      "duplicates": 1
+    },
+    "formalExtraBeyondTest": {
+      "files": 2,
+      "bytes": 13601,
+      "distinctHashes": 2,
+      "uniqueBytes": 13601,
+      "duplicates": 0
+    },
+    "retiredLive": {
+      "files": 18,
+      "bytes": 1444612,
+      "distinctHashes": 18,
+      "uniqueBytes": 1444612,
+      "duplicates": 0
+    },
+    "fallbackOriginalFrames": {
+      "files": 1846,
+      "bytes": 33075888,
+      "distinctHashes": 1846,
+      "uniqueBytes": 33075888,
+      "duplicates": 0
+    },
+    "atlas": {
+      "files": 110,
+      "bytes": 67512376,
+      "distinctHashes": 110,
+      "uniqueBytes": 67512376,
+      "duplicates": 0
+    },
+    "unionWithoutCanonicalizingKnownRawIndexes": {
+      "files": 5297,
+      "bytes": 627945479,
+      "distinctHashes": 5296,
+      "uniqueBytes": 627919836,
+      "duplicates": 1
+    },
+    "unionWithoutCanonicalizingAllSourceIndexes": {
+      "files": 5301,
+      "bytes": 629406632,
+      "distinctHashes": 5297,
+      "uniqueBytes": 628916128,
+      "duplicates": 4
+    },
+    "unionWithoutIndividualEffects": {
+      "files": 3444,
+      "bytes": 590898209,
+      "distinctHashes": 3443,
+      "uniqueBytes": 590872566,
+      "duplicates": 1
+    },
+    "unionWithoutRetiredLive": {
+      "files": 5272,
+      "bytes": 622529485,
+      "distinctHashes": 5271,
+      "uniqueBytes": 622503842,
+      "duplicates": 1
+    }
+  },
+  "classification": {
+    "exclude": {
+      "files": 149,
+      "bytes": 9102908,
+      "distinctHashes": 149,
+      "uniqueBytes": 9102908,
+      "duplicates": 0
+    },
+    "shared": {
+      "files": 5231,
+      "bytes": 620906053,
+      "distinctHashes": 5231,
+      "uniqueBytes": 620906053,
+      "duplicates": 0
+    },
+    "source-index": {
+      "files": 4,
+      "bytes": 1461153,
+      "distinctHashes": 4,
+      "uniqueBytes": 1461153,
+      "duplicates": 0
+    },
+    "source-index-live": {
+      "files": 7,
+      "bytes": 3971382,
+      "distinctHashes": 7,
+      "uniqueBytes": 3971382,
+      "duplicates": 0
+    },
+    "retired-live": {
+      "files": 18,
+      "bytes": 1444612,
+      "distinctHashes": 18,
+      "uniqueBytes": 1444612,
+      "duplicates": 0
+    },
+    "research-media": {
+      "files": 977,
+      "bytes": 157510861,
+      "distinctHashes": 975,
+      "uniqueBytes": 157374500,
+      "duplicates": 2
+    },
+    "test": {
+      "files": 39,
+      "bytes": 1609831,
+      "distinctHashes": 38,
+      "uniqueBytes": 1584188,
+      "duplicates": 1
+    },
+    "formal": {
+      "files": 2,
+      "bytes": 13601,
+      "distinctHashes": 2,
+      "uniqueBytes": 13601,
+      "duplicates": 0
+    },
+    "test-metadata": {
+      "files": 1,
+      "bytes": 222318,
+      "distinctHashes": 1,
+      "uniqueBytes": 222318,
+      "duplicates": 0
+    }
+  },
+  "unresolved": [],
+  "groupsByAssetType": {
+    "README.md": {
+      "files": 1,
+      "bytes": 13398,
+      "distinctHashes": 1,
+      "uniqueBytes": 13398,
+      "duplicates": 0
+    },
+    "academies": {
+      "files": 681,
+      "bytes": 124112325,
+      "distinctHashes": 681,
+      "uniqueBytes": 124112325,
+      "duplicates": 0
+    },
+    "animations": {
+      "files": 1,
+      "bytes": 654,
+      "distinctHashes": 1,
+      "uniqueBytes": 654,
+      "duplicates": 0
+    },
+    "backgrounds": {
+      "files": 283,
+      "bytes": 118447282,
+      "distinctHashes": 283,
+      "uniqueBytes": 118447282,
+      "duplicates": 0
+    },
+    "battle": {
+      "files": 2061,
+      "bytes": 120781398,
+      "distinctHashes": 2061,
+      "uniqueBytes": 120781398,
+      "duplicates": 0
+    },
+    "cg": {
+      "files": 1,
+      "bytes": 651,
+      "distinctHashes": 1,
+      "uniqueBytes": 651,
+      "duplicates": 0
+    },
+    "characters": {
+      "files": 122,
+      "bytes": 26927915,
+      "distinctHashes": 122,
+      "uniqueBytes": 26927915,
+      "duplicates": 0
+    },
+    "contest": {
+      "files": 380,
+      "bytes": 21185346,
+      "distinctHashes": 380,
+      "uniqueBytes": 21185346,
+      "duplicates": 0
+    },
+    "emblems": {
+      "files": 1,
+      "bytes": 654,
+      "distinctHashes": 1,
+      "uniqueBytes": 654,
+      "duplicates": 0
+    },
+    "items": {
+      "files": 1,
+      "bytes": 1210,
+      "distinctHashes": 1,
+      "uniqueBytes": 1210,
+      "duplicates": 0
+    },
+    "main-city": {
+      "files": 76,
+      "bytes": 11220595,
+      "distinctHashes": 76,
+      "uniqueBytes": 11220595,
+      "duplicates": 0
+    },
+    "manifest.json": {
+      "files": 1,
+      "bytes": 5028593,
+      "distinctHashes": 1,
+      "uniqueBytes": 5028593,
+      "duplicates": 0
+    },
+    "music": {
+      "files": 19,
+      "bytes": 39575656,
+      "distinctHashes": 19,
+      "uniqueBytes": 39575656,
+      "duplicates": 0
+    },
+    "outfits": {
+      "files": 527,
+      "bytes": 114223059,
+      "distinctHashes": 527,
+      "uniqueBytes": 114223059,
+      "duplicates": 0
+    },
+    "residences": {
+      "files": 84,
+      "bytes": 28066520,
+      "distinctHashes": 84,
+      "uniqueBytes": 28066520,
+      "duplicates": 0
+    },
+    "sound-effects": {
+      "files": 129,
+      "bytes": 4726782,
+      "distinctHashes": 129,
+      "uniqueBytes": 4726782,
+      "duplicates": 0
+    },
+    "study": {
+      "files": 386,
+      "bytes": 3858461,
+      "distinctHashes": 386,
+      "uniqueBytes": 3858461,
+      "duplicates": 0
+    },
+    "ui": {
+      "files": 368,
+      "bytes": 5344155,
+      "distinctHashes": 368,
+      "uniqueBytes": 5344155,
+      "duplicates": 0
+    }
+  },
+  "groupAssetScopes": {
+    "README.md": {
+      "exclude": {
+        "files": 1,
+        "bytes": 13398,
+        "distinctHashes": 1,
+        "uniqueBytes": 13398,
+        "duplicates": 0
+      }
+    },
+    "academies": {
+      "shared": {
+        "files": 680,
+        "bytes": 123809474,
+        "distinctHashes": 680,
+        "uniqueBytes": 123809474,
+        "duplicates": 0
+      },
+      "source-index": {
+        "files": 1,
+        "bytes": 302851,
+        "distinctHashes": 1,
+        "uniqueBytes": 302851,
+        "duplicates": 0
+      }
+    },
+    "animations": {
+      "exclude": {
+        "files": 1,
+        "bytes": 654,
+        "distinctHashes": 1,
+        "uniqueBytes": 654,
+        "duplicates": 0
+      }
+    },
+    "backgrounds": {
+      "exclude": {
+        "files": 42,
+        "bytes": 711240,
+        "distinctHashes": 42,
+        "uniqueBytes": 711240,
+        "duplicates": 0
+      },
+      "shared": {
+        "files": 240,
+        "bytes": 117599916,
+        "distinctHashes": 240,
+        "uniqueBytes": 117599916,
+        "duplicates": 0
+      },
+      "source-index-live": {
+        "files": 1,
+        "bytes": 136126,
+        "distinctHashes": 1,
+        "uniqueBytes": 136126,
+        "duplicates": 0
+      }
+    },
+    "battle": {
+      "exclude": {
+        "files": 3,
+        "bytes": 136152,
+        "distinctHashes": 3,
+        "uniqueBytes": 136152,
+        "duplicates": 0
+      },
+      "shared": {
+        "files": 2056,
+        "bytes": 116631754,
+        "distinctHashes": 2056,
+        "uniqueBytes": 116631754,
+        "duplicates": 0
+      },
+      "source-index": {
+        "files": 1,
+        "bytes": 996292,
+        "distinctHashes": 1,
+        "uniqueBytes": 996292,
+        "duplicates": 0
+      },
+      "source-index-live": {
+        "files": 1,
+        "bytes": 3017200,
+        "distinctHashes": 1,
+        "uniqueBytes": 3017200,
+        "duplicates": 0
+      }
+    },
+    "cg": {
+      "exclude": {
+        "files": 1,
+        "bytes": 651,
+        "distinctHashes": 1,
+        "uniqueBytes": 651,
+        "duplicates": 0
+      }
+    },
+    "characters": {
+      "exclude": {
+        "files": 41,
+        "bytes": 980012,
+        "distinctHashes": 41,
+        "uniqueBytes": 980012,
+        "duplicates": 0
+      },
+      "shared": {
+        "files": 80,
+        "bytes": 25894554,
+        "distinctHashes": 80,
+        "uniqueBytes": 25894554,
+        "duplicates": 0
+      },
+      "source-index-live": {
+        "files": 1,
+        "bytes": 53349,
+        "distinctHashes": 1,
+        "uniqueBytes": 53349,
+        "duplicates": 0
+      }
+    },
+    "contest": {
+      "exclude": {
+        "files": 1,
+        "bytes": 4406,
+        "distinctHashes": 1,
+        "uniqueBytes": 4406,
+        "duplicates": 0
+      },
+      "shared": {
+        "files": 378,
+        "bytes": 20806953,
+        "distinctHashes": 378,
+        "uniqueBytes": 20806953,
+        "duplicates": 0
+      },
+      "source-index-live": {
+        "files": 1,
+        "bytes": 373987,
+        "distinctHashes": 1,
+        "uniqueBytes": 373987,
+        "duplicates": 0
+      }
+    },
+    "emblems": {
+      "exclude": {
+        "files": 1,
+        "bytes": 654,
+        "distinctHashes": 1,
+        "uniqueBytes": 654,
+        "duplicates": 0
+      }
+    },
+    "items": {
+      "exclude": {
+        "files": 1,
+        "bytes": 1210,
+        "distinctHashes": 1,
+        "uniqueBytes": 1210,
+        "duplicates": 0
+      }
+    },
+    "main-city": {
+      "exclude": {
+        "files": 3,
+        "bytes": 6649,
+        "distinctHashes": 3,
+        "uniqueBytes": 6649,
+        "duplicates": 0
+      },
+      "retired-live": {
+        "files": 18,
+        "bytes": 1444612,
+        "distinctHashes": 18,
+        "uniqueBytes": 1444612,
+        "duplicates": 0
+      },
+      "shared": {
+        "files": 54,
+        "bytes": 9741384,
+        "distinctHashes": 54,
+        "uniqueBytes": 9741384,
+        "duplicates": 0
+      },
+      "source-index": {
+        "files": 1,
+        "bytes": 27950,
+        "distinctHashes": 1,
+        "uniqueBytes": 27950,
+        "duplicates": 0
+      }
+    },
+    "manifest.json": {
+      "exclude": {
+        "files": 1,
+        "bytes": 5028593,
+        "distinctHashes": 1,
+        "uniqueBytes": 5028593,
+        "duplicates": 0
+      }
+    },
+    "music": {
+      "exclude": {
+        "files": 1,
+        "bytes": 6377,
+        "distinctHashes": 1,
+        "uniqueBytes": 6377,
+        "duplicates": 0
+      },
+      "shared": {
+        "files": 17,
+        "bytes": 39554554,
+        "distinctHashes": 17,
+        "uniqueBytes": 39554554,
+        "duplicates": 0
+      },
+      "source-index-live": {
+        "files": 1,
+        "bytes": 14725,
+        "distinctHashes": 1,
+        "uniqueBytes": 14725,
+        "duplicates": 0
+      }
+    },
+    "outfits": {
+      "exclude": {
+        "files": 42,
+        "bytes": 1830700,
+        "distinctHashes": 42,
+        "uniqueBytes": 1830700,
+        "duplicates": 0
+      },
+      "shared": {
+        "files": 485,
+        "bytes": 112392359,
+        "distinctHashes": 485,
+        "uniqueBytes": 112392359,
+        "duplicates": 0
+      }
+    },
+    "residences": {
+      "exclude": {
+        "files": 1,
+        "bytes": 133071,
+        "distinctHashes": 1,
+        "uniqueBytes": 133071,
+        "duplicates": 0
+      },
+      "shared": {
+        "files": 83,
+        "bytes": 27933449,
+        "distinctHashes": 83,
+        "uniqueBytes": 27933449,
+        "duplicates": 0
+      }
+    },
+    "sound-effects": {
+      "exclude": {
+        "files": 5,
+        "bytes": 166440,
+        "distinctHashes": 5,
+        "uniqueBytes": 166440,
+        "duplicates": 0
+      },
+      "shared": {
+        "files": 123,
+        "bytes": 4469728,
+        "distinctHashes": 123,
+        "uniqueBytes": 4469728,
+        "duplicates": 0
+      },
+      "source-index-live": {
+        "files": 1,
+        "bytes": 90614,
+        "distinctHashes": 1,
+        "uniqueBytes": 90614,
+        "duplicates": 0
+      }
+    },
+    "study": {
+      "exclude": {
+        "files": 1,
+        "bytes": 389,
+        "distinctHashes": 1,
+        "uniqueBytes": 389,
+        "duplicates": 0
+      },
+      "shared": {
+        "files": 384,
+        "bytes": 3724012,
+        "distinctHashes": 384,
+        "uniqueBytes": 3724012,
+        "duplicates": 0
+      },
+      "source-index": {
+        "files": 1,
+        "bytes": 134060,
+        "distinctHashes": 1,
+        "uniqueBytes": 134060,
+        "duplicates": 0
+      }
+    },
+    "ui": {
+      "exclude": {
+        "files": 3,
+        "bytes": 82312,
+        "distinctHashes": 3,
+        "uniqueBytes": 82312,
+        "duplicates": 0
+      },
+      "shared": {
+        "files": 364,
+        "bytes": 4976462,
+        "distinctHashes": 364,
+        "uniqueBytes": 4976462,
+        "duplicates": 0
+      },
+      "source-index-live": {
+        "files": 1,
+        "bytes": 285381,
+        "distinctHashes": 1,
+        "uniqueBytes": 285381,
+        "duplicates": 0
+      }
+    }
+  },
+  "dynamicReferenceCandidateSites": 17
+}
