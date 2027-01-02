@@ -1,24 +1,19 @@
-# 遊戲底層及可測讀取邏輯
+# 遊戲正式共用程式及可測讀取邏輯
 
-## AB-01共用底座
-
-`src/shared/ab-contract.mjs`統一穩定識別、場景／返回位置、活動狀態守門、交易識別及已定三項額度契約。固定世界登錄與玩家變動資料分離，`src/academies/points/01.json`～`40.json`為固定定位點唯一權威，`src/academies/points.mjs`載入與嚴格原座標判定；`src/player-state/`為本機共用保存、時間與交易底座。AB-01不接完整活動、正式任務或養成。
+AB、V、P0～P5、CD均已正式結案。正式玩家、時間、交易、探索、養成、戰鬥、任務與活動共用唯一權威；正式遊戲未公開發布、NPC及正式任務內容仍待後續E授權。詳細契約依[技術架構](../docs/12-技術架構規格.md)及各領域規格。
 
 ## 用途、內容與管理
-4A/4B [共用Canvas2D呈現](battle/presentation/CONTRACT.md) 與4C [共用音訊](audio/README.md) 已完成；第7批 [唯一權威戰鬥核心](battle/engine/ENGINE-MIGRATION.md)、[正式關卡／資格／原子存檔介面](battle/engine/GATE.md)、[事件橋接](battle/runtime/presentation-bridge.mjs) 已接入開發測試中心。以正式C來源為唯一權威；全遊戲養成與持久化底座未建立，不宣稱已正式發布遊戲。
 
-## 第10批共用故事責任
+- `shared/ab-contract.mjs`：穩定識別、場景／返回位置、活動守門及交易識別。
+- `academies/points/`、`academies/points.mjs`：定位點唯一權威；`exploration/`、`main-city/`：共用傳送、場景、行走、NPC及活動畫面。
+- `player-state/`：IndexedDB正式本機保存、時間、原子交易、writer與故障復原；正式和隔離資料分開。
+- `progression/`：能力取得、研習、研習行程、經濟、裝備、館舍、正式持有戰力與共用玩家介紹。
+- `battle/`：已結案的共用戰鬥引擎、正式校外200關、任務戰鬥接入、共用[Canvas2D呈現](battle/presentation/CONTRACT.md)；傷害、數值、結果與視覺分離。
+- `contest/`、`interaction/`、`story/`：13競賽、70挑戰核心／158版本資料化、問答與共用故事演出；與[音訊](audio/README.md)、環景及正式活動生命週期協作。第10批舊週制及固定故事工作室僅歷史，仍有正式共用功能的程式按實際依賴保留，不作現行玩法權威。
+- `tasks/`：正式任務領域、任務內容契約與合法支點；正式內容尚未量產，代表性隔離作者資料不等同正式任務。
 
-第10批共用故事呈現、三類玩法轉接及週制流程隔離於 `src/story/` 分離：scene-view（畫面、環景及NPC）、level-adapter（現有權威引擎轉接）、progress（隔離故事狀態）、city-bridge（主城試玩承接）、workshop（隔離試玩）及 fixtures（非正式測試資料）。採共用正式資產與權威引擎、不建立正式玩家存檔或正式內容。詳[關卡開發規劃](../research/interaction/關卡玩法開發規劃.md#batch10)。
-
-## 後續可能承接的責任（非正式目錄或施工授權）
-
-紀事公開投影；正式內容載入與驗證；共用操作行為；閱讀／進度狀態。確定實際架構與需要後才建檔。
-
-## 前置條件、後續與驗收
-先依對應批准與資料契約，再單獨授權施工。 有新項目時，查核來源、適用狀態和連結；同步更新此索引、[交接](../HANDOVER.md) 與相關權威檔。
+不為填目錄建重複架構。維護時按對應正式規格、資料契約及影響範圍驗收；正式E內容、紀事錄詳細收錄及U品質升級另案。
 
 ## 相關文件
-- [12-技術架構規格](../docs/12-技術架構規格.md)
-- [13-內容創作與驗收規範](../docs/13-內容創作與驗收規範.md)
-- [專案首頁](../README.md)
+
+[09 保存時間](../docs/09-存檔與完成度規格.md)｜[12 技術架構](../docs/12-技術架構規格.md)｜[13 內容創作](../docs/13-內容創作與驗收規範.md)｜[HANDOVER](../HANDOVER.md)｜[專案首頁](../README.md)

@@ -171,7 +171,7 @@ cmp "$tmp/battle-stage-28-review.json" "$dir/battle-stage-28-review.json"
 
 ## 三條 200 關密度曲線（第八至十批補充）
 
-來源固定為 `af847d493895db9a71b130b4d4a69ea2468e5a45` 的正式資料，未改候選能力係數、19 詞綴或經濟。報告為[研究正文](../../全系統數值平衡研究.md#08200-關三方案密度強度與養成門檻)。採 Node.js 24；此批不需重跑第 1–7 批。重現時須使用該來源版本的正式檔案：目前 main 另含同期問答設計更新，不屬於本次樣本輸入。若要逐位元重現本節的歷史結果，需使用實際封存研究提交 `b2e7299c2f1625a9d246302e14c2097a50cb9bc7` 的整套 `research/balance-model`，不是後續 C 案精修的工作樹。以 `git worktree add --detach "$archive" af847d493895db9a71b130b4d4a69ea2468e5a45` 建立暫存基準工作樹，再以 `git archive b2e7299c2f1625a9d246302e14c2097a50cb9bc7 research/balance-model | tar -x -C "$archive"` 覆入封存程式，進該資料夾執行下列指令；不改 main，也不建立分支。若只檢查現有歷史結果，不必重跑：驗證會從 Git 讀取封存模型及正式文件的實際位元組，照原資料所記 SHA-256 核對，絕不將新模型視為原封存版本。輸出一律放到暫存目錄。
+來源固定為 `af847d493895db9a71b130b4d4a69ea2468e5a45` 的正式資料，未改候選能力係數、19 詞綴或經濟。報告為[研究正文](https://github.com/franksky1207/wandao-stories/blob/b2e7299c2f1625a9d246302e14c2097a50cb9bc7/全系統數值平衡研究.md#08200-關三方案密度強度與養成門檻)。採 Node.js 24；此批不需重跑第 1–7 批。重現時須使用該來源版本的正式檔案：目前 main 另含同期問答設計更新，不屬於本次樣本輸入。若要逐位元重現本節的歷史結果，需使用實際封存研究提交 `b2e7299c2f1625a9d246302e14c2097a50cb9bc7` 的整套 `research/balance-model`，不是後續 C 案精修的工作樹。以 `git worktree add --detach "$archive" af847d493895db9a71b130b4d4a69ea2468e5a45` 建立暫存基準工作樹，再以 `git archive b2e7299c2f1625a9d246302e14c2097a50cb9bc7 research/balance-model | tar -x -C "$archive"` 覆入封存程式，進該資料夾執行下列指令；不改 main，也不建立分支。若只檢查現有歷史結果，不必重跑：驗證會從 Git 讀取封存模型及正式文件的實際位元組，照原資料所記 SHA-256 核對，絕不將新模型視為原封存版本。輸出一律放到暫存目錄。
 
 ```sh
 tmp=$(mktemp -d)
