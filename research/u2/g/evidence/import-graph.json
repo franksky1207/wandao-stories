@@ -1,0 +1,293 @@
+{
+  "limitation": "static line scanner, not parse/evaluate or evidence of safe conversion; no dynamic imports counted. Actual cold+study one-edge trial is separate. Cutting domain registry is sensitivity only, would need async authoritative validation/other callers; not approved and not directly safe.",
+  "baseline": {
+    "reachable": 205,
+    "bytes": 8504899
+  },
+  "options": {
+    "cold/formal": {
+      "reachable": 176,
+      "staticBytes": 6804955,
+      "removedCount": 29,
+      "removedBytes": 1699944,
+      "largestRemoved": [
+        [
+          "src/battle/presentation/all-profile-source.mjs",
+          683982
+        ],
+        [
+          "src/battle/presentation/formal-mappings.generated.mjs",
+          319476
+        ],
+        [
+          "src/battle/presentation/design-21-40.mjs",
+          156678
+        ],
+        [
+          "src/battle/presentation/design-01-20.mjs",
+          149126
+        ],
+        [
+          "src/battle/presentation/renderer.mjs",
+          65841
+        ],
+        [
+          "src/battle/presentation/profile-data.mjs",
+          49459
+        ],
+        [
+          "src/exploration/activity-view.mjs",
+          43426
+        ],
+        [
+          "src/contest/scene.mjs",
+          31680
+        ],
+        [
+          "src/story/scene-view.mjs",
+          26265
+        ],
+        [
+          "src/study/workshop.mjs",
+          20840
+        ],
+        [
+          "src/battle/runtime/presentation-bridge.mjs",
+          18681
+        ],
+        [
+          "src/battle/presentation/compiler.mjs",
+          16571
+        ]
+      ],
+      "cut": [
+        [
+          "src/exploration/workshop.mjs",
+          "src/exploration/activity-view.mjs"
+        ]
+      ]
+    },
+    "first activity after lazy cut": {
+      "reachable": 198,
+      "staticBytes": 8065400,
+      "removedCount": 7,
+      "removedBytes": 439499,
+      "largestRemoved": [
+        [
+          "src/battle/presentation/formal-mappings.generated.mjs",
+          319476
+        ],
+        [
+          "src/battle/presentation/renderer.mjs",
+          65841
+        ],
+        [
+          "src/battle/presentation/sprite-renderer.mjs",
+          14706
+        ],
+        [
+          "src/battle/presentation/motifs.mjs",
+          14238
+        ],
+        [
+          "src/battle/presentation/atlas-runtime.mjs",
+          13050
+        ],
+        [
+          "src/battle/visual-procedural.mjs",
+          8127
+        ],
+        [
+          "src/battle/visual-policy.generated.mjs",
+          4061
+        ]
+      ],
+      "cut": [
+        [
+          "src/exploration/activity-view.mjs",
+          "src/battle/presentation/renderer.mjs"
+        ]
+      ]
+    },
+    "stage research boundary only": {
+      "reachable": 127,
+      "staticBytes": 5307539,
+      "removedCount": 78,
+      "removedBytes": 3197360,
+      "largestRemoved": [
+        [
+          "src/battle/presentation/all-profile-source.mjs",
+          683982
+        ],
+        [
+          "src/battle/presentation/formal-mappings.generated.mjs",
+          319476
+        ],
+        [
+          "src/battle/presentation/design-21-40.mjs",
+          156678
+        ],
+        [
+          "src/battle/presentation/design-01-20.mjs",
+          149126
+        ],
+        [
+          "src/interaction/challenge/batch1-assembly.mjs",
+          83596
+        ],
+        [
+          "src/battle/presentation/renderer.mjs",
+          65841
+        ],
+        [
+          "src/interaction/challenge/batch1-spatial.mjs",
+          60017
+        ],
+        [
+          "src/interaction/challenge/batch3-b.mjs",
+          53104
+        ],
+        [
+          "src/interaction/challenge/batch1-flow.mjs",
+          52017
+        ],
+        [
+          "src/interaction/challenge/batch3-c.mjs",
+          51040
+        ],
+        [
+          "src/battle/presentation/profile-data.mjs",
+          49459
+        ],
+        [
+          "src/interaction/challenge/batch4a-c.mjs",
+          48432
+        ]
+      ],
+      "cut": [
+        [
+          "src/exploration/workshop.mjs",
+          "src/exploration/activity-view.mjs"
+        ],
+        [
+          "src/tasks/domain.mjs",
+          "src/interaction/registry.mjs"
+        ]
+      ]
+    }
+  },
+  "largest": [
+    {
+      "file": "src/battle/engine/formal-stages.generated.mjs",
+      "bytes": 1441828,
+      "importers": [
+        "src/battle/engine/formal-stages.mjs"
+      ]
+    },
+    {
+      "file": "src/battle/engine/catalog.generated.mjs",
+      "bytes": 1057368,
+      "importers": [
+        "src/battle/engine/catalog.mjs"
+      ]
+    },
+    {
+      "file": "src/battle/presentation/all-profile-source.mjs",
+      "bytes": 683982,
+      "importers": [
+        "src/battle/presentation/compiler.mjs"
+      ]
+    },
+    {
+      "file": "src/battle/presentation/formal-mappings.generated.mjs",
+      "bytes": 319476,
+      "importers": [
+        "src/battle/presentation/renderer.mjs"
+      ]
+    },
+    {
+      "file": "src/audio/formal-audio-map.generated.mjs",
+      "bytes": 188776,
+      "importers": [
+        "src/audio/formal-event-audio.mjs"
+      ]
+    },
+    {
+      "file": "src/battle/presentation/design-21-40.mjs",
+      "bytes": 156678,
+      "importers": [
+        "src/battle/presentation/compiler.mjs"
+      ]
+    },
+    {
+      "file": "src/battle/presentation/design-01-20.mjs",
+      "bytes": 149126,
+      "importers": [
+        "src/battle/presentation/compiler.mjs"
+      ]
+    },
+    {
+      "file": "src/main-city/visual-map-data.mjs",
+      "bytes": 91555,
+      "importers": [
+        "src/main-city/visual-world.mjs"
+      ]
+    },
+    {
+      "file": "src/interaction/challenge/batch1-assembly.mjs",
+      "bytes": 83596,
+      "importers": [
+        "src/interaction/registry.mjs"
+      ]
+    },
+    {
+      "file": "src/exploration/workshop.mjs",
+      "bytes": 82214,
+      "importers": [
+        "src/immersive/formal-entry.mjs"
+      ]
+    },
+    {
+      "file": "src/battle/presentation/renderer.mjs",
+      "bytes": 65841,
+      "importers": [
+        "src/exploration/activity-view.mjs"
+      ]
+    },
+    {
+      "file": "src/interaction/challenge/batch1-spatial.mjs",
+      "bytes": 60017,
+      "importers": [
+        "src/interaction/registry.mjs"
+      ]
+    },
+    {
+      "file": "src/academies/map-10.mjs",
+      "bytes": 59452,
+      "importers": [
+        "src/academies/maps.mjs"
+      ]
+    },
+    {
+      "file": "src/academies/map-33.mjs",
+      "bytes": 54883,
+      "importers": [
+        "src/academies/maps.mjs"
+      ]
+    },
+    {
+      "file": "src/academies/map-09.mjs",
+      "bytes": 54602,
+      "importers": [
+        "src/academies/maps.mjs"
+      ]
+    },
+    {
+      "file": "src/academies/map-34.mjs",
+      "bytes": 54000,
+      "importers": [
+        "src/academies/maps.mjs"
+      ]
+    }
+  ]
+}

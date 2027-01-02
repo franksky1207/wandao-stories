@@ -1,0 +1,12 @@
+import {pathToFileURL} from 'node:url';import path from 'node:path';import fs from 'node:fs';
+const root=path.resolve(process.argv[2]||'/tmp/wandao-skill'),get=p=>import(pathToFileURL(root+'/'+p));
+const {ACQUISITION_TARGETS,readAcquisitionStatus}=await get('src/progression/acquisition.mjs');
+const {createProgressionInitialState}=await get('src/progression/economy.mjs');
+const {minimumStudy}=await get('src/progression/study-solver.mjs');
+const {layouts}=await get('src/study/layouts.mjs');
+const state=createProgressionInitialState();
+const all=ACQUISITION_TARGETS.filter(x=>x.kind==='skill'&&x.stage===1);
+const rows=all.map(t=>{const req=readAcquisitionStatus(state,t.id).requirements.filter(r=>r.type==='ability');const solution=minimumStudy(req.map(x=>x.id),req.map(x=>x.required-x.actual));return {id:t.id,name:t.name,skillType:t.skillType,axes:req.map(x=>x.id),studies:solution.count,animationMinimumSec:solution.count*5,solution:solution.plan??solution.witness??null};});
+const hist={};for(const row of rows)hist[row.studies]=(hist[row.studies]||0)+1;
+const result={evidence:'read-only projection using already-validated formal solver from a new character. No actual completion, no rerun balance validation. Guaranteed study growth excludes big success; quest content not authored, no route completion duration predicted.',rows,hist,examples:rows.filter(x=>['01A-1','01B-1','31N-1','05N-1'].includes(x.id)),fictionalFragmentGates:ACQUISITION_TARGETS.filter(x=>x.kind==='fragment'&&x.stage===1&&readAcquisitionStatus(state,x.id).available).length,studyActivitySeconds:{ten:50,forty:200,full100:500},failurePolicy:'quests and activities remain voluntary; time includes animations only, not navigation/decisions/loads/content, and natural quota recovery independent.'};
+const file=process.argv[3]||path.resolve(path.dirname(new URL(import.meta.url).pathname),'evidence/goal-budget.json');fs.writeFileSync(file,JSON.stringify(result,null,2));console.log(JSON.stringify({hist,examples:result.examples,fragment:result.fictionalFragmentGates}));

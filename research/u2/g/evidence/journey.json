@@ -1,0 +1,3528 @@
+{
+  "environment": "local HTTP Chromium, synthetic viewport and automation, no actual user timing; initially fresh browser contexts",
+  "runs": [
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "mobile": true,
+      "steps": [
+        {
+          "name": "true-no-save-title",
+          "buttons": [
+            {
+              "text": "開始新遊戲",
+              "disabled": false
+            },
+            {
+              "text": "匯入正式存檔",
+              "disabled": false
+            },
+            {
+              "text": "音量",
+              "disabled": false
+            },
+            {
+              "text": "全螢幕",
+              "disabled": false
+            }
+          ],
+          "state": null
+        },
+        {
+          "name": "new-character",
+          "elapsedMs": 1388
+        },
+        {
+          "name": "choose-character",
+          "elapsedMs": 2849
+        },
+        {
+          "name": "new-plaza",
+          "state": {
+            "location": {
+              "mapId": "radial",
+              "sceneId": null,
+              "x": 768,
+              "y": 490,
+              "direction": "down"
+            },
+            "gender": "female",
+            "tasks": 0,
+            "quota": {
+              "story": {
+                "points": 100,
+                "remainingMs": 600000
+              },
+              "study": {
+                "points": 100,
+                "remainingMs": 600000
+              }
+            },
+            "resources": {
+              "gold": 0,
+              "岩芯鋼": 0,
+              "韌藤絲": 0,
+              "隕晶砂": 0,
+              "幻獸鱗": 0,
+              "護苔絮": 0,
+              "耐蝕鹽": 0,
+              "偏光片": 0,
+              "定彩粉": 0,
+              "承紋坯": 0,
+              "定相砂": 0,
+              "映靈露": 0
+            }
+          },
+          "buttons": [
+            {
+              "text": "點一下開啟音樂",
+              "disabled": false
+            },
+            {
+              "text": "任務",
+              "disabled": false
+            },
+            {
+              "text": "角色",
+              "disabled": false
+            },
+            {
+              "text": "所在地圖",
+              "disabled": false
+            },
+            {
+              "text": "選單",
+              "disabled": false
+            },
+            {
+              "text": "隱藏介面",
+              "disabled": false
+            },
+            {
+              "text": "音量",
+              "disabled": false
+            },
+            {
+              "text": "全螢幕",
+              "disabled": false
+            }
+          ],
+          "network": {
+            "groups": {
+              "css": {
+                "requests": 27,
+                "decodedBodySize": 279809,
+                "transferSize": 287909,
+                "servedCache": 0
+              },
+              "mjs": {
+                "requests": 205,
+                "decodedBodySize": 8504899,
+                "transferSize": 8566399,
+                "servedCache": 0
+              },
+              "json": {
+                "requests": 4,
+                "decodedBodySize": 738610,
+                "transferSize": 739810,
+                "servedCache": 0
+              },
+              "webp": {
+                "requests": 14,
+                "decodedBodySize": 533652,
+                "transferSize": 537852,
+                "servedCache": 0
+              }
+            },
+            "entryCount": 250,
+            "viewport": [
+              390,
+              844
+            ],
+            "canvases": [
+              [
+                390,
+                844
+              ]
+            ],
+            "notice": "歡迎來到萬道學園。可從選單跨院傳送，或查看角色、任務與操作說明。",
+            "body": 844
+          }
+        },
+        {
+          "name": "role",
+          "elapsedMs": 1544
+        },
+        {
+          "name": "role-controls",
+          "buttons": [
+            {
+              "text": "點一下開啟音樂",
+              "disabled": false
+            },
+            {
+              "text": "任務",
+              "disabled": false
+            },
+            {
+              "text": "角色",
+              "disabled": false
+            },
+            {
+              "text": "所在地圖",
+              "disabled": false
+            },
+            {
+              "text": "選單",
+              "disabled": false
+            },
+            {
+              "text": "隱藏介面",
+              "disabled": true
+            },
+            {
+              "text": "音量",
+              "disabled": true
+            },
+            {
+              "text": "全螢幕",
+              "disabled": true
+            },
+            {
+              "text": "關閉",
+              "disabled": false
+            },
+            {
+              "text": "任務",
+              "disabled": false
+            },
+            {
+              "text": "角色",
+              "disabled": true
+            },
+            {
+              "text": "所在地圖",
+              "disabled": false
+            },
+            {
+              "text": "選單",
+              "disabled": false
+            },
+            {
+              "text": "能力",
+              "disabled": false
+            },
+            {
+              "text": "技能",
+              "disabled": false
+            },
+            {
+              "text": "特殊道具",
+              "disabled": false
+            },
+            {
+              "text": "裝備",
+              "disabled": false
+            },
+            {
+              "text": "資源",
+              "disabled": false
+            },
+            {
+              "text": "前往研習",
+              "disabled": false
+            },
+            {
+              "text": "查看能力任務",
+              "disabled": false
+            }
+          ]
+        },
+        {
+          "name": "tasks",
+          "elapsedMs": 1824
+        },
+        {
+          "name": "task-controls",
+          "buttons": [
+            {
+              "text": "任務",
+              "disabled": false
+            },
+            {
+              "text": "角色",
+              "disabled": false
+            },
+            {
+              "text": "所在地圖",
+              "disabled": false
+            },
+            {
+              "text": "選單",
+              "disabled": false
+            },
+            {
+              "text": "隱藏介面",
+              "disabled": true
+            },
+            {
+              "text": "音量",
+              "disabled": true
+            },
+            {
+              "text": "全螢幕",
+              "disabled": true
+            },
+            {
+              "text": "關閉",
+              "disabled": false
+            },
+            {
+              "text": "任務",
+              "disabled": true
+            },
+            {
+              "text": "角色",
+              "disabled": false
+            },
+            {
+              "text": "所在地圖",
+              "disabled": false
+            },
+            {
+              "text": "選單",
+              "disabled": false
+            }
+          ],
+          "text": "全校任務 · 120 條路線／480 個目標 · 完成 0／進行 0\n分類\n依學院\n戰鬥技能\n生產技能\n特殊道具\n學院\n01 數學學院\n02 天文學院\n03 時間學院\n04 空間學院\n05 大地學院\n06 海洋學院\n07 氣象學院\n08 光影學院\n09 醫學學院\n10 幻獸學院\n11 生態學院\n12 植物學院\n13 靈魂學院\n14 夢境學院\n15 記憶學院\n16 命運學院\n17 心靈學院\n18 神話學院\n19 怪談學院\n20 機械學院\n21 鍊金學院\n22 魔法學院\n23 建築學院\n24 異界學院\n25 資訊學院\n26 教育學院\n27 工藝學院\n28 歷史學院\n29 語言學院\n30 法律學院\n31 經濟學院\n32 音樂學院\n33 美術學院\n34 文學學院\n35 表演學院\n36 美食學院\n37 競技學院\n38 武術學院\n39 遺物學院\n40 創世學院\n任務狀態\n全部狀態\n未開放\n可承接\n進行中\n已完成\n01 折線截擊\n戰鬥技能\n0／4 已取得\n01 遞推落印\n戰鬥技能\n0／4 已取得\n01 聚證圓規\n特殊道具\n0／4 已取得"
+        },
+        {
+          "name": "menu",
+          "buttons": [
+            {
+              "text": "任務",
+              "disabled": false
+            },
+            {
+              "text": "角色",
+              "disabled": false
+            },
+            {
+              "text": "所在地圖",
+              "disabled": false
+            },
+            {
+              "text": "選單",
+              "disabled": false
+            },
+            {
+              "text": "隱藏介面",
+              "disabled": true
+            },
+            {
+              "text": "音量",
+              "disabled": true
+            },
+            {
+              "text": "全螢幕",
+              "disabled": true
+            },
+            {
+              "text": "關閉",
+              "disabled": false
+            },
+            {
+              "text": "任務",
+              "disabled": false
+            },
+            {
+              "text": "角色",
+              "disabled": false
+            },
+            {
+              "text": "所在地圖",
+              "disabled": false
+            },
+            {
+              "text": "選單",
+              "disabled": true
+            },
+            {
+              "text": "◇跨院傳送",
+              "disabled": false
+            },
+            {
+              "text": "◆任務總覽",
+              "disabled": false
+            },
+            {
+              "text": "◉前往研習",
+              "disabled": false
+            },
+            {
+              "text": "♜競賽館",
+              "disabled": false
+            },
+            {
+              "text": "▣存檔管理",
+              "disabled": false
+            },
+            {
+              "text": "♪音量設定",
+              "disabled": false
+            },
+            {
+              "text": "?操作說明",
+              "disabled": false
+            }
+          ]
+        },
+        {
+          "name": "world-select",
+          "elapsedMs": 712
+        },
+        {
+          "name": "transfer-academy01",
+          "elapsedMs": 909
+        },
+        {
+          "name": "academy01",
+          "state": {
+            "location": {
+              "mapId": "academy-01",
+              "sceneId": null,
+              "x": 992,
+              "y": 1916,
+              "direction": "up"
+            },
+            "gender": "female",
+            "tasks": 0,
+            "quota": {
+              "story": {
+                "points": 100,
+                "remainingMs": 600000
+              },
+              "study": {
+                "points": 100,
+                "remainingMs": 600000
+              }
+            },
+            "resources": {
+              "gold": 0,
+              "岩芯鋼": 0,
+              "韌藤絲": 0,
+              "隕晶砂": 0,
+              "幻獸鱗": 0,
+              "護苔絮": 0,
+              "耐蝕鹽": 0,
+              "偏光片": 0,
+              "定彩粉": 0,
+              "承紋坯": 0,
+              "定相砂": 0,
+              "映靈露": 0
+            }
+          },
+          "network": {
+            "groups": {
+              "css": {
+                "requests": 27,
+                "decodedBodySize": 279809,
+                "transferSize": 287909,
+                "servedCache": 0
+              },
+              "mjs": {
+                "requests": 205,
+                "decodedBodySize": 8504899,
+                "transferSize": 8566399,
+                "servedCache": 0
+              },
+              "json": {
+                "requests": 4,
+                "decodedBodySize": 738610,
+                "transferSize": 739810,
+                "servedCache": 0
+              },
+              "webp": {
+                "requests": 14,
+                "decodedBodySize": 533652,
+                "transferSize": 537852,
+                "servedCache": 0
+              }
+            },
+            "entryCount": 250,
+            "viewport": [
+              390,
+              844
+            ],
+            "canvases": [
+              [
+                390,
+                844
+              ]
+            ],
+            "notice": "已抵達 數學學院。",
+            "body": 844
+          }
+        },
+        {
+          "name": "reload-formal-resume",
+          "elapsedMs": 2076
+        },
+        {
+          "name": "resume",
+          "state": {
+            "location": {
+              "mapId": "academy-01",
+              "sceneId": null,
+              "x": 992,
+              "y": 1916,
+              "direction": "up"
+            },
+            "gender": "female",
+            "tasks": 0,
+            "quota": {
+              "story": {
+                "points": 100,
+                "remainingMs": 600000
+              },
+              "study": {
+                "points": 100,
+                "remainingMs": 600000
+              }
+            },
+            "resources": {
+              "gold": 0,
+              "岩芯鋼": 0,
+              "韌藤絲": 0,
+              "隕晶砂": 0,
+              "幻獸鱗": 0,
+              "護苔絮": 0,
+              "耐蝕鹽": 0,
+              "偏光片": 0,
+              "定彩粉": 0,
+              "承紋坯": 0,
+              "定相砂": 0,
+              "映靈露": 0
+            }
+          },
+          "network": {
+            "groups": {
+              "css": {
+                "requests": 27,
+                "decodedBodySize": 279809,
+                "transferSize": 0,
+                "servedCache": 27
+              },
+              "mjs": {
+                "requests": 205,
+                "decodedBodySize": 8504899,
+                "transferSize": 0,
+                "servedCache": 205
+              },
+              "json": {
+                "requests": 4,
+                "decodedBodySize": 738610,
+                "transferSize": 0,
+                "servedCache": 4
+              },
+              "webp": {
+                "requests": 14,
+                "decodedBodySize": 602714,
+                "transferSize": 0,
+                "servedCache": 14
+              }
+            },
+            "entryCount": 250,
+            "viewport": [
+              390,
+              844
+            ],
+            "canvases": [
+              [
+                390,
+                844
+              ]
+            ],
+            "notice": "",
+            "body": 844
+          },
+          "buttons": [
+            {
+              "text": "點一下開啟音樂",
+              "disabled": false
+            },
+            {
+              "text": "任務",
+              "disabled": false
+            },
+            {
+              "text": "角色",
+              "disabled": false
+            },
+            {
+              "text": "所在地圖",
+              "disabled": false
+            },
+            {
+              "text": "選單",
+              "disabled": false
+            },
+            {
+              "text": "隱藏介面",
+              "disabled": false
+            },
+            {
+              "text": "音量",
+              "disabled": false
+            },
+            {
+              "text": "全螢幕",
+              "disabled": false
+            }
+          ]
+        }
+      ],
+      "errors": [],
+      "http": [],
+      "ok": true
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "mobile": true,
+      "steps": [
+        {
+          "name": "true-no-save-title",
+          "buttons": [
+            {
+              "text": "開始新遊戲",
+              "disabled": false
+            },
+            {
+              "text": "匯入正式存檔",
+              "disabled": false
+            },
+            {
+              "text": "音量",
+              "disabled": false
+            },
+            {
+              "text": "全螢幕",
+              "disabled": false
+            }
+          ],
+          "state": null
+        },
+        {
+          "name": "new-character",
+          "elapsedMs": 278
+        },
+        {
+          "name": "choose-character",
+          "elapsedMs": 1904
+        },
+        {
+          "name": "new-plaza",
+          "state": {
+            "location": {
+              "mapId": "radial",
+              "sceneId": null,
+              "x": 768,
+              "y": 490,
+              "direction": "down"
+            },
+            "gender": "female",
+            "tasks": 0,
+            "quota": {
+              "story": {
+                "points": 100,
+                "remainingMs": 600000
+              },
+              "study": {
+                "points": 100,
+                "remainingMs": 600000
+              }
+            },
+            "resources": {
+              "gold": 0,
+              "岩芯鋼": 0,
+              "韌藤絲": 0,
+              "隕晶砂": 0,
+              "幻獸鱗": 0,
+              "護苔絮": 0,
+              "耐蝕鹽": 0,
+              "偏光片": 0,
+              "定彩粉": 0,
+              "承紋坯": 0,
+              "定相砂": 0,
+              "映靈露": 0
+            }
+          },
+          "buttons": [
+            {
+              "text": "點一下開啟音樂",
+              "disabled": false
+            },
+            {
+              "text": "任務",
+              "disabled": false
+            },
+            {
+              "text": "角色",
+              "disabled": false
+            },
+            {
+              "text": "所在地圖",
+              "disabled": false
+            },
+            {
+              "text": "選單",
+              "disabled": false
+            },
+            {
+              "text": "隱藏介面",
+              "disabled": false
+            },
+            {
+              "text": "音量",
+              "disabled": false
+            },
+            {
+              "text": "全螢幕",
+              "disabled": false
+            }
+          ],
+          "network": {
+            "groups": {
+              "css": {
+                "requests": 27,
+                "decodedBodySize": 279809,
+                "transferSize": 287909,
+                "servedCache": 0
+              },
+              "mjs": {
+                "requests": 205,
+                "decodedBodySize": 8504899,
+                "transferSize": 8566399,
+                "servedCache": 0
+              },
+              "json": {
+                "requests": 4,
+                "decodedBodySize": 738610,
+                "transferSize": 739810,
+                "servedCache": 0
+              },
+              "webp": {
+                "requests": 14,
+                "decodedBodySize": 799782,
+                "transferSize": 803982,
+                "servedCache": 0
+              }
+            },
+            "entryCount": 250,
+            "viewport": [
+              844,
+              390
+            ],
+            "canvases": [
+              [
+                844,
+                390
+              ]
+            ],
+            "notice": "歡迎來到萬道學園。可從選單跨院傳送，或查看角色、任務與操作說明。",
+            "body": 390
+          }
+        },
+        {
+          "name": "role",
+          "elapsedMs": 843
+        },
+        {
+          "name": "role-controls",
+          "buttons": [
+            {
+              "text": "點一下開啟音樂",
+              "disabled": false
+            },
+            {
+              "text": "任務",
+              "disabled": false
+            },
+            {
+              "text": "角色",
+              "disabled": false
+            },
+            {
+              "text": "所在地圖",
+              "disabled": false
+            },
+            {
+              "text": "選單",
+              "disabled": false
+            },
+            {
+              "text": "隱藏介面",
+              "disabled": true
+            },
+            {
+              "text": "音量",
+              "disabled": true
+            },
+            {
+              "text": "全螢幕",
+              "disabled": true
+            },
+            {
+              "text": "關閉",
+              "disabled": false
+            },
+            {
+              "text": "任務",
+              "disabled": false
+            },
+            {
+              "text": "角色",
+              "disabled": true
+            },
+            {
+              "text": "所在地圖",
+              "disabled": false
+            },
+            {
+              "text": "選單",
+              "disabled": false
+            },
+            {
+              "text": "能力",
+              "disabled": false
+            },
+            {
+              "text": "技能",
+              "disabled": false
+            },
+            {
+              "text": "特殊道具",
+              "disabled": false
+            },
+            {
+              "text": "裝備",
+              "disabled": false
+            },
+            {
+              "text": "資源",
+              "disabled": false
+            },
+            {
+              "text": "前往研習",
+              "disabled": false
+            },
+            {
+              "text": "查看能力任務",
+              "disabled": false
+            }
+          ]
+        },
+        {
+          "name": "tasks",
+          "elapsedMs": 2415
+        },
+        {
+          "name": "task-controls",
+          "buttons": [
+            {
+              "text": "任務",
+              "disabled": false
+            },
+            {
+              "text": "角色",
+              "disabled": false
+            },
+            {
+              "text": "所在地圖",
+              "disabled": false
+            },
+            {
+              "text": "選單",
+              "disabled": false
+            },
+            {
+              "text": "隱藏介面",
+              "disabled": true
+            },
+            {
+              "text": "音量",
+              "disabled": true
+            },
+            {
+              "text": "全螢幕",
+              "disabled": true
+            },
+            {
+              "text": "關閉",
+              "disabled": false
+            },
+            {
+              "text": "任務",
+              "disabled": true
+            },
+            {
+              "text": "角色",
+              "disabled": false
+            },
+            {
+              "text": "所在地圖",
+              "disabled": false
+            },
+            {
+              "text": "選單",
+              "disabled": false
+            }
+          ],
+          "text": "全校任務 · 120 條路線／480 個目標 · 完成 0／進行 0\n分類\n依學院\n戰鬥技能\n生產技能\n特殊道具\n學院\n01 數學學院\n02 天文學院\n03 時間學院\n04 空間學院\n05 大地學院\n06 海洋學院\n07 氣象學院\n08 光影學院\n09 醫學學院\n10 幻獸學院\n11 生態學院\n12 植物學院\n13 靈魂學院\n14 夢境學院\n15 記憶學院\n16 命運學院\n17 心靈學院\n18 神話學院\n19 怪談學院\n20 機械學院\n21 鍊金學院\n22 魔法學院\n23 建築學院\n24 異界學院\n25 資訊學院\n26 教育學院\n27 工藝學院\n28 歷史學院\n29 語言學院\n30 法律學院\n31 經濟學院\n32 音樂學院\n33 美術學院\n34 文學學院\n35 表演學院\n36 美食學院\n37 競技學院\n38 武術學院\n39 遺物學院\n40 創世學院\n任務狀態\n全部狀態\n未開放\n可承接\n進行中\n已完成\n01 折線截擊\n戰鬥技能\n0／4 已取得\n01 遞推落印\n戰鬥技能\n0／4 已取得\n01 聚證圓規\n特殊道具\n0／4 已取得"
+        },
+        {
+          "name": "menu",
+          "buttons": [
+            {
+              "text": "任務",
+              "disabled": false
+            },
+            {
+              "text": "角色",
+              "disabled": false
+            },
+            {
+              "text": "所在地圖",
+              "disabled": false
+            },
+            {
+              "text": "選單",
+              "disabled": false
+            },
+            {
+              "text": "隱藏介面",
+              "disabled": true
+            },
+            {
+              "text": "音量",
+              "disabled": true
+            },
+            {
+              "text": "全螢幕",
+              "disabled": true
+            },
+            {
+              "text": "關閉",
+              "disabled": false
+            },
+            {
+              "text": "任務",
+              "disabled": false
+            },
+            {
+              "text": "角色",
+              "disabled": false
+            },
+            {
+              "text": "所在地圖",
+              "disabled": false
+            },
+            {
+              "text": "選單",
+              "disabled": true
+            },
+            {
+              "text": "◇跨院傳送",
+              "disabled": false
+            },
+            {
+              "text": "◆任務總覽",
+              "disabled": false
+            },
+            {
+              "text": "◉前往研習",
+              "disabled": false
+            },
+            {
+              "text": "♜競賽館",
+              "disabled": false
+            },
+            {
+              "text": "▣存檔管理",
+              "disabled": false
+            },
+            {
+              "text": "♪音量設定",
+              "disabled": false
+            },
+            {
+              "text": "?操作說明",
+              "disabled": false
+            }
+          ]
+        },
+        {
+          "name": "world-select",
+          "elapsedMs": 553
+        },
+        {
+          "name": "transfer-academy01",
+          "elapsedMs": 1962
+        },
+        {
+          "name": "academy01",
+          "state": {
+            "location": {
+              "mapId": "academy-01",
+              "sceneId": null,
+              "x": 992,
+              "y": 1916,
+              "direction": "up"
+            },
+            "gender": "female",
+            "tasks": 0,
+            "quota": {
+              "story": {
+                "points": 100,
+                "remainingMs": 600000
+              },
+              "study": {
+                "points": 100,
+                "remainingMs": 600000
+              }
+            },
+            "resources": {
+              "gold": 0,
+              "岩芯鋼": 0,
+              "韌藤絲": 0,
+              "隕晶砂": 0,
+              "幻獸鱗": 0,
+              "護苔絮": 0,
+              "耐蝕鹽": 0,
+              "偏光片": 0,
+              "定彩粉": 0,
+              "承紋坯": 0,
+              "定相砂": 0,
+              "映靈露": 0
+            }
+          },
+          "network": {
+            "groups": {
+              "css": {
+                "requests": 27,
+                "decodedBodySize": 279809,
+                "transferSize": 287909,
+                "servedCache": 0
+              },
+              "mjs": {
+                "requests": 205,
+                "decodedBodySize": 8504899,
+                "transferSize": 8566399,
+                "servedCache": 0
+              },
+              "json": {
+                "requests": 4,
+                "decodedBodySize": 738610,
+                "transferSize": 739810,
+                "servedCache": 0
+              },
+              "webp": {
+                "requests": 14,
+                "decodedBodySize": 799782,
+                "transferSize": 803982,
+                "servedCache": 0
+              }
+            },
+            "entryCount": 250,
+            "viewport": [
+              844,
+              390
+            ],
+            "canvases": [
+              [
+                844,
+                390
+              ]
+            ],
+            "notice": "已抵達 數學學院。",
+            "body": 390
+          }
+        },
+        {
+          "name": "reload-formal-resume",
+          "elapsedMs": 5573
+        },
+        {
+          "name": "resume",
+          "state": {
+            "location": {
+              "mapId": "academy-01",
+              "sceneId": null,
+              "x": 992,
+              "y": 1916,
+              "direction": "up"
+            },
+            "gender": "female",
+            "tasks": 0,
+            "quota": {
+              "story": {
+                "points": 100,
+                "remainingMs": 600000
+              },
+              "study": {
+                "points": 100,
+                "remainingMs": 600000
+              }
+            },
+            "resources": {
+              "gold": 0,
+              "岩芯鋼": 0,
+              "韌藤絲": 0,
+              "隕晶砂": 0,
+              "幻獸鱗": 0,
+              "護苔絮": 0,
+              "耐蝕鹽": 0,
+              "偏光片": 0,
+              "定彩粉": 0,
+              "承紋坯": 0,
+              "定相砂": 0,
+              "映靈露": 0
+            }
+          },
+          "network": {
+            "groups": {
+              "css": {
+                "requests": 27,
+                "decodedBodySize": 279809,
+                "transferSize": 0,
+                "servedCache": 27
+              },
+              "mjs": {
+                "requests": 205,
+                "decodedBodySize": 8504899,
+                "transferSize": 0,
+                "servedCache": 205
+              },
+              "json": {
+                "requests": 4,
+                "decodedBodySize": 738610,
+                "transferSize": 0,
+                "servedCache": 4
+              },
+              "webp": {
+                "requests": 14,
+                "decodedBodySize": 519252,
+                "transferSize": 0,
+                "servedCache": 14
+              }
+            },
+            "entryCount": 250,
+            "viewport": [
+              844,
+              390
+            ],
+            "canvases": [
+              [
+                844,
+                390
+              ]
+            ],
+            "notice": "",
+            "body": 390
+          },
+          "buttons": [
+            {
+              "text": "點一下開啟音樂",
+              "disabled": false
+            },
+            {
+              "text": "任務",
+              "disabled": false
+            },
+            {
+              "text": "角色",
+              "disabled": false
+            },
+            {
+              "text": "所在地圖",
+              "disabled": false
+            },
+            {
+              "text": "選單",
+              "disabled": false
+            },
+            {
+              "text": "隱藏介面",
+              "disabled": false
+            },
+            {
+              "text": "音量",
+              "disabled": false
+            },
+            {
+              "text": "全螢幕",
+              "disabled": false
+            }
+          ]
+        }
+      ],
+      "errors": [],
+      "http": [],
+      "ok": true
+    },
+    {
+      "viewport": [
+        1280,
+        900
+      ],
+      "mobile": false,
+      "steps": [
+        {
+          "name": "true-no-save-title",
+          "buttons": [
+            {
+              "text": "開始新遊戲",
+              "disabled": false
+            },
+            {
+              "text": "匯入正式存檔",
+              "disabled": false
+            },
+            {
+              "text": "音量",
+              "disabled": false
+            },
+            {
+              "text": "全螢幕",
+              "disabled": false
+            }
+          ],
+          "state": null
+        },
+        {
+          "name": "new-character",
+          "elapsedMs": 84
+        },
+        {
+          "name": "choose-character",
+          "elapsedMs": 1548
+        },
+        {
+          "name": "new-plaza",
+          "state": {
+            "location": {
+              "mapId": "radial",
+              "sceneId": null,
+              "x": 768,
+              "y": 490,
+              "direction": "down"
+            },
+            "gender": "female",
+            "tasks": 0,
+            "quota": {
+              "story": {
+                "points": 100,
+                "remainingMs": 600000
+              },
+              "study": {
+                "points": 100,
+                "remainingMs": 600000
+              }
+            },
+            "resources": {
+              "gold": 0,
+              "岩芯鋼": 0,
+              "韌藤絲": 0,
+              "隕晶砂": 0,
+              "幻獸鱗": 0,
+              "護苔絮": 0,
+              "耐蝕鹽": 0,
+              "偏光片": 0,
+              "定彩粉": 0,
+              "承紋坯": 0,
+              "定相砂": 0,
+              "映靈露": 0
+            }
+          },
+          "buttons": [
+            {
+              "text": "點一下開啟音樂",
+              "disabled": false
+            },
+            {
+              "text": "任務",
+              "disabled": false
+            },
+            {
+              "text": "角色",
+              "disabled": false
+            },
+            {
+              "text": "所在地圖",
+              "disabled": false
+            },
+            {
+              "text": "選單",
+              "disabled": false
+            },
+            {
+              "text": "隱藏介面",
+              "disabled": false
+            },
+            {
+              "text": "音量",
+              "disabled": false
+            },
+            {
+              "text": "全螢幕",
+              "disabled": false
+            }
+          ],
+          "network": {
+            "groups": {
+              "css": {
+                "requests": 27,
+                "decodedBodySize": 279809,
+                "transferSize": 287909,
+                "servedCache": 0
+              },
+              "mjs": {
+                "requests": 205,
+                "decodedBodySize": 8504899,
+                "transferSize": 8566399,
+                "servedCache": 0
+              },
+              "json": {
+                "requests": 4,
+                "decodedBodySize": 738610,
+                "transferSize": 739810,
+                "servedCache": 0
+              },
+              "webp": {
+                "requests": 14,
+                "decodedBodySize": 799732,
+                "transferSize": 803932,
+                "servedCache": 0
+              }
+            },
+            "entryCount": 250,
+            "viewport": [
+              1280,
+              900
+            ],
+            "canvases": [
+              [
+                1280,
+                900
+              ]
+            ],
+            "notice": "歡迎來到萬道學園。可從選單跨院傳送，或查看角色、任務與操作說明。",
+            "body": 900
+          }
+        },
+        {
+          "name": "role",
+          "elapsedMs": 310
+        },
+        {
+          "name": "role-controls",
+          "buttons": [
+            {
+              "text": "點一下開啟音樂",
+              "disabled": false
+            },
+            {
+              "text": "任務",
+              "disabled": false
+            },
+            {
+              "text": "角色",
+              "disabled": false
+            },
+            {
+              "text": "所在地圖",
+              "disabled": false
+            },
+            {
+              "text": "選單",
+              "disabled": false
+            },
+            {
+              "text": "隱藏介面",
+              "disabled": true
+            },
+            {
+              "text": "音量",
+              "disabled": true
+            },
+            {
+              "text": "全螢幕",
+              "disabled": true
+            },
+            {
+              "text": "關閉",
+              "disabled": false
+            },
+            {
+              "text": "任務",
+              "disabled": false
+            },
+            {
+              "text": "角色",
+              "disabled": true
+            },
+            {
+              "text": "所在地圖",
+              "disabled": false
+            },
+            {
+              "text": "選單",
+              "disabled": false
+            },
+            {
+              "text": "能力",
+              "disabled": false
+            },
+            {
+              "text": "技能",
+              "disabled": false
+            },
+            {
+              "text": "特殊道具",
+              "disabled": false
+            },
+            {
+              "text": "裝備",
+              "disabled": false
+            },
+            {
+              "text": "資源",
+              "disabled": false
+            },
+            {
+              "text": "前往研習",
+              "disabled": false
+            },
+            {
+              "text": "查看能力任務",
+              "disabled": false
+            }
+          ]
+        },
+        {
+          "name": "tasks",
+          "elapsedMs": 2022
+        },
+        {
+          "name": "task-controls",
+          "buttons": [
+            {
+              "text": "任務",
+              "disabled": false
+            },
+            {
+              "text": "角色",
+              "disabled": false
+            },
+            {
+              "text": "所在地圖",
+              "disabled": false
+            },
+            {
+              "text": "選單",
+              "disabled": false
+            },
+            {
+              "text": "隱藏介面",
+              "disabled": true
+            },
+            {
+              "text": "音量",
+              "disabled": true
+            },
+            {
+              "text": "全螢幕",
+              "disabled": true
+            },
+            {
+              "text": "關閉",
+              "disabled": false
+            },
+            {
+              "text": "任務",
+              "disabled": true
+            },
+            {
+              "text": "角色",
+              "disabled": false
+            },
+            {
+              "text": "所在地圖",
+              "disabled": false
+            },
+            {
+              "text": "選單",
+              "disabled": false
+            }
+          ],
+          "text": "全校任務 · 120 條路線／480 個目標 · 完成 0／進行 0\n分類\n依學院\n戰鬥技能\n生產技能\n特殊道具\n學院\n01 數學學院\n02 天文學院\n03 時間學院\n04 空間學院\n05 大地學院\n06 海洋學院\n07 氣象學院\n08 光影學院\n09 醫學學院\n10 幻獸學院\n11 生態學院\n12 植物學院\n13 靈魂學院\n14 夢境學院\n15 記憶學院\n16 命運學院\n17 心靈學院\n18 神話學院\n19 怪談學院\n20 機械學院\n21 鍊金學院\n22 魔法學院\n23 建築學院\n24 異界學院\n25 資訊學院\n26 教育學院\n27 工藝學院\n28 歷史學院\n29 語言學院\n30 法律學院\n31 經濟學院\n32 音樂學院\n33 美術學院\n34 文學學院\n35 表演學院\n36 美食學院\n37 競技學院\n38 武術學院\n39 遺物學院\n40 創世學院\n任務狀態\n全部狀態\n未開放\n可承接\n進行中\n已完成\n01 折線截擊\n戰鬥技能\n0／4 已取得\n01 遞推落印\n戰鬥技能\n0／4 已取得\n01 聚證圓規\n特殊道具\n0／4 已取得"
+        },
+        {
+          "name": "menu",
+          "buttons": [
+            {
+              "text": "任務",
+              "disabled": false
+            },
+            {
+              "text": "角色",
+              "disabled": false
+            },
+            {
+              "text": "所在地圖",
+              "disabled": false
+            },
+            {
+              "text": "選單",
+              "disabled": false
+            },
+            {
+              "text": "隱藏介面",
+              "disabled": true
+            },
+            {
+              "text": "音量",
+              "disabled": true
+            },
+            {
+              "text": "全螢幕",
+              "disabled": true
+            },
+            {
+              "text": "關閉",
+              "disabled": false
+            },
+            {
+              "text": "任務",
+              "disabled": false
+            },
+            {
+              "text": "角色",
+              "disabled": false
+            },
+            {
+              "text": "所在地圖",
+              "disabled": false
+            },
+            {
+              "text": "選單",
+              "disabled": true
+            },
+            {
+              "text": "◇跨院傳送",
+              "disabled": false
+            },
+            {
+              "text": "◆任務總覽",
+              "disabled": false
+            },
+            {
+              "text": "◉前往研習",
+              "disabled": false
+            },
+            {
+              "text": "♜競賽館",
+              "disabled": false
+            },
+            {
+              "text": "▣存檔管理",
+              "disabled": false
+            },
+            {
+              "text": "♪音量設定",
+              "disabled": false
+            },
+            {
+              "text": "?操作說明",
+              "disabled": false
+            }
+          ]
+        },
+        {
+          "name": "world-select",
+          "elapsedMs": 169
+        },
+        {
+          "name": "transfer-academy01",
+          "elapsedMs": 866
+        },
+        {
+          "name": "academy01",
+          "state": {
+            "location": {
+              "mapId": "academy-01",
+              "sceneId": null,
+              "x": 992,
+              "y": 1916,
+              "direction": "up"
+            },
+            "gender": "female",
+            "tasks": 0,
+            "quota": {
+              "story": {
+                "points": 100,
+                "remainingMs": 600000
+              },
+              "study": {
+                "points": 100,
+                "remainingMs": 600000
+              }
+            },
+            "resources": {
+              "gold": 0,
+              "岩芯鋼": 0,
+              "韌藤絲": 0,
+              "隕晶砂": 0,
+              "幻獸鱗": 0,
+              "護苔絮": 0,
+              "耐蝕鹽": 0,
+              "偏光片": 0,
+              "定彩粉": 0,
+              "承紋坯": 0,
+              "定相砂": 0,
+              "映靈露": 0
+            }
+          },
+          "network": {
+            "groups": {
+              "css": {
+                "requests": 27,
+                "decodedBodySize": 279809,
+                "transferSize": 287909,
+                "servedCache": 0
+              },
+              "mjs": {
+                "requests": 205,
+                "decodedBodySize": 8504899,
+                "transferSize": 8566399,
+                "servedCache": 0
+              },
+              "json": {
+                "requests": 4,
+                "decodedBodySize": 738610,
+                "transferSize": 739810,
+                "servedCache": 0
+              },
+              "webp": {
+                "requests": 14,
+                "decodedBodySize": 799732,
+                "transferSize": 803932,
+                "servedCache": 0
+              }
+            },
+            "entryCount": 250,
+            "viewport": [
+              1280,
+              900
+            ],
+            "canvases": [
+              [
+                1280,
+                900
+              ]
+            ],
+            "notice": "已抵達 數學學院。",
+            "body": 900
+          }
+        },
+        {
+          "name": "reload-formal-resume",
+          "elapsedMs": 4059
+        },
+        {
+          "name": "resume",
+          "state": {
+            "location": {
+              "mapId": "academy-01",
+              "sceneId": null,
+              "x": 992,
+              "y": 1916,
+              "direction": "up"
+            },
+            "gender": "female",
+            "tasks": 0,
+            "quota": {
+              "story": {
+                "points": 100,
+                "remainingMs": 600000
+              },
+              "study": {
+                "points": 100,
+                "remainingMs": 600000
+              }
+            },
+            "resources": {
+              "gold": 0,
+              "岩芯鋼": 0,
+              "韌藤絲": 0,
+              "隕晶砂": 0,
+              "幻獸鱗": 0,
+              "護苔絮": 0,
+              "耐蝕鹽": 0,
+              "偏光片": 0,
+              "定彩粉": 0,
+              "承紋坯": 0,
+              "定相砂": 0,
+              "映靈露": 0
+            }
+          },
+          "network": {
+            "groups": {
+              "css": {
+                "requests": 27,
+                "decodedBodySize": 279809,
+                "transferSize": 0,
+                "servedCache": 27
+              },
+              "mjs": {
+                "requests": 205,
+                "decodedBodySize": 8504899,
+                "transferSize": 0,
+                "servedCache": 205
+              },
+              "json": {
+                "requests": 4,
+                "decodedBodySize": 738610,
+                "transferSize": 0,
+                "servedCache": 4
+              },
+              "webp": {
+                "requests": 14,
+                "decodedBodySize": 1196780,
+                "transferSize": 0,
+                "servedCache": 14
+              }
+            },
+            "entryCount": 250,
+            "viewport": [
+              1280,
+              900
+            ],
+            "canvases": [
+              [
+                1280,
+                900
+              ]
+            ],
+            "notice": "",
+            "body": 900
+          },
+          "buttons": [
+            {
+              "text": "點一下開啟音樂",
+              "disabled": false
+            },
+            {
+              "text": "任務",
+              "disabled": false
+            },
+            {
+              "text": "角色",
+              "disabled": false
+            },
+            {
+              "text": "所在地圖",
+              "disabled": false
+            },
+            {
+              "text": "選單",
+              "disabled": false
+            },
+            {
+              "text": "隱藏介面",
+              "disabled": false
+            },
+            {
+              "text": "音量",
+              "disabled": false
+            },
+            {
+              "text": "全螢幕",
+              "disabled": false
+            }
+          ]
+        }
+      ],
+      "errors": [],
+      "http": [],
+      "ok": true
+    },
+    {
+      "viewport": [
+        320,
+        720
+      ],
+      "mobile": true,
+      "steps": [
+        {
+          "name": "true-no-save-title",
+          "buttons": [
+            {
+              "text": "開始新遊戲",
+              "disabled": false
+            },
+            {
+              "text": "匯入正式存檔",
+              "disabled": false
+            },
+            {
+              "text": "音量",
+              "disabled": false
+            },
+            {
+              "text": "全螢幕",
+              "disabled": false
+            }
+          ],
+          "state": null
+        },
+        {
+          "name": "new-character",
+          "elapsedMs": 186
+        },
+        {
+          "name": "choose-character",
+          "elapsedMs": 1618
+        },
+        {
+          "name": "new-plaza",
+          "state": {
+            "location": {
+              "mapId": "radial",
+              "sceneId": null,
+              "x": 768,
+              "y": 490,
+              "direction": "down"
+            },
+            "gender": "female",
+            "tasks": 0,
+            "quota": {
+              "story": {
+                "points": 100,
+                "remainingMs": 600000
+              },
+              "study": {
+                "points": 100,
+                "remainingMs": 600000
+              }
+            },
+            "resources": {
+              "gold": 0,
+              "岩芯鋼": 0,
+              "韌藤絲": 0,
+              "隕晶砂": 0,
+              "幻獸鱗": 0,
+              "護苔絮": 0,
+              "耐蝕鹽": 0,
+              "偏光片": 0,
+              "定彩粉": 0,
+              "承紋坯": 0,
+              "定相砂": 0,
+              "映靈露": 0
+            }
+          },
+          "buttons": [
+            {
+              "text": "點一下開啟音樂",
+              "disabled": false
+            },
+            {
+              "text": "任務",
+              "disabled": false
+            },
+            {
+              "text": "角色",
+              "disabled": false
+            },
+            {
+              "text": "所在地圖",
+              "disabled": false
+            },
+            {
+              "text": "選單",
+              "disabled": false
+            },
+            {
+              "text": "隱藏介面",
+              "disabled": false
+            },
+            {
+              "text": "音量",
+              "disabled": false
+            },
+            {
+              "text": "全螢幕",
+              "disabled": false
+            }
+          ],
+          "network": {
+            "groups": {
+              "css": {
+                "requests": 27,
+                "decodedBodySize": 279809,
+                "transferSize": 287909,
+                "servedCache": 0
+              },
+              "mjs": {
+                "requests": 205,
+                "decodedBodySize": 8504899,
+                "transferSize": 8566399,
+                "servedCache": 0
+              },
+              "json": {
+                "requests": 4,
+                "decodedBodySize": 738610,
+                "transferSize": 739810,
+                "servedCache": 0
+              },
+              "webp": {
+                "requests": 14,
+                "decodedBodySize": 534548,
+                "transferSize": 538748,
+                "servedCache": 0
+              }
+            },
+            "entryCount": 250,
+            "viewport": [
+              320,
+              720
+            ],
+            "canvases": [
+              [
+                320,
+                720
+              ]
+            ],
+            "notice": "歡迎來到萬道學園。可從選單跨院傳送，或查看角色、任務與操作說明。",
+            "body": 720
+          }
+        },
+        {
+          "name": "role",
+          "elapsedMs": 381
+        },
+        {
+          "name": "role-controls",
+          "buttons": [
+            {
+              "text": "點一下開啟音樂",
+              "disabled": false
+            },
+            {
+              "text": "任務",
+              "disabled": false
+            },
+            {
+              "text": "角色",
+              "disabled": false
+            },
+            {
+              "text": "所在地圖",
+              "disabled": false
+            },
+            {
+              "text": "選單",
+              "disabled": false
+            },
+            {
+              "text": "隱藏介面",
+              "disabled": true
+            },
+            {
+              "text": "音量",
+              "disabled": true
+            },
+            {
+              "text": "全螢幕",
+              "disabled": true
+            },
+            {
+              "text": "關閉",
+              "disabled": false
+            },
+            {
+              "text": "任務",
+              "disabled": false
+            },
+            {
+              "text": "角色",
+              "disabled": true
+            },
+            {
+              "text": "所在地圖",
+              "disabled": false
+            },
+            {
+              "text": "選單",
+              "disabled": false
+            },
+            {
+              "text": "能力",
+              "disabled": false
+            },
+            {
+              "text": "技能",
+              "disabled": false
+            },
+            {
+              "text": "特殊道具",
+              "disabled": false
+            },
+            {
+              "text": "裝備",
+              "disabled": false
+            },
+            {
+              "text": "資源",
+              "disabled": false
+            },
+            {
+              "text": "前往研習",
+              "disabled": false
+            },
+            {
+              "text": "查看能力任務",
+              "disabled": false
+            }
+          ]
+        },
+        {
+          "name": "tasks",
+          "elapsedMs": 1018
+        },
+        {
+          "name": "task-controls",
+          "buttons": [
+            {
+              "text": "任務",
+              "disabled": false
+            },
+            {
+              "text": "角色",
+              "disabled": false
+            },
+            {
+              "text": "所在地圖",
+              "disabled": false
+            },
+            {
+              "text": "選單",
+              "disabled": false
+            },
+            {
+              "text": "隱藏介面",
+              "disabled": true
+            },
+            {
+              "text": "音量",
+              "disabled": true
+            },
+            {
+              "text": "全螢幕",
+              "disabled": true
+            },
+            {
+              "text": "關閉",
+              "disabled": false
+            },
+            {
+              "text": "任務",
+              "disabled": true
+            },
+            {
+              "text": "角色",
+              "disabled": false
+            },
+            {
+              "text": "所在地圖",
+              "disabled": false
+            },
+            {
+              "text": "選單",
+              "disabled": false
+            }
+          ],
+          "text": "全校任務 · 120 條路線／480 個目標 · 完成 0／進行 0\n分類\n依學院\n戰鬥技能\n生產技能\n特殊道具\n學院\n01 數學學院\n02 天文學院\n03 時間學院\n04 空間學院\n05 大地學院\n06 海洋學院\n07 氣象學院\n08 光影學院\n09 醫學學院\n10 幻獸學院\n11 生態學院\n12 植物學院\n13 靈魂學院\n14 夢境學院\n15 記憶學院\n16 命運學院\n17 心靈學院\n18 神話學院\n19 怪談學院\n20 機械學院\n21 鍊金學院\n22 魔法學院\n23 建築學院\n24 異界學院\n25 資訊學院\n26 教育學院\n27 工藝學院\n28 歷史學院\n29 語言學院\n30 法律學院\n31 經濟學院\n32 音樂學院\n33 美術學院\n34 文學學院\n35 表演學院\n36 美食學院\n37 競技學院\n38 武術學院\n39 遺物學院\n40 創世學院\n任務狀態\n全部狀態\n未開放\n可承接\n進行中\n已完成\n01 折線截擊\n戰鬥技能\n0／4 已取得\n01 遞推落印\n戰鬥技能\n0／4 已取得\n01 聚證圓規\n特殊道具\n0／4 已取得"
+        },
+        {
+          "name": "menu",
+          "buttons": [
+            {
+              "text": "任務",
+              "disabled": false
+            },
+            {
+              "text": "角色",
+              "disabled": false
+            },
+            {
+              "text": "所在地圖",
+              "disabled": false
+            },
+            {
+              "text": "選單",
+              "disabled": false
+            },
+            {
+              "text": "隱藏介面",
+              "disabled": true
+            },
+            {
+              "text": "音量",
+              "disabled": true
+            },
+            {
+              "text": "全螢幕",
+              "disabled": true
+            },
+            {
+              "text": "關閉",
+              "disabled": false
+            },
+            {
+              "text": "任務",
+              "disabled": false
+            },
+            {
+              "text": "角色",
+              "disabled": false
+            },
+            {
+              "text": "所在地圖",
+              "disabled": false
+            },
+            {
+              "text": "選單",
+              "disabled": true
+            },
+            {
+              "text": "◇跨院傳送",
+              "disabled": false
+            },
+            {
+              "text": "◆任務總覽",
+              "disabled": false
+            },
+            {
+              "text": "◉前往研習",
+              "disabled": false
+            },
+            {
+              "text": "♜競賽館",
+              "disabled": false
+            },
+            {
+              "text": "▣存檔管理",
+              "disabled": false
+            },
+            {
+              "text": "♪音量設定",
+              "disabled": false
+            },
+            {
+              "text": "?操作說明",
+              "disabled": false
+            }
+          ]
+        },
+        {
+          "name": "world-select",
+          "elapsedMs": 390
+        },
+        {
+          "name": "transfer-academy01",
+          "elapsedMs": 1901
+        },
+        {
+          "name": "academy01",
+          "state": {
+            "location": {
+              "mapId": "academy-01",
+              "sceneId": null,
+              "x": 992,
+              "y": 1916,
+              "direction": "up"
+            },
+            "gender": "female",
+            "tasks": 0,
+            "quota": {
+              "story": {
+                "points": 100,
+                "remainingMs": 600000
+              },
+              "study": {
+                "points": 100,
+                "remainingMs": 600000
+              }
+            },
+            "resources": {
+              "gold": 0,
+              "岩芯鋼": 0,
+              "韌藤絲": 0,
+              "隕晶砂": 0,
+              "幻獸鱗": 0,
+              "護苔絮": 0,
+              "耐蝕鹽": 0,
+              "偏光片": 0,
+              "定彩粉": 0,
+              "承紋坯": 0,
+              "定相砂": 0,
+              "映靈露": 0
+            }
+          },
+          "network": {
+            "groups": {
+              "css": {
+                "requests": 27,
+                "decodedBodySize": 279809,
+                "transferSize": 287909,
+                "servedCache": 0
+              },
+              "mjs": {
+                "requests": 205,
+                "decodedBodySize": 8504899,
+                "transferSize": 8566399,
+                "servedCache": 0
+              },
+              "json": {
+                "requests": 4,
+                "decodedBodySize": 738610,
+                "transferSize": 739810,
+                "servedCache": 0
+              },
+              "webp": {
+                "requests": 14,
+                "decodedBodySize": 534548,
+                "transferSize": 538748,
+                "servedCache": 0
+              }
+            },
+            "entryCount": 250,
+            "viewport": [
+              320,
+              720
+            ],
+            "canvases": [
+              [
+                320,
+                720
+              ]
+            ],
+            "notice": "已抵達 數學學院。",
+            "body": 720
+          }
+        },
+        {
+          "name": "reload-formal-resume",
+          "elapsedMs": 5985
+        },
+        {
+          "name": "resume",
+          "state": {
+            "location": {
+              "mapId": "academy-01",
+              "sceneId": null,
+              "x": 992,
+              "y": 1916,
+              "direction": "up"
+            },
+            "gender": "female",
+            "tasks": 0,
+            "quota": {
+              "story": {
+                "points": 100,
+                "remainingMs": 600000
+              },
+              "study": {
+                "points": 100,
+                "remainingMs": 600000
+              }
+            },
+            "resources": {
+              "gold": 0,
+              "岩芯鋼": 0,
+              "韌藤絲": 0,
+              "隕晶砂": 0,
+              "幻獸鱗": 0,
+              "護苔絮": 0,
+              "耐蝕鹽": 0,
+              "偏光片": 0,
+              "定彩粉": 0,
+              "承紋坯": 0,
+              "定相砂": 0,
+              "映靈露": 0
+            }
+          },
+          "network": {
+            "groups": {
+              "css": {
+                "requests": 27,
+                "decodedBodySize": 279809,
+                "transferSize": 0,
+                "servedCache": 27
+              },
+              "mjs": {
+                "requests": 205,
+                "decodedBodySize": 8504899,
+                "transferSize": 0,
+                "servedCache": 205
+              },
+              "json": {
+                "requests": 4,
+                "decodedBodySize": 738610,
+                "transferSize": 0,
+                "servedCache": 4
+              },
+              "webp": {
+                "requests": 14,
+                "decodedBodySize": 414266,
+                "transferSize": 0,
+                "servedCache": 14
+              }
+            },
+            "entryCount": 250,
+            "viewport": [
+              320,
+              720
+            ],
+            "canvases": [
+              [
+                320,
+                720
+              ]
+            ],
+            "notice": "",
+            "body": 720
+          },
+          "buttons": [
+            {
+              "text": "點一下開啟音樂",
+              "disabled": false
+            },
+            {
+              "text": "任務",
+              "disabled": false
+            },
+            {
+              "text": "角色",
+              "disabled": false
+            },
+            {
+              "text": "所在地圖",
+              "disabled": false
+            },
+            {
+              "text": "選單",
+              "disabled": false
+            },
+            {
+              "text": "隱藏介面",
+              "disabled": false
+            },
+            {
+              "text": "音量",
+              "disabled": false
+            },
+            {
+              "text": "全螢幕",
+              "disabled": false
+            }
+          ]
+        }
+      ],
+      "errors": [],
+      "http": [],
+      "ok": true
+    },
+    {
+      "viewport": [
+        1024,
+        360
+      ],
+      "mobile": false,
+      "steps": [
+        {
+          "name": "true-no-save-title",
+          "buttons": [
+            {
+              "text": "開始新遊戲",
+              "disabled": false
+            },
+            {
+              "text": "匯入正式存檔",
+              "disabled": false
+            },
+            {
+              "text": "音量",
+              "disabled": false
+            },
+            {
+              "text": "全螢幕",
+              "disabled": false
+            }
+          ],
+          "state": null
+        },
+        {
+          "name": "new-character",
+          "elapsedMs": 221
+        },
+        {
+          "name": "choose-character",
+          "elapsedMs": 2260
+        },
+        {
+          "name": "new-plaza",
+          "state": {
+            "location": {
+              "mapId": "radial",
+              "sceneId": null,
+              "x": 768,
+              "y": 490,
+              "direction": "down"
+            },
+            "gender": "female",
+            "tasks": 0,
+            "quota": {
+              "story": {
+                "points": 100,
+                "remainingMs": 600000
+              },
+              "study": {
+                "points": 100,
+                "remainingMs": 600000
+              }
+            },
+            "resources": {
+              "gold": 0,
+              "岩芯鋼": 0,
+              "韌藤絲": 0,
+              "隕晶砂": 0,
+              "幻獸鱗": 0,
+              "護苔絮": 0,
+              "耐蝕鹽": 0,
+              "偏光片": 0,
+              "定彩粉": 0,
+              "承紋坯": 0,
+              "定相砂": 0,
+              "映靈露": 0
+            }
+          },
+          "buttons": [
+            {
+              "text": "點一下開啟音樂",
+              "disabled": false
+            },
+            {
+              "text": "任務",
+              "disabled": false
+            },
+            {
+              "text": "角色",
+              "disabled": false
+            },
+            {
+              "text": "所在地圖",
+              "disabled": false
+            },
+            {
+              "text": "選單",
+              "disabled": false
+            },
+            {
+              "text": "隱藏介面",
+              "disabled": false
+            },
+            {
+              "text": "音量",
+              "disabled": false
+            },
+            {
+              "text": "全螢幕",
+              "disabled": false
+            }
+          ],
+          "network": {
+            "groups": {
+              "css": {
+                "requests": 27,
+                "decodedBodySize": 279809,
+                "transferSize": 287909,
+                "servedCache": 0
+              },
+              "mjs": {
+                "requests": 205,
+                "decodedBodySize": 8504899,
+                "transferSize": 8566399,
+                "servedCache": 0
+              },
+              "json": {
+                "requests": 4,
+                "decodedBodySize": 738610,
+                "transferSize": 739810,
+                "servedCache": 0
+              },
+              "webp": {
+                "requests": 14,
+                "decodedBodySize": 799732,
+                "transferSize": 803932,
+                "servedCache": 0
+              }
+            },
+            "entryCount": 250,
+            "viewport": [
+              1024,
+              360
+            ],
+            "canvases": [
+              [
+                1024,
+                360
+              ]
+            ],
+            "notice": "歡迎來到萬道學園。可從選單跨院傳送，或查看角色、任務與操作說明。",
+            "body": 360
+          }
+        },
+        {
+          "name": "role",
+          "elapsedMs": 358
+        },
+        {
+          "name": "role-controls",
+          "buttons": [
+            {
+              "text": "點一下開啟音樂",
+              "disabled": false
+            },
+            {
+              "text": "任務",
+              "disabled": false
+            },
+            {
+              "text": "角色",
+              "disabled": false
+            },
+            {
+              "text": "所在地圖",
+              "disabled": false
+            },
+            {
+              "text": "選單",
+              "disabled": false
+            },
+            {
+              "text": "隱藏介面",
+              "disabled": true
+            },
+            {
+              "text": "音量",
+              "disabled": true
+            },
+            {
+              "text": "全螢幕",
+              "disabled": true
+            },
+            {
+              "text": "關閉",
+              "disabled": false
+            },
+            {
+              "text": "任務",
+              "disabled": false
+            },
+            {
+              "text": "角色",
+              "disabled": true
+            },
+            {
+              "text": "所在地圖",
+              "disabled": false
+            },
+            {
+              "text": "選單",
+              "disabled": false
+            },
+            {
+              "text": "能力",
+              "disabled": false
+            },
+            {
+              "text": "技能",
+              "disabled": false
+            },
+            {
+              "text": "特殊道具",
+              "disabled": false
+            },
+            {
+              "text": "裝備",
+              "disabled": false
+            },
+            {
+              "text": "資源",
+              "disabled": false
+            },
+            {
+              "text": "前往研習",
+              "disabled": false
+            },
+            {
+              "text": "查看能力任務",
+              "disabled": false
+            }
+          ]
+        },
+        {
+          "name": "tasks",
+          "elapsedMs": 1782
+        },
+        {
+          "name": "task-controls",
+          "buttons": [
+            {
+              "text": "任務",
+              "disabled": false
+            },
+            {
+              "text": "角色",
+              "disabled": false
+            },
+            {
+              "text": "所在地圖",
+              "disabled": false
+            },
+            {
+              "text": "選單",
+              "disabled": false
+            },
+            {
+              "text": "隱藏介面",
+              "disabled": true
+            },
+            {
+              "text": "音量",
+              "disabled": true
+            },
+            {
+              "text": "全螢幕",
+              "disabled": true
+            },
+            {
+              "text": "關閉",
+              "disabled": false
+            },
+            {
+              "text": "任務",
+              "disabled": true
+            },
+            {
+              "text": "角色",
+              "disabled": false
+            },
+            {
+              "text": "所在地圖",
+              "disabled": false
+            },
+            {
+              "text": "選單",
+              "disabled": false
+            }
+          ],
+          "text": "全校任務 · 120 條路線／480 個目標 · 完成 0／進行 0\n分類\n依學院\n戰鬥技能\n生產技能\n特殊道具\n學院\n01 數學學院\n02 天文學院\n03 時間學院\n04 空間學院\n05 大地學院\n06 海洋學院\n07 氣象學院\n08 光影學院\n09 醫學學院\n10 幻獸學院\n11 生態學院\n12 植物學院\n13 靈魂學院\n14 夢境學院\n15 記憶學院\n16 命運學院\n17 心靈學院\n18 神話學院\n19 怪談學院\n20 機械學院\n21 鍊金學院\n22 魔法學院\n23 建築學院\n24 異界學院\n25 資訊學院\n26 教育學院\n27 工藝學院\n28 歷史學院\n29 語言學院\n30 法律學院\n31 經濟學院\n32 音樂學院\n33 美術學院\n34 文學學院\n35 表演學院\n36 美食學院\n37 競技學院\n38 武術學院\n39 遺物學院\n40 創世學院\n任務狀態\n全部狀態\n未開放\n可承接\n進行中\n已完成\n01 折線截擊\n戰鬥技能\n0／4 已取得\n01 遞推落印\n戰鬥技能\n0／4 已取得\n01 聚證圓規\n特殊道具\n0／4 已取得"
+        },
+        {
+          "name": "menu",
+          "buttons": [
+            {
+              "text": "任務",
+              "disabled": false
+            },
+            {
+              "text": "角色",
+              "disabled": false
+            },
+            {
+              "text": "所在地圖",
+              "disabled": false
+            },
+            {
+              "text": "選單",
+              "disabled": false
+            },
+            {
+              "text": "隱藏介面",
+              "disabled": true
+            },
+            {
+              "text": "音量",
+              "disabled": true
+            },
+            {
+              "text": "全螢幕",
+              "disabled": true
+            },
+            {
+              "text": "關閉",
+              "disabled": false
+            },
+            {
+              "text": "任務",
+              "disabled": false
+            },
+            {
+              "text": "角色",
+              "disabled": false
+            },
+            {
+              "text": "所在地圖",
+              "disabled": false
+            },
+            {
+              "text": "選單",
+              "disabled": true
+            },
+            {
+              "text": "◇跨院傳送",
+              "disabled": false
+            },
+            {
+              "text": "◆任務總覽",
+              "disabled": false
+            },
+            {
+              "text": "◉前往研習",
+              "disabled": false
+            },
+            {
+              "text": "♜競賽館",
+              "disabled": false
+            },
+            {
+              "text": "▣存檔管理",
+              "disabled": false
+            },
+            {
+              "text": "♪音量設定",
+              "disabled": false
+            },
+            {
+              "text": "?操作說明",
+              "disabled": false
+            }
+          ]
+        },
+        {
+          "name": "world-select",
+          "elapsedMs": 224
+        },
+        {
+          "name": "transfer-academy01",
+          "elapsedMs": 792
+        },
+        {
+          "name": "academy01",
+          "state": {
+            "location": {
+              "mapId": "academy-01",
+              "sceneId": null,
+              "x": 992,
+              "y": 1916,
+              "direction": "up"
+            },
+            "gender": "female",
+            "tasks": 0,
+            "quota": {
+              "story": {
+                "points": 100,
+                "remainingMs": 600000
+              },
+              "study": {
+                "points": 100,
+                "remainingMs": 600000
+              }
+            },
+            "resources": {
+              "gold": 0,
+              "岩芯鋼": 0,
+              "韌藤絲": 0,
+              "隕晶砂": 0,
+              "幻獸鱗": 0,
+              "護苔絮": 0,
+              "耐蝕鹽": 0,
+              "偏光片": 0,
+              "定彩粉": 0,
+              "承紋坯": 0,
+              "定相砂": 0,
+              "映靈露": 0
+            }
+          },
+          "network": {
+            "groups": {
+              "css": {
+                "requests": 27,
+                "decodedBodySize": 279809,
+                "transferSize": 287909,
+                "servedCache": 0
+              },
+              "mjs": {
+                "requests": 205,
+                "decodedBodySize": 8504899,
+                "transferSize": 8566399,
+                "servedCache": 0
+              },
+              "json": {
+                "requests": 4,
+                "decodedBodySize": 738610,
+                "transferSize": 739810,
+                "servedCache": 0
+              },
+              "webp": {
+                "requests": 14,
+                "decodedBodySize": 799732,
+                "transferSize": 803932,
+                "servedCache": 0
+              }
+            },
+            "entryCount": 250,
+            "viewport": [
+              1024,
+              360
+            ],
+            "canvases": [
+              [
+                1024,
+                360
+              ]
+            ],
+            "notice": "已抵達 數學學院。",
+            "body": 360
+          }
+        },
+        {
+          "name": "reload-formal-resume",
+          "elapsedMs": 2644
+        },
+        {
+          "name": "resume",
+          "state": {
+            "location": {
+              "mapId": "academy-01",
+              "sceneId": null,
+              "x": 992,
+              "y": 1916,
+              "direction": "up"
+            },
+            "gender": "female",
+            "tasks": 0,
+            "quota": {
+              "story": {
+                "points": 100,
+                "remainingMs": 600000
+              },
+              "study": {
+                "points": 100,
+                "remainingMs": 600000
+              }
+            },
+            "resources": {
+              "gold": 0,
+              "岩芯鋼": 0,
+              "韌藤絲": 0,
+              "隕晶砂": 0,
+              "幻獸鱗": 0,
+              "護苔絮": 0,
+              "耐蝕鹽": 0,
+              "偏光片": 0,
+              "定彩粉": 0,
+              "承紋坯": 0,
+              "定相砂": 0,
+              "映靈露": 0
+            }
+          },
+          "network": {
+            "groups": {
+              "css": {
+                "requests": 27,
+                "decodedBodySize": 279809,
+                "transferSize": 0,
+                "servedCache": 27
+              },
+              "mjs": {
+                "requests": 205,
+                "decodedBodySize": 8504899,
+                "transferSize": 0,
+                "servedCache": 205
+              },
+              "json": {
+                "requests": 4,
+                "decodedBodySize": 738610,
+                "transferSize": 0,
+                "servedCache": 4
+              },
+              "webp": {
+                "requests": 14,
+                "decodedBodySize": 613616,
+                "transferSize": 0,
+                "servedCache": 14
+              }
+            },
+            "entryCount": 250,
+            "viewport": [
+              1024,
+              360
+            ],
+            "canvases": [
+              [
+                1024,
+                360
+              ]
+            ],
+            "notice": "",
+            "body": 360
+          },
+          "buttons": [
+            {
+              "text": "點一下開啟音樂",
+              "disabled": false
+            },
+            {
+              "text": "任務",
+              "disabled": false
+            },
+            {
+              "text": "角色",
+              "disabled": false
+            },
+            {
+              "text": "所在地圖",
+              "disabled": false
+            },
+            {
+              "text": "選單",
+              "disabled": false
+            },
+            {
+              "text": "隱藏介面",
+              "disabled": false
+            },
+            {
+              "text": "音量",
+              "disabled": false
+            },
+            {
+              "text": "全螢幕",
+              "disabled": false
+            }
+          ]
+        }
+      ],
+      "errors": [],
+      "http": [],
+      "ok": true
+    },
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "mobile": false,
+      "steps": [
+        {
+          "name": "true-no-save-title",
+          "buttons": [
+            {
+              "text": "開始新遊戲",
+              "disabled": false
+            },
+            {
+              "text": "匯入正式存檔",
+              "disabled": false
+            },
+            {
+              "text": "音量",
+              "disabled": false
+            },
+            {
+              "text": "全螢幕",
+              "disabled": false
+            }
+          ],
+          "state": null
+        },
+        {
+          "name": "new-character",
+          "elapsedMs": 198
+        },
+        {
+          "name": "choose-character",
+          "elapsedMs": 1311
+        },
+        {
+          "name": "new-plaza",
+          "state": {
+            "location": {
+              "mapId": "radial",
+              "sceneId": null,
+              "x": 768,
+              "y": 490,
+              "direction": "down"
+            },
+            "gender": "female",
+            "tasks": 0,
+            "quota": {
+              "story": {
+                "points": 100,
+                "remainingMs": 600000
+              },
+              "study": {
+                "points": 100,
+                "remainingMs": 600000
+              }
+            },
+            "resources": {
+              "gold": 0,
+              "岩芯鋼": 0,
+              "韌藤絲": 0,
+              "隕晶砂": 0,
+              "幻獸鱗": 0,
+              "護苔絮": 0,
+              "耐蝕鹽": 0,
+              "偏光片": 0,
+              "定彩粉": 0,
+              "承紋坯": 0,
+              "定相砂": 0,
+              "映靈露": 0
+            }
+          },
+          "buttons": [
+            {
+              "text": "點一下開啟音樂",
+              "disabled": false
+            },
+            {
+              "text": "任務",
+              "disabled": false
+            },
+            {
+              "text": "角色",
+              "disabled": false
+            },
+            {
+              "text": "所在地圖",
+              "disabled": false
+            },
+            {
+              "text": "選單",
+              "disabled": false
+            },
+            {
+              "text": "隱藏介面",
+              "disabled": false
+            },
+            {
+              "text": "音量",
+              "disabled": false
+            },
+            {
+              "text": "全螢幕",
+              "disabled": false
+            }
+          ],
+          "network": {
+            "groups": {
+              "css": {
+                "requests": 27,
+                "decodedBodySize": 279809,
+                "transferSize": 287909,
+                "servedCache": 0
+              },
+              "mjs": {
+                "requests": 205,
+                "decodedBodySize": 8504899,
+                "transferSize": 8566399,
+                "servedCache": 0
+              },
+              "json": {
+                "requests": 4,
+                "decodedBodySize": 738610,
+                "transferSize": 739810,
+                "servedCache": 0
+              },
+              "webp": {
+                "requests": 14,
+                "decodedBodySize": 799732,
+                "transferSize": 803932,
+                "servedCache": 0
+              }
+            },
+            "entryCount": 250,
+            "viewport": [
+              1440,
+              900
+            ],
+            "canvases": [
+              [
+                1440,
+                900
+              ]
+            ],
+            "notice": "歡迎來到萬道學園。可從選單跨院傳送，或查看角色、任務與操作說明。",
+            "body": 900
+          }
+        },
+        {
+          "name": "role",
+          "elapsedMs": 599
+        },
+        {
+          "name": "role-controls",
+          "buttons": [
+            {
+              "text": "點一下開啟音樂",
+              "disabled": false
+            },
+            {
+              "text": "任務",
+              "disabled": false
+            },
+            {
+              "text": "角色",
+              "disabled": false
+            },
+            {
+              "text": "所在地圖",
+              "disabled": false
+            },
+            {
+              "text": "選單",
+              "disabled": false
+            },
+            {
+              "text": "隱藏介面",
+              "disabled": true
+            },
+            {
+              "text": "音量",
+              "disabled": true
+            },
+            {
+              "text": "全螢幕",
+              "disabled": true
+            },
+            {
+              "text": "關閉",
+              "disabled": false
+            },
+            {
+              "text": "任務",
+              "disabled": false
+            },
+            {
+              "text": "角色",
+              "disabled": true
+            },
+            {
+              "text": "所在地圖",
+              "disabled": false
+            },
+            {
+              "text": "選單",
+              "disabled": false
+            },
+            {
+              "text": "能力",
+              "disabled": false
+            },
+            {
+              "text": "技能",
+              "disabled": false
+            },
+            {
+              "text": "特殊道具",
+              "disabled": false
+            },
+            {
+              "text": "裝備",
+              "disabled": false
+            },
+            {
+              "text": "資源",
+              "disabled": false
+            },
+            {
+              "text": "前往研習",
+              "disabled": false
+            },
+            {
+              "text": "查看能力任務",
+              "disabled": false
+            }
+          ]
+        },
+        {
+          "name": "tasks",
+          "elapsedMs": 1088
+        },
+        {
+          "name": "task-controls",
+          "buttons": [
+            {
+              "text": "任務",
+              "disabled": false
+            },
+            {
+              "text": "角色",
+              "disabled": false
+            },
+            {
+              "text": "所在地圖",
+              "disabled": false
+            },
+            {
+              "text": "選單",
+              "disabled": false
+            },
+            {
+              "text": "隱藏介面",
+              "disabled": true
+            },
+            {
+              "text": "音量",
+              "disabled": true
+            },
+            {
+              "text": "全螢幕",
+              "disabled": true
+            },
+            {
+              "text": "關閉",
+              "disabled": false
+            },
+            {
+              "text": "任務",
+              "disabled": true
+            },
+            {
+              "text": "角色",
+              "disabled": false
+            },
+            {
+              "text": "所在地圖",
+              "disabled": false
+            },
+            {
+              "text": "選單",
+              "disabled": false
+            }
+          ],
+          "text": "全校任務 · 120 條路線／480 個目標 · 完成 0／進行 0\n分類\n依學院\n戰鬥技能\n生產技能\n特殊道具\n學院\n01 數學學院\n02 天文學院\n03 時間學院\n04 空間學院\n05 大地學院\n06 海洋學院\n07 氣象學院\n08 光影學院\n09 醫學學院\n10 幻獸學院\n11 生態學院\n12 植物學院\n13 靈魂學院\n14 夢境學院\n15 記憶學院\n16 命運學院\n17 心靈學院\n18 神話學院\n19 怪談學院\n20 機械學院\n21 鍊金學院\n22 魔法學院\n23 建築學院\n24 異界學院\n25 資訊學院\n26 教育學院\n27 工藝學院\n28 歷史學院\n29 語言學院\n30 法律學院\n31 經濟學院\n32 音樂學院\n33 美術學院\n34 文學學院\n35 表演學院\n36 美食學院\n37 競技學院\n38 武術學院\n39 遺物學院\n40 創世學院\n任務狀態\n全部狀態\n未開放\n可承接\n進行中\n已完成\n01 折線截擊\n戰鬥技能\n0／4 已取得\n01 遞推落印\n戰鬥技能\n0／4 已取得\n01 聚證圓規\n特殊道具\n0／4 已取得"
+        },
+        {
+          "name": "menu",
+          "buttons": [
+            {
+              "text": "任務",
+              "disabled": false
+            },
+            {
+              "text": "角色",
+              "disabled": false
+            },
+            {
+              "text": "所在地圖",
+              "disabled": false
+            },
+            {
+              "text": "選單",
+              "disabled": false
+            },
+            {
+              "text": "隱藏介面",
+              "disabled": true
+            },
+            {
+              "text": "音量",
+              "disabled": true
+            },
+            {
+              "text": "全螢幕",
+              "disabled": true
+            },
+            {
+              "text": "關閉",
+              "disabled": false
+            },
+            {
+              "text": "任務",
+              "disabled": false
+            },
+            {
+              "text": "角色",
+              "disabled": false
+            },
+            {
+              "text": "所在地圖",
+              "disabled": false
+            },
+            {
+              "text": "選單",
+              "disabled": true
+            },
+            {
+              "text": "◇跨院傳送",
+              "disabled": false
+            },
+            {
+              "text": "◆任務總覽",
+              "disabled": false
+            },
+            {
+              "text": "◉前往研習",
+              "disabled": false
+            },
+            {
+              "text": "♜競賽館",
+              "disabled": false
+            },
+            {
+              "text": "▣存檔管理",
+              "disabled": false
+            },
+            {
+              "text": "♪音量設定",
+              "disabled": false
+            },
+            {
+              "text": "?操作說明",
+              "disabled": false
+            }
+          ]
+        },
+        {
+          "name": "world-select",
+          "elapsedMs": 304
+        },
+        {
+          "name": "transfer-academy01",
+          "elapsedMs": 899
+        },
+        {
+          "name": "academy01",
+          "state": {
+            "location": {
+              "mapId": "academy-01",
+              "sceneId": null,
+              "x": 992,
+              "y": 1916,
+              "direction": "up"
+            },
+            "gender": "female",
+            "tasks": 0,
+            "quota": {
+              "story": {
+                "points": 100,
+                "remainingMs": 600000
+              },
+              "study": {
+                "points": 100,
+                "remainingMs": 600000
+              }
+            },
+            "resources": {
+              "gold": 0,
+              "岩芯鋼": 0,
+              "韌藤絲": 0,
+              "隕晶砂": 0,
+              "幻獸鱗": 0,
+              "護苔絮": 0,
+              "耐蝕鹽": 0,
+              "偏光片": 0,
+              "定彩粉": 0,
+              "承紋坯": 0,
+              "定相砂": 0,
+              "映靈露": 0
+            }
+          },
+          "network": {
+            "groups": {
+              "css": {
+                "requests": 27,
+                "decodedBodySize": 279809,
+                "transferSize": 287909,
+                "servedCache": 0
+              },
+              "mjs": {
+                "requests": 205,
+                "decodedBodySize": 8504899,
+                "transferSize": 8566399,
+                "servedCache": 0
+              },
+              "json": {
+                "requests": 4,
+                "decodedBodySize": 738610,
+                "transferSize": 739810,
+                "servedCache": 0
+              },
+              "webp": {
+                "requests": 14,
+                "decodedBodySize": 799732,
+                "transferSize": 803932,
+                "servedCache": 0
+              }
+            },
+            "entryCount": 250,
+            "viewport": [
+              1440,
+              900
+            ],
+            "canvases": [
+              [
+                1440,
+                900
+              ]
+            ],
+            "notice": "已抵達 數學學院。",
+            "body": 900
+          }
+        },
+        {
+          "name": "reload-formal-resume",
+          "elapsedMs": 3803
+        },
+        {
+          "name": "resume",
+          "state": {
+            "location": {
+              "mapId": "academy-01",
+              "sceneId": null,
+              "x": 992,
+              "y": 1916,
+              "direction": "up"
+            },
+            "gender": "female",
+            "tasks": 0,
+            "quota": {
+              "story": {
+                "points": 100,
+                "remainingMs": 600000
+              },
+              "study": {
+                "points": 100,
+                "remainingMs": 600000
+              }
+            },
+            "resources": {
+              "gold": 0,
+              "岩芯鋼": 0,
+              "韌藤絲": 0,
+              "隕晶砂": 0,
+              "幻獸鱗": 0,
+              "護苔絮": 0,
+              "耐蝕鹽": 0,
+              "偏光片": 0,
+              "定彩粉": 0,
+              "承紋坯": 0,
+              "定相砂": 0,
+              "映靈露": 0
+            }
+          },
+          "network": {
+            "groups": {
+              "css": {
+                "requests": 27,
+                "decodedBodySize": 279809,
+                "transferSize": 0,
+                "servedCache": 27
+              },
+              "mjs": {
+                "requests": 205,
+                "decodedBodySize": 8504899,
+                "transferSize": 0,
+                "servedCache": 205
+              },
+              "json": {
+                "requests": 4,
+                "decodedBodySize": 738610,
+                "transferSize": 0,
+                "servedCache": 4
+              },
+              "webp": {
+                "requests": 14,
+                "decodedBodySize": 1196780,
+                "transferSize": 0,
+                "servedCache": 14
+              }
+            },
+            "entryCount": 250,
+            "viewport": [
+              1440,
+              900
+            ],
+            "canvases": [
+              [
+                1440,
+                900
+              ]
+            ],
+            "notice": "",
+            "body": 900
+          },
+          "buttons": [
+            {
+              "text": "點一下開啟音樂",
+              "disabled": false
+            },
+            {
+              "text": "任務",
+              "disabled": false
+            },
+            {
+              "text": "角色",
+              "disabled": false
+            },
+            {
+              "text": "所在地圖",
+              "disabled": false
+            },
+            {
+              "text": "選單",
+              "disabled": false
+            },
+            {
+              "text": "隱藏介面",
+              "disabled": false
+            },
+            {
+              "text": "音量",
+              "disabled": false
+            },
+            {
+              "text": "全螢幕",
+              "disabled": false
+            }
+          ]
+        }
+      ],
+      "errors": [],
+      "http": [],
+      "ok": true
+    }
+  ],
+  "browser": "151.0.7922.34"
+}
