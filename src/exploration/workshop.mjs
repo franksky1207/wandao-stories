@@ -23,6 +23,7 @@ import {OFFICIAL_CONTESTS} from '../contest/authority.mjs';
 import {contestEligibility} from '../contest/live-authority.mjs';
 import {mountProgressionPanel} from '../progression/panel.mjs';
 import {mountImmersiveRolePanel} from '../progression/immersive-role.mjs';
+import {renderAbilityPresentation,configureAbilityAssetBase} from '../progression/ability-view.mjs';
 import {mountEquipmentWorkshop} from '../progression/equipment-ui.mjs';
 import {mountAppearanceHall,resolveOwnedResidenceScene,mountResidencePortrait} from '../main-city/formal-appearance.mjs';
 import {createTaskGuide,createTaskFilter,renderTaskOverview,taskMarkerForNpc,TASK_MARKERS} from './task-guidance.mjs';
@@ -47,7 +48,7 @@ const activityViewType=type=>type;
 
 export async function createExplorationWorkshop({container,repoBase,assetBase,releaseInfo,isCurrent=()=>true,onError=()=>{},formalTasks=false,immersive=false,session=null}={}){
  if(!container)throw Error('缺少探索世界容器');
- repoBase=baseURL(repoBase);assetBase=baseURL(assetBase??repoBase);
+ repoBase=baseURL(repoBase);assetBase=baseURL(assetBase??repoBase);configureAbilityAssetBase(assetBase);
  let owner=session?.owner??crypto.randomUUID();
  if(!session)try{const key=formalTasks?'wandao.progression.owner.v1':"wandao.exploration.owner.v1";owner=sessionStorage.getItem(key)||owner;sessionStorage.setItem(key,owner)}catch{}
  const abort=new AbortController(),indexes=new Map();
@@ -630,7 +631,7 @@ export async function createExplorationWorkshop({container,repoBase,assetBase,re
   if(!frame||!rewardPanel||!pendingRewards.length||!canInteract()||dialogueOpen||saveOpen||activityView||activityMounting||frame.getState().panel||!['map','scene'].includes(screen))return;
   const entries=[...new Set(pendingRewards)].map(id=>resolveCompletion(state(),id)).filter(Boolean);pendingRewards=[];
   if(!entries.length)return;rewardPanel.replaceChildren();
-  for(const entry of entries){const card=el('section','imm-reward-card');card.append(el('h3','',entry.title),el('p','','已取得 '+entry.target.name+' '+['','I','II','III','IV'][entry.target.stage]+(entry.target.kind==='fragment'?'碎片':'階')),el('p','',entry.target.description??''));if(entry.next){const n=entry.next;card.append(el('strong','','下一階：'+(n.status==='available'?'已開放':n.status==='completed'?'已完成':'尚未開放')));if(n.requirements?.length)card.append(el('p','',n.requirements.map(q=>q.label+' '+q.actual+'／'+q.required+(q.met?' ✓':' 未達')).join('、')));if(n.status==='available'&&n.taskId)card.append(button('追蹤下一階',()=>void trackTask(n.taskId),'imm-btn'));}rewardPanel.append(card);}
+  for(const entry of entries){const card=el('section','imm-reward-card');card.append(el('h3','',entry.title),el('p','','已取得 '+entry.target.name+' '+['','I','II','III','IV'][entry.target.stage]+(entry.target.kind==='fragment'?'碎片':'階')));if(entry.target.kind==='fragment'&&entry.target.stage<4)card.append(el('p','','集齊四片後永久生效。'));else card.append(renderAbilityPresentation(entry.target.abilityId,entry.target.stage));if(entry.next){const n=entry.next;card.append(el('strong','','下一階：'+(n.status==='available'?'已開放':n.status==='completed'?'已完成':'尚未開放')));if(n.requirements?.length)card.append(el('p','',n.requirements.map(q=>q.label+' '+q.actual+'／'+q.required+(q.met?' ✓':' 未達')).join('、')));if(n.status==='available'&&n.taskId)card.append(button('追蹤下一階',()=>void trackTask(n.taskId),'imm-btn'));}rewardPanel.append(card);}
   rewardPanel.append(button('繼續探索',()=>frame.closePanel(),'imm-btn'));frame.openPanel('reward');
  }
  function renderState(){

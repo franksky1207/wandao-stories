@@ -88,7 +88,7 @@ const academySource=JSON.parse(await readFile(path.join(ROOT,'world/academies/ac
 const iconSource=JSON.parse(await readFile(path.join(ROOT,'assets/ui/icons/icon-index.json'),'utf8'));
 if(academySource.academies.length!==40||iconSource.items.length!==364)throw Error('Formal academy/icon source mismatch');
 await put('world/academies/academy-index.json',{academies:academySource.academies.map(({number,name})=>({number,name}))});
-await put('assets/ui/icons/icon-index.json',{items:iconSource.items.filter(x=>x.type==='item-icon'||x.type==='skill-icon'&&x.abilityCategory==='active').map(({id,type,academy,tier,abilityName,abilitySourceKey,path})=>({id,type,academy,tier,abilityName,abilitySourceKey,path}))});
+await put('assets/ui/icons/icon-index.json',{items:iconSource.items.filter(x=>x.type==='item-icon'||x.type==='skill-icon').map(({id,type,academy,tier,abilityName,abilitySourceKey,path})=>({id,type,academy,tier,abilityName,abilitySourceKey,path}))});
 const battleIndex=JSON.parse(await readFile(path.join(ROOT,'assets/battle/battle-index.json'),'utf8'));
 const keys=['id','type','status','path','name','academy','style','gender','number','mirror_allowed','locomotion','size_class','width','height','visible_bbox','anchor','shadow','contact_points','estimated_contact_points','floating_offset','stage_from','stage_to','sha256','bytes'];
 const imageAssets=battleIndex.assets.map(a=>Object.fromEntries(keys.filter(k=>a[k]!==undefined).map(k=>[k,a[k]])));
@@ -454,7 +454,15 @@ const ab02=codeFiles.has('src/exploration/workshop.mjs')?{maps:41,academyScenes:
 if(ab02){
  for(const rel of codeFiles)if(/(?:^|\/)(?:tests?|evidence|private|raw)(?:\/|$)/.test(rel)||/ab01-b\.mjs|foundation\.mjs/.test(rel))throw Error('Engineering harness leaked '+rel);
 }
-const cdv=codeFiles.has('src/tasks/domain.mjs')&&codeFiles.has('src/progression/acquisition.mjs')?{scope:'C0/C1、D-01/D-02正式底座與隔離代表性任務，非正式任務量產／正式玩家存檔',route:'#role?scenario=progression'}:null;
+let cdv=null;
+if(codeFiles.has('src/tasks/domain.mjs')&&codeFiles.has('src/progression/acquisition.mjs')){
+ const [{ACQUISITION_TARGETS},{getAbilityPresentation,getAffixPresentation},{FORMAL_AFFIXES}]=await Promise.all([import('../src/progression/acquisition.mjs'),import('../src/progression/ability-presentation.mjs'),import('../src/battle/engine/catalog.mjs')]);
+ const unique=ACQUISITION_TARGETS.filter(x=>x.kind==='skill'||x.stage===4);
+ const abilities=unique.map(x=>getAbilityPresentation(x.abilityId,x.stage)),affixes=FORMAL_AFFIXES.map(a=>getAffixPresentation(a.id,1));
+ const iconPaths=new Set(iconSource.items.filter(x=>['skill-icon','item-icon'].includes(x.type)).map(x=>x.path));
+ if(unique.length!==360||affixes.length!==19||abilities.some(a=>!a.description||!a.fields.length||!iconPaths.has(a.icon)))throw Error('CD final ability presentation coverage mismatch');
+ cdv={scope:'C0–C3、D-01–D-03正式共用領域與隔離代表性內容；非正式任務量產／正式玩家存檔',route:'#role?scenario=progression',workshopRoute:'#role?scenario=workshop',abilityPresentation:{skillTiers:320,items:40,affixes:19,total:379}};
+}
 const retiredVisualModules=['web/development-center/visual-prototype.mjs','web/development-center/visual-prototype.css','src/main-city/visual-map-prototype.mjs','src/battle/visual-workshop.mjs'];
 if(retiredVisualModules.some(rel=>codeFiles.has(rel)))throw Error('已退役的V線比較工具不可出現在公開建置');
 const storyReleaseSummary=codeFiles.has('src/story/workshop.mjs')?{scope:'第10批共用故事與三類關卡隔離試玩；非正式故事或存檔',testStories:3,testLevels:10,reviewFixtureSlots:40,catalogueScenes:120,catalogueNPCs:80}:null;

@@ -4,6 +4,7 @@
 import {catalog,skillRequirements,skill,normalizeBuild,FORMAL_PLAYER_DAMAGE_SPEC} from '../battle/engine/catalog.mjs';
 import {copy,integer,plain,id,invariant,validateState} from '../player-state/model.mjs';
 import {refreshProductionRates,validateEconomyState} from './economy.mjs';
+import {getAbilityPresentation} from './ability-presentation.mjs';
 import {readEquippedGear} from './equipment.mjs';
 import {validateAppearanceState} from '../main-city/appearance-authority.mjs';
 
@@ -20,7 +21,7 @@ for(const abilityId of [...allSkills,...itemById.keys()].sort()){
  const data=fragment?itemById.get(abilityId):passiveById.get(abilityId)??skill(abilityId,1);
  invariant(data&&typeof data.name==='string','missing canonical ability name '+abilityId);
  for(let stage=1;stage<=4;stage++){
- const description=fragment?data.lines.match(/\*\*玩家說明：\*\*([^\n]+)/)?.[1].trim():[data.function??data.role,data.stages?.[stage-1]].filter(Boolean).join('；');
+ const description=fragment&&stage<4?'集齊四片後永久生效。':getAbilityPresentation(abilityId,stage).description;
  invariant(typeof description==='string'&&description.length>0,'missing canonical ability description '+abilityId);
  rows.push(deepFreeze({
   id:abilityId+'-'+stage,abilityId,academyId,kind:fragment?'fragment':'skill',stage,

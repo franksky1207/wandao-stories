@@ -1,5 +1,6 @@
 // Read-only task overview and guidance presentation. All commands are passed
 // back to the existing exploration authority: this file cannot mutate saves.
+import {abilityHeader,renderAbilityPresentation,ensureAbilityViewStyle} from "../progression/ability-view.mjs";
 const el=(tag,cls,text)=>{const x=document.createElement(tag);if(cls)x.className=cls;if(text!=null)x.textContent=text;return x};
 const button=(label,fn)=>{const x=el('button','explore-btn',label);x.type='button';x.addEventListener('click',fn);return x};
 const statuses={locked:'未開放',available:'可承接',ongoing:'進行中',completed:'已完成'};
@@ -19,9 +20,16 @@ export function createTaskGuide({mapName,onNavigate,onTrack,onShowOverview,onRet
 .explore-task-route{border:1px solid #4f6870;border-radius:10px;padding:.7rem;display:grid;gap:.45rem;min-width:0}.explore-task-route h4{margin:0;color:#f4dda6;font-weight:700;overflow-wrap:anywhere}.explore-world[data-formal-tasks] .explore-task-items{align-items:start;gap:.7rem}.explore-task-route+.explore-task-route{margin-top:0}.explore-world .explore-task-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.35rem .6rem;border:1px solid #405861;border-radius:8px;padding:.65rem;align-items:start;min-width:0}
 .explore-world[data-formal-tasks] .explore-task-row strong{grid-column:1;align-self:center}.explore-world .explore-task-row strong,.explore-world .explore-task-row small,.explore-world .explore-task-row span{min-width:0;overflow-wrap:anywhere;line-height:1.45;white-space:normal}.explore-world .explore-task-row small,.explore-world .explore-task-row .explore-task-detail{grid-column:1/-1}.explore-world .explore-task-row .explore-btn{grid-column:1/-1;justify-self:start;min-height:42px;background:#d8bb7f;color:#1c2833;border-color:#e6cf9c}.explore-task-status{color:#d2cdb8}.explore-task-row[data-task-status=ongoing] .explore-task-status{color:#ffdf91}.explore-task-row[data-task-status=completed] .explore-task-status{color:#8bdfb1}
  .imm-dialog-body .explore-task-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.35rem .65rem;padding:.65rem;border:1px solid #405861;border-radius:8px;align-items:start;min-width:0}.imm-dialog-body .explore-task-row strong,.imm-dialog-body .explore-task-row small,.imm-dialog-body .explore-task-row span{min-width:0;line-height:1.45;white-space:normal;overflow-wrap:break-word}.imm-dialog-body .explore-task-row small,.imm-dialog-body .explore-task-detail,.imm-dialog-body .explore-task-row .explore-btn{grid-column:1/-1}.imm-dialog-body .explore-task-row .explore-btn{justify-self:start;min-height:42px;background:#d8bb7f;color:#1c2833;border-color:#e6cf9c}.imm-dialog-body .explore-task-items{display:grid;gap:8px}
-.imm-dialog-body .explore-task-route{display:block;padding:0;overflow:hidden;background:#ffffff06}.imm-dialog-body .explore-task-route summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center;padding:10px 12px;min-height:52px;border-radius:7px}.imm-dialog-body .explore-task-route summary::after{content:'▾';color:#f2d7a0;grid-column:3}.imm-dialog-body .explore-task-route[open] summary::after{content:'▴'}.imm-dialog-body .explore-task-route summary strong{font-size:1rem;line-height:1.3;overflow-wrap:break-word}.explore-route-kind,.explore-route-count{font-size:.82rem;color:#d6c7a8;white-space:nowrap}.imm-dialog-body .explore-task-route[open]>.explore-task-row{margin:0 8px 8px}.explore-requirements{display:flex;flex-wrap:wrap;gap:3px 8px;font-size:.79rem}.explore-condition-met{color:#abd8a7}.explore-condition-missing{color:#ffbf96}.imm-dialog-body .explore-task-tools [hidden]{display:none!important}
+.imm-dialog-body .explore-task-route{display:block;padding:0;overflow:hidden;background:#ffffff06}.imm-dialog-body .explore-task-route>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center;padding:10px 12px;min-height:52px;border-radius:7px}.imm-dialog-body .explore-task-route>summary::after{content:'▾';color:#f2d7a0;grid-column:3}.imm-dialog-body .explore-task-route[open]>summary::after{content:'▴'}.imm-dialog-body .explore-task-route>summary strong{font-size:1rem;line-height:1.3;overflow-wrap:break-word}.explore-route-kind,.explore-route-count{font-size:.82rem;color:#d6c7a8;white-space:nowrap}.imm-dialog-body .explore-task-route[open]>.explore-task-row{margin:0 8px 8px}.explore-requirements{display:flex;flex-wrap:wrap;gap:3px 8px;font-size:.79rem}.explore-condition-met{color:#abd8a7}.explore-condition-missing{color:#ffbf96}.imm-dialog-body .explore-task-tools [hidden]{display:none!important}
+.imm-dialog-body .explore-task-route>summary.explore-route-heading{grid-template-columns:40px minmax(0,1fr) auto 14px;gap:7px}
+.imm-dialog-body .explore-task-route>summary.explore-route-heading:after{grid-column:4}
+.imm-dialog-body .explore-task-route>summary.explore-route-heading strong{grid-column:auto}
+.explore-task-preview{display:grid;gap:7px;min-width:0;padding:0 8px 8px}
+.explore-task-preview-slot{min-width:0}
+.explore-task-fragment-note{font-size:.8rem;color:#d6c7a8;margin:0}
+
 .imm-track [data-guide-overview]{display:none!important}.imm-track .explore-guide{display:grid;gap:5px}.imm-track .explore-guide-header{gap:5px;align-items:start;flex-wrap:nowrap}.imm-track .explore-guide-title{flex:1 1 auto;gap:2px}.imm-track .explore-guide-title h3{font-size:14px;line-height:1.3}.imm-track .explore-guide-badge{font-size:11px;line-height:1.25}.imm-track .explore-guide-header>.explore-btn{flex:0 0 auto;min-height:36px;padding:4px 7px;font-size:11px;white-space:nowrap}.imm-track .explore-guide-action{gap:3px;padding:6px}.imm-track .explore-guide-action small{font-size:11px;line-height:1.35}.imm-track .explore-guide-action strong{font-size:13px;line-height:1.35}.imm-track .explore-guide-action button{min-height:36px;font-size:12px;padding:4px 8px}.imm-track .explore-guide-actions{gap:5px;grid-template-columns:minmax(0,1fr)}
-@media(max-width:560px){.imm-dialog-body .explore-task-route summary{padding:9px 8px;grid-template-columns:minmax(0,1fr) auto;gap:3px}.imm-dialog-body .explore-task-route summary strong{grid-column:1/-1}.imm-dialog-body .explore-task-route summary::after{grid-column:2;grid-row:1;justify-self:end}.explore-route-kind,.explore-route-count{font-size:.78rem}.explore-guide{padding:.7rem}.explore-guide-header>.explore-btn{flex:1 1 120px}.explore-task-tools label{flex:1 1 110px}.explore-world .explore-task-row{padding:.55rem}}
+@media(max-width:560px){.imm-dialog-body .explore-task-route>summary.explore-route-heading{grid-template-columns:36px minmax(0,1fr) auto 12px}.imm-dialog-body .explore-task-route>summary.explore-route-heading::after{grid-column:4;grid-row:1}.imm-dialog-body .explore-task-route>summary.explore-route-heading strong{grid-column:auto}.imm-dialog-body .explore-task-route>summary{padding:9px 8px;grid-template-columns:minmax(0,1fr) auto;gap:3px}.imm-dialog-body .explore-task-route>summary strong{grid-column:1/-1}.imm-dialog-body .explore-task-route>summary::after{grid-column:2;grid-row:1;justify-self:end}.explore-route-kind,.explore-route-count{font-size:.78rem}.explore-guide{padding:.7rem}.explore-guide-header>.explore-btn{flex:1 1 120px}.explore-task-tools label{flex:1 1 110px}.explore-world .explore-task-row{padding:.55rem}}
 `;
  root.append(style);let old='';
  const clear=()=>{for(const n of [...root.children])if(n!==style)n.remove()};
@@ -83,19 +91,44 @@ export function createTaskFilter(academyPicker,onChange,{immersive=false}={}){
 }
 const openRouteMemory=new WeakMap();
 export function renderTaskOverview(host,rows,{filter='all',state,enabled,onTrack,immersive=false}={}){
- let remembered=openRouteMemory.get(host);if(!remembered){remembered={prior:new Set(),seen:new Set()};openRouteMemory.set(host,remembered)}const {prior,seen}=remembered;for(const n of host.querySelectorAll('details[data-route-id]')){seen.add(n.dataset.routeId);if(n.open)prior.add(n.dataset.routeId);else prior.delete(n.dataset.routeId)}host.replaceChildren();const filtered=rows.filter(r=>filter==='all'||r.status===filter);
+ let remembered=openRouteMemory.get(host);if(!remembered){remembered={prior:new Set(),seen:new Set(),selection:new Map(),detailOpen:new Map(),previewOpen:new Set()};openRouteMemory.set(host,remembered)}const {prior,seen,selection,detailOpen,previewOpen}=remembered;ensureAbilityViewStyle();for(const n of host.querySelectorAll('details[data-route-id]')){seen.add(n.dataset.routeId);if(n.open)prior.add(n.dataset.routeId);else prior.delete(n.dataset.routeId);const extra=n.querySelector('[data-ability-detail]');if(extra)detailOpen.set(n.dataset.routeId,extra.open);const pv=n.querySelector('[data-task-ability-preview]');if(pv?.open)previewOpen.add(n.dataset.routeId);else previewOpen.delete(n.dataset.routeId)}host.replaceChildren();const filtered=rows.filter(r=>filter==='all'||r.status===filter);
  if(!filtered.length){host.append(el('p','explore-muted','沒有符合篩選條件的任務。'));return;}
  const groups=new Map();for(const r of filtered){const id=r.target.abilityId;if(!groups.has(id))groups.set(id,[]);groups.get(id).push(r);}
  for(const list of groups.values()){
   const route=el(immersive?'details':'section','explore-task-route'),first=list[0].target,head=el(immersive?'summary':'h4','explore-route-heading');
   const routeType=first.kind==='fragment'?'特殊道具':first.skillType==='production'?'生產技能':'戰鬥技能';
-  head.append(el('strong','',first.academyId+' '+first.name),el('span','explore-route-kind',routeType));
+  const isItem=first.kind==='fragment',owned=Number(isItem?state?.fragments?.[first.abilityId]:state?.skills?.[first.abilityId])||0;
+  head.append(...abilityHeader(first.abilityId,isItem?1:Math.max(1,owned),{name:first.academyId+' '+first.name,category:routeType}));
   if(immersive){const all=rows.filter(r=>r.target.abilityId===first.abilityId);head.append(el('span','explore-route-count',all.filter(r=>r.status==='completed').length+'／4 已取得'));route.dataset.routeId=first.abilityId;route.open=prior.has(first.abilityId)||(!seen.has(first.abilityId)&&list.some(r=>r.taskId&&['available','ongoing'].includes(r.status)));seen.add(first.abilityId);if(route.open)prior.add(first.abilityId);}
   route.append(head);
+  const preview=el('details','explore-task-preview ability-view-disclosure');preview.dataset.taskAbilityPreview='';preview.append(el('summary','','能力介紹'));preview.open=previewOpen.has(first.abilityId);route.append(preview);let mounted=false;
+  function mountPreview(){
+   if(mounted)return;mounted=true;
+   const rankButtons=[],bar=el('div','ability-view-ranks'),slot=el('div','explore-task-preview-slot');
+   if(!isItem){
+    bar.setAttribute('role','group');bar.setAttribute('aria-label','預覽階級');
+    for(const tier of [1,2,3,4]){
+     const b=el('button','','');b.type='button';b.dataset.abilityRank=String(tier);
+     b.append(el('strong','',roman[tier]+'階'),el('small','',tier===owned?'目前習得':tier<owned?'已習得':'預覽'));
+     b.addEventListener('click',()=>{const extra=slot.querySelector('[data-ability-detail]');if(extra)detailOpen.set(first.abilityId,extra.open);selection.set(first.abilityId,tier);update();});bar.append(b);rankButtons.push(b);
+    }
+    preview.append(bar);
+   }
+   preview.append(slot);
+   if(isItem)preview.append(el('p','explore-task-fragment-note',owned===4?'已集齊四片，永久生效，不占裝備欄。':'集齊四片才永久生效；碎片本身沒有能力。'));
+   function update(){
+    let tier=isItem?1:selection.get(first.abilityId);
+    if(!isItem&&!tier)tier=list.find(r=>r.status==='ongoing'||r.status==='available')?.target.stage??list.find(r=>r.target.stage===owned)?.target.stage??first.stage;
+    rankButtons.forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.abilityRank)===tier)));
+    slot.replaceChildren(renderAbilityPresentation(first.abilityId,tier,{detailOpen:detailOpen.get(first.abilityId)??false}));
+   }
+   update();
+  }
+  if(preview.open)mountPreview();preview.addEventListener('toggle',()=>{if(preview.open){previewOpen.add(first.abilityId);mountPreview();}else previewOpen.delete(first.abilityId)});
   for(const r of list){
    const row=el('div','explore-task-row');row.dataset.targetId=r.target.id;row.dataset.taskStatus=r.status;
    row.append(el('strong','',stageText(r.target)),el('span','explore-task-status',statuses[r.status]));
-   if(r.target.description)row.append(el('small','',r.target.description));
+   if(isItem)row.append(el('small','',r.target.stage===4?'完成即可永久啟用道具。':'取得碎片，集齊後啟用道具。'));
    if(r.requirements.length){const requirements=el('div','explore-task-detail explore-requirements');for(const q of r.requirements){const req=el('span',q.met?'explore-condition-met':'explore-condition-missing',q.label+' '+q.actual+'／'+q.required+(q.met?' ✓':' 未達'));requirements.append(req)}row.append(requirements)}
    if(r.progress)row.append(el('small','','已完成 '+r.progress.done+'／'+r.progress.total+' 步驟'));
    else if(r.status==='available'&&!r.contentConnected)row.append(el('small','','條件已達成，任務尚未推出。'));

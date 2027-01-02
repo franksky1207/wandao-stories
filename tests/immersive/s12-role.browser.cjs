@@ -8,7 +8,7 @@ const server=http.createServer((req,res)=>{const file=path.resolve(root,'.'+deco
  await new Promise(r=>server.listen(0,'127.0.0.1',r));const b=await chromium.launch({executablePath:process.env.CHROMIUM_EXECUTABLE,args:['--no-sandbox','--disable-dev-shm-usage']});
  const c=await b.newContext({viewport:{width:390,height:844}}),p=await c.newPage(),errors=[];p.on('pageerror',e=>errors.push(e.message));
  const role=p.locator('[data-immersive-role]');const detail=role.locator('details[data-ability-id="01A"]');const tier=detail.locator('[data-target-id="01A-2"]');
- async function openTier(){await role.waitFor({state:'visible'});await role.locator('[data-role-tab="skills"]').click();if(!await detail.evaluate(e=>e.open))await detail.locator('summary').click();await tier.waitFor({state:'visible'});}
+ async function openTier(){await role.waitFor({state:'visible'});await role.locator('[data-role-tab="skills"]').click();if(!await detail.evaluate(e=>e.open))await detail.locator(':scope>summary').click();await detail.locator('[data-ability-rank="2"]').click();await tier.waitFor({state:'visible'});}
  try{
   await p.goto('http://127.0.0.1:'+server.address().port+'/web/development-center/index.html#role?scenario=role',{waitUntil:'domcontentloaded'});await role.waitFor({state:'visible'});
   await p.getByRole('button',{name:'關閉',exact:true}).click();await p.getByLabel('測試工具',{exact:true}).click();await p.getByLabel('十項初始能力',{exact:true}).fill('40');await p.locator('[data-test-apply]').click();

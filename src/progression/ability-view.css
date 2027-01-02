@@ -1,0 +1,40 @@
+/* Same ink-and-gold visual vocabulary as the immersive role frame. Each
+   disclosure owns only its content; the existing dialog controls scrolling. */
+.ability-view,.ability-view-disclosure,.ability-view-title{min-width:0;color:#f5ead2;line-height:1.5;overflow-wrap:break-word;word-break:normal}
+.ability-view *,.ability-view-title *{box-sizing:border-box;min-width:0}
+.ability-view p,.ability-view dl,.ability-view dd,.ability-view ul{margin:0}
+.ability-view-icon{display:block;width:40px;height:40px;object-fit:contain;border-radius:6px;background:#131f28;border:1px solid #af956c62;flex:none}
+.ability-view-title{display:grid;gap:2px;align-content:center;line-height:1.3}
+.ability-view-title strong{font-size:.96rem;color:#fcf0d8}
+.ability-view-title small{font-size:.77rem;color:#c9d2ce}
+.ability-view{display:grid;gap:8px;text-align:start;background:#183744;border:1px solid #a48d606b;border-radius:7px;padding:10px 12px;max-width:100%}
+.ability-view-description{font-size:.95rem;line-height:1.55}
+.ability-view-types{display:flex;gap:5px;align-items:center;flex-wrap:wrap}
+.ability-view-type{font-size:.76rem;font-weight:600;border:1px solid #c7aa755a;background:#253c45;border-radius:4px;padding:2px 6px;color:#f8edc9}
+.ability-view-type[data-type=直擊]{border-color:#dfa47a;color:#ffcfaf}
+.ability-view-type[data-type=召喚]{border-color:#8cc4d8;color:#b6e8ed}
+.ability-view-type[data-type=持續]{border-color:#a9ca92;color:#d3ebbb}
+.ability-view-type[data-type=治療]{border-color:#8fc28b;color:#bce3aa}
+.ability-view-basis{font-size:.75rem;color:#c9d2ce}
+.ability-view-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(120px,100%),1fr));gap:1px 12px;border-top:1px solid #a48d604d;padding-top:3px}
+.ability-view-metrics>div{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:2px 5px;border-bottom:1px solid #a48d6033;padding:5px 0}
+.ability-view-metrics dt{font-size:.8rem;color:#c9d2ce}
+.ability-view-metrics dd{color:#ffdc99;font-weight:700;font-variant-numeric:tabular-nums;font-size:.92rem;overflow-wrap:anywhere}
+.ability-view-metrics small{width:100%;font-size:.74rem;color:#c9d2ce}
+.ability-view-extra>summary,.ability-view-disclosure>summary{cursor:pointer;list-style:none;color:#edd39d;font-weight:600;font-size:.86rem;min-height:38px;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:4px 0}
+.ability-view-extra>summary{border-top:1px solid #a48d6055}
+.ability-view-extra>summary::after,.ability-view-disclosure>summary::after{content:'▾';color:#dabb80;margin-left:auto}
+.ability-view-extra[open]>summary::after,.ability-view-disclosure[open]>summary::after{content:'▴'}
+.ability-view-extra-body{display:grid;gap:7px}
+.ability-view-detail-title{font-size:.87rem;color:#f4d9a2}
+.ability-view-rules{padding-left:1.2em;font-size:.83rem;color:#e5e1d7;line-height:1.55}
+.ability-view-rules li+li{margin-top:4px}
+.ability-view-affixes{border-top:1px solid #a48d6055;padding-top:6px;font-size:.79rem;color:#d5d9d1}
+.ability-view-affixes strong{color:#f0d49c}
+.ability-view-disclosure>summary:focus-visible,.ability-view-extra>summary:focus-visible{outline:2px solid #ffd786;outline-offset:2px}
+.ability-view-ranks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+.ability-view-ranks>button{min-height:44px;background:#3a4c57;color:#f8edc9;border:1px solid #a2a79899;border-radius:6px;padding:4px 3px;display:grid;align-content:center;justify-items:center;line-height:1.25;font:inherit;cursor:pointer}
+.ability-view-ranks>button[aria-pressed=true]{background:#dabb80;color:#202b32;border-color:#f2dfaa}
+.ability-view-ranks>button small{font-size:.69rem;font-weight:500}
+@media(max-width:560px){.ability-view{padding:8px 9px;gap:7px}.ability-view-icon{width:36px;height:36px}.ability-view-metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:1px 8px}.ability-view-metrics dt{font-size:.76rem}.ability-view-metrics dd{font-size:.89rem}}
+.ability-view-mixed-note{display:block;color:#f1d4b4;margin-top:3px}

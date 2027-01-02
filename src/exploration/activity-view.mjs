@@ -24,6 +24,7 @@ import {getWorldMap} from './world.mjs';
 import {appearancePortraitPath} from '../main-city/appearance-authority.mjs';
 import {createChronicleReader} from '../main-city/chronicle-reader.mjs';
 import {playerMessage} from '../immersive/player-copy.mjs';
+import {renderAbilityPresentation} from '../progression/ability-view.mjs';
 
 const mk=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n;};
 const styleURL=new URL('../immersive/activity.css',import.meta.url).href;
@@ -135,7 +136,8 @@ export async function mountActivityView({container,service,controller,onExit=()=
    if(!g.targetId)continue;try{grants.set(g.targetId,getAcquisitionTarget(g.targetId))}catch{}
   }
   for(const [id,t] of grants){
-   const reward=mk('section','s12-result-award');reward.append(mk('strong','','已取得 '+t.name+' '+['','I','II','III','IV'][t.stage]+(t.kind==='fragment'?'碎片':'階')),mk('p','',t.description));
+   const reward=mk('section','s12-result-award');reward.append(mk('strong','','已取得 '+t.name+' '+['','I','II','III','IV'][t.stage]+(t.kind==='fragment'?'碎片':'階')));
+   if(t.kind==='fragment'&&t.stage<4)reward.append(mk('p','','集齊四片後永久生效。'));else reward.append(renderAbilityPresentation(t.abilityId,t.stage));
    const next=t.stage<4?readAcquisitionStatus(snap(),t.abilityId+'-'+(t.stage+1)):null;
    const actualNext=awardEntries.find(x=>x.target?.id===id)?.next;
    if(next)reward.append(mk('p','',next.missing.length?'下一階需求：'+next.requirements.map(q=>q.label+' '+q.actual+'／'+q.required).join('、'):'下一階能力條件已達成，可查看任務總覽。'));

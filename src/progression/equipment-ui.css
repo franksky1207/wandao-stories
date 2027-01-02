@@ -82,3 +82,17 @@
  .eq-recipe>.eq-cost{grid-area:cost}.eq-recipe>.eq-reason,.eq-recipe>.eq-quote-note{grid-area:note}.eq-recipe>.eq-button{grid-area:submit}
  .eq-recipe .eq-lockline{min-height:34px}
 }
+.eq-affix-info{padding:0 3px 4px}
+.eq-affix-info>summary{font-size:.76rem;min-height:30px;color:#c8b78e}
+.eq-affix-guide{border:1px solid #a48d6060;border-radius:7px;background:#ffffff04;padding:2px 9px}
+.eq-affix-guide>summary{cursor:pointer;min-height:40px;display:flex;align-items:center;color:#edd39d;list-style:none;font-weight:600}
+.eq-affix-guide>summary::after{content:'▾';margin-left:auto;color:#dabb80}
+.eq-affix-guide[open]>summary::after{content:'▴'}
+.eq-affix-guide-body{display:grid;gap:8px;padding-bottom:8px;min-width:0}
+/* Keep the existing landscape recipe grid; optional affix details take the
+   left content column without overlapping cost or submission controls. */
+@media(orientation:landscape) and (max-height:570px) and (min-width:650px){.eq-recipe>details[data-affix-info-key]{grid-area:affixes}}
+.eq-affix-name{border:0;background:none;text-align:start;color:inherit;font:inherit;padding:3px 0;cursor:pointer;min-height:34px}
+.eq-affix-name:focus-visible{outline:2px solid #ffd786;outline-offset:2px}
+.eq-affix-arrow{color:#dabb80;font-size:.72rem;margin:auto 0 auto auto}
+.eq-affix-info[hidden]{display:none!important}

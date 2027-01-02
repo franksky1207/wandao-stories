@@ -8,7 +8,9 @@ import {loadVisualPrototype} from './prototype.mjs';
 import {HORDE_QUICK_PROFILES} from './horde-profiles.mjs';
 import {listStages,buildFormalEncounter,BATTLE_PRECISION_STEP,formalStageConfig} from '../../src/battle/engine/formal-stages.mjs';
 import {getLegalProfiles,validateDebugBuild,prepareDebugBattle,listDebugEnemyChoices,validateDebugEnemyConfig} from '../../src/battle/engine/battle-gate.mjs';
-import {catalog,FORMAL_AFFIXES} from '../../src/battle/engine/catalog.mjs';
+import {catalog,FORMAL_AFFIXES,affixBaseline} from '../../src/battle/engine/catalog.mjs';
+import {abilityHeader,renderAbilityPresentation,configureAbilityAssetBase} from '../../src/progression/ability-view.mjs';
+import {getAffixPresentation} from '../../src/progression/ability-presentation.mjs';
 import {BattlePresentation} from '../../src/battle/presentation/renderer.mjs';
 import {profiles as presentationProfiles} from '../../src/battle/presentation/fixtures.mjs';
 import {createAudioEngine} from '../../src/audio/audio-engine.mjs';
@@ -114,7 +116,7 @@ function stageDescription(stage){
 export async function createBattleWorkshop({container,repoBase,assetBase,releaseInfo={},isCurrent=()=>true,publicScenario=false,sharedControls=false}={}){
   if(!container||!repoBase)throw TypeError('battle workshop needs container and repository URL');
   if(['HORDE','CONTEST'].includes(releaseInfo.stage)&&releaseInfo.formalBattle?.formalVersion!==formalStageConfig.version)throw Error('公開發布資訊與正式關卡版本不一致；中止測試以避免誤用舊資料。');
-  const base=assetBase||repoBase.href;
+  const base=assetBase||repoBase.href;configureAbilityAssetBase(base);
   const assetURL=path=> typeof path==='string'&&!/^(https?:|blob:|data:)/i.test(path)?new URL(path.replace(/^\/+/,''),base.endsWith('/')?base:base+'/').href:path;
   const getJson=async p=>{let r=await fetch(new URL(p,repoBase).href);if(!r.ok)throw Error(p+' HTTP '+r.status);return r.json();};
   container.replaceChildren(el('p','battle-note','載入戰鬥…'));
@@ -371,25 +373,38 @@ export async function createBattleWorkshop({container,repoBase,assetBase,release
   }
   function touchDraft(){if(!state.custom)return;raw.value=JSON.stringify(state.draft,null,2);checkBuild();}
   function searchFilter(text,query){return !query||String(text).toLowerCase().includes(query.toLowerCase());}
+  // Selected configuration and inspection are separate controls. Viewing a
+  // description never selects a rank, adds a special item or starts a fight.
+  const openAbilityPreview=new Set(),openAffixPreview=new Set();
+  function makeAbilityPreview(id,name,category,tier,control,{configured=()=>true,onChange=()=>{}}={}){
+    const item=el('div','battle-ability-item'),head=el('div','battle-rank-item'),inspect=el('button','battle-ability-toggle'),slot=el('div','battle-ability-preview');inspect.type='button';
+    inspect.id='battle-inspect-'+id;inspect.setAttribute('aria-label',name+'・能力介紹');slot.id='battle-preview-'+id;inspect.setAttribute('aria-controls',slot.id);head.append(inspect,control);item.append(head,slot);
+    let selectedTier=tier;
+    const label=()=>{inspect.replaceChildren(...abilityHeader(id,Math.max(1,selectedTier),{name:id+' · '+name,category}),el('span','battle-preview-arrow',slot.hidden?'▾':'▴'));};
+    function update(){const detailOpen=slot.querySelector('[data-ability-detail]')?.open??false;slot.replaceChildren();if(!slot.hidden){slot.append(el('small','battle-preview-state',configured()?'本次測試設定・基礎數值':'本次未配置，僅預覽'),renderAbilityPresentation(id,Math.max(1,selectedTier),{detailOpen}));}label();inspect.setAttribute('aria-expanded',String(!slot.hidden));}
+    slot.hidden=!openAbilityPreview.has(id);inspect.onclick=()=>{slot.hidden=!slot.hidden;if(slot.hidden)openAbilityPreview.delete(id);else openAbilityPreview.add(id);update();};
+    control.onchange=()=>{onChange();selectedTier=control.type==='checkbox'?1:Number(control.value);update();touchDraft();};
+    update();return item;
+  }
   function renderRankGrid(){
     if(!state.draft)return;
     const query=skillSearch.value.trim();skillGrid.replaceChildren();
     for(const s of skillFamilies){if(!searchFilter([s.id,s.name,s.school].join(' '),query))continue;
-      const item=el('div','battle-rank-item');const label=el('span','',''+s.id+' · '+s.name);const r=makeRank('battle-rank-'+s.id,state.draft.skills[s.id]||0);r.setAttribute('aria-label',s.name+' 階級');r.onchange=()=>{if(Number(r.value)>0)state.draft.skills[s.id]=Number(r.value);else delete state.draft.skills[s.id];touchDraft();};
-      item.append(label,r);skillGrid.append(item);
+      const r=makeRank('battle-rank-'+s.id,state.draft.skills[s.id]||0);r.setAttribute('aria-label',s.name+' 階級');
+      skillGrid.append(makeAbilityPreview(s.id,s.name,'戰鬥技能',Number(r.value),r,{configured:()=>Number(r.value)>0,onChange:()=>{if(Number(r.value)>0)state.draft.skills[s.id]=Number(r.value);else delete state.draft.skills[s.id];}}));
     }
   }
   function renderItemGrid(){
     if(!state.draft)return;
     const query=itemSearch.value.trim();itemGrid.replaceChildren();
     for(const item of catalog.items){if(!searchFilter([item.id,item.name,item.school].join(' '),query))continue;
-      const c=createCheck('battle-item-'+item.id,item.id+' · '+item.name,state.draft.items.includes(item.id));
-      c.i.onchange=()=>{if(c.i.checked&&!state.draft.items.includes(item.id))state.draft.items.push(item.id);if(!c.i.checked)state.draft.items=state.draft.items.filter(x=>x!==item.id);touchDraft();};itemGrid.append(c.l);
+      const c=input('battle-item-'+item.id,'checkbox',{checked:state.draft.items.includes(item.id)});c.setAttribute('aria-label','配置 '+item.name);
+      itemGrid.append(makeAbilityPreview(item.id,item.name,'特殊道具',1,c,{configured:()=>c.checked,onChange:()=>{if(c.checked&&!state.draft.items.includes(item.id))state.draft.items.push(item.id);if(!c.checked)state.draft.items=state.draft.items.filter(x=>x!==item.id);}}));
     }
   }
   function renderNonRanks(){
     if(!state.draft)return;nonRankGrid.replaceChildren();
-    for(const s of nonCombatFamilies){const item=el('div','battle-rank-item');const r=makeRank('battle-rank-'+s.id,state.draft.nonCombatRanks[s.id]||0);r.setAttribute('aria-label',s.name+' 階級');r.onchange=()=>{if(Number(r.value)>0)state.draft.nonCombatRanks[s.id]=Number(r.value);else delete state.draft.nonCombatRanks[s.id];touchDraft();};item.append(el('span','',s.id+' · '+s.name),r);nonRankGrid.append(item);}
+    for(const s of nonCombatFamilies){const r=makeRank('battle-rank-'+s.id,state.draft.nonCombatRanks[s.id]||0);r.setAttribute('aria-label',s.name+' 階級');nonRankGrid.append(makeAbilityPreview(s.id,s.name,'生產技能',Number(r.value),r,{configured:()=>Number(r.value)>0,onChange:()=>{if(Number(r.value)>0)state.draft.nonCombatRanks[s.id]=Number(r.value);else delete state.draft.nonCombatRanks[s.id];}}));}
   }
   function gearDefaults(kind,tier){const main=FORMAL_AFFIXES.find(a=>a.kind===kind&&a.pool!=='副'),subs=FORMAL_AFFIXES.filter(a=>a.kind===kind&&a.pool!=='主').slice(0,tier);return {kind,tier,lines:[{id:main.id,main:true,q:1},...subs.map(s=>({id:s.id,main:false,q:1}))]};}
   function renderGear(){
@@ -403,9 +418,13 @@ export async function createBattleWorkshop({container,repoBase,assetBase,release
       if(slot){for(let i=0;i<slot.lines.length;i++){
         const line=slot.lines[i],r=el('div','battle-affix-row'),candidates=FORMAL_AFFIXES.filter(a=>a.kind===kind&&(line.main?a.pool!=='副':a.pool!=='主'));
         r.append(el('span','',line.main?'主詞綴':'副詞綴 '+i));
-        const affix=select('battle-gear-'+kind+'-'+i,candidates.map(a=>[a.id,a.id==='typ'&&state.draft.spec!=='直擊'?a.name+'（研究改測'+state.draft.spec+'）':a.name]));affix.value=line.id;affix.setAttribute('aria-label',kindNames[kind]+'詞綴');
+        const affix=select('battle-gear-'+kind+'-'+i,candidates.map(a=>[a.id,a.id==='typ'&&state.draft.spec!=='直擊'?getAffixPresentation(a.id,slot.tier).name+'（研究改測'+state.draft.spec+'）':getAffixPresentation(a.id,slot.tier).name]));affix.value=line.id;affix.setAttribute('aria-label',kindNames[kind]+'詞綴');
         const q=input('battle-quality-'+kind+'-'+i,'number',{min:'.75',max:'1.25',step:'.01',value:String(Number.isFinite(line.q)?line.q:1)});q.setAttribute('aria-label',kindNames[kind]+'詞綴品質q');
-        affix.onchange=()=>{line.id=affix.value;delete line.value;line.q=Number(q.value);touchDraft();};q.onchange=()=>{delete line.value;line.q=Number(q.value);touchDraft();};r.append(affix,q);panel.append(r);
+        const info=el('details','battle-affix-info'),infoHead=el('summary','','詞綴效果及基準'),body=el('div','battle-affix-info-body'),key=kind+':'+i;info.append(infoHead,body);
+        function refreshInfo(){if(!info.open)return;const v=line.value??(Number.isFinite(line.q)?affixBaseline(line.id,slot.tier,line.main)*line.q:NaN),actual=Number.isFinite(v)?'+'+new Intl.NumberFormat('zh-TW',{maximumFractionDigits:3}).format(v*(['hp','qty'].includes(line.id)?1:100))+(['hp','qty'].includes(line.id)?'':'%'):undefined;
+          body.replaceChildren(renderAbilityPresentation(line.id,slot.tier,{affix:true,main:line.main,actualValue:actual,actualLabel:'本次配置加值',actualNote:'此為研究配置，並非正式玩家取得的裝備。'}));if(line.id==='typ'&&state.draft.spec!=='直擊')body.prepend(el('p','battle-note','本次研究另以 '+state.draft.spec+' 傷害比較；正式玩家規則仍固定直擊。'));}
+        info.open=openAffixPreview.has(key);if(info.open)refreshInfo();info.ontoggle=()=>{if(info.open){openAffixPreview.add(key);refreshInfo();}else openAffixPreview.delete(key);};
+        affix.onchange=()=>{line.id=affix.value;delete line.value;line.q=Number(q.value);refreshInfo();touchDraft();};q.onchange=()=>{delete line.value;line.q=Number(q.value);refreshInfo();touchDraft();};r.append(affix,q);panel.append(r,info);
       }}gearGrid.append(panel);
     }
   }

@@ -328,3 +328,28 @@
  .p4-legacy-battle .battle-live-rail .battle-live-counters{margin-top:6px}
 }
 .p4-legacy-battle .battle-live-rail .battle-status{min-height:0;margin:0;font-size:11px;line-height:1.3}
+/* These are setup-only, read-only previews; the actual combat surface and
+   stable combat HUD are untouched. */
+.battle-rank-grid,.battle-item-grid{grid-template-columns:repeat(2,minmax(0,1fr));max-height:min(66dvh,540px);align-items:start}
+.battle-ability-item{display:grid;min-width:0;background:#19252b;border:1px solid #2e3d43;border-radius:6px;align-content:start}
+.battle-ability-item>.battle-rank-item{border:0;background:transparent;min-height:46px;gap:5px}
+.battle-ability-toggle{display:grid;grid-template-columns:30px minmax(0,1fr) 12px;gap:5px;flex:1;align-items:center;text-align:start;min-width:0;background:none;border:0;color:#f5ead2;padding:3px 0;cursor:pointer;font:inherit}
+.battle-ability-toggle>.ability-view-icon{width:30px;height:30px}
+.battle-ability-toggle>.ability-view-title{overflow:visible;white-space:normal}
+.battle-ability-toggle>.ability-view-title strong{font-size:.8rem;overflow-wrap:break-word}
+.battle-ability-toggle>.ability-view-title small{font-size:.68rem}
+.battle-ability-toggle>.battle-preview-arrow{color:#dabb80;font-size:.8rem}
+.battle-ability-item input[type=checkbox]{width:20px;height:20px;accent-color:#dabb80;flex:none}
+.battle-ability-preview{min-width:0;display:grid;gap:4px;padding:0 6px 6px}
+.battle-ability-preview[hidden]{display:none!important}
+.battle-preview-state{font-size:.75rem;color:#c9d2ce}
+.battle-affix-info{margin:0 0 7px;color:#e5cba0}
+.battle-affix-info>summary{font-size:.75rem;min-height:30px;display:flex;align-items:center;cursor:pointer;list-style:none}
+.battle-affix-info>summary::after{content:'▾';margin-left:auto}.battle-affix-info[open]>summary::after{content:'▴'}
+.battle-affix-info-body{display:grid;gap:3px}
+.battle-ability-toggle:focus-visible,.battle-affix-info>summary:focus-visible{outline:2px solid #ffd786}
+@media(max-width:760px) and (orientation:portrait){.battle-rank-grid,.battle-item-grid{grid-template-columns:minmax(0,1fr);max-height:min(60dvh,540px)}}
+/* An expanded preview gets the available configuration width, rather than
+   cramming multi-segment data into one of the collapsed-list columns. */
+.battle-ability-item:has(.battle-ability-preview:not([hidden])){grid-column:1/-1}
+.battle-ability-item:has(.battle-ability-preview:not([hidden])) .battle-ability-toggle{grid-template-columns:30px minmax(0,1fr) 12px}

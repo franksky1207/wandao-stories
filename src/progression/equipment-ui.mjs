@@ -1,5 +1,7 @@
 // C2 presentation: equipment quotes, rolls, locks, ownership and receipts come
 // exclusively from the player service and the equipment domain.
+import {renderAbilityPresentation,disclosureAbilityPresentation} from './ability-view.mjs';
+import {getAffixPresentation} from './ability-presentation.mjs';
 import {EQUIPMENT_BASES,FORMAL_AFFIXES,craftQuote,washQuote,salvageQuote,createEquipmentActions,describeEquipment} from './equipment.mjs';
 const types={weapon:'武器',armor:'防具',accessory:'飾品'};
 const tierNames=['','I 階','II 階','III 階','IV 階'];
@@ -7,8 +9,7 @@ const affixes=new Map(FORMAL_AFFIXES.map(x=>[x.id,x]));
 const fmt=new Intl.NumberFormat('zh-TW',{maximumFractionDigits:2});
 const affixFmt=new Intl.NumberFormat('zh-TW',{maximumFractionDigits:3});
 const shortName=item=>item.name.replace(/・(?:I|II|III|IV)階$/,'');
-const names={dmg:'全域傷害',cd:'冷卻縮減',qty:'額外攻擊數量',regen:'每秒生命恢復',onkill:'每次擊殺恢復'};
-const nameOf=id=>names[id]??affixes.get(id)?.name??id;
+const nameOf=id=>getAffixPresentation(id,1).name;
 const css=new URL('./equipment-ui.css',import.meta.url).href;
 const tag=(n,text,cls)=>{const e=document.createElement(n);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e};
 const button=(text,action,disabled=false,cls='')=>{const e=tag('button',text,'imm-btn eq-button '+cls);e.type='button';e.disabled=disabled;e.onclick=action;return e};
@@ -44,10 +45,10 @@ function equipmentDetails(raw,{compare=null,lockSet=null,onToggle=null,disabled=
  const mainMap=new Map();if(compare)for(const line of compare.lines)mainMap.set(line.main+':'+line.id,line.value);
  for(const line of item.lines){
   const row=tag('div',null,'eq-affix');row.dataset.affixId=line.id;row.dataset.lineId=line.lineId;row.dataset.main=String(line.main);
-  const left=tag('span',null,'eq-affix-name');left.append(tag('small',line.main?'主':'副','eq-line-kind'),tag('span',nameOf(line.id)));
+  const left=tag('button',null,'eq-affix-name');left.type='button';left.append(tag('small',line.main?'主':'副','eq-line-kind'),tag('span',nameOf(line.id)),tag('span','▾','eq-affix-arrow'));left.setAttribute('aria-label',nameOf(line.id)+'・效果及基準');
   const val=tag('strong',readableValue(line),'eq-number');
   const quality=tag('span',line.quality.label,'eq-quality');quality.dataset.quality=line.quality.label;
-  row.append(left,val,quality);
+  val.setAttribute('aria-label','本件裝備實際加值 '+readableValue(line));row.append(left,val,quality);
   if(compare){
    const before=mainMap.get(line.main+':'+line.id);
    if(before==null){row.append(tag('small','新詞綴','eq-delta'));}
@@ -58,6 +59,7 @@ function equipmentDetails(raw,{compare=null,lockSet=null,onToggle=null,disabled=
   }
   if(lockSet){const l=tag('label',null,'eq-lockline'),input=tag('input');input.type='checkbox';input.checked=lockSet.has(line.lineId);input.disabled=disabled;input.setAttribute('aria-label',(line.main?'鎖定主詞綴 ':'鎖定副詞綴 ')+(nameOf(line.id)));input.dataset.washLock=line.lineId;input.dataset.eqKey='wash-lock-'+line.lineId;l.append(input,tag('span','鎖定'));input.onchange=()=>onToggle(line.lineId,input.checked);row.append(l);}
   box.append(row);
+  const info=tag('div',null,'eq-affix-info');info.dataset.affixInfoKey=item.id+':'+line.lineId;info.id='eq-info-'+crypto.randomUUID();left.setAttribute('aria-controls',info.id);Object.defineProperty(info,'open',{get:()=>!info.hidden,set:(open)=>{info.hidden=!open;left.setAttribute('aria-expanded',String(open));left.lastChild.textContent=open?'▴':'▾';if(open&&!info.firstChild)info.append(renderAbilityPresentation(line.id,item.tier,{affix:true,actualValue:readableValue(line),main:line.main,actualAlreadyVisible:true}));}});info.open=false;left.onclick=()=>{info.open=!info.open};box.append(info);
  }
  return box;
 }
@@ -87,7 +89,7 @@ function panelRuntime({container,service,onLockChange,includeResources=true},ren
  root.dataset.equipmentUi='';meta.setAttribute('role','status');meta.setAttribute('aria-live','polite');meta.hidden=true;
  root.append(meta,content);container.append(root);
  const actions=createEquipmentActions(service);
- let disposed=false,busy=false,lastKey='',lastLock=false,message='',bad=false;
+ let disposed=false,busy=false,lastKey='',lastLock=false,message='',bad=false;const affixExpanded=new Set();
  const state=()=>service.getSnapshot()?.state;
  const locked=()=>busy||Boolean(state()?.gear.pending);
  const canAct=(s)=>!busy&&!s.activity&&!s.time?.sleepNotice&&service.isWritable();
@@ -100,8 +102,9 @@ function panelRuntime({container,service,onLockChange,includeResources=true},ren
   // Keep selected filters/lock values on redraw and restore focused control
   // where possible; avoid the entire environment being replaced.
   const oldFocus=document.activeElement,focusKey=root.contains(oldFocus)?oldFocus.dataset.eqKey:null;
-  const wasPending=root.dataset.pending==='true';root.dataset.pending=String(!!s.gear.pending);root.setAttribute('aria-busy',String(busy));content.replaceChildren();
+  const wasPending=root.dataset.pending==='true';root.dataset.pending=String(!!s.gear.pending);root.setAttribute('aria-busy',String(busy));for(const n of content.querySelectorAll('[data-affix-info-key]')){if(n.open)affixExpanded.add(n.dataset.affixInfoKey);else affixExpanded.delete(n.dataset.affixInfoKey);}content.replaceChildren();
   render(s,content,{actions,redraw:()=>refresh(true),run,canAct:canAct(s),status});
+  for(const n of content.querySelectorAll('[data-affix-info-key]'))if(affixExpanded.has(n.dataset.affixInfoKey))n.open=true;
   if(busy)for(const control of content.querySelectorAll('button,input,select'))control.disabled=true;
   if(focusKey)for(const c of root.querySelectorAll('[data-eq-key]'))if(c.dataset.eqKey===focusKey){if(!c.disabled)c.focus({preventScroll:true});break;}
   if(s.gear.pending&&!wasPending){const host=root.closest('.imm-dialog-body');if(host)host.scrollTop=0;}
@@ -118,7 +121,7 @@ function panelRuntime({container,service,onLockChange,includeResources=true},ren
  return {root,refresh:()=>refresh(),isLocked:locked,dispose(){if(!disposed){disposed=true;root.remove();if(lastLock)onLockChange?.(false);}}};
 }
 function inventoryRenderer({allowSalvage=false,onWorkshop}={}){
- const filter=defaultFilter(),expanded=new Set(),comparisonExpanded=new Set();let confirmation=null,capsExpanded=false;
+ const filter=defaultFilter(),expanded=new Set(),comparisonExpanded=new Set();let confirmation=null,capsExpanded=false,guideExpanded=false,guideId=FORMAL_AFFIXES[0].id,guideTier=1;
  return (s,box,ctx)=>{
   const {actions,redraw,run,canAct,status}=ctx;
   const requestSalvage=ids=>{const q=salvageQuote(s,ids);if(!q.allowed){status(q.reason,true);return;}confirmation={ids:[...ids],expectedRevisions:{...q.expectedRevisions},refund:{...q.refund}};redraw();};
@@ -132,6 +135,15 @@ function inventoryRenderer({allowSalvage=false,onWorkshop}={}){
   }
   box.append(title('穿戴中'),slots);
   if(Object.keys(s.gear.inventory).length){const caps=tag('details',null,'eq-cap-note');caps.append(tag('summary','詞綴有效上限'),hint('裝備顯示的是原始加值；實際戰鬥合計有效值上限：'+FORMAL_AFFIXES.filter(a=>a.cap!=null).map(a=>nameOf(a.id)+' '+fmt.format(a.cap*100)+'%').join('、')+'。'));caps.open=capsExpanded;caps.ontoggle=()=>{capsExpanded=caps.open};box.append(caps);}
+  // All nineteen affixes are discoverable even before a player owns gear.
+  const guide=tag('details',null,'eq-affix-guide');guide.dataset.affixGuide='';guide.append(tag('summary','裝備詞綴介紹'));
+  const guideBody=tag('div',null,'eq-affix-guide-body'),choiceRow=tag('div',null,'eq-fields'),slot=tag('div',null,'eq-affix-guide-slot');guide.append(guideBody);guideBody.append(choiceRow,slot);
+  function showGuide(){
+   if(!guide.open)return;const open=slot.querySelector('[data-ability-detail]')?.open??false;
+   slot.replaceChildren(renderAbilityPresentation(guideId,guideTier,{affix:true,detailOpen:open}));
+  }
+  choiceRow.append(field('詞綴',FORMAL_AFFIXES.map(a=>[a.id,nameOf(a.id)]),guideId,v=>{guideId=v;showGuide()},'affix-guide-id'),field('基準階級',[1,2,3,4].map(t=>[String(t),tierNames[t]]),guideTier,v=>{guideTier=Number(v);showGuide()},'affix-guide-tier'));
+  guide.open=guideExpanded;guide.ontoggle=()=>{guideExpanded=guide.open;if(guide.open&&!slot.firstChild)showGuide()};if(guide.open)showGuide();box.append(guide);
   if(onWorkshop)box.append(button('前往工坊',onWorkshop,!canAct,'eq-primary'));
   if(!Object.keys(s.gear.inventory).length){box.append(title('持有裝備 0 件'),hint('尚未持有裝備。到工坊製作你的第一件裝備。'));return;}
   const filterBar=tag('div',null,'eq-fields');
@@ -219,7 +231,7 @@ export function mountEquipmentWorkshop({container,service,onLockChange}={}){
     field('階級',[1,2,3,4].map(x=>[String(x),tierNames[x]]),craftChoices.tier,v=>{craftChoices.tier=Number(v);redraw()},'craft-tier'),
     field('基礎裝備',bases.map(x=>[x.main,shortName(x)]),selected.main,v=>{craftChoices.main=v;redraw()},'craft-base'));
    const card=tag('section',null,'eq-card eq-recipe'),cost=tag('div',null,'eq-cost');
-   const intro=hint('主詞綴固定為'+nameOf(selected.main)+'，'+selected.tier+'條不同副詞綴及各條數值隨機抽取。');intro.classList.add('eq-intro');card.append(title(shortName(selected)+' · '+tierNames[selected.tier]),intro);
+   const intro=hint('主詞綴固定為'+nameOf(selected.main)+'，'+selected.tier+'條不同副詞綴及各條數值隨機抽取。');intro.classList.add('eq-intro');card.append(title(shortName(selected)+' · '+tierNames[selected.tier]),intro);const mainInfo=disclosureAbilityPresentation(selected.main,selected.tier,{affix:true,main:true,label:nameOf(selected.main)+'・效果及基準'});mainInfo.dataset.affixInfoKey='craft:'+selected.baseId;card.append(mainInfo);
    cost.append(tag('h4','需要材料 / 持有'),materials(quote.cost,s.resources));card.append(cost);
    if(!quote.allowed)card.append(tag('p',quote.reason,'eq-reason'));
    else if(quote.candidateCount===2){const note=hint('特殊道具效果：本次可從兩件候選中選一件。');note.classList.add('eq-quote-note');card.append(note);}
