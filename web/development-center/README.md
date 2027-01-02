@@ -36,4 +36,4 @@
 
 舊已驗收工作室及發布證據保留於各研究目錄；[P1前完整入口與歷史驗收說明](https://github.com/franksky1207/wandao-stories/blob/d0caa8df795bef7888e8c5334f0825ff3876e7cb/web/development-center/README.md)。新介面原始碼測試以 `tests/immersive/p4-session.test.mjs`、`tests/immersive/p4.browser.cjs`、`tests/immersive/p4-routes.browser.cjs` 為準，暨各P線對共用介面的定點驗收；舊公網路由的排版、普通隔離存檔恢復及舊控制名稱不能直接套用至新功能入口。
 
-本地以專案根目錄為靜態伺服器根，開啟 `web/development-center/`。美術資料館需要正式發布時的唯讀索引投影；P4驗收腳本於本機測試伺服器使用既有 `buildSchoolGallery` 即時計算投影，不產生或覆蓋正式素材或發布檔案。main為唯一正式來源、gh-pages /test/ 為衍生發布，P5已依授權由精確main來源建置及公開讀回，見[P0～P5結案與最終驗收](../../關卡設計再思考.md#immersive-closed)。12:12使用者授權CD最終接入並發布既有測試中心，正式遊戲不公開；工程完成、內部驗收通過，待公開建置與讀回驗證；尚未正式結案。詳[CD最終工程](../../關卡設計再思考.md#cd-stage2)。純文件更新不重新部署。
+本地以專案根目錄為靜態伺服器根，開啟 `web/development-center/`。美術資料館需要正式發布時的唯讀索引投影；P4驗收腳本於本機測試伺服器使用既有 `buildSchoolGallery` 即時計算投影，不產生或覆蓋正式素材或發布檔案。main為唯一正式來源、gh-pages /test/ 為衍生發布，P5已依授權由精確main來源建置及公開讀回，見[P0～P5結案與最終驗收](../../關卡設計再思考.md#immersive-closed)。12:12使用者授權CD最終接入並發布既有測試中心，正式遊戲不公開；工程完成、內部驗收通過、測試中心已發布，等待外部複核及使用者最終實玩裁決。詳[CD最終工程](../../關卡設計再思考.md#cd-stage2)。純文件更新不重新部署。
