@@ -1,0 +1,713 @@
+{
+  "scope": "isolated exact official stage roster / legal development profile / original seed, patched copy only; no formal runtime, balance, store or content writes. Motion model continuous piecewise linear reservation, visible manifest union + pad, not exact rendered alpha/dead poses.",
+  "baselineRoot": "/tmp/wandao-skill",
+  "env": {
+    "player": {
+      "l": -0.09333917632616132,
+      "r": 0.10118220772906959,
+      "t": -0.19811676757765465,
+      "b": 0.032564807466406304
+    },
+    "10A": {
+      "l": -0.11052833604951759,
+      "r": 0.1048139662537914,
+      "t": -0.1476711397231092,
+      "b": 0.011957347068920973
+    },
+    "14B": {
+      "l": -0.0781945333023123,
+      "r": 0.0781945333023123,
+      "t": -0.13530657073903393,
+      "b": 0.015329049590485061
+    },
+    "18A": {
+      "l": -0.0486461551873771,
+      "r": 0.0486461551873771,
+      "t": -0.13471867784438082,
+      "b": 0.014881322155619159
+    },
+    "20A": {
+      "l": -0.07993040377199445,
+      "r": 0.07993040377199445,
+      "t": -0.07558260396521949,
+      "b": 0.07558260396521949
+    },
+    "35A": {
+      "l": -0.08554239173857223,
+      "r": 0.11019997719177224,
+      "t": -0.11328231807895542,
+      "b": 0.10711768192104457
+    }
+  },
+  "normal": {
+    "skills": {
+      "10A": 4,
+      "14A": 3,
+      "14B": 4,
+      "18A": 4,
+      "18B": 3,
+      "20A": 4,
+      "35A": 4,
+      "09A": 3
+    },
+    "items": [],
+    "nonCombatRanks": {},
+    "equipment": [],
+    "spec": "直擊",
+    "progress": {
+      "storyByRoute": {
+        "10A": 40,
+        "14A": 30,
+        "14B": 40,
+        "18A": 40,
+        "18B": 30,
+        "20A": 40,
+        "35A": 40,
+        "09A": 30
+      },
+      "attainedStudy": {
+        "協調": 1080,
+        "生命": 1080,
+        "精神": 1080,
+        "時序": 360,
+        "構造": 1080,
+        "策略": 1080
+      }
+    }
+  },
+  "high": {
+    "skills": {
+      "10A": 4,
+      "14A": 3,
+      "14B": 4,
+      "18A": 4,
+      "18B": 3,
+      "20A": 4,
+      "35A": 4,
+      "09A": 3
+    },
+    "items": [],
+    "nonCombatRanks": {
+      "27N": 4
+    },
+    "equipment": [
+      {
+        "kind": "X",
+        "tier": 4,
+        "rolls": [
+          {
+            "id": "qty",
+            "main": true,
+            "q": 1.25
+          },
+          {
+            "id": "qty",
+            "main": false,
+            "q": 1.25
+          },
+          {
+            "id": "cd",
+            "main": false,
+            "q": 1.25
+          },
+          {
+            "id": "dur",
+            "main": false,
+            "q": 1.25
+          },
+          {
+            "id": "summonrate",
+            "main": false,
+            "q": 1.25
+          }
+        ]
+      }
+    ],
+    "spec": "直擊",
+    "progress": {
+      "storyByRoute": {
+        "10A": 40,
+        "14A": 30,
+        "14B": 40,
+        "18A": 40,
+        "18B": 30,
+        "20A": 40,
+        "35A": 40,
+        "09A": 30,
+        "27N": 40
+      },
+      "attainedStudy": {
+        "協調": 1080,
+        "生命": 1080,
+        "精神": 1080,
+        "時序": 360,
+        "構造": 1080,
+        "策略": 1080
+      }
+    }
+  },
+  "task": {
+    "targetId": "01D-1",
+    "sceneId": "academy-01:outdoor",
+    "clusterRaw": {
+      "stageBenchmark": 60,
+      "enemyId": "battle-enemy-05",
+      "target": 12,
+      "sceneId": "academy-01:outdoor",
+      "background": "assets/backgrounds/01/01-01.webp",
+      "waves": [
+        {
+          "at": 2.5,
+          "actors": [
+            {
+              "enemyId": "battle-enemy-05",
+              "x": 0.25,
+              "y": 0.35
+            },
+            {
+              "enemyId": "battle-enemy-05",
+              "x": 0.5,
+              "y": 0.35
+            },
+            {
+              "enemyId": "battle-enemy-05",
+              "x": 0.75,
+              "y": 0.35
+            }
+          ]
+        },
+        {
+          "at": 7.5,
+          "actors": [
+            {
+              "enemyId": "battle-enemy-05",
+              "x": 0.25,
+              "y": 0.35
+            },
+            {
+              "enemyId": "battle-enemy-05",
+              "x": 0.5,
+              "y": 0.35
+            },
+            {
+              "enemyId": "battle-enemy-05",
+              "x": 0.75,
+              "y": 0.35
+            }
+          ]
+        },
+        {
+          "at": 12.5,
+          "actors": [
+            {
+              "enemyId": "battle-enemy-05",
+              "x": 0.25,
+              "y": 0.35
+            },
+            {
+              "enemyId": "battle-enemy-05",
+              "x": 0.5,
+              "y": 0.35
+            },
+            {
+              "enemyId": "battle-enemy-05",
+              "x": 0.75,
+              "y": 0.35
+            }
+          ]
+        },
+        {
+          "at": 17.5,
+          "actors": [
+            {
+              "enemyId": "battle-enemy-05",
+              "x": 0.25,
+              "y": 0.35
+            },
+            {
+              "enemyId": "battle-enemy-05",
+              "x": 0.5,
+              "y": 0.35
+            },
+            {
+              "enemyId": "battle-enemy-05",
+              "x": 0.75,
+              "y": 0.35
+            }
+          ]
+        }
+      ],
+      "timeout": 120,
+      "kind": "regular"
+    },
+    "clusterScope": "isolated author-validator fixture, no official content"
+  },
+  "runs": [
+    {
+      "case": "general-high-1",
+      "policy": "forward-pulse-reserve",
+      "stage": 1,
+      "seed": 270102,
+      "outcome": "win",
+      "gameSeconds": 49.6875,
+      "counts": {
+        "planned": 220,
+        "spawned": 220,
+        "killed": 220,
+        "spawnedWaves": 34
+      },
+      "hp": 1135.2864999999993,
+      "maxHp": 1150,
+      "peak": 14,
+      "frames": 9036,
+      "exactFrame": 0,
+      "contactFrames": 0,
+      "pairs": 0,
+      "sweptPairs": 0,
+      "outside": 0,
+      "maxStep": 0.0024166665900000263,
+      "sourceChecks": 128,
+      "sourceMismatch": 0,
+      "flightOriginDeferred": 103,
+      "taunt": 0,
+      "decoyTargetHits": 55,
+      "summonDamage": 11080.759999999997,
+      "playerIncoming": 309.13199999999983,
+      "spawnBy": {
+        "10A": 21,
+        "14B": 7,
+        "20A": 26,
+        "18A": 24,
+        "35A": 21
+      },
+      "hitBy": {
+        "35A": 101,
+        "20A": 100,
+        "10A": 28,
+        "18A": 2
+      },
+      "firstBoss": null,
+      "events": 40100,
+      "damage": 13253.043749999955,
+      "authorityDigest": "56398aab710f53d3de720f02e2fd1afea2d95beaa04dc8e28a5b888fed5d0ad4",
+      "traceHash": "156a4e6069e3ecb02a18ef05671f7c01eaaf938a0264784e821cbf6d0735ac84",
+      "formation": {
+        "spawns": 99,
+        "spawnFailures": 0,
+        "maxSpawnShift": 0.7418606400381051,
+        "moved": 11589,
+        "blocked": 9696,
+        "detours": 8524,
+        "sweeps": 284681,
+        "byFamily": {
+          "10A": {
+            "spawn": 21,
+            "motion": 9061,
+            "blocked": 6532,
+            "targetChanges": 131
+          },
+          "14B": {
+            "spawn": 7,
+            "motion": 2528,
+            "blocked": 3164,
+            "targetChanges": 37
+          },
+          "20A": {
+            "spawn": 26,
+            "motion": 0,
+            "blocked": 0,
+            "targetChanges": 0
+          },
+          "18A": {
+            "spawn": 24,
+            "motion": 0,
+            "blocked": 0,
+            "targetChanges": 0
+          },
+          "35A": {
+            "spawn": 21,
+            "motion": 0,
+            "blocked": 0,
+            "targetChanges": 0
+          }
+        },
+        "targetObservations": 24714,
+        "actualOriginChecks": 0,
+        "originMismatch": 0,
+        "launchChecks": 144,
+        "pounceIntervals": 175
+      },
+      "wallMs": 5450
+    },
+    {
+      "case": "task-cluster-high",
+      "policy": "forward-pulse-reserve",
+      "stage": null,
+      "seed": 20270102,
+      "outcome": "win",
+      "gameSeconds": 21.2078125,
+      "counts": {
+        "planned": 12,
+        "spawned": 12,
+        "killed": 12,
+        "spawnedWaves": 4
+      },
+      "hp": 1129.5815968,
+      "maxHp": 1150,
+      "peak": 13,
+      "frames": 3298,
+      "exactFrame": 0,
+      "contactFrames": 0,
+      "pairs": 0,
+      "sweptPairs": 0,
+      "outside": 0,
+      "maxStep": 0.002250000000000053,
+      "sourceChecks": 9,
+      "sourceMismatch": 0,
+      "flightOriginDeferred": 7,
+      "taunt": 0,
+      "decoyTargetHits": 6,
+      "summonDamage": 1081.3184,
+      "playerIncoming": 44.15040640000001,
+      "spawnBy": {
+        "20A": 9,
+        "10A": 9,
+        "14B": 3,
+        "18A": 9,
+        "35A": 9
+      },
+      "hitBy": {
+        "10A": 6,
+        "20A": 5,
+        "35A": 5
+      },
+      "firstBoss": null,
+      "events": 8057,
+      "damage": 2141.1056128,
+      "authorityDigest": "818a2350729fa4e36daa2d7cbe8d229da93495a8781c992db3a78f2214abe668",
+      "traceHash": "a1ef229e4393c4a09db3ea195b7c7313a2496cbf7998efd922163986e3947bf1",
+      "formation": {
+        "spawns": 39,
+        "spawnFailures": 0,
+        "maxSpawnShift": 0.7075362471114518,
+        "moved": 3229,
+        "blocked": 5167,
+        "detours": 2444,
+        "sweeps": 119402,
+        "byFamily": {
+          "20A": {
+            "spawn": 9,
+            "motion": 0,
+            "blocked": 0,
+            "targetChanges": 0
+          },
+          "10A": {
+            "spawn": 9,
+            "motion": 2451,
+            "blocked": 3710,
+            "targetChanges": 14
+          },
+          "14B": {
+            "spawn": 3,
+            "motion": 778,
+            "blocked": 1457,
+            "targetChanges": 2
+          },
+          "18A": {
+            "spawn": 9,
+            "motion": 0,
+            "blocked": 0,
+            "targetChanges": 0
+          },
+          "35A": {
+            "spawn": 9,
+            "motion": 0,
+            "blocked": 0,
+            "targetChanges": 0
+          }
+        },
+        "targetObservations": 9129,
+        "actualOriginChecks": 0,
+        "originMismatch": 0,
+        "launchChecks": 45,
+        "pounceIntervals": 74
+      },
+      "wallMs": 1520
+    }
+  ],
+  "forceProbe": [
+    {
+      "policy": "base",
+      "start": {
+        "x": 0.5,
+        "y": 0.55
+      },
+      "request": {
+        "kind": "push",
+        "dx": 0,
+        "dy": 0.29999999999999993
+      },
+      "result": {
+        "accepted": true,
+        "moved": 0.29999999999999993,
+        "to": {
+          "x": 0.5,
+          "y": 0.85
+        },
+        "reason": "moved"
+      },
+      "end": {
+        "x": 0.5,
+        "y": 0.85
+      },
+      "overlap": [
+        [
+          "player|summon|0",
+          "player"
+        ]
+      ],
+      "swept": true,
+      "metrics": null
+    },
+    {
+      "policy": "near",
+      "start": {
+        "x": 0.5105423917385724,
+        "y": 0.5382823180789557
+      },
+      "request": {
+        "kind": "push",
+        "dx": -0.01054239173857241,
+        "dy": 0.3117176819210443
+      },
+      "result": {
+        "accepted": true,
+        "moved": 0.006486908979777802,
+        "to": {
+          "x": 0.5103231277641184,
+          "y": 0.5447655203294973
+        },
+        "reason": "moved"
+      },
+      "end": {
+        "x": 0.5103231277641184,
+        "y": 0.5447655203294973
+      },
+      "overlap": [],
+      "swept": false,
+      "metrics": {
+        "spawns": 1,
+        "spawnFailures": 0,
+        "maxSpawnShift": 0.015762172856947428,
+        "moved": 0,
+        "blocked": 0,
+        "detours": 0,
+        "sweeps": 0,
+        "byFamily": {
+          "35A": {
+            "spawn": 1,
+            "motion": 0,
+            "blocked": 0,
+            "targetChanges": 0
+          }
+        },
+        "targetObservations": 0,
+        "actualOriginChecks": 0,
+        "originMismatch": 0,
+        "clippedForces": 1
+      }
+    },
+    {
+      "policy": "forward",
+      "start": {
+        "x": 0.5105423917385724,
+        "y": 0.5382823180789557
+      },
+      "request": {
+        "kind": "push",
+        "dx": -0.01054239173857241,
+        "dy": 0.3117176819210443
+      },
+      "result": {
+        "accepted": true,
+        "moved": 0.006486908979777802,
+        "to": {
+          "x": 0.5103231277641184,
+          "y": 0.5447655203294973
+        },
+        "reason": "moved"
+      },
+      "end": {
+        "x": 0.5103231277641184,
+        "y": 0.5447655203294973
+      },
+      "overlap": [],
+      "swept": false,
+      "metrics": {
+        "spawns": 1,
+        "spawnFailures": 0,
+        "maxSpawnShift": 0.015762172856947428,
+        "moved": 0,
+        "blocked": 0,
+        "detours": 0,
+        "sweeps": 0,
+        "byFamily": {
+          "35A": {
+            "spawn": 1,
+            "motion": 0,
+            "blocked": 0,
+            "targetChanges": 0
+          }
+        },
+        "targetObservations": 0,
+        "actualOriginChecks": 0,
+        "originMismatch": 0,
+        "clippedForces": 1
+      }
+    },
+    {
+      "policy": "forward-pulse",
+      "start": {
+        "x": 0.5105423917385724,
+        "y": 0.5382823180789557
+      },
+      "request": {
+        "kind": "push",
+        "dx": -0.01054239173857241,
+        "dy": 0.3117176819210443
+      },
+      "result": {
+        "accepted": true,
+        "moved": 0.006486908979777802,
+        "to": {
+          "x": 0.5103231277641184,
+          "y": 0.5447655203294973
+        },
+        "reason": "moved"
+      },
+      "end": {
+        "x": 0.5103231277641184,
+        "y": 0.5447655203294973
+      },
+      "overlap": [],
+      "swept": false,
+      "metrics": {
+        "spawns": 1,
+        "spawnFailures": 0,
+        "maxSpawnShift": 0.015762172856947428,
+        "moved": 0,
+        "blocked": 0,
+        "detours": 0,
+        "sweeps": 0,
+        "byFamily": {
+          "35A": {
+            "spawn": 1,
+            "motion": 0,
+            "blocked": 0,
+            "targetChanges": 0
+          }
+        },
+        "targetObservations": 0,
+        "actualOriginChecks": 0,
+        "originMismatch": 0,
+        "clippedForces": 1
+      }
+    },
+    {
+      "policy": "forward-pulse-fast",
+      "start": {
+        "x": 0.5105423917385724,
+        "y": 0.5382823180789557
+      },
+      "request": {
+        "kind": "push",
+        "dx": -0.01054239173857241,
+        "dy": 0.3117176819210443
+      },
+      "result": {
+        "accepted": true,
+        "moved": 0.006486908979777802,
+        "to": {
+          "x": 0.5103231277641184,
+          "y": 0.5447655203294973
+        },
+        "reason": "moved"
+      },
+      "end": {
+        "x": 0.5103231277641184,
+        "y": 0.5447655203294973
+      },
+      "overlap": [],
+      "swept": false,
+      "metrics": {
+        "spawns": 1,
+        "spawnFailures": 0,
+        "maxSpawnShift": 0.015762172856947428,
+        "moved": 0,
+        "blocked": 0,
+        "detours": 0,
+        "sweeps": 0,
+        "byFamily": {
+          "35A": {
+            "spawn": 1,
+            "motion": 0,
+            "blocked": 0,
+            "targetChanges": 0
+          }
+        },
+        "targetObservations": 0,
+        "actualOriginChecks": 0,
+        "originMismatch": 0,
+        "clippedForces": 1
+      }
+    },
+    {
+      "policy": "forward-pulse-reserve",
+      "start": {
+        "x": 0.61,
+        "y": 0.34
+      },
+      "request": {
+        "kind": "push",
+        "dx": -0.10999999999999999,
+        "dy": 0.51
+      },
+      "result": {
+        "accepted": true,
+        "moved": 0.015560921626713832,
+        "to": {
+          "x": 0.6067191683939271,
+          "y": 0.3552111283554286
+        },
+        "reason": "moved"
+      },
+      "end": {
+        "x": 0.6067191683939271,
+        "y": 0.3552111283554286
+      },
+      "overlap": [],
+      "swept": false,
+      "metrics": {
+        "spawns": 1,
+        "spawnFailures": 0,
+        "maxSpawnShift": 0.23706539182259398,
+        "moved": 0,
+        "blocked": 0,
+        "detours": 0,
+        "sweeps": 0,
+        "byFamily": {
+          "35A": {
+            "spawn": 1,
+            "motion": 0,
+            "blocked": 0,
+            "targetChanges": 0
+          }
+        },
+        "targetObservations": 0,
+        "actualOriginChecks": 0,
+        "originMismatch": 0,
+        "clippedForces": 1
+      }
+    }
+  ]
+}

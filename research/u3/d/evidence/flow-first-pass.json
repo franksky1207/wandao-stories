@@ -1,0 +1,88 @@
+{
+  "scope": "actual isolated Chromium; task real unmodified formal engine, no formal task reward/DB, movement recordings use isolated authoritative candidate, milestone projection only",
+  "browser": "151.0.7922.34",
+  "checks": [
+    {
+      "name": "task-explore",
+      "mode": "task",
+      "phase": "exploration",
+      "logical": 0,
+      "canvas": 372,
+      "view": [
+        372,
+        372
+      ],
+      "location": {
+        "mapId": "academy-01",
+        "sceneId": "bg-01-01",
+        "point": "CDV-sample-contact",
+        "x": null,
+        "y": null,
+        "facing": "down"
+      },
+      "returnWitness": {
+        "mapId": "academy-01",
+        "sceneId": "bg-01-01",
+        "point": "CDV-sample-contact",
+        "x": null,
+        "y": null,
+        "facing": "down"
+      },
+      "lastResult": null,
+      "stagePreview": 5,
+      "errors": [],
+      "scene": "bg-01-01",
+      "resources": {
+        "renderer": false,
+        "bridge": false,
+        "session": false,
+        "sphere": false
+      },
+      "overflow": false,
+      "file": "task-explore.jpg"
+    },
+    {
+      "name": "task-battle",
+      "mode": "task",
+      "phase": "battle",
+      "logical": 0.15000000000000002,
+      "canvas": 372,
+      "view": [
+        372,
+        372
+      ],
+      "location": {
+        "mapId": "academy-01",
+        "sceneId": "bg-01-01",
+        "point": "CDV-sample-contact",
+        "x": null,
+        "y": null,
+        "facing": "down",
+        "subspace": true
+      },
+      "returnWitness": {
+        "mapId": "academy-01",
+        "sceneId": "bg-01-01",
+        "point": "CDV-sample-contact",
+        "x": null,
+        "y": null,
+        "facing": "down"
+      },
+      "lastResult": null,
+      "stagePreview": 5,
+      "errors": [],
+      "scene": "bg-01-01",
+      "resources": {
+        "renderer": true,
+        "bridge": true,
+        "session": true,
+        "sphere": false
+      },
+      "overflow": false,
+      "file": "task-battle.jpg"
+    }
+  ],
+  "errors": [],
+  "http": [],
+  "exception": "page.waitForFunction: Timeout 30000ms exceeded.\n    at check (/tmp/u3-work/d/prototypes/flow-browser.cjs:5:343)\n    at /tmp/u3-work/d/prototypes/flow-browser.cjs:6:324"
+}

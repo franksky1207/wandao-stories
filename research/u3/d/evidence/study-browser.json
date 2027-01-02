@@ -1,0 +1,65 @@
+{
+  "scope": "response-only study summary actual legal threshold, no fake reward/accept/travel, original state and study authority",
+  "browser": "151.0.7922.34",
+  "cases": [
+    {
+      "mode": "skill",
+      "elapsed": 12456,
+      "summary": {
+        "id": "e3f315c5-12e3-4661-af3c-5651de7b519b",
+        "status": "completed",
+        "done": 1,
+        "total": 1,
+        "gains": {
+          "推理": 3,
+          "感知": 1,
+          "操控": 0,
+          "構造": 0,
+          "轉化": 0,
+          "生命": 0,
+          "精神": 0,
+          "時序": 1,
+          "協調": 0,
+          "策略": 0
+        },
+        "greatCount": 0,
+        "newTargets": [
+          "01A-1",
+          "07A-1"
+        ]
+      },
+      "location": {
+        "mapId": "academy-01",
+        "sceneId": "bg-01-02",
+        "x": 356.03,
+        "y": 725.13,
+        "direction": "up"
+      },
+      "quota": [
+        20,
+        19
+      ],
+      "image": "study-skill-summary.jpg",
+      "after": {
+        "location": {
+          "mapId": "academy-01",
+          "sceneId": "bg-01-02",
+          "x": 356.03,
+          "y": 725.13,
+          "direction": "up"
+        },
+        "skills": {},
+        "tasks": {},
+        "focus": "01A-1",
+        "image": "study-skill-detail.jpg"
+      }
+    }
+  ],
+  "errors": [
+    [
+      "contest",
+      "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n19 !== 18\n\n    at /tmp/u3-work/d/prototypes/study-browser.cjs:12:332"
+    ]
+  ],
+  "http": []
+}

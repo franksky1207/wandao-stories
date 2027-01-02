@@ -1,0 +1,1321 @@
+{
+  "scope": "isolated exact official stage roster / legal development profile / original seed, patched copy only; no formal runtime, balance, store or content writes. Motion model continuous piecewise linear reservation, visible manifest union + pad, not exact rendered alpha/dead poses.",
+  "baselineRoot": "/tmp/wandao-skill",
+  "env": {
+    "player": {
+      "l": -0.09333917632616132,
+      "r": 0.10118220772906959,
+      "t": -0.19811676757765465,
+      "b": 0.032564807466406304
+    },
+    "10A": {
+      "l": -0.11052833604951759,
+      "r": 0.1048139662537914,
+      "t": -0.1476711397231092,
+      "b": 0.011957347068920973
+    },
+    "14B": {
+      "l": -0.0781945333023123,
+      "r": 0.0781945333023123,
+      "t": -0.13530657073903393,
+      "b": 0.015329049590485061
+    },
+    "18A": {
+      "l": -0.0486461551873771,
+      "r": 0.0486461551873771,
+      "t": -0.13471867784438082,
+      "b": 0.014881322155619159
+    },
+    "20A": {
+      "l": -0.07993040377199445,
+      "r": 0.07993040377199445,
+      "t": -0.07558260396521949,
+      "b": 0.07558260396521949
+    },
+    "35A": {
+      "l": -0.08554239173857223,
+      "r": 0.11019997719177224,
+      "t": -0.11328231807895542,
+      "b": 0.10711768192104457
+    }
+  },
+  "normal": {
+    "skills": {
+      "10A": 4,
+      "14A": 3,
+      "14B": 4,
+      "18A": 4,
+      "18B": 3,
+      "20A": 4,
+      "35A": 4,
+      "09A": 3
+    },
+    "items": [],
+    "nonCombatRanks": {},
+    "equipment": [],
+    "spec": "直擊",
+    "progress": {
+      "storyByRoute": {
+        "10A": 40,
+        "14A": 30,
+        "14B": 40,
+        "18A": 40,
+        "18B": 30,
+        "20A": 40,
+        "35A": 40,
+        "09A": 30
+      },
+      "attainedStudy": {
+        "協調": 1080,
+        "生命": 1080,
+        "精神": 1080,
+        "時序": 360,
+        "構造": 1080,
+        "策略": 1080
+      }
+    }
+  },
+  "high": {
+    "skills": {
+      "10A": 4,
+      "14A": 3,
+      "14B": 4,
+      "18A": 4,
+      "18B": 3,
+      "20A": 4,
+      "35A": 4,
+      "09A": 3
+    },
+    "items": [],
+    "nonCombatRanks": {
+      "27N": 4
+    },
+    "equipment": [
+      {
+        "kind": "X",
+        "tier": 4,
+        "rolls": [
+          {
+            "id": "qty",
+            "main": true,
+            "q": 1.25
+          },
+          {
+            "id": "qty",
+            "main": false,
+            "q": 1.25
+          },
+          {
+            "id": "cd",
+            "main": false,
+            "q": 1.25
+          },
+          {
+            "id": "dur",
+            "main": false,
+            "q": 1.25
+          },
+          {
+            "id": "summonrate",
+            "main": false,
+            "q": 1.25
+          }
+        ]
+      }
+    ],
+    "spec": "直擊",
+    "progress": {
+      "storyByRoute": {
+        "10A": 40,
+        "14A": 30,
+        "14B": 40,
+        "18A": 40,
+        "18B": 30,
+        "20A": 40,
+        "35A": 40,
+        "09A": 30,
+        "27N": 40
+      },
+      "attainedStudy": {
+        "協調": 1080,
+        "生命": 1080,
+        "精神": 1080,
+        "時序": 360,
+        "構造": 1080,
+        "策略": 1080
+      }
+    }
+  },
+  "task": {
+    "targetId": "01D-1",
+    "sceneId": "academy-01:outdoor"
+  },
+  "runs": [
+    {
+      "case": "boss-normal-25",
+      "policy": "base",
+      "stage": 25,
+      "seed": 20270102,
+      "outcome": "win",
+      "gameSeconds": 72.55,
+      "counts": {
+        "planned": 353,
+        "spawned": 353,
+        "killed": 353,
+        "spawnedWaves": 48
+      },
+      "hp": 1150,
+      "maxHp": 1150,
+      "peak": 5,
+      "frames": 6511,
+      "exactFrame": 302,
+      "contactFrames": 5494,
+      "pairs": 14324,
+      "sweptPairs": 14278,
+      "outside": 0,
+      "maxStep": 0.17999999999999994,
+      "sourceChecks": 374,
+      "sourceMismatch": 0,
+      "flightOriginDeferred": 139,
+      "taunt": 1,
+      "decoyTargetHits": 178,
+      "summonDamage": 29538.483200000024,
+      "playerIncoming": 666.6473007675008,
+      "spawnBy": {
+        "10A": 9,
+        "14B": 8,
+        "20A": 10,
+        "18A": 9,
+        "35A": 8
+      },
+      "hitBy": {
+        "14B": 121,
+        "18A": 171,
+        "35A": 87,
+        "20A": 91,
+        "10A": 43
+      },
+      "firstBoss": 37.5,
+      "events": 98433,
+      "damage": 40610.07897843999,
+      "authorityDigest": "26fc16d80b9f46d488134c543f38f19b08c8cdbac0d52d1cc24a362b3f29587f",
+      "traceHash": "9707e3c0eb87b1d6c6fb0fa0fd8963d13e4ebb794812e13ab6ba4a6504d6b046",
+      "formation": null,
+      "wallMs": 7294
+    },
+    {
+      "case": "boss-normal-25",
+      "policy": "near",
+      "stage": 25,
+      "seed": 20270102,
+      "outcome": "win",
+      "gameSeconds": 74.475,
+      "counts": {
+        "planned": 353,
+        "spawned": 353,
+        "killed": 353,
+        "spawnedWaves": 48
+      },
+      "hp": 1107.3104685475,
+      "maxHp": 1150,
+      "peak": 5,
+      "frames": 6881,
+      "exactFrame": 0,
+      "contactFrames": 0,
+      "pairs": 0,
+      "sweptPairs": 0,
+      "outside": 0,
+      "maxStep": 0.0022500000000000653,
+      "sourceChecks": 320,
+      "sourceMismatch": 0,
+      "flightOriginDeferred": 161,
+      "taunt": 1,
+      "decoyTargetHits": 61,
+      "summonDamage": 28047.024900000015,
+      "playerIncoming": 1122.1054535700025,
+      "spawnBy": {
+        "10A": 9,
+        "14B": 9,
+        "20A": 10,
+        "18A": 10,
+        "35A": 8
+      },
+      "hitBy": {
+        "14B": 135,
+        "18A": 188,
+        "35A": 36,
+        "10A": 27,
+        "20A": 95
+      },
+      "firstBoss": 37.5,
+      "events": 108960,
+      "damage": 40908.10168400255,
+      "authorityDigest": "baa445158eecac354857d73c0adf812573d5e2a6f1916d5a44112f6b9096518d",
+      "traceHash": "c8518844d9aa3b3de78135aa5e93fa4b3c0dd565b57b462c17b9bee63368a78c",
+      "formation": {
+        "spawns": 46,
+        "spawnFailures": 0,
+        "maxSpawnShift": 0.2666660706011306,
+        "moved": 4187,
+        "blocked": 165,
+        "detours": 2438,
+        "sweeps": 34251,
+        "byFamily": {
+          "10A": {
+            "spawn": 9,
+            "motion": 2265,
+            "blocked": 148,
+            "targetChanges": 39
+          },
+          "14B": {
+            "spawn": 9,
+            "motion": 1922,
+            "blocked": 17,
+            "targetChanges": 45
+          },
+          "20A": {
+            "spawn": 10,
+            "motion": 0,
+            "blocked": 0,
+            "targetChanges": 0
+          },
+          "18A": {
+            "spawn": 10,
+            "motion": 0,
+            "blocked": 0,
+            "targetChanges": 0
+          },
+          "35A": {
+            "spawn": 8,
+            "motion": 0,
+            "blocked": 0,
+            "targetChanges": 0
+          }
+        },
+        "targetObservations": 6190,
+        "actualOriginChecks": 0,
+        "originMismatch": 0
+      },
+      "wallMs": 5664
+    },
+    {
+      "case": "boss-normal-25",
+      "policy": "forward",
+      "stage": 25,
+      "seed": 20270102,
+      "outcome": "win",
+      "gameSeconds": 74.6625,
+      "counts": {
+        "planned": 353,
+        "spawned": 353,
+        "killed": 353,
+        "spawnedWaves": 48
+      },
+      "hp": 1111.3550992000005,
+      "maxHp": 1150,
+      "peak": 5,
+      "frames": 6888,
+      "exactFrame": 0,
+      "contactFrames": 0,
+      "pairs": 0,
+      "sweptPairs": 0,
+      "outside": 0,
+      "maxStep": 0.002250000000000065,
+      "sourceChecks": 330,
+      "sourceMismatch": 0,
+      "flightOriginDeferred": 147,
+      "taunt": 0,
+      "decoyTargetHits": 60,
+      "summonDamage": 28102.1565,
+      "playerIncoming": 1130.3862852900024,
+      "spawnBy": {
+        "10A": 9,
+        "14B": 9,
+        "20A": 10,
+        "18A": 10,
+        "35A": 8
+      },
+      "hitBy": {
+        "18A": 189,
+        "35A": 44,
+        "20A": 94,
+        "14B": 109,
+        "10A": 41
+      },
+      "firstBoss": 37.5,
+      "events": 108635,
+      "damage": 40910.44329100252,
+      "authorityDigest": "bd18387e3988a3ce62190bb6132342362e2860de5f5793be1bfdfa41475c8b5a",
+      "traceHash": "312f1c0cd55f1b51b6520e2d1c172c3392d6c84bd82054947b3ce42548d32574",
+      "formation": {
+        "spawns": 46,
+        "spawnFailures": 0,
+        "maxSpawnShift": 0.4124053552955231,
+        "moved": 3521,
+        "blocked": 365,
+        "detours": 1958,
+        "sweeps": 37339,
+        "byFamily": {
+          "10A": {
+            "spawn": 9,
+            "motion": 1720,
+            "blocked": 268,
+            "targetChanges": 54
+          },
+          "14B": {
+            "spawn": 9,
+            "motion": 1801,
+            "blocked": 97,
+            "targetChanges": 46
+          },
+          "20A": {
+            "spawn": 10,
+            "motion": 0,
+            "blocked": 0,
+            "targetChanges": 0
+          },
+          "18A": {
+            "spawn": 10,
+            "motion": 0,
+            "blocked": 0,
+            "targetChanges": 0
+          },
+          "35A": {
+            "spawn": 8,
+            "motion": 0,
+            "blocked": 0,
+            "targetChanges": 0
+          }
+        },
+        "targetObservations": 6099,
+        "actualOriginChecks": 0,
+        "originMismatch": 0
+      },
+      "wallMs": 6543
+    },
+    {
+      "case": "general-high-1",
+      "policy": "base",
+      "stage": 1,
+      "seed": 270102,
+      "outcome": "win",
+      "gameSeconds": 49.03125,
+      "counts": {
+        "planned": 220,
+        "spawned": 220,
+        "killed": 220,
+        "spawnedWaves": 34
+      },
+      "hp": 1131.1172499999996,
+      "maxHp": 1150,
+      "peak": 14,
+      "frames": 8551,
+      "exactFrame": 8327,
+      "contactFrames": 8383,
+      "pairs": 167231,
+      "sweptPairs": 167115,
+      "outside": 0,
+      "maxStep": 0.16355555567999971,
+      "sourceChecks": 186,
+      "sourceMismatch": 0,
+      "flightOriginDeferred": 60,
+      "taunt": 0,
+      "decoyTargetHits": 53,
+      "summonDamage": 11618.431499999999,
+      "playerIncoming": 289.48365000000007,
+      "spawnBy": {
+        "10A": 21,
+        "14B": 7,
+        "20A": 26,
+        "18A": 24,
+        "35A": 21
+      },
+      "hitBy": {
+        "14B": 72,
+        "18A": 61,
+        "35A": 38,
+        "20A": 39,
+        "10A": 36
+      },
+      "firstBoss": null,
+      "events": 32540,
+      "damage": 13230.707699999959,
+      "authorityDigest": "cdd4fa0443f52427616329cde5d747595a56c47648daf62574f308748222d990",
+      "traceHash": "978e6e0848e60e82b7f6cb827e3f40d3eb7059c81439505021c9ce58d769ba18",
+      "formation": null,
+      "wallMs": 3994
+    },
+    {
+      "case": "general-high-1",
+      "policy": "near",
+      "stage": 1,
+      "seed": 270102,
+      "outcome": "win",
+      "gameSeconds": 49.636419753,
+      "counts": {
+        "planned": 220,
+        "spawned": 220,
+        "killed": 220,
+        "spawnedWaves": 34
+      },
+      "hp": 1131.1172499999996,
+      "maxHp": 1150,
+      "peak": 14,
+      "frames": 8472,
+      "exactFrame": 0,
+      "contactFrames": 0,
+      "pairs": 0,
+      "sweptPairs": 0,
+      "outside": 0,
+      "maxStep": 0.002250000000000064,
+      "sourceChecks": 170,
+      "sourceMismatch": 0,
+      "flightOriginDeferred": 71,
+      "taunt": 0,
+      "decoyTargetHits": 50,
+      "summonDamage": 11941.375,
+      "playerIncoming": 296.74860000000007,
+      "spawnBy": {
+        "10A": 21,
+        "14B": 7,
+        "20A": 26,
+        "18A": 24,
+        "35A": 18
+      },
+      "hitBy": {
+        "14B": 57,
+        "18A": 58,
+        "20A": 53,
+        "35A": 51,
+        "10A": 22
+      },
+      "firstBoss": null,
+      "events": 27820,
+      "damage": 13233.941099999958,
+      "authorityDigest": "cea8c5ace55496ef0628e065692eb27bc8649d45f3eabc0d8c68c423163dae79",
+      "traceHash": "a647e7fbb06fa6a0af43171f7b548abccd2103d0e1e99968dd517722d6c24cdc",
+      "formation": {
+        "spawns": 96,
+        "spawnFailures": 0,
+        "maxSpawnShift": 0.5578614819796698,
+        "moved": 14129,
+        "blocked": 2273,
+        "detours": 7666,
+        "sweeps": 677431,
+        "byFamily": {
+          "10A": {
+            "spawn": 21,
+            "motion": 10306,
+            "blocked": 1930,
+            "targetChanges": 147
+          },
+          "14B": {
+            "spawn": 7,
+            "motion": 3823,
+            "blocked": 343,
+            "targetChanges": 59
+          },
+          "20A": {
+            "spawn": 26,
+            "motion": 0,
+            "blocked": 0,
+            "targetChanges": 0
+          },
+          "18A": {
+            "spawn": 24,
+            "motion": 0,
+            "blocked": 0,
+            "targetChanges": 0
+          },
+          "35A": {
+            "spawn": 18,
+            "motion": 0,
+            "blocked": 0,
+            "targetChanges": 0
+          }
+        },
+        "targetObservations": 18161,
+        "actualOriginChecks": 0,
+        "originMismatch": 0
+      },
+      "wallMs": 3891
+    },
+    {
+      "case": "general-high-1",
+      "policy": "forward",
+      "stage": 1,
+      "seed": 270102,
+      "outcome": "win",
+      "gameSeconds": 49.461419753,
+      "counts": {
+        "planned": 220,
+        "spawned": 220,
+        "killed": 220,
+        "spawnedWaves": 34
+      },
+      "hp": 1131.1172499999996,
+      "maxHp": 1150,
+      "peak": 14,
+      "frames": 8763,
+      "exactFrame": 0,
+      "contactFrames": 0,
+      "pairs": 0,
+      "sweptPairs": 0,
+      "outside": 0,
+      "maxStep": 0.0022500000000000653,
+      "sourceChecks": 178,
+      "sourceMismatch": 0,
+      "flightOriginDeferred": 68,
+      "taunt": 0,
+      "decoyTargetHits": 43,
+      "summonDamage": 11882.119,
+      "playerIncoming": 308.09099999999984,
+      "spawnBy": {
+        "10A": 21,
+        "14B": 7,
+        "20A": 26,
+        "18A": 24,
+        "35A": 18
+      },
+      "hitBy": {
+        "18A": 83,
+        "35A": 47,
+        "20A": 55,
+        "14B": 36,
+        "10A": 25
+      },
+      "firstBoss": null,
+      "events": 30244,
+      "damage": 13235.876549999957,
+      "authorityDigest": "eb8ee2c3c29f7f9f96ae721e4aaf7d52cacabccc48ec7513714d765966410ba4",
+      "traceHash": "d45e68caeae28a38fae8f7ea3801b83f1209df8e85d7e2667a88f70ed20ea0c8",
+      "formation": {
+        "spawns": 96,
+        "spawnFailures": 0,
+        "maxSpawnShift": 0.5944628413781418,
+        "moved": 15362,
+        "blocked": 4237,
+        "detours": 9622,
+        "sweeps": 1005950,
+        "byFamily": {
+          "10A": {
+            "spawn": 21,
+            "motion": 11073,
+            "blocked": 3934,
+            "targetChanges": 163
+          },
+          "14B": {
+            "spawn": 7,
+            "motion": 4289,
+            "blocked": 303,
+            "targetChanges": 52
+          },
+          "20A": {
+            "spawn": 26,
+            "motion": 0,
+            "blocked": 0,
+            "targetChanges": 0
+          },
+          "18A": {
+            "spawn": 24,
+            "motion": 0,
+            "blocked": 0,
+            "targetChanges": 0
+          },
+          "35A": {
+            "spawn": 18,
+            "motion": 0,
+            "blocked": 0,
+            "targetChanges": 0
+          }
+        },
+        "targetObservations": 21651,
+        "actualOriginChecks": 0,
+        "originMismatch": 0
+      },
+      "wallMs": 3317
+    },
+    {
+      "case": "boss-high-5",
+      "policy": "base",
+      "stage": 5,
+      "seed": 2026122728,
+      "outcome": "win",
+      "gameSeconds": 53.765817901,
+      "counts": {
+        "planned": 240,
+        "spawned": 240,
+        "killed": 240,
+        "spawnedWaves": 37
+      },
+      "hp": 1150,
+      "maxHp": 1150,
+      "peak": 15,
+      "frames": 9568,
+      "exactFrame": 9308,
+      "contactFrames": 9383,
+      "pairs": 214958,
+      "sweptPairs": 214820,
+      "outside": 0,
+      "maxStep": 0.16355555568000033,
+      "sourceChecks": 216,
+      "sourceMismatch": 0,
+      "flightOriginDeferred": 89,
+      "taunt": 0,
+      "decoyTargetHits": 162,
+      "summonDamage": 14313.369599999998,
+      "playerIncoming": 279.20975525,
+      "spawnBy": {
+        "10A": 26,
+        "14B": 8,
+        "20A": 28,
+        "18A": 25,
+        "35A": 21
+      },
+      "hitBy": {
+        "14B": 87,
+        "18A": 66,
+        "35A": 47,
+        "10A": 42,
+        "20A": 63
+      },
+      "firstBoss": 30,
+      "events": 36559,
+      "damage": 16207.90890525,
+      "authorityDigest": "844681ce2816f4b51ec44cf8df7c3cf5a5ce3545c236d5abfb401a43bc8a2008",
+      "traceHash": "4140870ce421f37415d65efde8db1082ea9a0f548aa10be376604be8674da784",
+      "formation": null,
+      "wallMs": 4990
+    },
+    {
+      "case": "boss-high-5",
+      "policy": "near",
+      "stage": 5,
+      "seed": 2026122728,
+      "outcome": "win",
+      "gameSeconds": 56.171875,
+      "counts": {
+        "planned": 240,
+        "spawned": 240,
+        "killed": 240,
+        "spawnedWaves": 37
+      },
+      "hp": 1150,
+      "maxHp": 1150,
+      "peak": 15,
+      "frames": 9788,
+      "exactFrame": 0,
+      "contactFrames": 0,
+      "pairs": 0,
+      "sweptPairs": 0,
+      "outside": 0,
+      "maxStep": 0.0022500000000000605,
+      "sourceChecks": 196,
+      "sourceMismatch": 0,
+      "flightOriginDeferred": 81,
+      "taunt": 0,
+      "decoyTargetHits": 77,
+      "summonDamage": 14021.330199999997,
+      "playerIncoming": 292.9934752500001,
+      "spawnBy": {
+        "10A": 26,
+        "14B": 8,
+        "20A": 28,
+        "18A": 28,
+        "35A": 21
+      },
+      "hitBy": {
+        "14B": 57,
+        "18A": 85,
+        "20A": 66,
+        "35A": 44,
+        "10A": 25
+      },
+      "firstBoss": 30,
+      "events": 33381,
+      "damage": 16106.050193250016,
+      "authorityDigest": "b017e8801f2385ec74dd2dfa5dfe0cc50db7bf3058213a5bac079377f14b489c",
+      "traceHash": "885affa43dd46ea954f8bc584b3398196ecb9a9317943e1c731822bea6c9fa86",
+      "formation": {
+        "spawns": 111,
+        "spawnFailures": 0,
+        "maxSpawnShift": 0.571035770761466,
+        "moved": 16732,
+        "blocked": 5025,
+        "detours": 9672,
+        "sweeps": 969993,
+        "byFamily": {
+          "10A": {
+            "spawn": 26,
+            "motion": 12412,
+            "blocked": 3895,
+            "targetChanges": 158
+          },
+          "14B": {
+            "spawn": 8,
+            "motion": 4320,
+            "blocked": 1130,
+            "targetChanges": 54
+          },
+          "20A": {
+            "spawn": 28,
+            "motion": 0,
+            "blocked": 0,
+            "targetChanges": 0
+          },
+          "18A": {
+            "spawn": 28,
+            "motion": 0,
+            "blocked": 0,
+            "targetChanges": 0
+          },
+          "35A": {
+            "spawn": 21,
+            "motion": 0,
+            "blocked": 0,
+            "targetChanges": 0
+          }
+        },
+        "targetObservations": 24182,
+        "actualOriginChecks": 0,
+        "originMismatch": 0
+      },
+      "wallMs": 3234
+    },
+    {
+      "case": "boss-high-5",
+      "policy": "forward",
+      "stage": 5,
+      "seed": 2026122728,
+      "outcome": "win",
+      "gameSeconds": 55.9859375,
+      "counts": {
+        "planned": 240,
+        "spawned": 240,
+        "killed": 240,
+        "spawnedWaves": 37
+      },
+      "hp": 1147.292,
+      "maxHp": 1150,
+      "peak": 15,
+      "frames": 9734,
+      "exactFrame": 0,
+      "contactFrames": 0,
+      "pairs": 0,
+      "sweptPairs": 0,
+      "outside": 0,
+      "maxStep": 0.0022500000000000644,
+      "sourceChecks": 200,
+      "sourceMismatch": 0,
+      "flightOriginDeferred": 61,
+      "taunt": 0,
+      "decoyTargetHits": 79,
+      "summonDamage": 13598.646999999997,
+      "playerIncoming": 295.99382795,
+      "spawnBy": {
+        "10A": 26,
+        "14B": 8,
+        "20A": 28,
+        "18A": 28,
+        "35A": 21
+      },
+      "hitBy": {
+        "18A": 101,
+        "10A": 36,
+        "35A": 35,
+        "20A": 49,
+        "14B": 40
+      },
+      "firstBoss": 30,
+      "events": 35792,
+      "damage": 16111.766669950011,
+      "authorityDigest": "439af1fc99ae9a0b604aa2473f6a06e6ec8bc52015d28a78cd681d5ddc964697",
+      "traceHash": "e896224b9356f427bb6be834044d57b42b7c39440114e52122ca4eef6d1d2379",
+      "formation": {
+        "spawns": 111,
+        "spawnFailures": 0,
+        "maxSpawnShift": 0.5444683839634139,
+        "moved": 16473,
+        "blocked": 5212,
+        "detours": 10375,
+        "sweeps": 1177628,
+        "byFamily": {
+          "10A": {
+            "spawn": 26,
+            "motion": 12546,
+            "blocked": 4126,
+            "targetChanges": 173
+          },
+          "14B": {
+            "spawn": 8,
+            "motion": 3927,
+            "blocked": 1086,
+            "targetChanges": 45
+          },
+          "20A": {
+            "spawn": 28,
+            "motion": 0,
+            "blocked": 0,
+            "targetChanges": 0
+          },
+          "18A": {
+            "spawn": 28,
+            "motion": 0,
+            "blocked": 0,
+            "targetChanges": 0
+          },
+          "35A": {
+            "spawn": 21,
+            "motion": 0,
+            "blocked": 0,
+            "targetChanges": 0
+          }
+        },
+        "targetObservations": 24740,
+        "actualOriginChecks": 0,
+        "originMismatch": 0
+      },
+      "wallMs": 4790
+    },
+    {
+      "case": "boss-high-25",
+      "policy": "base",
+      "stage": 25,
+      "seed": 20270102,
+      "outcome": "win",
+      "gameSeconds": 68.6125,
+      "counts": {
+        "planned": 353,
+        "spawned": 353,
+        "killed": 353,
+        "spawnedWaves": 48
+      },
+      "hp": 1150,
+      "maxHp": 1150,
+      "peak": 14,
+      "frames": 12916,
+      "exactFrame": 12743,
+      "contactFrames": 12748,
+      "pairs": 252688,
+      "sweptPairs": 252493,
+      "outside": 0,
+      "maxStep": 0.16355555568000035,
+      "sourceChecks": 432,
+      "sourceMismatch": 0,
+      "flightOriginDeferred": 194,
+      "taunt": 0,
+      "decoyTargetHits": 443,
+      "summonDamage": 35876.97455000003,
+      "playerIncoming": 289.5474284325,
+      "spawnBy": {
+        "10A": 32,
+        "14B": 10,
+        "20A": 34,
+        "18A": 31,
+        "35A": 28
+      },
+      "hitBy": {
+        "14B": 129,
+        "18A": 114,
+        "35A": 124,
+        "20A": 155,
+        "10A": 104
+      },
+      "firstBoss": 37.5,
+      "events": 70246,
+      "damage": 40603.157241692476,
+      "authorityDigest": "0ede21e4a2bc4c2ad3c800bfdb29378b939070b9634a70edb0654c32ec9a9f3c",
+      "traceHash": "20326218e8af5ce2461b02ffe76e0c2a0d4c33dc0486dbe92d0f1a75198ed96a",
+      "formation": null,
+      "wallMs": 5197
+    },
+    {
+      "case": "boss-high-25",
+      "policy": "near",
+      "stage": 25,
+      "seed": 20270102,
+      "outcome": "win",
+      "gameSeconds": 68.6875,
+      "counts": {
+        "planned": 353,
+        "spawned": 353,
+        "killed": 353,
+        "spawnedWaves": 48
+      },
+      "hp": 1150,
+      "maxHp": 1150,
+      "peak": 14,
+      "frames": 12885,
+      "exactFrame": 0,
+      "contactFrames": 0,
+      "pairs": 0,
+      "sweptPairs": 0,
+      "outside": 0,
+      "maxStep": 0.0022500000000000644,
+      "sourceChecks": 444,
+      "sourceMismatch": 0,
+      "flightOriginDeferred": 184,
+      "taunt": 2,
+      "decoyTargetHits": 274,
+      "summonDamage": 36568.16910000001,
+      "playerIncoming": 365.01058262500015,
+      "spawnBy": {
+        "10A": 32,
+        "14B": 10,
+        "20A": 34,
+        "18A": 34,
+        "35A": 28
+      },
+      "hitBy": {
+        "14B": 81,
+        "18A": 214,
+        "20A": 137,
+        "35A": 136,
+        "10A": 60
+      },
+      "firstBoss": 37.5,
+      "events": 65839,
+      "damage": 40383.81251796502,
+      "authorityDigest": "abd4b2d805f2f7057fe921dc8f1b5150b541d749e0839e5445a15894514c86ff",
+      "traceHash": "98fea0b9322f6200c9a5ca03df1dbb9129815b017d08b5e32049dfa417570ebe",
+      "formation": {
+        "spawns": 138,
+        "spawnFailures": 0,
+        "maxSpawnShift": 0.526818974287831,
+        "moved": 21322,
+        "blocked": 5895,
+        "detours": 11790,
+        "sweeps": 1181235,
+        "byFamily": {
+          "10A": {
+            "spawn": 32,
+            "motion": 15032,
+            "blocked": 4820,
+            "targetChanges": 191
+          },
+          "14B": {
+            "spawn": 10,
+            "motion": 6290,
+            "blocked": 1075,
+            "targetChanges": 89
+          },
+          "20A": {
+            "spawn": 34,
+            "motion": 0,
+            "blocked": 0,
+            "targetChanges": 0
+          },
+          "18A": {
+            "spawn": 34,
+            "motion": 0,
+            "blocked": 0,
+            "targetChanges": 0
+          },
+          "35A": {
+            "spawn": 28,
+            "motion": 0,
+            "blocked": 0,
+            "targetChanges": 0
+          }
+        },
+        "targetObservations": 33388,
+        "actualOriginChecks": 0,
+        "originMismatch": 0
+      },
+      "wallMs": 7432
+    },
+    {
+      "case": "boss-high-25",
+      "policy": "forward",
+      "stage": 25,
+      "seed": 20270102,
+      "outcome": "win",
+      "gameSeconds": 68.396875,
+      "counts": {
+        "planned": 353,
+        "spawned": 353,
+        "killed": 353,
+        "spawnedWaves": 48
+      },
+      "hp": 1150,
+      "maxHp": 1150,
+      "peak": 14,
+      "frames": 12985,
+      "exactFrame": 0,
+      "contactFrames": 0,
+      "pairs": 0,
+      "sweptPairs": 0,
+      "outside": 0,
+      "maxStep": 0.0022500000000000714,
+      "sourceChecks": 414,
+      "sourceMismatch": 0,
+      "flightOriginDeferred": 192,
+      "taunt": 1,
+      "decoyTargetHits": 298,
+      "summonDamage": 34955.5319,
+      "playerIncoming": 362.37939636500033,
+      "spawnBy": {
+        "10A": 32,
+        "14B": 9,
+        "20A": 34,
+        "18A": 34,
+        "35A": 28
+      },
+      "hitBy": {
+        "18A": 205,
+        "35A": 99,
+        "20A": 157,
+        "10A": 73,
+        "14B": 72
+      },
+      "firstBoss": 37.5,
+      "events": 67246,
+      "damage": 40402.71823898498,
+      "authorityDigest": "9f37106d1b1cef6f9683fb048ccf851c0e7ec716ffb5d715992d574ff2d45657",
+      "traceHash": "48cabd4ed42e25a06521d0b3886236a76c3d919c7d8057df1b0c0dd48b37dae7",
+      "formation": {
+        "spawns": 137,
+        "spawnFailures": 0,
+        "maxSpawnShift": 0.6208221740935507,
+        "moved": 22129,
+        "blocked": 6510,
+        "detours": 13961,
+        "sweeps": 1492367,
+        "byFamily": {
+          "10A": {
+            "spawn": 32,
+            "motion": 15777,
+            "blocked": 5356,
+            "targetChanges": 243
+          },
+          "14B": {
+            "spawn": 9,
+            "motion": 6352,
+            "blocked": 1154,
+            "targetChanges": 73
+          },
+          "20A": {
+            "spawn": 34,
+            "motion": 0,
+            "blocked": 0,
+            "targetChanges": 0
+          },
+          "18A": {
+            "spawn": 34,
+            "motion": 0,
+            "blocked": 0,
+            "targetChanges": 0
+          },
+          "35A": {
+            "spawn": 28,
+            "motion": 0,
+            "blocked": 0,
+            "targetChanges": 0
+          }
+        },
+        "targetObservations": 36406,
+        "actualOriginChecks": 0,
+        "originMismatch": 0
+      },
+      "wallMs": 12464
+    },
+    {
+      "case": "task-high",
+      "policy": "base",
+      "stage": null,
+      "seed": 20270102,
+      "outcome": "win",
+      "gameSeconds": 2.575,
+      "counts": {
+        "planned": 1,
+        "spawned": 1,
+        "killed": 1,
+        "spawnedWaves": 1
+      },
+      "hp": 1150,
+      "maxHp": 1150,
+      "peak": 3,
+      "frames": 207,
+      "exactFrame": 6,
+      "contactFrames": 6,
+      "pairs": 36,
+      "sweptPairs": 30,
+      "outside": 0,
+      "maxStep": 0,
+      "sourceChecks": 0,
+      "sourceMismatch": 0,
+      "flightOriginDeferred": 1,
+      "taunt": 0,
+      "decoyTargetHits": 0,
+      "summonDamage": 88,
+      "playerIncoming": 2.0776448000000003,
+      "spawnBy": {
+        "20A": 3,
+        "10A": 3,
+        "14B": 1
+      },
+      "hitBy": {
+        "14B": 1
+      },
+      "firstBoss": null,
+      "events": 220,
+      "damage": 90.0776448,
+      "authorityDigest": "bf01e9e2e6e7bb9f8264eaa40a98688c3d99362e34e510caa21e82f6624b29bc",
+      "traceHash": "2b3613d133c70eb002f9fbf5e6c7631fdf6e69b89829498c33b0d6e6be78b328",
+      "formation": null,
+      "wallMs": 23
+    },
+    {
+      "case": "task-high",
+      "policy": "near",
+      "stage": null,
+      "seed": 20270102,
+      "outcome": "win",
+      "gameSeconds": 2.575,
+      "counts": {
+        "planned": 1,
+        "spawned": 1,
+        "killed": 1,
+        "spawnedWaves": 1
+      },
+      "hp": 1150,
+      "maxHp": 1150,
+      "peak": 3,
+      "frames": 207,
+      "exactFrame": 0,
+      "contactFrames": 0,
+      "pairs": 0,
+      "sweptPairs": 0,
+      "outside": 0,
+      "maxStep": 0,
+      "sourceChecks": 0,
+      "sourceMismatch": 0,
+      "flightOriginDeferred": 1,
+      "taunt": 0,
+      "decoyTargetHits": 0,
+      "summonDamage": 88,
+      "playerIncoming": 2.0776448000000003,
+      "spawnBy": {
+        "20A": 3,
+        "10A": 3,
+        "14B": 1
+      },
+      "hitBy": {
+        "14B": 1
+      },
+      "firstBoss": null,
+      "events": 220,
+      "damage": 90.0776448,
+      "authorityDigest": "7fe4df274ef09c90804f86fa2a00958e3946e5e649b9ceae6e856d2380d6c066",
+      "traceHash": "0095ce731f06bfbfec00679fe3bc9061d5ff1ed50ed73cc5f0c9c76b85cae2ed",
+      "formation": {
+        "spawns": 7,
+        "spawnFailures": 0,
+        "maxSpawnShift": 0.3480650882921728,
+        "moved": 0,
+        "blocked": 0,
+        "detours": 0,
+        "sweeps": 0,
+        "byFamily": {
+          "20A": {
+            "spawn": 3,
+            "motion": 0,
+            "blocked": 0,
+            "targetChanges": 0
+          },
+          "10A": {
+            "spawn": 3,
+            "motion": 0,
+            "blocked": 0,
+            "targetChanges": 0
+          },
+          "14B": {
+            "spawn": 1,
+            "motion": 0,
+            "blocked": 0,
+            "targetChanges": 0
+          }
+        },
+        "targetObservations": 0,
+        "actualOriginChecks": 0,
+        "originMismatch": 0
+      },
+      "wallMs": 17
+    },
+    {
+      "case": "task-high",
+      "policy": "forward",
+      "stage": null,
+      "seed": 20270102,
+      "outcome": "win",
+      "gameSeconds": 2.575,
+      "counts": {
+        "planned": 1,
+        "spawned": 1,
+        "killed": 1,
+        "spawnedWaves": 1
+      },
+      "hp": 1150,
+      "maxHp": 1150,
+      "peak": 3,
+      "frames": 207,
+      "exactFrame": 0,
+      "contactFrames": 0,
+      "pairs": 0,
+      "sweptPairs": 0,
+      "outside": 0,
+      "maxStep": 0,
+      "sourceChecks": 0,
+      "sourceMismatch": 0,
+      "flightOriginDeferred": 0,
+      "taunt": 0,
+      "decoyTargetHits": 0,
+      "summonDamage": 0,
+      "playerIncoming": 2.0776448000000003,
+      "spawnBy": {
+        "20A": 3,
+        "10A": 3,
+        "14B": 1
+      },
+      "hitBy": {},
+      "firstBoss": null,
+      "events": 220,
+      "damage": 90.0776448,
+      "authorityDigest": "88c2d88b0af8291c94bd62218d5e9c4b3921f9e5b28e26c3767455c62a38a903",
+      "traceHash": "4b3776d2a910947dd92e2a84487f3bb5043866b9df5a7e4dabad51f06e84cd42",
+      "formation": {
+        "spawns": 7,
+        "spawnFailures": 0,
+        "maxSpawnShift": 0.40259628604195746,
+        "moved": 0,
+        "blocked": 0,
+        "detours": 0,
+        "sweeps": 0,
+        "byFamily": {
+          "20A": {
+            "spawn": 3,
+            "motion": 0,
+            "blocked": 0,
+            "targetChanges": 0
+          },
+          "10A": {
+            "spawn": 3,
+            "motion": 0,
+            "blocked": 0,
+            "targetChanges": 0
+          },
+          "14B": {
+            "spawn": 1,
+            "motion": 0,
+            "blocked": 0,
+            "targetChanges": 0
+          }
+        },
+        "targetObservations": 0,
+        "actualOriginChecks": 0,
+        "originMismatch": 0
+      },
+      "wallMs": 59
+    }
+  ]
+}

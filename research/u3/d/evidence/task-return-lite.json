@@ -1,0 +1,270 @@
+{
+  "scope": "actual isolated Chromium; task real isolated forward-pulse candidate engine, no formal task reward/DB, movement recordings use isolated authoritative candidate, milestone projection only",
+  "browser": "151.0.7922.34",
+  "checks": [
+    {
+      "name": "task-return-lite-start",
+      "mode": "task",
+      "phase": "exploration",
+      "shell": "quiet",
+      "logical": 0,
+      "canvas": 372,
+      "view": [
+        372,
+        372
+      ],
+      "location": {
+        "mapId": "academy-01",
+        "sceneId": null,
+        "x": 864,
+        "y": 1856,
+        "direction": "left"
+      },
+      "returnWitness": {
+        "mapId": "academy-01",
+        "sceneId": null,
+        "x": 864,
+        "y": 1856,
+        "direction": "left"
+      },
+      "lite": true,
+      "lastResult": null,
+      "buttons": [
+        "進入戰鬥子空間"
+      ],
+      "stagePreview": 5,
+      "errors": [],
+      "scene": "bg-01-01",
+      "resources": {
+        "renderer": false,
+        "bridge": false,
+        "session": false,
+        "sphere": false
+      },
+      "overflow": false,
+      "file": "task-return-lite-start.jpg"
+    },
+    {
+      "name": "task-return-lite-active",
+      "mode": "task",
+      "phase": "battle",
+      "shell": "quiet",
+      "logical": 0.16671199999999953,
+      "canvas": 372,
+      "view": [
+        372,
+        372
+      ],
+      "location": {
+        "mapId": "academy-01",
+        "sceneId": null,
+        "x": 864,
+        "y": 1856,
+        "direction": "left",
+        "subspace": true
+      },
+      "returnWitness": {
+        "mapId": "academy-01",
+        "sceneId": null,
+        "x": 864,
+        "y": 1856,
+        "direction": "left"
+      },
+      "lite": true,
+      "lastResult": null,
+      "buttons": [
+        "暫時離開"
+      ],
+      "stagePreview": 5,
+      "errors": [],
+      "scene": "bg-01-01",
+      "resources": {
+        "renderer": false,
+        "bridge": false,
+        "session": true,
+        "sphere": false
+      },
+      "overflow": false,
+      "file": "task-return-lite-active.jpg"
+    },
+    {
+      "name": "task-return-lite-result",
+      "mode": "task",
+      "phase": "result",
+      "shell": "quiet",
+      "logical": 2.5831119999999994,
+      "canvas": 372,
+      "view": [
+        372,
+        372
+      ],
+      "location": {
+        "mapId": "academy-01",
+        "sceneId": null,
+        "x": 864,
+        "y": 1856,
+        "direction": "left",
+        "subspace": true
+      },
+      "returnWitness": {
+        "mapId": "academy-01",
+        "sceneId": null,
+        "x": 864,
+        "y": 1856,
+        "direction": "left"
+      },
+      "lite": true,
+      "lastResult": {
+        "outcome": "win",
+        "win": true,
+        "time": 2.575,
+        "counts": {
+          "planned": 1,
+          "spawned": 1,
+          "killed": 1,
+          "spawnedWaves": 1
+        },
+        "playerHp": 1150,
+        "authorityDigest": "88c2d88b0af8291c94bd62218d5e9c4b3921f9e5b28e26c3767455c62a38a903",
+        "formation": {
+          "spawns": 7,
+          "spawnFailures": 0,
+          "maxSpawnShift": 0.40259628604195746,
+          "moved": 0,
+          "blocked": 0,
+          "detours": 0,
+          "sweeps": 0,
+          "byFamily": {
+            "20A": {
+              "spawn": 3,
+              "motion": 0,
+              "blocked": 0,
+              "targetChanges": 0
+            },
+            "10A": {
+              "spawn": 3,
+              "motion": 0,
+              "blocked": 0,
+              "targetChanges": 0
+            },
+            "14B": {
+              "spawn": 1,
+              "motion": 0,
+              "blocked": 0,
+              "targetChanges": 0
+            }
+          },
+          "targetObservations": 0,
+          "actualOriginChecks": 0,
+          "originMismatch": 0
+        }
+      },
+      "buttons": [
+        "返回原場景"
+      ],
+      "stagePreview": 5,
+      "errors": [],
+      "scene": "bg-01-01",
+      "resources": {
+        "renderer": false,
+        "bridge": false,
+        "session": false,
+        "sphere": false
+      },
+      "overflow": false,
+      "screenshotError": "page.screenshot: Timeout 20000ms exceeded.\nCall log:\n\u001b[2m  - taking page screenshot\u001b[22m\n\u001b[2m  - waiting for fonts to load...\u001b[22m\n\u001b[2m  - fonts loaded\u001b[22m\n"
+    },
+    {
+      "name": "task-return-lite-end",
+      "mode": "task",
+      "phase": "exploration",
+      "shell": "quiet",
+      "logical": 0,
+      "canvas": 372,
+      "view": [
+        372,
+        372
+      ],
+      "location": {
+        "mapId": "academy-01",
+        "sceneId": null,
+        "x": 864,
+        "y": 1856,
+        "direction": "left"
+      },
+      "returnWitness": {
+        "mapId": "academy-01",
+        "sceneId": null,
+        "x": 864,
+        "y": 1856,
+        "direction": "left"
+      },
+      "lite": true,
+      "lastResult": {
+        "outcome": "win",
+        "win": true,
+        "time": 2.575,
+        "counts": {
+          "planned": 1,
+          "spawned": 1,
+          "killed": 1,
+          "spawnedWaves": 1
+        },
+        "playerHp": 1150,
+        "authorityDigest": "88c2d88b0af8291c94bd62218d5e9c4b3921f9e5b28e26c3767455c62a38a903",
+        "formation": {
+          "spawns": 7,
+          "spawnFailures": 0,
+          "maxSpawnShift": 0.40259628604195746,
+          "moved": 0,
+          "blocked": 0,
+          "detours": 0,
+          "sweeps": 0,
+          "byFamily": {
+            "20A": {
+              "spawn": 3,
+              "motion": 0,
+              "blocked": 0,
+              "targetChanges": 0
+            },
+            "10A": {
+              "spawn": 3,
+              "motion": 0,
+              "blocked": 0,
+              "targetChanges": 0
+            },
+            "14B": {
+              "spawn": 1,
+              "motion": 0,
+              "blocked": 0,
+              "targetChanges": 0
+            }
+          },
+          "targetObservations": 0,
+          "actualOriginChecks": 0,
+          "originMismatch": 0
+        }
+      },
+      "buttons": [
+        "進入戰鬥子空間"
+      ],
+      "stagePreview": 5,
+      "errors": [],
+      "scene": "bg-01-01",
+      "resources": {
+        "renderer": false,
+        "bridge": false,
+        "session": false,
+        "sphere": false
+      },
+      "overflow": false,
+      "file": "task-return-lite-end.jpg"
+    }
+  ],
+  "errors": [],
+  "http": [],
+  "db": {
+    "db": 0,
+    "localStorage": 0
+  }
+}

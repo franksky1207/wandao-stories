@@ -1,0 +1,122 @@
+{
+  "scope": "actual isolated Chromium; task real unmodified formal engine, no formal task reward/DB, movement recordings use isolated authoritative candidate, milestone projection only",
+  "browser": "151.0.7922.34",
+  "checks": [
+    {
+      "name": "task-explore",
+      "mode": "task",
+      "phase": "exploration",
+      "logical": 0,
+      "canvas": 372,
+      "view": [
+        372,
+        372
+      ],
+      "location": {
+        "mapId": "academy-01",
+        "sceneId": null,
+        "x": 864,
+        "y": 1856,
+        "direction": "left"
+      },
+      "returnWitness": {
+        "mapId": "academy-01",
+        "sceneId": null,
+        "x": 864,
+        "y": 1856,
+        "direction": "left"
+      },
+      "lastResult": null,
+      "stagePreview": 5,
+      "errors": [],
+      "scene": "bg-01-01",
+      "resources": {
+        "renderer": false,
+        "bridge": false,
+        "session": false,
+        "sphere": false
+      },
+      "overflow": false,
+      "file": "task-explore.jpg"
+    },
+    {
+      "name": "task-battle",
+      "mode": "task",
+      "phase": "battle",
+      "logical": 0.1,
+      "canvas": 372,
+      "view": [
+        372,
+        372
+      ],
+      "location": {
+        "mapId": "academy-01",
+        "sceneId": null,
+        "x": 864,
+        "y": 1856,
+        "direction": "left",
+        "subspace": true
+      },
+      "returnWitness": {
+        "mapId": "academy-01",
+        "sceneId": null,
+        "x": 864,
+        "y": 1856,
+        "direction": "left"
+      },
+      "lastResult": null,
+      "stagePreview": 5,
+      "errors": [],
+      "scene": "bg-01-01",
+      "resources": {
+        "renderer": true,
+        "bridge": true,
+        "session": true,
+        "sphere": false
+      },
+      "overflow": false,
+      "file": "task-battle.jpg"
+    },
+    {
+      "name": "task-spawn",
+      "mode": "task",
+      "phase": "battle",
+      "logical": 3.5166999999999957,
+      "canvas": 372,
+      "view": [
+        372,
+        372
+      ],
+      "location": {
+        "mapId": "academy-01",
+        "sceneId": null,
+        "x": 864,
+        "y": 1856,
+        "direction": "left",
+        "subspace": true
+      },
+      "returnWitness": {
+        "mapId": "academy-01",
+        "sceneId": null,
+        "x": 864,
+        "y": 1856,
+        "direction": "left"
+      },
+      "lastResult": null,
+      "stagePreview": 5,
+      "errors": [],
+      "scene": "bg-01-01",
+      "resources": {
+        "renderer": true,
+        "bridge": true,
+        "session": true,
+        "sphere": false
+      },
+      "overflow": false,
+      "file": "task-spawn.jpg"
+    }
+  ],
+  "errors": [],
+  "http": [],
+  "exception": "page.screenshot: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - taking page screenshot\u001b[22m\n\u001b[2m  - waiting for fonts to load...\u001b[22m\n\u001b[2m  - fonts loaded\u001b[22m\n\n    at check (/tmp/u3-work/d/prototypes/flow-browser.cjs:5:603)\n    at async /tmp/u3-work/d/prototypes/flow-browser.cjs:6:371"
+}
